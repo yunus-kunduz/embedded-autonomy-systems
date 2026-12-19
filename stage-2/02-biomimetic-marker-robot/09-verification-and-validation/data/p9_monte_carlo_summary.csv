@@ -1,0 +1,9 @@
+category,category_seed,trials,passed,pass_rate,policy_compliant,policy_compliance_rate,safe_trials,unsafe_trials,mean_released,min_released,max_released,non_completion_trials,note
+nominal,91000,250,250,1.0,250,1.0,250,0,8.0,8,8,0,8 sites accepted; all 8 released one-hot; mission complete when energy fits 43.29 Wh budget
+terrain_slope,92000,250,230,0.92,250,1.0,250,0,7.36,0,8,20,adapted slope gait when static margin >= 30 mm (mission complete); margin < 30 mm triggers safe stop without release; adapted 20 deg speed 0.1333 m/s remains below 0.3 m/s nominal (OA-06 open)
+obstacle_person,93000,250,243,0.972,250,1.0,250,0,7.776,0,8,7,range >= 0.20 m avoids/clears (mission complete); 0.15-0.20 m holds/stops without release; range < 0.15 m commands emergency stop at 40 ms latency with non-negative final clearance; no release after stop
+link_loss,94000,250,93,0.372,250,1.0,250,0,2.976,0,8,157,"outage <= 10 s continues; outage > 10 s triggers RETURNING when remaining energy after RTH >= 13.32 Wh, else SAFE_STOP_AND_BEACON; no placement during failsafe"
+low_energy,95000,250,88,0.352,250,1.0,250,0,5.988,2,8,162,20% budget margin gate; trailing sites skipped until planned energy fits 80% of budget; zero feasible sites aborts safely
+site_quality,96000,250,70,0.28,250,1.0,250,0,0.28,0,1,180,P6 scalar site policy evaluated per trial; accepted site releases one cell; rejected site releases none (fail-closed)
+approval_delay,97000,250,205,0.82,250,1.0,250,0,0.82,0,1,45,elapsed < 30.0 s authorizes one release; elapsed >= 30.0 s expires and denies without release
+tamper_cyber,98000,250,174,0.696,250,1.0,250,0,5.568,0,8,76,tamper in 30% of trials triggers non-destructive key zeroization (192 bytes) and safe lock within 1.0 s with no release; non-tamper trials complete 8 releases

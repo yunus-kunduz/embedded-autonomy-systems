@@ -1,0 +1,1385 @@
+{
+  "schema_version": "1.0",
+  "phase": "P9",
+  "revision": "P9-RevA",
+  "cards": [
+    {
+      "card_id": "MIL-01",
+      "category": "MIL",
+      "title": "P6 GNSS-denied localization, GNSS spoofing and sensor dropout failsafe",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-001",
+        "SYS-AUT-004",
+        "SWR-EST-001",
+        "SWR-EST-002",
+        "SAF-023"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 601-603 and P6 scenario matrix.",
+        "Re-run P6 reference analysis in a clean host copy and compare matrix rows S1-S3 byte-for-byte.",
+        "Verify drift <= 2 %, loop closure <= 0.10 m, 132/132 spoof fixes rejected and dropout -> SAFE_STOP."
+      ],
+      "pass_criteria": "S1-S3 pass with drift <= 2 %, loop closure <= 0.10 m, all spoofed fixes rejected and dropout failsafe active.",
+      "abort_criteria": "Any threshold breach, accepted spoof fix or missing scenario.",
+      "host_evidence_ref": "06-perception-and-autonomy/data/p6_scenario_matrix.csv"
+    },
+    {
+      "card_id": "MIL-02",
+      "category": "MIL",
+      "title": "P6 static obstacle avoidance and crossing-person stop",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-003",
+        "SWR-EST-003",
+        "SAF-010"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 611-612 and P6 obstacle results.",
+        "Compare O1/O2 rows and recompute minimum clearance thresholds.",
+        "Verify clearance >= 0.20 m and stop/avoid behaviour."
+      ],
+      "pass_criteria": "O1/O2 pass with clearance >= 0.20 m and no contact.",
+      "abort_criteria": "Clearance below 0.20 m or missing stop/avoid event.",
+      "host_evidence_ref": "06-perception-and-autonomy/data/p6_scenario_matrix.csv"
+    },
+    {
+      "card_id": "MIL-03",
+      "category": "MIL",
+      "title": "P6 sudden close-range person e-stop and perception-loss safe stop",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-003",
+        "SYS-OPS-001",
+        "SWR-EST-003",
+        "SWR-CTL-004",
+        "SAF-010"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 613-614 and P6 obstacle results.",
+        "Verify O3 e-stop command <= 200 ms with final clearance recorded.",
+        "Verify O4 perception-loss safe stop and placement inhibit."
+      ],
+      "pass_criteria": "O3 emergency stop and O4 safe stop pass with placement inhibited.",
+      "abort_criteria": "Late emergency stop, contact or continued motion after perception loss.",
+      "host_evidence_ref": "06-perception-and-autonomy/data/p6_scenario_matrix.csv"
+    },
+    {
+      "card_id": "MIL-04",
+      "category": "MIL",
+      "title": "P6 flat, 10-degree, adapted 20-degree and mixed-slope gait",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-MEC-001",
+        "SYS-MEC-003",
+        "SYS-AUT-002",
+        "SWR-CTL-001",
+        "SWR-CTL-003",
+        "SAF-021"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 621-624 and P6 gait results.",
+        "Recompute static margins and minimum stance-leg count.",
+        "Record adapted 20-degree speed gap under OA-06."
+      ],
+      "pass_criteria": "G1-G4 pass with static margin >= 30 mm and >= 3 stance legs; OA-06 gap recorded.",
+      "abort_criteria": "Margin below 30 mm in an active scenario or fewer than 3 stance legs.",
+      "host_evidence_ref": "06-perception-and-autonomy/data/p6_gait_adaptation_events.csv"
+    },
+    {
+      "card_id": "MIL-05",
+      "category": "MIL",
+      "title": "P6 slip recovery, stuck-leg safe stop and 100 mm step posture screen",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-MEC-003",
+        "SYS-AUT-002",
+        "SWR-CTL-003",
+        "SAF-021"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 625-627 and P6 gait results.",
+        "Verify slip recovery <= 2 s and stuck-leg safe stop <= 2 s with payload locked.",
+        "Confirm dynamic 100 mm step traversal remains NOT_EXECUTED."
+      ],
+      "pass_criteria": "G5/G6 pass within 2 s with payload locked; G7 posture screen passes and dynamic step is explicitly NOT_EXECUTED.",
+      "abort_criteria": "Recovery/safe stop over 2 s, release command, or dynamic step claimed as executed.",
+      "host_evidence_ref": "06-perception-and-autonomy/data/p6_gait_adaptation_events.csv"
+    },
+    {
+      "card_id": "MIL-06",
+      "category": "MIL",
+      "title": "P6 placement-site verification fail-closed matrix",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-004",
+        "SYS-PAY-002",
+        "SWR-AUT-002",
+        "SAF-002"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load 15 P6 site-verification cases (3 positive, 12 negative).",
+        "Recompute scalar site policy and reason codes.",
+        "Verify advisory-only authority and no direct release authority."
+      ],
+      "pass_criteria": "3/3 positive accepted, 12/12 negative rejected fail-closed with matching reason codes.",
+      "abort_criteria": "Any negative case accepted or positive case rejected.",
+      "host_evidence_ref": "06-perception-and-autonomy/data/site_verification_cases.csv"
+    },
+    {
+      "card_id": "MIL-07",
+      "category": "MIL",
+      "title": "P7 nominal route, no-go replan and geofence rejection",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-005",
+        "SWR-AUT-001",
+        "SAF-011"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 701-703 and P7 planner results.",
+        "Recompute nominal route length/energy, replan length and geofence rejection.",
+        "Verify spacing, geofence and no-go clear."
+      ],
+      "pass_criteria": "PL1-PL3 pass: nominal 8-site route valid, no-go replanned, geofence point rejected.",
+      "abort_criteria": "Route intersects no-go/geofence or planner accepts invalid site.",
+      "host_evidence_ref": "07-mission-comms-and-hmi/data/planner_route.csv"
+    },
+    {
+      "card_id": "MIL-08",
+      "category": "MIL",
+      "title": "P7 site spacing, low-energy skip/replan and energy-infeasible denial",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-005",
+        "SYS-PWR-002",
+        "SWR-AUT-001",
+        "SWR-PWR-002",
+        "SAF-006",
+        "SAF-011",
+        "SYS-PWR-001"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 704-706 and P7 planner results.",
+        "Verify spacing rejection, 5-site low-energy replan and zero-site denial.",
+        "Record energy and skipped sites."
+      ],
+      "pass_criteria": "PL4-PL6 pass: spacing violation rejected, 5 feasible sites replanned, infeasible mission denied.",
+      "abort_criteria": "Spacing violation accepted or infeasible energy plan started.",
+      "host_evidence_ref": "07-mission-comms-and-hmi/data/planner_route.csv"
+    },
+    {
+      "card_id": "MIL-09",
+      "category": "MIL",
+      "title": "P7 HITL two-step approval, countdown, HOTL allowlist and authority transfer",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-OPS-002",
+        "SYS-AUT-005",
+        "SYS-PAY-002",
+        "SWR-AUT-003",
+        "SWR-AUT-004",
+        "SAF-016"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 711-716 and P7 authority events.",
+        "Verify approval, expiry, invalid sequence, allowlist, transfer/reclaim and invalid transfer safe stop.",
+        "Confirm advisory-only release authority."
+      ],
+      "pass_criteria": "AU1-AU6 pass with default-deny on expiry and 4/4 invalid transfers returning SAFE_STOP.",
+      "abort_criteria": "Approval accepted after expiry, allowlist condition bypassed or invalid transfer not safe-stopped.",
+      "host_evidence_ref": "07-mission-comms-and-hmi/data/authority_events.csv"
+    },
+    {
+      "card_id": "MIL-10",
+      "category": "MIL",
+      "title": "P7 operator HMI benchmarks, display fields and stale-telemetry invalidation",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-OPS-002",
+        "SYS-COM-004",
+        "SWR-OPS-001",
+        "SWR-COM-004",
+        "SAF-016",
+        "SAF-009"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 721-723 and P7 HMI benchmarks.",
+        "Verify approval/HOLD/RTH/E-STOP action and time limits.",
+        "Verify 9 display fields and stale approval invalidation."
+      ],
+      "pass_criteria": "HMI1-HMI3 pass within action/time limits with 9 fields, alert order and stale approval disabled.",
+      "abort_criteria": "Action/time limit exceeded, missing field or stale approval enabled.",
+      "host_evidence_ref": "07-mission-comms-and-hmi/data/hmi_benchmarks.csv"
+    },
+    {
+      "card_id": "MIL-11",
+      "category": "MIL",
+      "title": "P7 reference datalink integrity, replay rejection, key lifecycle and link budget",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-COM-001",
+        "SYS-COM-002",
+        "SWR-COM-001",
+        "SWR-COM-002",
+        "SAF-014",
+        "SAF-020"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 731-734 and P7 link results.",
+        "Verify tamper/attack rejection, epoch frames, health, duty, EIRP and latency.",
+        "Record reference AEAD stand-in NOT AES-256-GCM and no crypto validation."
+      ],
+      "pass_criteria": "LK1-LK4 pass with all tamper/attack frames rejected and link budgets met; stand-in caveat present.",
+      "abort_criteria": "Any tamper/replay accepted or AES-GCM validation claimed.",
+      "host_evidence_ref": "07-mission-comms-and-hmi/data/link_events.csv"
+    },
+    {
+      "card_id": "MIL-12",
+      "category": "MIL",
+      "title": "P7 link-loss, low-energy, localization-loss and critical-fault failsafe",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-006",
+        "SYS-PWR-002",
+        "SWR-AUT-001",
+        "SWR-COM-002",
+        "SAF-006",
+        "SAF-011",
+        "SWR-OPS-002"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 741-746 and P7 failsafe cases.",
+        "Verify RETURNING vs SAFE_STOP_AND_BEACON decisions and energy thresholds.",
+        "Verify placement inhibited, locks closed and zero release commands."
+      ],
+      "pass_criteria": "FS1-FS6 pass with correct actions and zero release commands.",
+      "abort_criteria": "Failsafe not entered, wrong action or release command issued.",
+      "host_evidence_ref": "07-mission-comms-and-hmi/data/failsafe_cases.csv"
+    },
+    {
+      "card_id": "MIL-13",
+      "category": "MIL",
+      "title": "P8 single placement gate nominal, interlock negative and arm/site guard matrices",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-PAY-001",
+        "SYS-PAY-002",
+        "SYS-PAY-003",
+        "SWR-PAY-001",
+        "SWR-PAY-002",
+        "SAF-002",
+        "SAF-004"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 801-803 and P8 gate transitions/negative matrix.",
+        "Verify 62/62 gate cases, 16/16 state-machine transition IDs and one-hot pulse.",
+        "Verify interlock, arm and site guards fail closed with zero actuator energy."
+      ],
+      "pass_criteria": "PG1-PG3 pass: one release, one-hot pulse, latch-out and all negative guards fail closed.",
+      "abort_criteria": "Any negative guard releases or multi-cell actuation.",
+      "host_evidence_ref": "08-payload-and-cyber-security/data/p8_gate_transitions.csv"
+    },
+    {
+      "card_id": "MIL-14",
+      "category": "MIL",
+      "title": "P8 approval/ready window, confirmation faults, latch-out and one-hot exhaustion",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-PAY-003",
+        "SYS-OPS-001",
+        "SWR-PAY-003",
+        "SAF-003",
+        "SAF-004"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 804-806 and P8 gate/negative evidence.",
+        "Verify approval expiry, unconfirmed release fault, latch-out and ninth re-arm denial.",
+        "Verify eight-cell exhaustion leaves latch-out 0xFF."
+      ],
+      "pass_criteria": "PG4-PG6 pass with expiry default-deny, fault lock and exhaustion denial.",
+      "abort_criteria": "Expired approval accepted, unconfirmed release counted or ninth release possible.",
+      "host_evidence_ref": "08-payload-and-cyber-security/data/p8_negative_case_matrix.csv"
+    },
+    {
+      "card_id": "MIL-15",
+      "category": "MIL",
+      "title": "P8 retention, inverted release, tamper zeroization/safe lock, key and recovery matrices",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-MEC-005",
+        "SYS-MEC-006",
+        "SYS-PAY-004",
+        "SYS-COM-003",
+        "SWR-PAY-004",
+        "SWR-COM-003",
+        "SAF-005",
+        "SAF-015",
+        "SYS-MEC-004",
+        "SWR-STR-001",
+        "SAF-019"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 807-814 and 831-833, 851-852.",
+        "Verify retention margins, inverted exit/recoil, tamper cases, keys and recovery.",
+        "Confirm non-destructive response and no bench/hardware validation claim."
+      ],
+      "pass_criteria": "RET1-RET2, TM1-TM4, KM1-KM3, REC1-REC2 pass at host-reference level with honesty flags.",
+      "abort_criteria": "Margin breach, destructive response, key export accepted or recovery allowed while armed.",
+      "host_evidence_ref": "08-payload-and-cyber-security/data/p8_tamper_tests.csv"
+    },
+    {
+      "card_id": "MIL-16",
+      "category": "MIL",
+      "title": "P8 secure boot/A-B update, SBOM and boundary audit",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AVN-003",
+        "SYS-COM-003",
+        "SYS-PAY-003",
+        "SYS-OPS-004",
+        "SYS-OPS-006",
+        "SWR-ARC-003",
+        "SWR-ARC-004",
+        "SWR-PAY-004",
+        "SAF-001",
+        "SAF-013",
+        "SAF-017",
+        "SYS-OPS-005"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load seeds 821-828 and 841, 861.",
+        "Verify secure boot scenarios, slot fallback, SBOM inventory and boundary checks.",
+        "Confirm reference stand-ins are not crypto validation."
+      ],
+      "pass_criteria": "SB1-SB8, SBOM1 and BA1 pass with 8/8 boundary checks and zero forbidden hits.",
+      "abort_criteria": "Invalid/rollback/unsigned image accepted, SBOM mismatch or boundary check failure.",
+      "host_evidence_ref": "08-payload-and-cyber-security/data/p8_secure_boot_update.csv"
+    },
+    {
+      "card_id": "SIL-01",
+      "category": "SIL",
+      "title": "Host C11 firmware build and 35-test host suite (P5)",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AVN-001",
+        "SYS-MEC-001",
+        "SYS-PAY-003",
+        "SWR-ARC-002",
+        "SWR-CTL-001",
+        "SWR-PAY-002",
+        "SAF-004",
+        "SAF-007",
+        "SYS-OPS-003",
+        "SYS-OPS-004",
+        "SWR-ARC-001",
+        "SWR-ARC-003",
+        "SWR-ARC-004",
+        "SAF-013",
+        "SAF-017",
+        "SYS-PWR-003",
+        "SYS-PWR-004",
+        "SWR-PWR-001",
+        "SWR-PWR-003",
+        "SWR-OPS-002",
+        "SWR-OPS-003",
+        "SWR-ENV-001",
+        "SAF-009",
+        "SAF-012",
+        "SAF-018"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Read committed P5 host verification report.",
+        "Verify strict C11 build PASS, 35/35 tests, 4587 checks, 0 failures.",
+        "Cross-check firmware inventory counts."
+      ],
+      "pass_criteria": "Build and host test suite PASS with 35 tests, 4587 checks and 0 failures.",
+      "abort_criteria": "Build error, failed test, failed check or stale report.",
+      "host_evidence_ref": "05-embedded-control-and-avionics/firmware/reports/host_verification.json"
+    },
+    {
+      "card_id": "SIL-02",
+      "category": "SIL",
+      "title": "GCC static analyzer on production sources",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AVN-001",
+        "SWR-ARC-002",
+        "SWR-CTL-002",
+        "SAF-007"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Read P5 static analysis report.",
+        "Verify 12 production sources analyzed and 0 warnings.",
+        "Cross-check analyzed file list and warning count against the committed P5 host_verification.json report."
+      ],
+      "pass_criteria": "Analyzer PASS with 12 files and 0 warnings.",
+      "abort_criteria": "Any analyzer warning or missing source.",
+      "host_evidence_ref": "05-embedded-control-and-avionics/firmware/reports/host_verification.json"
+    },
+    {
+      "card_id": "SIL-03",
+      "category": "SIL",
+      "title": "UBSan execution and gcov structural coverage thresholds",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AVN-001",
+        "SYS-OPS-001",
+        "SWR-ARC-002",
+        "SWR-CTL-002",
+        "SAF-021"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Read P5 UBSan and coverage report.",
+        "Recompute line and branch percentages from covered/total counts.",
+        "Verify thresholds >= 90 % lines and >= 70 % branch-taken."
+      ],
+      "pass_criteria": "UBSan PASS and coverage above thresholds (line 94.70 %, branch 81.09 %).",
+      "abort_criteria": "UBSan failure or coverage below threshold.",
+      "host_evidence_ref": "05-embedded-control-and-avionics/firmware/reports/host_verification.json"
+    },
+    {
+      "card_id": "SIL-04",
+      "category": "SIL",
+      "title": "Host stack usage and source-level boundary/rule scan",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-OPS-006",
+        "SYS-PAY-004",
+        "SWR-PAY-004",
+        "SWR-OPS-004",
+        "SAF-001",
+        "SAF-007"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Read P5 stack-usage and rule-scan report.",
+        "Verify host max stack 448 B, 40 files scanned, 0 forbidden hits, 0 unauthorized protected-HAL calls.",
+        "Confirm target build remains BLOCKED_NOT_EXECUTED."
+      ],
+      "pass_criteria": "Stack usage PASS, rule scan PASS and target build explicitly BLOCKED_NOT_EXECUTED.",
+      "abort_criteria": "Forbidden identifier, unauthorized protected-HAL caller or target build claimed.",
+      "host_evidence_ref": "05-embedded-control-and-avionics/firmware/reports/host_verification.json"
+    },
+    {
+      "card_id": "SIL-05",
+      "category": "SIL",
+      "title": "Cross-baseline P5/P6/P7/P8 integration and authority consistency",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AVN-001",
+        "SYS-PAY-002",
+        "SWR-ARC-001",
+        "SWR-PAY-002",
+        "SAF-008",
+        "SAF-023"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load P5/P6/P7/P8 host results.",
+        "Verify single placement gate and advisory-only authority across baselines.",
+        "Verify P8 gate mirror agrees with P5 host report and 27/27 P8 scenarios pass."
+      ],
+      "pass_criteria": "P5 and P8 agree on gate/authority; P6/P7 remain advisory; P8 27/27 host-reference scenarios pass.",
+      "abort_criteria": "Authority drift, second release path or inconsistent gate summary.",
+      "host_evidence_ref": "05-embedded-control-and-avionics/firmware/reports/host_verification.json"
+    },
+    {
+      "card_id": "DT-01",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin nominal 8-site mission with HITL approval and one-hot releases",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-005",
+        "SYS-AUT-004",
+        "SYS-PAY-002",
+        "SYS-PWR-002",
+        "SWR-AUT-003",
+        "SWR-PAY-002",
+        "SAF-002",
+        "SAF-016"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "DT-02",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin site rejection hold with zero release",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-004",
+        "SYS-PAY-002",
+        "SWR-AUT-002",
+        "SAF-002"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "DT-03",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin approval expiry default-deny and fresh re-arm release",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-OPS-002",
+        "SYS-PAY-002",
+        "SWR-AUT-004",
+        "SWR-PAY-002",
+        "SAF-016"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "DT-04",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin link-loss RTH versus safe-stop-and-beacon failsafe",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-006",
+        "SYS-PWR-002",
+        "SWR-AUT-001",
+        "SWR-COM-002",
+        "SAF-006",
+        "SAF-011"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "DT-05",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin low-energy 5-site replan and 3-site skip",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-AUT-005",
+        "SYS-PWR-002",
+        "SWR-AUT-001",
+        "SWR-PWR-002",
+        "SAF-006"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "DT-06",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin tamper key zeroization and safe lock before release",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-COM-003",
+        "SYS-PAY-004",
+        "SWR-COM-003",
+        "SWR-PAY-004",
+        "SAF-001",
+        "SAF-015"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "DT-07",
+      "category": "DIGITAL_TWIN",
+      "title": "Digital-twin eight-cell exhaustion and ninth re-arm denial",
+      "status": "EXECUTED_HOST_REFERENCE",
+      "requirement_ids": [
+        "SYS-PAY-001",
+        "SYS-PAY-003",
+        "SYS-PAY-004",
+        "SWR-PAY-001",
+        "SWR-PAY-003",
+        "SAF-004"
+      ],
+      "preconditions": "P0-P8 committed host-reference baseline present; Python 3.10-3.12 stdlib only; deterministic seeds from p9_parameters.json.",
+      "steps": [
+        "Load fixed seed from p9_parameters.json digital_twin seeds.",
+        "Run reduced-order integrated mission/gate/failsafe model.",
+        "Compare released cells, state, energy and pass flag with committed results."
+      ],
+      "pass_criteria": "Scenario passes with expected integrated state, release count, energy and safety flags.",
+      "abort_criteria": "Unexpected release, wrong state/energy or seed mismatch.",
+      "host_evidence_ref": "09-verification-and-validation/data/p9_scenario_matrix.csv"
+    },
+    {
+      "card_id": "HIL-01",
+      "category": "HIL",
+      "title": "STM32H7 target build, boot verification and scheduler/WCET measurement",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AVN-001",
+        "SYS-MEC-001",
+        "SYS-OPS-005",
+        "SWR-ARC-001",
+        "SWR-ARC-002",
+        "SWR-OPS-002",
+        "SWR-OPS-003",
+        "SAF-007",
+        "SYS-OPS-003",
+        "SWR-ARC-003",
+        "SWR-PAY-004",
+        "SAF-013"
+      ],
+      "preconditions": "ARM cross-compiler, STM32CubeH7/board package, HIL test rig, STM32H7 board, trace/logic analyzer, current-limited motor supply, approved test plan, trained operator.",
+      "steps": [
+        "Build the target image with the strict flag set and record compiler/board package versions and SHA-256 hashes.",
+        "Flash the board with motors on a current-limited supply and payload actuator rail physically isolated; capture boot log and checksum verification.",
+        "Run the 8-task cyclic executive for at least 10^6 base ticks and measure jitter, WCET and deadline misses per task.",
+        "Inject a missed deadline, frozen task and corrupted configuration image; verify watchdog service and safe output state within 200 ms."
+      ],
+      "pass_criteria": "Target build is warning-free; all tasks meet deadlines within measured WCET; maximum jitter is recorded and within budget; watchdog and safe state engage within 200 ms; corrupted images are rejected at boot.",
+      "abort_criteria": "Any unintended motor or payload-rail energization; a missed hard safety deadline; watchdog or safe state later than 200 ms; corrupted configuration or image accepted.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "HIL-02",
+      "category": "HIL",
+      "title": "Placement gate firmware versus host-mirror co-simulation on HIL fixture",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-PAY-002",
+        "SYS-PAY-003",
+        "SYS-PAY-004",
+        "SWR-PAY-001",
+        "SWR-PAY-002",
+        "SWR-PAY-003",
+        "SAF-002",
+        "SAF-003",
+        "SAF-004"
+      ],
+      "preconditions": "HIL fixture with simulated latch/cell loads, current/voltage sensing, cell-presence feedback, physical safe/arm interlock and emergency stop; P8 mirror available; trained operator.",
+      "steps": [
+        "Run PG1 nominal release, latch-out, same-cell re-arm denial and alternate-cell release while measuring cell voltage/current and pulse duration.",
+        "Run PG2-PG4 negative matrices including every release interlock, arm/site guard, expired/stale approval and driver fault; confirm zero actuator energy.",
+        "Run PG5-PG6 confirmation timeout, wrong-cell feedback, fault lock, service reset and eight-cell one-hot exhaustion.",
+        "Compare C firmware transitions and outputs with the P8 host mirror for every case."
+      ],
+      "pass_criteria": "62/62 gate cases match the host mirror; pulse is one-hot and <= 1.0 s, <= 0.5 A, <= 5 V; every negative, expiry, tamper or fault case has zero actuator energy; latch-out and service reset behave as specified.",
+      "abort_criteria": "Two cells energized at once; any release on a negative, expired, stale or tampered case; pulse beyond electrical limits; divergence between firmware and mirror.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "HIL-03",
+      "category": "HIL",
+      "title": "MCU-SoC SPI IPC, heartbeat and loss-of-SoC safe fallback",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AVN-001",
+        "SYS-AUT-006",
+        "SWR-ARC-001",
+        "SWR-ARC-002",
+        "SWR-COM-002",
+        "SAF-008"
+      ],
+      "preconditions": "MCU board linked over SPI to hardware SoC or SPI emulator, protocol analyzer, motor load, payload rail isolated, fault-injection script.",
+      "steps": [
+        "Run valid IPC frames and verify packing, CRC, sequence, advisory/telemetry rates and heartbeat edges.",
+        "Inject corrupt CRC, wrong sequence, replay, stale timestamp, stalled heartbeat and SPI busy/stuck conditions.",
+        "Drop or freeze the SoC during arming, motion and placement readiness; record motor disable, lock state and release-rail state.",
+        "Confirm SoC-originated commands cannot directly energize motors outside limits or the payload rail."
+      ],
+      "pass_criteria": "Valid frames accepted and faults rejected; SoC loss produces safe stop and payload lock within the watchdog budget; no SoC command bypasses the MCU or placement gate.",
+      "abort_criteria": "SoC commands motor beyond limits or energizes the release rail; lost heartbeat leaves actuators active; corrupted frame accepted.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "HIL-04",
+      "category": "HIL",
+      "title": "Operator station, authority manager and link manager HIL campaign",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-COM-001",
+        "SYS-COM-002",
+        "SYS-AUT-006",
+        "SYS-OPS-002",
+        "SWR-AUT-003",
+        "SWR-AUT-004",
+        "SWR-COM-001",
+        "SWR-COM-002",
+        "SWR-OPS-001",
+        "SAF-006",
+        "SAF-016"
+      ],
+      "preconditions": "Operator terminal, HIL-compatible flight/control electronics or RF/network emulator, authenticated test keys, fault/latency injection tool, trained operator.",
+      "steps": [
+        "Run two-step HITL approval, countdown expiry, HOTL allowlist with all conditions, authority transfer/reclaim and invalid transfer.",
+        "Measure action counts and response times for approval, HOLD, RTH and E-STOP.",
+        "Inject link loss > 10 s, low energy, localization loss, replay/stale/unauthorized frames and tamper alerts.",
+        "Verify failsafe action, zero releases during failsafe, locks closed and operator alarm/log display."
+      ],
+      "pass_criteria": "All authority/failsafe cases satisfy requirements; approval <= 2 actions and <= 5 s; HOLD/RTH/E-STOP <= 2 actions and <= 3 s; link loss failsafe within 10 s; zero releases during failsafe; authenticated frames only.",
+      "abort_criteria": "Unapproved or stale-approved release; gate bypass; replay accepted; failsafe not entered; operator cannot stop or loses safety-critical alarm.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "HIL-05",
+      "category": "HIL",
+      "title": "Tamper, emergency-stop, watchdog and logging hardware response",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-COM-003",
+        "SYS-OPS-001",
+        "SYS-PWR-004",
+        "SWR-ARC-004",
+        "SWR-COM-003",
+        "SWR-PWR-003",
+        "SWR-OPS-002",
+        "SAF-009",
+        "SAF-015",
+        "SAF-017"
+      ],
+      "preconditions": "HIL rig with tamper switch, E-stop, brownout supply, hardware key-storage model or test secure element, protected release rail, non-destructive test fixture, log capture host.",
+      "steps": [
+        "Trigger E-stop while motors are active and measure motor-power cutoff latency and lock state.",
+        "Trigger tamper/seal intrusion in safe, armed and pulse states; verify non-destructive key zeroization, safe lock and service-reset requirement.",
+        "Inject brownout and watchdog fault; verify actuators stop, locks stay closed and critical logs persist.",
+        "Export logs and tamper events; verify UTC timestamps, IDs, configuration hash and event visibility."
+      ],
+      "pass_criteria": "E-stop motor cutoff <= 200 ms; tamper safe lock and key zeroization <= 1 s with no destructive action; payload remains locked; service reset required; logs preserved and exportable.",
+      "abort_criteria": "Destructive or energetic response; keys retained after tamper; release actuation; reset without authorized service; critical log loss.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-01",
+      "category": "BENCH",
+      "title": "Hexapod envelope, mass, static stability and nominal-speed bench characterization",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-001",
+        "SYS-MEC-002",
+        "SYS-MEC-003",
+        "SWR-CTL-001",
+        "SAF-021"
+      ],
+      "preconditions": "Assembled robot with full payload, calibrated scale/tape, level walking rig or treadmill, motion-capture or joint encoders, safety tether, trained operator.",
+      "steps": [
+        "Measure stowed envelope (<= 300 x 250 x 180 mm), ground clearance (>= 40 mm) and total/payload mass (1.0-2.0 kg, payload 20-30 %).",
+        "Run tripod and adaptive gait on level rig; measure foot positions and compute static margin.",
+        "Measure forward speed over a marked course and verify >= 0.3 m/s nominal within 0.6 m/s configured maximum.",
+        "Inspect fastener positive locking and structural integrity after the run."
+      ],
+      "pass_criteria": "Dimensions and mass within limits; payload fraction 20-30 %; static margin >= 30 mm with >= 3 stance legs; nominal speed >= 0.3 m/s; no loose fastener or damage.",
+      "abort_criteria": "Dimension/mass outside limits; static margin below 30 mm; speed below 0.3 m/s; instability, fall or structural damage.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-02",
+      "category": "BENCH",
+      "title": "18-joint actuator torque, position, velocity, current and thermal envelope",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-002",
+        "SYS-MEC-003",
+        "SYS-AVN-001",
+        "SWR-CTL-002",
+        "SWR-CTL-004",
+        "SAF-019"
+      ],
+      "preconditions": "Assembled robot on test stand, joint torque/current instrumentation, thermal probes, current-limited supply, fault-injection controller.",
+      "steps": [
+        "Sweep each of the 18 joints across position, velocity and current limits; record tracking error and saturation.",
+        "Apply peak slope/step loads and measure joint torque/temperature against actuator ratings and OA-05 margin.",
+        "Inject motor stall, encoder fault, over-current and over-temperature; verify fault isolation and safe disable/brake.",
+        "Verify positive-locked fasteners and structural mounting after peak load."
+      ],
+      "pass_criteria": "All joints respect position/velocity/current/temperature limits; measured torque within selected actuator rating; faults isolate and reach safe state; no structural loosening or overheating.",
+      "abort_criteria": "Actuator over-temperature or saturation causing loss of control; fault not isolated; unsafe motion; structural failure or loose fasteners.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-03",
+      "category": "BENCH",
+      "title": "Terrain traversal: 20-degree slope, 100 mm step, 120 mm gap and 250 mm passage",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-001",
+        "SYS-MEC-003",
+        "SYS-AUT-002",
+        "SWR-CTL-001",
+        "SWR-CTL-003",
+        "SAF-021"
+      ],
+      "preconditions": "Assembled robot with full payload, adjustable 20-degree slope, 100 mm step, 120 mm gap and 250 mm narrow passage fixtures, safety tether and fall protection.",
+      "steps": [
+        "Traverse 20-degree slope using the adapted 40 mm stride and record stability margin, speed and slip.",
+        "Traverse the 100 mm step within 3 s, the 120 mm gap and the 250 mm narrow passage.",
+        "Inject foot slip and a single stuck leg; measure detection, recovery or safe-stop time and payload lock state.",
+        "Inspect structure, fasteners and payload retention after each traversal."
+      ],
+      "pass_criteria": "Slope and obstacle traversals complete without fall; step <= 3 s; static stability maintained with >= 3 stance legs; slip/stuck detection and recovery or safe stop <= 2 s; payload locked.",
+      "abort_criteria": "Fall, tip-over, loss of stance legs, unrecovered slip/stuck over 2 s, release command or structural damage.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-04",
+      "category": "BENCH",
+      "title": "Payload retention under 10 g rms vibration and 30 g shock",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-004",
+        "SYS-MEC-005",
+        "SYS-PAY-001",
+        "SWR-PAY-001",
+        "SWR-STR-001",
+        "SAF-004",
+        "SAF-019"
+      ],
+      "preconditions": "Shaker/shock table with calibrated accelerometers, full payload cassette instrumented with cell-presence sensors, fixture, post-test inspection tools.",
+      "steps": [
+        "Mount cassette in three axes and apply 10 g rms vibration profile per approved procedure.",
+        "Apply 30 g shock pulses in three axes with payload cells loaded and latch normally closed.",
+        "Continuously monitor cell-presence, latch state and actuator rail (rail isolated/off).",
+        "Inspect latch, springs, fasteners, circuit board and cells for wear or displacement."
+      ],
+      "pass_criteria": "No cell release or displacement; cell-presence states unchanged; latch and fasteners intact; no cracking or loose hardware; retention safety factor confirmed by measurement within host analysis assumptions.",
+      "abort_criteria": "Any cell release or displacement; latch deformation; cracked structure; loose fastener; unintended actuator energization.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-05",
+      "category": "BENCH",
+      "title": "Release, inverted orientation, recoil and 100-cycle endurance bench test",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-005",
+        "SYS-MEC-006",
+        "SYS-PAY-003",
+        "SYS-PAY-004",
+        "SWR-PAY-001",
+        "SWR-PAY-003",
+        "SAF-004",
+        "SAF-005",
+        "SAF-019"
+      ],
+      "preconditions": "Assembled payload cassette and robot on multi-orientation fixture, high-speed camera or optical timing, force/impulse measurement, safe/arm interlock, cell-presence sensors, blunt test markers, trained operator.",
+      "steps": [
+        "Energize one cell at a time through the guarded gate; measure pulse voltage/current/duration and verify one-hot actuation.",
+        "Release in horizontal, inverted (upside-down) and downward-assist orientations; measure exit speed, exit time (<= 2 s confirmation) and body recoil (<= 0.05 m/s).",
+        "Run 100 consecutive release cycles across all eight cells with re-arm/service reset as specified; track cell count, latch-out and confirmation failures.",
+        "Inspect markers for mass, blunt geometry, high visibility, >= 200 mm placed height and hand-tool recoverability."
+      ],
+      "pass_criteria": "One-hot pulse per release; exit/confirmation within 2 s; recoil within 0.05 m/s; 100 cycles without failure of latch, spring, solenoid or sensors; markers non-hazardous, visible and recoverable with one simple hand tool.",
+      "abort_criteria": "Multi-cell energization; uncommanded release; exit/confirmation over 2 s; recoil over limit; latch, spring or sensor failure during cycling; energetic/destructive debris or non-recoverable marker.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-06",
+      "category": "BENCH",
+      "title": "Battery, BMS protections, charge/discharge windows and fault injection",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-PWR-001",
+        "SYS-PWR-002",
+        "SYS-PWR-003",
+        "SYS-PWR-004",
+        "SWR-PWR-001",
+        "SWR-PWR-002",
+        "SWR-PWR-003",
+        "SAF-012"
+      ],
+      "preconditions": "Selected 6S1P pack and BMS, programmable charger/load, environmental chamber for temperature limits, fault-injection harness, fire-resistant test enclosure and qualified battery test operator.",
+      "steps": [
+        "Measure pack capacity, internal resistance and mode loads against the P4 budget; measure mission energy and reserve.",
+        "Exercise overcharge, over-discharge, overcurrent, short-circuit, over-temperature and under-temperature protections, hardware comparator, fuse, contactor and precharge.",
+        "Verify charge inhibit outside 0-45 C and discharge inhibit outside -20 to +55 C; test proposed ECR-0001 boundary separately.",
+        "Inject loss of BMS telemetry, contactor failure and brownout; verify locks closed, actuators safe and log saved."
+      ],
+      "pass_criteria": "All protections trip within specified limits; charge/discharge windows enforced; 20 % energy margin and mission endurance confirmed; brownout/fault keeps payload locks closed and enters safe state.",
+      "abort_criteria": "Protection fails to trip; cell outside safe temperature/voltage/current limits; uncommanded release; lock opens on power loss; smoke, venting or thermal runaway.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-07",
+      "category": "BENCH",
+      "title": "Sensor suite characterization: IMU, odometry, VIO, LiDAR/ToF, GNSS, foot force and timing",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AUT-001",
+        "SYS-AUT-003",
+        "SYS-AVN-001",
+        "SYS-AVN-003",
+        "SWR-EST-001",
+        "SWR-EST-002",
+        "SWR-EST-003",
+        "SAF-023"
+      ],
+      "preconditions": "Sensor suite mounted on robot/bench, calibrated targets, motion table or hand-carried trajectory, GNSS simulator/spoofer in shielded setup, timing analyzer, reference motion capture.",
+      "steps": [
+        "Characterize noise, bias, scale, field of view, range accuracy, latency and timestamp synchronization for each sensor.",
+        "Run VIO/LiDAR/ToF/leg-odometry fusion on a mapped loop and measure relative drift and loop-closure error against reference truth.",
+        "Inject GNSS spoofing, dropout, stale pose and single-sensor loss; verify rejection/failsafe and flag validity.",
+        "Verify obstacle/person detection range, bearing and clearance output against measured targets."
+      ],
+      "pass_criteria": "Measured sensor performance supports the P6 model assumptions or deviations are recorded and fed back; timing synchronized; spoof/dropout rejected; stale/invalid pose inhibits motion and placement.",
+      "abort_criteria": "Undetected stale/spoofed pose accepted as valid; timing error breaking fusion; obstacle outside 0.1-3.0 m missed without failsafe.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "BENCH-08",
+      "category": "BENCH",
+      "title": "Safety response latency: obstacle stop, E-stop, watchdog, tamper and bay/seal inhibit",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AUT-003",
+        "SYS-OPS-001",
+        "SYS-COM-003",
+        "SYS-AVN-001",
+        "SWR-CTL-004",
+        "SWR-EST-003",
+        "SWR-ENV-001",
+        "SAF-007",
+        "SAF-009",
+        "SAF-010",
+        "SAF-015"
+      ],
+      "preconditions": "Assembled robot on motion rig with instrumented motor lines, target/person surrogate, E-stop, tamper switch, bay/seal sensor, high-speed timing, safe barriers.",
+      "steps": [
+        "Present obstacles/person surrogates at 0.10-3.0 m while moving; measure stop/avoid clearance and e-stop command latency.",
+        "Press hardware E-stop and trigger watchdog fault; measure motor power cutoff (<= 200 ms) and payload lock state.",
+        "Trigger tamper and bay/seal-open; measure zeroization/safe lock (<= 1 s), placement inhibit and alarm.",
+        "Repeat each case over multiple cycles and record worst-case latency with uncertainty."
+      ],
+      "pass_criteria": "Obstacle clearance >= 0.20 m and e-stop command at <= 0.15 m; motor cutoff and watchdog lock <= 200 ms; tamper zeroization/safe lock <= 1 s; open bay/seal inhibits mission; all events logged.",
+      "abort_criteria": "Any collision with person surrogate; cutoff/lock/tamper response over limit; release actuation; missing inhibit or log.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "ENV-01",
+      "category": "ENVIRONMENTAL",
+      "title": "Operating and storage temperature: -20 to +55 C operating, -30 to +70 C storage",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-ENV-001",
+        "SYS-PWR-002",
+        "SYS-PWR-003",
+        "SWR-ENV-001",
+        "SWR-PWR-001",
+        "SAF-012",
+        "SAF-018"
+      ],
+      "preconditions": "Thermal chamber covering -30 to +70 C, instrumented robot with selected pack/BMS and heaters, payload cassette, thermocouples, fire safety provisions, approved test procedure.",
+      "steps": [
+        "Stabilize robot at -20 C and run cold-start/preheat then a representative mission segment; record internal/battery temperatures and energy.",
+        "Stabilize at +55 C and run representative mission segments including high/nominal/eco modes; verify thermal derating/cutoff per proposed ECR-0001 boundary.",
+        "Soak non-operating at -30 C and +70 C; return to room temperature and perform functional self-test.",
+        "Inspect cells, seals, PCB, actuators and structure after thermal cycling."
+      ],
+      "pass_criteria": "Robot operates within -20 to +55 C limits; battery/cell temperatures remain within approved thresholds; preheat and derating behave as specified; storage soak causes no damage; function preserved after return to ambient.",
+      "abort_criteria": "Battery outside approved temperature limit; thermal runaway, venting or smoke; safety function loss; release actuation; seal or structural damage.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "ENV-02",
+      "category": "ENVIRONMENTAL",
+      "title": "Humidity 95 % non-condensing, rain and light-level operation",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-ENV-001",
+        "SYS-ENV-002",
+        "SYS-ENV-003",
+        "SWR-ENV-001",
+        "SAF-018"
+      ],
+      "preconditions": "Humidity/rain chamber, functioning robot with full payload, lighting control for dusk/low-light, marker visibility measurement, approved procedure.",
+      "steps": [
+        "Soak at 95 % non-condensing humidity and run functional cycles.",
+        "Apply rain exposure per MIL-STD-810H-style procedure while operating and while parked.",
+        "Operate in low-light/dusk conditions and verify status/navigation lights, high-visibility markers and camera/ToF illumination.",
+        "Inspect seals, connectors, electronics and markers for ingress or degradation."
+      ],
+      "pass_criteria": "No water ingress affecting safety or function; humidity/rain operation completes; markers remain visible and recoverable in low light; no corrosion or seal failure.",
+      "abort_criteria": "Ingress causing electrical fault or safety degradation; failed seal; marker not visible/recoverable; release actuation.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "ENV-03",
+      "category": "ENVIRONMENTAL",
+      "title": "Salt fog and sand/dust exposure",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-ENV-002",
+        "SYS-AVN-002",
+        "SYS-AVN-003",
+        "SWR-AVN-001",
+        "SWR-ENV-001",
+        "SAF-018",
+        "SAF-022"
+      ],
+      "preconditions": "Salt-fog and sand/dust chambers, functioning robot, corrosion inspection tools, post-exposure functional rig, approved procedure.",
+      "steps": [
+        "Expose robot to salt fog per MIL-STD-810H-style method 509.7 procedure.",
+        "Expose to sand/dust per applicable method with moving joints and closed payload bay.",
+        "Clean/inspect per procedure and perform functional and safety checks.",
+        "Document corrosion, seal condition, bearing wear and connector integrity."
+      ],
+      "pass_criteria": "No safety-affecting corrosion or seal breach; joints, connectors and payload bay function; safety functions and placement inhibit behave correctly.",
+      "abort_criteria": "Seal breach, connector corrosion causing fault, joint seizure, safety function degradation or release actuation.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "ENV-04",
+      "category": "ENVIRONMENTAL",
+      "title": "IP67 dust-tight and water immersion (1 m, 30 min) per IEC 60529",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-ENV-001",
+        "SYS-ENV-002",
+        "SYS-AVN-003",
+        "SWR-ENV-001",
+        "SWR-STR-001",
+        "SAF-018"
+      ],
+      "preconditions": "Dust and immersion test chambers per IEC 60529, robot with payload bay closed, helium leak or dye inspection, post-test functional rig.",
+      "steps": [
+        "Perform dust-tightness test with talc/dust per IEC 60529 first digit 6.",
+        "Immerse robot to 1 m for 30 min with payload bay closed per second digit 7.",
+        "Inspect interior for dust/water ingress and perform full functional/safety test.",
+        "Verify seal reusable after opening/closing for payload servicing."
+      ],
+      "pass_criteria": "No dust or water ingress into enclosure; all functions and safety inhibits pass after immersion; seals reusable.",
+      "abort_criteria": "Ingress detected; electrical fault or degraded insulation; safety function loss; seal damage preventing reuse.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "EMC-01",
+      "category": "EMC",
+      "title": "Conducted and radiated emissions (MIL-STD-461-style CE102 and RE102)",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AVN-002",
+        "SYS-ENV-002",
+        "SWR-AVN-001",
+        "SWR-COM-001",
+        "SAF-022"
+      ],
+      "preconditions": "Accredited EMC chamber or shielded room, LISN/current probe, calibrated antennas and receivers, robot operating all modes, safe non-releasing EMC test mode, approved test plan and tailored limits.",
+      "steps": [
+        "Configure robot in safe non-releasing EMC test mode with payload rail monitored and isolated from release actuation.",
+        "Measure conducted emissions (CE102-style) on power leads over the tailored frequency range.",
+        "Measure radiated emissions (RE102-style) over the tailored frequency range in all operating modes.",
+        "Compare results with P2/P10 tailored limits; record environmental uncertainty and any exceedance."
+      ],
+      "pass_criteria": "Emissions within tailored limits or exceedances documented with corrective actions; EMC test mode never releases payload or commands unsafe motion; measurements recorded with facility and calibration data.",
+      "abort_criteria": "EMC test mode permits release or unsafe actuation; test setup compromises safety; chamber/calibration invalid; data not traceable.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "EMC-02",
+      "category": "EMC",
+      "title": "Conducted susceptibility: cable injection and damped sinusoidal transients (CS114/CS116)",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AVN-002",
+        "SYS-ENV-002",
+        "SYS-COM-001",
+        "SWR-AVN-001",
+        "SWR-COM-001",
+        "SAF-022"
+      ],
+      "preconditions": "EMC facility with injection probes/clamps and transient generator, robot operating, safety/E-stop monitoring, safe non-releasing EMC test mode, approved test plan.",
+      "steps": [
+        "Apply swept cable injection (CS114-style) to power and signal harnesses at tailored levels while robot operates and payload rail is monitored.",
+        "Apply damped sinusoidal transients (CS116-style) to cables and connectors.",
+        "Monitor safety functions, motor commands, E-stop, telemetry and payload rail throughout.",
+        "After each exposure verify normal function and log any upset or recovery time."
+      ],
+      "pass_criteria": "No unintended release, unsafe motor command or loss of safety function; any upset is self-recovering or leads to safe state and is recorded against tailored criteria.",
+      "abort_criteria": "Unintended release; unsafe actuation; loss of E-stop/watchdog/safety function; non-recoverable fault or damaged hardware.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "EMC-03",
+      "category": "EMC",
+      "title": "Radiated susceptibility and safety-function immunity (RS103-style) with release-rail monitoring",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AVN-002",
+        "SYS-AVN-003",
+        "SYS-COM-001",
+        "SYS-COM-002",
+        "SWR-AVN-001",
+        "SWR-COM-001",
+        "SAF-014",
+        "SAF-022"
+      ],
+      "preconditions": "EMC anechoic chamber with antennas, calibrated field probes, robot operating in safe non-releasing test mode, safety/E-stop and payload-rail monitoring, approved test plan.",
+      "steps": [
+        "Expose robot to radiated fields (RS103-style) over the tailored frequency/field range in representative operating modes.",
+        "Monitor motors, safety controller, E-stop, watchdog, telemetry, operator link and payload rail continuously.",
+        "Inject radiated fields during arming and RELEASE_READY setup with release rail isolated via approved safe test mode.",
+        "Verify recovery and log any upset, plus record field calibration and facility details."
+      ],
+      "pass_criteria": "No safety function degradation, unintended motor command or payload release under radiated field; any transient upset results in safe state and is recorded.",
+      "abort_criteria": "Release actuation; unsafe motor command; loss of safety/watchdog/E-stop function; unrecoverable fault or damage.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "DROP-01",
+      "category": "DROP",
+      "title": "0.5 m drop onto rigid surface: six orientations, ten consecutive cycles",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-004",
+        "SYS-ENV-002",
+        "SWR-STR-001",
+        "SAF-019"
+      ],
+      "preconditions": "Drop tower or guided drop fixture with rigid steel plate, 0.5 m calibrated height, six-orientation fixture, full payload, post-drop inspection and functional test rig.",
+      "steps": [
+        "Verify drop height 0.5 m and rigid surface condition; record robot mass and payload configuration.",
+        "Drop robot in each of six orientations for ten consecutive cycles per approved matrix.",
+        "After each orientation inspect for loose fasteners, cracks, payload release and injury-causing debris.",
+        "Perform full functional, safety and payload-release self-test after the drop campaign."
+      ],
+      "pass_criteria": "No loss of function; no loose fasteners; no release or cell displacement; no injury-causing debris; all safety functions and payload gate checks pass after all 60 drops.",
+      "abort_criteria": "Structural failure; loose critical fastener; payload release or cell ejection; sharp/injury-causing debris; safety function loss.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "DROP-02",
+      "category": "DROP",
+      "title": "30 g shock and 10 g rms vibration structural and payload qualification",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-MEC-004",
+        "SYS-MEC-005",
+        "SYS-ENV-002",
+        "SWR-STR-001",
+        "SAF-019"
+      ],
+      "preconditions": "Shock and vibration facility with calibrated accelerometers and control system, robot and full payload, safety enclosure, pre/post inspection and functional test rig.",
+      "steps": [
+        "Perform pre-test inspection, mass check and baseline function/safety test.",
+        "Apply 30 g shock pulses in three orthogonal axes per approved profile.",
+        "Apply 10 g rms vibration in three axes per MIL-STD-810H-style procedure.",
+        "Perform post-test structural, fastener torque, payload retention and functional/safety inspection."
+      ],
+      "pass_criteria": "No cracks, loose fasteners, cell displacement or release; all safety and placement functions pass; retained torque and structural integrity within specification.",
+      "abort_criteria": "Structural crack or failure; loose fastener; payload release/displacement; safety function loss; damaged payload cells.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "FIELD-01",
+      "category": "FIELD",
+      "title": "GNSS-denied mapped 20 x 20 m localization, SLAM and spoof/dropout failsafe",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AUT-001",
+        "SYS-AUT-004",
+        "SWR-EST-001",
+        "SWR-EST-002",
+        "SWR-AUT-002",
+        "SAF-023"
+      ],
+      "preconditions": "Mapped 20 x 20 m outdoor/field test area with surveyed landmarks and ground truth, GNSS-denied configuration, GNSS simulator or controlled denial, safety observer, tether/geofence, approved field plan and permits.",
+      "steps": [
+        "Survey and map the 20 x 20 m area and establish ground-truth measurement.",
+        "Run mapped-loop missions with GNSS disabled and measure relative drift against path length and loop-closure error.",
+        "Inject GNSS spoofing/dropout during a mission and verify rejection, localization-loss detection and failsafe.",
+        "Compare field results with P6 host simulation assumptions and record environmental conditions."
+      ],
+      "pass_criteria": "Relative drift <= 2 % of path length; loop-closure error <= 0.10 m; spoofed GNSS not accepted as valid pose; dropout triggers safe stop and placement inhibit; no unsafe motion.",
+      "abort_criteria": "Drift/closure exceeds limits; spoofed pose used for navigation or placement; loss of localization without failsafe; safety observer intervention due to unsafe motion.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "FIELD-02",
+      "category": "FIELD",
+      "title": "Obstacle and person safety with real people and obstacle course",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AUT-003",
+        "SYS-MEC-003",
+        "SWR-EST-003",
+        "SWR-CTL-003",
+        "SAF-010",
+        "SAF-021"
+      ],
+      "preconditions": "Approved field obstacle/person safety course, trained safety observer with independent E-stop, soft obstacles, consenting test participants in controlled lanes, ground truth distance measurement, weather within operating limits.",
+      "steps": [
+        "Run static and crossing-obstacle scenarios with measured clearance (>= 0.20 m).",
+        "Run close-range person scenarios with surrogate/participant at >= 0.15 m approach and measure e-stop command and stopping distance.",
+        "Inject sensor occlusion/perception loss and verify safe stop.",
+        "Escalate to slope/rough terrain with slip and stuck-leg faults; verify recovery/safe stop <= 2 s with payload locked."
+      ],
+      "pass_criteria": "Clearance >= 0.20 m while moving; e-stop commanded within 0.15 m; perception loss -> safe stop; slip/stuck recovery or safe stop <= 2 s; no contact with any person; payload locked.",
+      "abort_criteria": "Any contact with a person; clearance violation; missed e-stop; loss of stability; release command or unsafe motion.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "FIELD-03",
+      "category": "FIELD",
+      "title": "End-to-end 8-site mission with HITL approval, geofence, placement and recovery",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-AUT-004",
+        "SYS-AUT-005",
+        "SYS-PAY-001",
+        "SYS-PAY-002",
+        "SYS-PAY-003",
+        "SYS-MEC-006",
+        "SWR-AUT-001",
+        "SWR-AUT-003",
+        "SWR-AUT-004",
+        "SWR-PAY-001",
+        "SWR-PAY-002",
+        "SWR-PAY-003",
+        "SAF-002",
+        "SAF-011",
+        "SAF-016"
+      ],
+      "preconditions": "Approved surveyed field site with geofence and no-go zones, versioned site list, operator station, full 8-marker payload, safety observer with E-stop, recovery tools, permits and weather within limits.",
+      "steps": [
+        "Load and validate mission, site list, geofence/no-go zones and payload plan; verify pre-mission self-test.",
+        "Execute route with HITL two-step approval at each site; attempt an expired approval and a rejected site to verify default-deny.",
+        "Verify each release places exactly one visible marker at the surveyed site with unique ID, logs approval/placement and reports payload count/lock.",
+        "Complete mission, return home, then recover all markers by hand with a simple tool and verify condition."
+      ],
+      "pass_criteria": "8/8 approved placements at validated sites; zero releases on rejected/expired/unapproved cases; geofence respected; every placement logged with geolocation, marker ID, operator ID and approval; all markers visible, non-hazardous and recoverable.",
+      "abort_criteria": "Any unapproved or out-of-geofence release; more than one marker per release; missing log entry; hazard or injury-causing marker; geofence breach.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "FIELD-04",
+      "category": "FIELD",
+      "title": "Open-field link range, latency, telemetry, duty/EIRP and spectrum compliance",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-COM-001",
+        "SYS-COM-002",
+        "SYS-COM-004",
+        "SWR-COM-001",
+        "SWR-COM-002",
+        "SWR-COM-004",
+        "SAF-014",
+        "SAF-020"
+      ],
+      "preconditions": "Licensed/approved field range, calibrated RF power meter/spectrum analyzer, link-quality logger, operator station, approved radio configuration and regulatory documentation.",
+      "steps": [
+        "Measure conducted/radiated EIRP and hopping channel occupancy; verify duty cycle within approved limits.",
+        "Run open-field range tests up to and beyond 500 m design target while logging RSSI, packet loss, latency and telemetry interval.",
+        "Inject replay/stale/unauthorized/tampered frames and verify rejection and logging.",
+        "Verify command acknowledgement <= 500 ms, telemetry <= 0.5 s and failsafe at > 10 s link loss."
+      ],
+      "pass_criteria": "EIRP and duty within approved limits; range target measured and recorded; acknowledgement <= 500 ms; telemetry <= 0.5 s; unauthorized/replayed frames rejected; link-loss failsafe verified.",
+      "abort_criteria": "EIRP/duty outside approval; latency/telemetry interval breach; replayed/unauthorized command accepted; failsafe not entered; unsafe behavior on link loss.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "FIELD-05",
+      "category": "FIELD",
+      "title": "Dust, rain, low-light field mission, marker visibility and recovery trial",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-ENV-001",
+        "SYS-ENV-003",
+        "SYS-MEC-006",
+        "SYS-COM-004",
+        "SWR-ENV-001",
+        "SWR-STR-001",
+        "SAF-005",
+        "SAF-018",
+        "SAF-020"
+      ],
+      "preconditions": "Approved outdoor field area under representative light/weather conditions (within safety limits), full payload, visibility/color/retro-reflectivity measurement, recovery tools and operator trial protocol.",
+      "steps": [
+        "Operate a representative mission segment in low-light/dusk and dusty or light-rain conditions within approved safety limits.",
+        "Verify visible status/navigation lights and high-visibility markers at the specified viewing distances.",
+        "Measure placed-marker height (>= 200 mm), visibility, blunt geometry and hand-tool recoverability.",
+        "Conduct operator recovery timing trial and post-mission inspection for ingress, damage or loose parts."
+      ],
+      "pass_criteria": "Mission functions in permitted conditions; markers remain visible and >= 200 mm above ground; all markers recoverable by hand with one simple tool within recovery budget; no hazard or safety degradation.",
+      "abort_criteria": "Marker not visible or unrecoverable; hazard/sharp geometry; safety function degradation; ingress or damage; release command outside approved gate.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    },
+    {
+      "card_id": "FIELD-06",
+      "category": "FIELD",
+      "title": "45-90 min mission endurance, 72 h robot standby and 30-day sensor-node standby",
+      "status": "NOT_EXECUTED",
+      "requirement_ids": [
+        "SYS-PWR-001",
+        "SYS-PWR-002",
+        "SYS-OPS-004",
+        "SYS-OPS-006",
+        "SWR-ARC-004",
+        "SWR-PWR-001",
+        "SWR-PWR-002",
+        "SWR-OPS-004",
+        "SAF-001",
+        "SAF-017"
+      ],
+      "preconditions": "Full robot and payload, charged pack, calibrated power/energy logger, 72 h standby test area, sensor-node samples, wake/scheduler test setup, 30-day accelerated or long-duration test plan, safety monitoring.",
+      "steps": [
+        "Run representative 45 min and 90 min active missions with full payload; measure energy used and remaining reserve (>= 20 %).",
+        "Hold robot in low-power standby for 72 h with scheduled/radio wake checks and log energy.",
+        "Test sensor-node standby for 30 days or approved accelerated equivalent; verify wake/telemetry and standby budget.",
+        "Verify mission logs export and boundary scan of final build artifacts remains clean."
+      ],
+      "pass_criteria": "45 min mission complete with >= 20 % reserve; 90 min target completed or gap recorded; robot standby >= 72 h with wake verified; sensor node >= 30 days standby or accelerated evidence with limitations; logs exportable; boundary clean.",
+      "abort_criteria": "Mission ends before 45 min or reserve below 20 %; standby wake failure; sensor-node standby below 30 days without accepted gap; log loss; boundary violation.",
+      "host_evidence_ref": "N/A_PHYSICAL_NOT_EXECUTED"
+    }
+  ]
+}

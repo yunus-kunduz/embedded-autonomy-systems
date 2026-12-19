@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "phase": "P9",
+  "revision": "P9-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_ONLY_NOT_BENCH_VERIFIED",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "single_placement_gate_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "expected_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "firmware_call_sites": [
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 49,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 52,
+      "call": "(void)hal_set_cell_driver(index, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 371,
+      "call": "} else if (!hal_latch_enable_set(true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 412,
+      "call": "} else if (!hal_latch_enable_set(true) || (hal_active_cell_mask() != 0u)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 431,
+      "call": "if (!hal_latch_enable_set(true) ||"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 432,
+      "call": "!hal_set_cell_driver(gate->target_cell, true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 450,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 454,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 473,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    }
+  ],
+  "firmware_call_site_count": 9,
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "scanned_file_count": 20,
+  "scanned_files": [
+    "README.md",
+    "analysis/run_p9_analysis.py",
+    "data/p9_analysis_results.json",
+    "data/p9_digital_twin_results.csv",
+    "data/p9_mil_results.csv",
+    "data/p9_monte_carlo_summary.csv",
+    "data/p9_monte_carlo_trials.csv",
+    "data/p9_parameters.json",
+    "data/p9_requirement_coverage.csv",
+    "data/p9_scenario_matrix.csv",
+    "data/p9_sil_results.csv",
+    "data/p9_test_card_catalog.json",
+    "data/p9_test_cards.csv",
+    "data/p9_traceability.csv",
+    "plots/p9_monte_carlo_rates.svg",
+    "plots/p9_requirement_coverage.svg",
+    "plots/p9_test_card_status.svg",
+    "procedures/p9_physical_test_procedures.md",
+    "simulation/p9_simulation_report.md",
+    "verification/p9_verification_report.md"
+  ],
+  "firmware_files_scanned": 40,
+  "p6_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p7_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p8_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p8_boundary_pass": true,
+  "host_executed_cards": 28,
+  "physical_cards_not_executed": 28,
+  "bench_or_field_evidence": "NONE",
+  "p9_python_only": true,
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "safety flags all true",
+      "passes": true,
+      "detail": "11/11 safety flags true"
+    },
+    {
+      "check_id": "BA-02",
+      "name": "release authority remains advisory only to the P5 single placement gate",
+      "passes": true,
+      "detail": "release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; single_gate_flag=true; SoC advisory only"
+    },
+    {
+      "check_id": "BA-03",
+      "name": "single placement gate is the sole firmware caller of latch and cell energy",
+      "passes": true,
+      "detail": "firmware callers=['05-embedded-control-and-avionics/firmware/src/payload_gate.c']; call_sites=9; expected_call_sites=9"
+    },
+    {
+      "check_id": "BA-04",
+      "name": "forbidden identifier scan clean in P9 files and firmware sources",
+      "passes": true,
+      "detail": "scanned_p9_files=20; firmware_files=40; hits=0"
+    },
+    {
+      "check_id": "BA-05",
+      "name": "P6, P7 and P8 advisory-only authority and single-gate boundary preserved",
+      "passes": true,
+      "detail": "p6_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p7_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p8_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p8_boundary_pass=True"
+    },
+    {
+      "check_id": "BA-06",
+      "name": "all physical test cards remain NOT_EXECUTED with no bench or field evidence",
+      "passes": true,
+      "detail": "host_executed_cards=28; not_executed_cards=28; bench_or_field_evidence=NONE"
+    },
+    {
+      "check_id": "BA-07",
+      "name": "P9 evidence is Python standard-library analysis only with no target build artifacts",
+      "passes": true,
+      "detail": "python_files=['analysis/run_p9_analysis.py']; disallowed_artifacts=0; imports_stdlib_only=True; target_build=BLOCKED_NOT_EXECUTED"
+    },
+    {
+      "check_id": "BA-08",
+      "name": "no hardware, cryptographic, certification or compliance validation claim",
+      "passes": true,
+      "detail": "status=HOST_REFERENCE_AND_SIMULATION_NOT_BENCH_VERIFIED; physical_execution=NOT_EXECUTED; external_evidence=NONE; bench_or_field_evidence=NONE; crypto_validation=false; compliance_claim=false"
+    }
+  ],
+  "passes": true
+}

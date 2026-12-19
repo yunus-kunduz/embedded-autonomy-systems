@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P8 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P9 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
       - name: Type check
         run: make typecheck
 
-      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission and payload/cyber checks
+      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission, payload/cyber and verification/validation checks
         run: make validate
 
       - name: Regenerate P3 outputs and verify determinism
@@ -91,10 +91,18 @@ jobs:
           python3 08-payload-and-cyber-security/analysis/run_p8_analysis.py
           git diff --exit-code -- 08-payload-and-cyber-security/data 08-payload-and-cyber-security/plots
 
+      - name: Regenerate P9 verification/validation outputs and verify determinism
+        run: |
+          # P9 consumes the committed P5 host report; restore it after the host rerun because
+          # the CI runner GCC can report a different host stack figure than the committed baseline.
+          git checkout -- 05-embedded-control-and-avionics/firmware/reports/host_verification.json
+          python3 09-verification-and-validation/analysis/run_p9_analysis.py
+          git diff --exit-code -- 09-verification-and-validation/data 09-verification-and-validation/plots 09-verification-and-validation/procedures
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P8 tests
+      - name: P0-P9 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -117,7 +125,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission and payload/cyber validators
+      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission, payload/cyber and verification/validation validators
         run: |
           python3 11-configuration-and-toolchain/scripts/validate_baseline.py
           python3 11-configuration-and-toolchain/scripts/validate_traceability.py
@@ -128,6 +136,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_perception.py
           python3 11-configuration-and-toolchain/scripts/validate_mission.py
           python3 11-configuration-and-toolchain/scripts/validate_payload.py
+          python3 11-configuration-and-toolchain/scripts/validate_verification.py
 
       - name: Confirm excluded-scope statements remain present
         run: |
@@ -170,3 +179,14 @@ jobs:
           grep -q "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED" 08-payload-and-cyber-security/data/p8_analysis_results.json
           grep -q "REFERENCE_KEYED_TAG_STANDIN_NOT_AES_GCM" 08-payload-and-cyber-security/data/p8_analysis_results.json
           grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 08-payload-and-cyber-security/data/p8_analysis_results.json
+          grep -qi "host-reference" 09-verification-and-validation/README.md
+          grep -qi "no bench" 09-verification-and-validation/README.md
+          grep -q "bench_or_field_evidence=NONE" 09-verification-and-validation/README.md
+          grep -qi "not a physics engine" 09-verification-and-validation/simulation/p9_simulation_report.md
+          grep -q "ALL 28 PHYSICAL CARDS NOT_EXECUTED" 09-verification-and-validation/procedures/p9_physical_test_procedures.md
+          grep -q "HOST_REFERENCE_AND_SIMULATION_NOT_BENCH_VERIFIED" 09-verification-and-validation/data/p9_parameters.json
+          grep -q "PASS_HOST_REFERENCE" 09-verification-and-validation/data/p9_analysis_results.json
+          grep -q "HOST_REFERENCE_ONLY_NOT_BENCH_VERIFIED" 09-verification-and-validation/README.md
+          grep -q "HOST_REFERENCE_AND_SIMULATION_NOT_BENCH_VERIFIED" 09-verification-and-validation/data/p9_analysis_results.json
+          grep -q "NOT_EXECUTED" 09-verification-and-validation/data/p9_boundary_scan.json
+          grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 09-verification-and-validation/data/p9_analysis_results.json

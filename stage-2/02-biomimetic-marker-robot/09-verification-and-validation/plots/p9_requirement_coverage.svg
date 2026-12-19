@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" width="760" height="452" role="img" aria-label="P9 requirement coverage (92 P1 requirements)">
+<rect x="0" y="0" width="760" height="452" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P9 requirement coverage (92 P1 requirements)</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Host-reference coverage complete; physical verification NOT_EXECUTED and verification closure OPEN</text>
+<text x="20" y="82" font-family="sans-serif" font-size="11" fill="#334155">Requirement coverage status (all 92 SYS, SWR and SAF requirements)</text>
+<text x="20" y="108" font-family="sans-serif" font-size="11" fill="#0f172a">Requirements parsed from P1</text>
+<rect x="200" y="96" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="96" width="260.00" height="16" rx="3" fill="#7c3aed"/>
+<text x="470" y="108" font-family="sans-serif" font-size="11" fill="#334155">92/92</text>
+<text x="20" y="136" font-family="sans-serif" font-size="11" fill="#0f172a">Host-reference evidence attached</text>
+<rect x="200" y="124" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="124" width="240.22" height="16" rx="3" fill="#16a34a"/>
+<text x="470" y="136" font-family="sans-serif" font-size="11" fill="#334155">85/92</text>
+<text x="20" y="164" font-family="sans-serif" font-size="11" fill="#0f172a">Planned physical test cards</text>
+<rect x="200" y="152" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="152" width="260.00" height="16" rx="3" fill="#0891b2"/>
+<text x="470" y="164" font-family="sans-serif" font-size="11" fill="#334155">92/92</text>
+<text x="20" y="192" font-family="sans-serif" font-size="11" fill="#0f172a">Physical tests executed</text>
+<rect x="200" y="180" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="180" width="0.00" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="192" font-family="sans-serif" font-size="11" fill="#334155">0/92</text>
+<text x="20" y="220" font-family="sans-serif" font-size="11" fill="#0f172a">Verification closure</text>
+<rect x="200" y="208" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="208" width="0.00" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="220" font-family="sans-serif" font-size="11" fill="#334155">92/92 OPEN; 0 closed</text>
+<text x="20" y="260" font-family="sans-serif" font-size="11" fill="#334155">By requirement type (host evidence / physical NOT_EXECUTED / closure)</text>
+<text x="20" y="294" font-family="sans-serif" font-size="11" fill="#0f172a">SYS (36)</text>
+<rect x="200" y="282" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="282" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="294" font-family="sans-serif" font-size="11" fill="#334155">36 requirements: host evidence 36/36; physical NOT_EXECUTED 36/36; closure OPEN 36/36</text>
+<text x="20" y="322" font-family="sans-serif" font-size="11" fill="#0f172a">SWR (33)</text>
+<rect x="200" y="310" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="310" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="322" font-family="sans-serif" font-size="11" fill="#334155">33 requirements: host evidence 33/33; physical NOT_EXECUTED 33/33; closure OPEN 33/33</text>
+<text x="20" y="350" font-family="sans-serif" font-size="11" fill="#0f172a">SAF (23)</text>
+<rect x="200" y="338" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="338" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="350" font-family="sans-serif" font-size="11" fill="#334155">23 requirements: host evidence 23/23; physical NOT_EXECUTED 23/23; closure OPEN 23/23</text>
+<text x="20" y="378" font-family="sans-serif" font-size="11" fill="#334155">coverage_status=HOST_REFERENCE_EVIDENCE_PHYSICAL_NOT_EXECUTED; physical_status=NOT_EXECUTED; verification_closure=OPEN</text>
+<text x="20" y="400" font-family="sans-serif" font-size="11" fill="#475569">Host MIL/SIL/digital-twin/Monte Carlo evidence does not close verification; physical cards are NOT_EXECUTED.</text>
+<text x="20" y="422" font-family="sans-serif" font-size="11" fill="#b91c1c">No HIL, bench, environmental, EMC, drop, endurance or field test has been executed.</text>
+</svg>
