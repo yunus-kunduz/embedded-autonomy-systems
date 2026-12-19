@@ -649,7 +649,9 @@ def _analyze_tree(tree: dict[str, Any]) -> dict[str, Any]:
                 "_indices": indices,
             }
         )
-    cut_probability_sum = sum(float(row["cut_set_probability_per_hour"]) for row in cut_sets)
+    cut_probability_sum = 0.0
+    for row in cut_sets:
+        cut_probability_sum += float(row["cut_set_probability_per_hour"])
 
     importance: list[dict[str, Any]] = []
     for index, event in enumerate(events):

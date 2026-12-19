@@ -26,7 +26,7 @@
   "input_hashes": {
     "10-safety-security-and-compliance/data/p10_parameters.json": "7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa",
     "10-safety-security-and-compliance/data/p10_assessment_catalog.json": "60d15a9ecb2eecacefd27a00f744668a0fd77775616093d301fc33930db502cb",
-    "10-safety-security-and-compliance/analysis/run_p10_analysis.py": "abeb14f5b0384491476e565de23fe691ba98458334b4fbc14acbd9ce2c1f9d07",
+    "10-safety-security-and-compliance/analysis/run_p10_analysis.py": "051a18663aceb0aeabe4bbc173f77d9e95fd9e68c0cec5dc0de9abe00081ae96",
     "00-program-management/risk-register/risk_register.md": "767c21860a750e6d86c7abfeba7144e3a54403ec1d7548757fc38db97375e70a",
     "01-requirements/system-requirements/system_requirements.md": "4f35b17d5c5d52ea9b7f010dbc130715a0147fcb8af1a56e49c011a064a06273",
     "01-requirements/software-requirements/software_requirements.md": "ac2b496d32325f27d5c53e50e68d6b3e4dbfd8469f245594606ed891075a731e",
@@ -887,7 +887,7 @@
         "top_probability_per_hour": 3.8976795074270404e-11,
         "top_probability_per_1000h": 3.8976795074270406e-08,
         "top_probability_per_million_hours": 3.8976795074270406e-05,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "cut_set_sum_is_upper_bound": true,
         "probability_is_illustrative": true,
         "assumptions": "Independent basic events; constant illustrative per-hour engineering allocations; no common-cause, repair, dormancy or field-reliability model.",
@@ -931,7 +931,7 @@
         "basic_event_count": 3,
         "cut_set_probability_per_hour": 3e-11,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -945,7 +945,7 @@
         "basic_event_count": 3,
         "cut_set_probability_per_hour": 7.499999999999999e-13,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -959,7 +959,7 @@
         "basic_event_count": 3,
         "cut_set_probability_per_hour": 8.000000000000001e-12,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -973,7 +973,7 @@
         "basic_event_count": 3,
         "cut_set_probability_per_hour": 2.0000000000000003e-13,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -987,7 +987,7 @@
         "basic_event_count": 4,
         "cut_set_probability_per_hour": 2.4e-14,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -1001,7 +1001,7 @@
         "basic_event_count": 4,
         "cut_set_probability_per_hour": 6e-16,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -1015,7 +1015,7 @@
         "basic_event_count": 4,
         "cut_set_probability_per_hour": 6.4000000000000014e-15,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },
@@ -1029,7 +1029,7 @@
         "basic_event_count": 4,
         "cut_set_probability_per_hour": 1.6000000000000004e-16,
         "exact_top_probability_per_hour": 3.8976795074270404e-11,
-        "cut_set_probability_sum_per_hour": 3.898116e-11,
+        "cut_set_probability_sum_per_hour": 3.8981159999999995e-11,
         "probability_is_illustrative": "true",
         "note": "Product of independent basic-event allocations; sum of cut-set probabilities is an upper bound, exact top probability comes from full truth-table enumeration."
       },

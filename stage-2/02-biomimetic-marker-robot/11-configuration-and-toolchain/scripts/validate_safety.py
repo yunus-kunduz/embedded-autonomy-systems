@@ -1229,7 +1229,9 @@ def _validate_fta(
                     "exact_top_probability_per_hour": top_probability,
                 }
             )
-        cut_sum = sum(float(row["cut_set_probability_per_hour"]) for row in cut_sets)
+        cut_sum = 0.0
+        for cut_row in cut_sets:
+            cut_sum += float(cut_row["cut_set_probability_per_hour"])
         if cut_sum < top_probability - 1e-18:
             errors.append(f"FTA {tree.get('tree_id')}: cut-set sum is not an upper bound")
         importance: list[dict[str, Any]] = []
