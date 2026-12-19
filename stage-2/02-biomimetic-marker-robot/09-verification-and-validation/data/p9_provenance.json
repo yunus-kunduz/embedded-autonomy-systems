@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "phase": "P9",
+  "revision": "P9-RevA",
+  "baseline_date": "2026-12-19",
+  "determinism": "No timestamps, Python version, platform, hostname or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "09-verification-and-validation/data/p9_parameters.json",
+      "sha256": "100b3183da65d705fd95d9410a95cef93cf3a3d32855f334535de3daee5aacdd"
+    },
+    "analysis_script": {
+      "path": "09-verification-and-validation/analysis/run_p9_analysis.py",
+      "sha256": "4d303608d06b5d806919ad45c5c8f980453736d65f629f062e50fbd69ecb552f"
+    },
+    "inputs": [
+      {
+        "path": "09-verification-and-validation/data/p9_parameters.json",
+        "sha256": "100b3183da65d705fd95d9410a95cef93cf3a3d32855f334535de3daee5aacdd"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_test_card_catalog.json",
+        "sha256": "06e3a96491bb15410aa0e5f0ccafe68cc48128137e74fbf14cc8784eda44efdb"
+      },
+      {
+        "path": "09-verification-and-validation/analysis/run_p9_analysis.py",
+        "sha256": "4d303608d06b5d806919ad45c5c8f980453736d65f629f062e50fbd69ecb552f"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/reports/host_verification.json",
+        "sha256": "5f0ac1a2824b1dc48db2f552513719ddac613d092d4440cee211f704fa6244cd"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/data/p5_analysis_results.json",
+        "sha256": "f1b11cb195fd964ec7d8d35a29cc04d9c4501805bad2135d55f8ce7bef19f0f6"
+      },
+      {
+        "path": "06-perception-and-autonomy/data/p6_analysis_results.json",
+        "sha256": "9431a480eed08ef6e3a3b05e34c4b05a6915d1ebbb1056068b2ae071e09b5d9a"
+      },
+      {
+        "path": "06-perception-and-autonomy/data/p6_scenario_matrix.csv",
+        "sha256": "5808a67950affd7dd4c8f6139042fb232be82745be4a416a4832365161ac0da0"
+      },
+      {
+        "path": "07-mission-comms-and-hmi/data/p7_analysis_results.json",
+        "sha256": "6457d4358b1679c6334c772002fdacd0a67ff5da68fdc866bd75b6f6f4aeec93"
+      },
+      {
+        "path": "07-mission-comms-and-hmi/data/p7_scenario_matrix.csv",
+        "sha256": "d2ec30d474e8d81276b62bc1077167cf8fe2339b293c067011c23bd36b299f3d"
+      },
+      {
+        "path": "08-payload-and-cyber-security/data/p8_analysis_results.json",
+        "sha256": "76fd2409e1d17f670478dc975904bbeb70c1a674d7267fce6a76b616827bb205"
+      },
+      {
+        "path": "08-payload-and-cyber-security/data/p8_scenario_matrix.csv",
+        "sha256": "6e3cd0bcbeb9ce4a49c616b46290cbd2434f83866f1c27c5865efbe738e02282"
+      },
+      {
+        "path": "08-payload-and-cyber-security/data/p8_boundary_audit.json",
+        "sha256": "49360dbc3e5009bfc989bfa5b8e382c78935560f9972ff75587a277f0e87d166"
+      },
+      {
+        "path": "01-requirements/system-requirements/system_requirements.md",
+        "sha256": "4f35b17d5c5d52ea9b7f010dbc130715a0147fcb8af1a56e49c011a064a06273"
+      },
+      {
+        "path": "01-requirements/software-requirements/software_requirements.md",
+        "sha256": "ac2b496d32325f27d5c53e50e68d6b3e4dbfd8469f245594606ed891075a731e"
+      },
+      {
+        "path": "01-requirements/safety-requirements/safety_requirements.md",
+        "sha256": "3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "09-verification-and-validation/data/p9_analysis_results.json",
+        "sha256": "2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_boundary_scan.json",
+        "sha256": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_mil_results.csv",
+        "sha256": "0a4fecb2fd5691b0973530ffc184a4f0f087794535a8e65e87beaeeadb9ce846"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_sil_results.csv",
+        "sha256": "90b2ae1685f73cfdb2c082060267a2e7faf1c7357cdab903353a14f1bd296da0"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_digital_twin_results.csv",
+        "sha256": "33e57e25fb272f221e3443da16371902caa578751a58fb5a51584f02ba914a58"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_monte_carlo_summary.csv",
+        "sha256": "cb707eafe8e2a983f18bd8d4a764ff029f144ef2eec6f54029152b2e75bedb35"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_monte_carlo_trials.csv",
+        "sha256": "c1ffec931257161b4329d7a44e3748bcf80f168bc77207305fc0cfa70c9aa1ed"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+        "sha256": "22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_test_cards.csv",
+        "sha256": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_scenario_matrix.csv",
+        "sha256": "0a12f198d3f59c585960005a26de3b17365cbdf5d5f9c66f5aa5373a18115fe7"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_traceability.csv",
+        "sha256": "4d49aef4469a4a6b8cb9ef5f809f8b2959865eab1f57e9a59d8fd5acf538aad7"
+      },
+      {
+        "path": "09-verification-and-validation/plots/p9_test_card_status.svg",
+        "sha256": "2ddda9d636e264620c037950d94fefc58f44342c99cd66317529d90166dd7d22"
+      },
+      {
+        "path": "09-verification-and-validation/plots/p9_monte_carlo_rates.svg",
+        "sha256": "3071856b480ff0785def26dfb019afa67cdea272c9923bdc43760d68d9dddcf1"
+      },
+      {
+        "path": "09-verification-and-validation/plots/p9_requirement_coverage.svg",
+        "sha256": "2d96e8b11cb2ba8d1f85aaddad55ea2b040e3b051ae5c5407345d088069c626f"
+      },
+      {
+        "path": "09-verification-and-validation/procedures/p9_physical_test_procedures.md",
+        "sha256": "838935bf50d0a5753135e05399c0f605f961f2b9af4b65b6331704d9d8e5b2d0"
+      }
+    ]
+  },
+  "seeds": {
+    "p6_scenario_seeds": [
+      601,
+      602,
+      603,
+      611,
+      612,
+      613,
+      614,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627,
+      0
+    ],
+    "p7_scenario_seeds": [
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      721,
+      722,
+      723,
+      731,
+      732,
+      733,
+      734,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746
+    ],
+    "p8_scenario_seeds": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      811,
+      812,
+      813,
+      814,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      831,
+      832,
+      833,
+      841,
+      851,
+      852,
+      861
+    ],
+    "digital_twin_seeds": [
+      901,
+      902,
+      903,
+      904,
+      905,
+      906,
+      907
+    ],
+    "monte_carlo_base_seed": 91000,
+    "monte_carlo_category_seeds": [
+      91000,
+      92000,
+      93000,
+      94000,
+      95000,
+      96000,
+      97000,
+      98000
+    ]
+  },
+  "monte_carlo_seeding": {
+    "base_seed": 91000,
+    "category_seed_stride": 1000,
+    "trials_per_category": 250,
+    "formula": "category_seed = base_seed + category_index * category_seed_stride; rng = random.Random(category_seed); 250 sequential trials per category",
+    "category_seeds": [
+      91000,
+      92000,
+      93000,
+      94000,
+      95000,
+      96000,
+      97000,
+      98000
+    ]
+  },
+  "algorithms": {
+    "mil": "Wrapper over committed P6/P7/P8 scenario matrices by exact scenario_id and seed; no scenario is re-simulated or altered.",
+    "sil": "Read-only integration of committed P5 host_verification.json (build, 35 tests, 4587 checks, analyzer, UBSan, coverage, stack, rule scan, target BLOCKED_NOT_EXECUTED) with the P8 gate summary.",
+    "digital_twin": "Reduced-order integrated TwinGate plus P7 planner route and energy results; partial-route energy uses the 0.03 Wh/m travel proxy and 0.1 Wh per completed release; not a physics engine.",
+    "monte_carlo": "Reduced-order screening model using Python random.Random per category seed; mission-complete, policy-compliance and safety flags are model outcomes, not reliability or field probability.",
+    "coverage": "Parses all 92 P1 requirements (36 SYS, 33 SWR, 23 SAF) and maps host test cards and planned physical test cards; physical_status NOT_EXECUTED; verification_closure OPEN.",
+    "test_cards": "56 cards: 28 host-reference executed and 28 physical NOT_EXECUTED with preconditions, steps, pass criteria and abort criteria.",
+    "boundary_scan": "Scans P9 files (excluding the boundary output, provenance and __pycache__) and 40 firmware .c/.h files for forbidden identifier tokens; verifies payload_gate.c as sole caller with 9 call sites.",
+    "limitations": "No HIL, bench, environmental, EMC, drop, endurance, radio or field execution; no cryptographic, hardware root-of-trust, certification or compliance validation exists."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" width="760" height="432" role="img" aria-label="P9 test cards: host-executed versus physical NOT_EXECUTED">
+<rect x="0" y="0" width="760" height="432" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P9 test cards: host-executed versus physical NOT_EXECUTED</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Host-reference/simulation cards are not bench, HIL, environmental, EMC, drop or field evidence</text>
+<text x="20" y="82" font-family="sans-serif" font-size="11" fill="#334155">Cards by category (host-executed in blue, physical NOT_EXECUTED in red)</text>
+<text x="20" y="108" font-family="sans-serif" font-size="11" fill="#0f172a">MIL</text>
+<rect x="200" y="96" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="96" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="108" font-family="sans-serif" font-size="11" fill="#334155">16 host-executed</text>
+<text x="20" y="136" font-family="sans-serif" font-size="11" fill="#0f172a">SIL</text>
+<rect x="200" y="124" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="124" width="81.25" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="136" font-family="sans-serif" font-size="11" fill="#334155">5 host-executed</text>
+<text x="20" y="164" font-family="sans-serif" font-size="11" fill="#0f172a">DIGITAL_TWIN</text>
+<rect x="200" y="152" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="152" width="113.75" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="164" font-family="sans-serif" font-size="11" fill="#334155">7 host-executed</text>
+<text x="20" y="192" font-family="sans-serif" font-size="11" fill="#0f172a">HIL</text>
+<rect x="200" y="180" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="180" width="81.25" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="192" font-family="sans-serif" font-size="11" fill="#334155">5 NOT_EXECUTED</text>
+<text x="20" y="220" font-family="sans-serif" font-size="11" fill="#0f172a">BENCH</text>
+<rect x="200" y="208" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="208" width="130.00" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="220" font-family="sans-serif" font-size="11" fill="#334155">8 NOT_EXECUTED</text>
+<text x="20" y="248" font-family="sans-serif" font-size="11" fill="#0f172a">ENVIRONMENTAL</text>
+<rect x="200" y="236" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="236" width="65.00" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="248" font-family="sans-serif" font-size="11" fill="#334155">4 NOT_EXECUTED</text>
+<text x="20" y="276" font-family="sans-serif" font-size="11" fill="#0f172a">EMC</text>
+<rect x="200" y="264" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="264" width="48.75" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="276" font-family="sans-serif" font-size="11" fill="#334155">3 NOT_EXECUTED</text>
+<text x="20" y="304" font-family="sans-serif" font-size="11" fill="#0f172a">DROP</text>
+<rect x="200" y="292" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="292" width="32.50" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="304" font-family="sans-serif" font-size="11" fill="#334155">2 NOT_EXECUTED</text>
+<text x="20" y="332" font-family="sans-serif" font-size="11" fill="#0f172a">FIELD</text>
+<rect x="200" y="320" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="320" width="97.50" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="332" font-family="sans-serif" font-size="11" fill="#334155">6 NOT_EXECUTED</text>
+<text x="20" y="370" font-family="sans-serif" font-size="11" fill="#334155">Total cards 56: host-reference executed 28; physical NOT_EXECUTED 28.</text>
+<text x="20" y="392" font-family="sans-serif" font-size="11" fill="#475569">Physical cards have preconditions, steps and pass/abort criteria; date, facility, serial and result are empty.</text>
+<text x="20" y="414" font-family="sans-serif" font-size="11" fill="#b91c1c">bench_or_field_evidence=NONE; no physical test has been executed.</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="P9 Monte Carlo reduced-order screening (2,000 trials)">
+<rect x="0" y="0" width="760" height="430" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P9 Monte Carlo reduced-order screening (2,000 trials)</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Seeded host-simulation screening only - not a physics, reliability, bench or field proof</text>
+<text x="20" y="82" font-family="sans-serif" font-size="11" fill="#334155">Mission-completion pass rate by category (250 trials each; non-completion includes safe stop/abort)</text>
+<text x="20" y="108" font-family="sans-serif" font-size="11" fill="#0f172a">nominal</text>
+<rect x="200" y="96" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="96" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="108" font-family="sans-serif" font-size="11" fill="#334155">250/250 (100.0 %)</text>
+<text x="20" y="136" font-family="sans-serif" font-size="11" fill="#0f172a">terrain_slope</text>
+<rect x="200" y="124" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="124" width="239.20" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="136" font-family="sans-serif" font-size="11" fill="#334155">230/250 (92.0 %)</text>
+<text x="20" y="164" font-family="sans-serif" font-size="11" fill="#0f172a">obstacle_person</text>
+<rect x="200" y="152" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="152" width="252.72" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="164" font-family="sans-serif" font-size="11" fill="#334155">243/250 (97.2 %)</text>
+<text x="20" y="192" font-family="sans-serif" font-size="11" fill="#0f172a">link_loss</text>
+<rect x="200" y="180" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="180" width="96.72" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="192" font-family="sans-serif" font-size="11" fill="#334155">93/250 (37.2 %)</text>
+<text x="20" y="220" font-family="sans-serif" font-size="11" fill="#0f172a">low_energy</text>
+<rect x="200" y="208" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="208" width="91.52" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="220" font-family="sans-serif" font-size="11" fill="#334155">88/250 (35.2 %)</text>
+<text x="20" y="248" font-family="sans-serif" font-size="11" fill="#0f172a">site_quality</text>
+<rect x="200" y="236" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="236" width="72.80" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="248" font-family="sans-serif" font-size="11" fill="#334155">70/250 (28.0 %)</text>
+<text x="20" y="276" font-family="sans-serif" font-size="11" fill="#0f172a">approval_delay</text>
+<rect x="200" y="264" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="264" width="213.20" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="276" font-family="sans-serif" font-size="11" fill="#334155">205/250 (82.0 %)</text>
+<text x="20" y="304" font-family="sans-serif" font-size="11" fill="#0f172a">tamper_cyber</text>
+<rect x="200" y="292" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="292" width="180.96" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="304" font-family="sans-serif" font-size="11" fill="#334155">174/250 (69.6 %)</text>
+<text x="20" y="338" font-family="sans-serif" font-size="11" fill="#334155">Mission complete 1353/2000 (67.7 %); policy compliant 2000/2000; unsafe trials 0.</text>
+<text x="20" y="360" font-family="sans-serif" font-size="11" fill="#475569">Category seeds: 91000, 92000, 93000, 94000, 95000, 96000, 97000, 98000 (base 91000, stride 1000).</text>
+<text x="20" y="382" font-family="sans-serif" font-size="11" fill="#475569">Policy compliance means fail-closed behaviour per trial model; mission-complete is separate from safety compliance.</text>
+<text x="20" y="404" font-family="sans-serif" font-size="11" fill="#b91c1c">Reduced-order Python random.Random screening model; no HIL, bench, environmental, EMC, drop or field evidence.</text>
+</svg>

@@ -1,0 +1,8 @@
+dt_id,scenario_id,seed,steps,released_cells,latched_out_mask,final_state,energy_used_wh,energy_remaining_wh,passes,result,evidence
+DT1,DT1_nominal_8_site_mission,901,24,8,255,SAFE_LOCKED,2.134863,41.155137,True,8/8 sites released one-hot; mask=0xFF; energy=2.134863/43.29 Wh; approval=2 actions/2.55 s per site,data/p9_analysis_results.json
+DT2,DT2_site_rejection_hold,902,2,0,0,HOLD,0.15192,43.13808,True,site S2 rejected POSITION_TOLERANCE; HOLD with 0 releases and 0 actuation,data/p9_analysis_results.json
+DT3,DT3_approval_expiry_rearm,903,6,1,1,SAFE_LOCKED,0.16708,43.12292,True,expired approval denied with 0 release; fresh arm + 12.0 s approval released one cell,data/p9_analysis_results.json
+DT4,DT4_link_loss_failsafe,904,12,3,7,RETURNING,0.69933,30.0,True,outage 12.0 s > 10.0 s; 30.0 Wh -> RETURNING (required 13.691070 Wh); 13.5 Wh -> SAFE_STOP_AND_BEACON; 0 releases after failsafe,data/p9_analysis_results.json
+DT5,DT5_low_energy_replan,905,15,5,31,SAFE_LOCKED,1.464536,0.135464,True,5 feasible sites released (mask 0x1F); S6-S8 skipped; 0.135464 Wh budget remaining,data/p9_analysis_results.json
+DT6,DT6_tamper_safe_lock,906,4,0,0,FAULT_LOCKED,0.06708,43.22292,True,"tamper before release -> FAULT_LOCKED, 192 B zeroized, 0.1 s safe lock / 0.2 s zeroization, 0 release",data/p9_analysis_results.json
+DT7,DT7_exhaustion_and_ninth_rearm_denied,907,26,8,255,DENIED,2.134863,41.155137,True,8/8 cells released (mask 0xFF); ninth re-arm denied SITE_GUARD; release_count stays 8,data/p9_analysis_results.json
