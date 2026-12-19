@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive host-simulation reference for the Stage 2 hybrid VTOL aircraft: autonomous waypoint flight, telemetry and a single fail-closed cargo release path. Simulation only.">
+<title>Hybrid-VTOL Mission Simulator</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060b12;
+    --panel: #0b1620;
+    --panel-2: #0f1e2b;
+    --line: #17303f;
+    --line-2: #22475c;
+    --text: #dbe9f2;
+    --muted: #7d98a8;
+    --accent: #37d0c4;
+    --accent-dim: rgba(55, 208, 196, .18);
+    --amber: #f5b350;
+    --danger: #e2574c;
+    --success: #4fc26b;
+    --info: #5aa9e6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(55,208,196,.07), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(90,169,230,.06), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3 { font-weight: 600; margin: 0; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(15,30,43,.92), rgba(11,22,32,.92));
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(6px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 42px; height: 42px; flex: none; }
+  .brand h1 { font-size: 15px; letter-spacing: .14em; }
+  .brand .sub { color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .topbar-spacer { flex: 1; }
+  .status-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+    border: 1px solid var(--line-2); border-radius: 999px;
+    padding: 4px 10px; color: var(--muted); white-space: nowrap;
+  }
+  .chip.sim { color: var(--amber); border-color: rgba(245,179,80,.45); background: rgba(245,179,80,.07); }
+  .chip.phase { color: var(--accent); border-color: rgba(55,208,196,.45); background: var(--accent-dim); }
+  .chip.run { color: var(--success); border-color: rgba(79,194,107,.45); }
+  .chip.pause { color: var(--amber); border-color: rgba(245,179,80,.45); }
+  .chip.done { color: var(--info); border-color: rgba(90,169,230,.45); }
+
+  /* ---------- workspace ---------- */
+  .workspace {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr) 350px;
+    gap: 14px;
+    padding: 14px 18px 8px;
+    align-items: start;
+    max-width: 1800px; margin: 0 auto;
+  }
+  .panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card {
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-bottom: 1px solid var(--line);
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  }
+  .card-head strong { color: var(--text); font-weight: 600; letter-spacing: .12em; }
+  .card-body { padding: 12px; }
+
+  /* ---------- mission planner ---------- */
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  label.field.wide { grid-column: 1 / -1; }
+  input[type=number], input[type=text], select {
+    width: 100%; background: #08111a; color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 7px;
+    padding: 7px 9px; font-family: var(--mono); font-size: 12px;
+  }
+  input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line-2); background: #0d1a26; color: var(--text);
+    border-radius: 7px; padding: 7px 12px; cursor: pointer;
+    font-size: 12px; letter-spacing: .05em;
+    transition: background .15s ease, border-color .15s ease, transform .05s ease;
+  }
+  .btn:hover { background: #122535; border-color: var(--accent); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); color: #04120f; border-color: var(--accent); font-weight: 700; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.warn { border-color: rgba(245,179,80,.5); color: var(--amber); }
+  .btn.danger { border-color: rgba(226,87,76,.6); color: #ff8d84; }
+  .btn.danger:disabled, .btn:disabled {
+    opacity: .38; cursor: not-allowed; border-color: var(--line); color: var(--muted);
+    background: #0a141d;
+  }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .error-text { color: var(--danger); font-size: 11px; min-height: 14px; }
+  .hint { color: var(--muted); font-size: 11px; }
+
+  .wp-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow: auto; }
+  .wp-item {
+    display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px;
+    background: #091520; font-family: var(--mono); font-size: 11px;
+  }
+  .wp-item.drop { border-color: rgba(245,179,80,.5); background: rgba(245,179,80,.06); }
+  .wp-index { color: var(--accent); text-align: center; }
+  .wp-item.drop .wp-index { color: var(--amber); }
+  .wp-coord { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wp-meta { color: var(--muted); }
+  .wp-del { background: none; border: none; color: var(--muted); cursor: pointer; padding: 2px 4px; }
+  .wp-del:hover { color: var(--danger); }
+
+  /* ---------- stage / map ---------- */
+  .stage { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .map-card { position: relative; }
+  .map-wrap { position: relative; background: #050c13; }
+  #map { display: block; width: 100%; height: auto; min-height: 320px; }
+  .map-legend {
+    position: absolute; left: 12px; bottom: 10px;
+    display: flex; gap: 12px; flex-wrap: wrap;
+    font-size: 10px; letter-spacing: .06em; color: var(--muted);
+    background: rgba(6,11,18,.72); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px;
+  }
+  .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+
+  /* ---------- instruments ---------- */
+  .instruments { display: grid; grid-template-columns: 240px 170px minmax(0,1fr); gap: 14px; }
+  .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .readout {
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: #091520;
+  }
+  .readout .k { font-size: 10px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .readout .v { font-family: var(--mono); font-size: 20px; color: var(--text); }
+  .readout .v small { font-size: 10px; color: var(--muted); }
+  .attitude-box, .compass-box { display: flex; align-items: center; justify-content: center; padding: 8px; }
+  #attitude, #compass { width: 100%; height: auto; }
+
+  /* ---------- transport ---------- */
+  .transport { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; }
+  .speed-group { display: inline-flex; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+  .speed-group button {
+    background: #0a141d; border: none; padding: 6px 10px; cursor: pointer;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  .speed-group button.active { background: var(--accent); color: #04120f; font-weight: 700; }
+  .progress-wrap { flex: 1; min-width: 120px; height: 6px; background: #0a141d; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+  #missionProgress { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #8fe3db); transition: width .2s linear; }
+
+  /* ---------- telemetry / payload ---------- */
+  .tel-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+  .tel-table td { padding: 3px 0; border-bottom: 1px dashed rgba(23,48,63,.7); }
+  .tel-table td:first-child { color: var(--muted); }
+  .tel-table td:last-child { text-align: right; color: var(--text); }
+  .battery { height: 8px; border-radius: 99px; background: #0a141d; border: 1px solid var(--line); overflow: hidden; margin-top: 6px; }
+  #battBar { height: 100%; width: 100%; background: var(--success); transition: width .3s linear, background .3s linear; }
+  .payload-state { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .payload-state .state { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+  .payload-state .state.secured { color: var(--info); }
+  .payload-state .state.armed { color: var(--amber); }
+  .payload-state .state.released { color: var(--success); }
+  .interlock-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .interlock-list li {
+    display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; align-items: center;
+    font-size: 11px; padding: 3px 6px; border-radius: 5px; background: #08121b;
+    border: 1px solid transparent;
+  }
+  .interlock-list li.pass { border-color: rgba(79,194,107,.22); }
+  .interlock-list li.fail { border-color: rgba(226,87,76,.18); color: var(--muted); }
+  .interlock-list .ok { color: var(--success); }
+  .interlock-list .no { color: var(--danger); }
+  .interlock-list .detail { font-family: var(--mono); color: var(--muted); font-size: 10px; }
+  .release-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .release-actions .btn { flex: 1; }
+  #approvalTimer { font-family: var(--mono); font-size: 11px; color: var(--amber); min-height: 15px; }
+
+  /* ---------- event log ---------- */
+  #eventLog { list-style: none; margin: 0; padding: 0; max-height: 210px; overflow: auto; display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 11px; }
+  #eventLog li { display: grid; grid-template-columns: 58px 52px 1fr; gap: 6px; padding: 2px 4px; border-radius: 4px; }
+  #eventLog li:nth-child(odd) { background: rgba(23,48,63,.28); }
+  #eventLog .t { color: var(--muted); }
+  #eventLog .lvl { letter-spacing: .05em; }
+  #eventLog .lvl.INFO { color: var(--info); }
+  #eventLog .lvl.MODE { color: var(--accent); }
+  #eventLog .lvl.WARN { color: var(--amber); }
+  #eventLog .lvl.SAFE { color: var(--danger); }
+  #eventLog .lvl.RELEASE { color: var(--success); }
+
+  /* ---------- summary ---------- */
+  #summaryCard[hidden] { display: none; }
+  .summary-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+  .summary-metrics .readout .v { font-size: 16px; }
+
+  /* ---------- footer ---------- */
+  .footer {
+    max-width: 1800px; margin: 4px auto 0; padding: 8px 18px 22px;
+    color: var(--muted); font-size: 11px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+  .footer .sep { opacity: .4; }
+
+  @media (max-width: 1280px) {
+    .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
+    .instruments { grid-template-columns: 210px 150px minmax(0,1fr); }
+  }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr 1fr; }
+    .workspace .stage { grid-column: 1 / -1; order: -1; }
+  }
+  @media (max-width: 720px) {
+    .workspace { grid-template-columns: 1fr; padding: 10px; }
+    .instruments { grid-template-columns: 1fr 1fr; }
+    .instruments .readout-panel { grid-column: 1 / -1; }
+    .topbar { padding: 8px 10px; }
+    .brand h1 { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#0b1620" stroke="#17303f"/>
+      <path d="M32 8 L36 30 L32 36 L28 30 Z" fill="#37d0c4"/>
+      <path d="M32 34 L48 46 L44 49 L32 42 L20 49 L16 46 Z" fill="#22475c" stroke="#37d0c4" stroke-width="1"/>
+      <circle cx="32" cy="32" r="2.4" fill="#f5b350"/>
+    </svg>
+    <div>
+      <h1>HYBRID-VTOL</h1>
+      <div class="sub">Mission Simulator</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="status-strip">
+    <span class="chip sim">SIMULATION ONLY</span>
+    <span class="chip" id="missionClock">T+00:00</span>
+    <span class="chip phase" id="phaseBadge">GROUND</span>
+    <span class="chip run" id="simStateBadge">READY</span>
+    <a class="chip" href="../">← Project page</a>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <!-- ==================== MISSION PLANNER ==================== -->
+  <aside class="panel" aria-label="Mission planning">
+    <section class="card">
+      <div class="card-head"><strong>Mission plan</strong><span id="wpCount">0 waypoints</span></div>
+      <div class="card-body">
+        <form id="wpForm" novalidate>
+          <div class="field-grid">
+            <label class="field">Latitude
+              <input id="wpLat" type="number" step="0.000001" min="-90" max="90" placeholder="39.925000">
+            </label>
+            <label class="field">Longitude
+              <input id="wpLon" type="number" step="0.000001" min="-180" max="180" placeholder="32.836900">
+            </label>
+            <label class="field">Altitude (m)
+              <input id="wpAlt" type="number" step="1" min="5" max="120" value="50">
+            </label>
+            <label class="field">Type
+              <select id="wpKind">
+                <option value="WAYPOINT">Waypoint</option>
+                <option value="DROP">Drop zone</option>
+              </select>
+            </label>
+          </div>
+          <div class="error-text" id="wpError" role="alert"></div>
+          <div class="btn-row" style="margin-top:6px">
+            <button class="btn primary" type="submit">ADD POINT</button>
+          </div>
+        </form>
+
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn" type="button" data-preset="relief">Relief drop</button>
+          <button class="btn" type="button" data-preset="survey">Survey</button>
+          <button class="btn" type="button" id="clearMission">Clear</button>
+        </div>
+
+        <ol class="wp-list" id="wpList" aria-label="Planned waypoints"></ol>
+
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn" type="button" id="exportMission">Export JSON</button>
+          <button class="btn" type="button" id="importMission">Import JSON</button>
+          <input id="missionFile" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint" style="margin:8px 0 0">
+          Coordinates are WGS-84 decimal degrees on a local tangent plane around
+          39.9250 N, 32.8369 E (the reference GNSS site used by the project).
+        </p>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ==================== STAGE ==================== -->
+  <section class="stage" aria-label="Flight simulation">
+    <div class="card map-card">
+      <div class="card-head"><strong>Mission map</strong><span id="mapInfo">local NED · 1 px = <span id="scaleText">–</span></span></div>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down mission map with aircraft, waypoints and drop zone">
+          <defs>
+            <g id="aircraftShape">
+              <path d="M0 -6 L34 22 L30 26 L8 20 L0 24 L-8 20 L-30 26 L-34 22 Z" fill="#22384a" stroke="#37d0c4" stroke-width="1.3"></path>
+              <path d="M0 -36 L4.5 -21 L7 2 L5 23 L0 30 L-5 23 L-7 2 L-4.5 -21 Z" fill="#16283a" stroke="#8fd3e8" stroke-width="1.1"></path>
+              <path d="M2 -27 L18 -15 L4 -17 Z" fill="#22384a" stroke="#37d0c4" stroke-width="1"></path>
+              <path d="M-2 -27 L-18 -15 L-4 -17 Z" fill="#22384a" stroke="#37d0c4" stroke-width="1"></path>
+              <path d="M0 12 L1.6 33 L-1.6 33 Z" fill="#315064" stroke="#8fd3e8" stroke-width="0.8"></path>
+              <circle cx="15" cy="6" r="4.6" fill="#0a141d" stroke="#8fd3e8" stroke-width="0.9"></circle>
+              <circle cx="-15" cy="6" r="4.6" fill="#0a141d" stroke="#8fd3e8" stroke-width="0.9"></circle>
+              <circle cx="23" cy="15" r="4.6" fill="#0a141d" stroke="#8fd3e8" stroke-width="0.9"></circle>
+              <circle cx="-23" cy="15" r="4.6" fill="#0a141d" stroke="#8fd3e8" stroke-width="0.9"></circle>
+              <rect x="-3.6" y="0" width="7.2" height="10" rx="1.6" fill="#f5b350" opacity="0.92"></rect>
+            </g>
+          </defs>
+          <g id="mapGrid"></g>
+          <g id="mapZones"></g>
+          <g id="mapRoute"></g>
+          <g id="mapTrail"></g>
+          <g id="mapWaypoints"></g>
+          <g id="mapHome"></g>
+          <g id="mapPayload"></g>
+          <g id="mapAircraft" transform="translate(500 310) rotate(0) scale(0.55)">
+            <use href="#aircraftShape"></use>
+          </g>
+          <g id="mapHud"></g>
+        </svg>
+        <div class="map-legend" aria-hidden="true">
+          <span><span class="legend-dot" style="background:#37d0c4"></span>aircraft</span>
+          <span><span class="legend-dot" style="background:#5aa9e6"></span>route</span>
+          <span><span class="legend-dot" style="background:#f5b350"></span>drop zone</span>
+          <span><span class="legend-dot" style="background:#4fc26b"></span>home</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="instruments">
+      <div class="card attitude-box">
+        <svg id="attitude" viewBox="0 0 240 150" role="img" aria-label="Attitude indicator">
+          <defs>
+            <clipPath id="adiClip"><rect x="10" y="10" width="220" height="130" rx="10"></rect></clipPath>
+          </defs>
+          <rect x="10" y="10" width="220" height="130" rx="10" fill="#0a141d" stroke="#17303f"></rect>
+          <g clip-path="url(#adiClip)">
+            <g id="adiHorizon">
+              <rect x="-300" y="-400" width="900" height="475" fill="#14374f"></rect>
+              <rect x="-300" y="75" width="900" height="550" fill="#3a2a1c"></rect>
+              <line x1="-300" y1="75" x2="600" y2="75" stroke="#dbe9f2" stroke-width="2"></line>
+              <g stroke="#9fc4d8" stroke-width="1" opacity="0.6">
+                <line x1="40" y1="45" x2="200" y2="45"></line>
+                <line x1="60" y1="15" x2="180" y2="15"></line>
+                <line x1="40" y1="105" x2="200" y2="105"></line>
+                <line x1="60" y1="135" x2="180" y2="135"></line>
+              </g>
+            </g>
+          </g>
+          <g stroke="#f5b350" stroke-width="2.5" fill="none">
+            <path d="M70 75 L105 75 L112 82"></path>
+            <path d="M170 75 L135 75 L128 82"></path>
+            <circle cx="120" cy="75" r="3" fill="#f5b350" stroke="none"></circle>
+          </g>
+          <text x="120" y="136" text-anchor="middle" font-size="9" fill="#7d98a8" font-family="ui-monospace, monospace">ATTITUDE · HOST REFERENCE</text>
+        </svg>
+      </div>
+
+      <div class="card compass-box">
+        <svg id="compass" viewBox="0 0 160 160" role="img" aria-label="Compass">
+          <circle cx="80" cy="80" r="72" fill="#0a141d" stroke="#17303f"></circle>
+          <g id="compassTicks">
+            <g stroke="#7d98a8" stroke-width="1">
+              <line x1="80" y1="14" x2="80" y2="22"></line>
+              <line x1="80" y1="138" x2="80" y2="146"></line>
+              <line x1="14" y1="80" x2="22" y2="80"></line>
+              <line x1="138" y1="80" x2="146" y2="80"></line>
+            </g>
+          </g>
+          <g id="compassRose">
+            <text id="roseN" x="80" y="34" text-anchor="middle" font-size="13" fill="#dbe9f2" font-family="ui-monospace, monospace">N</text>
+            <text id="roseE" x="128" y="85" text-anchor="middle" font-size="13" fill="#7d98a8" font-family="ui-monospace, monospace">E</text>
+            <text id="roseS" x="80" y="132" text-anchor="middle" font-size="13" fill="#7d98a8" font-family="ui-monospace, monospace">S</text>
+            <text id="roseW" x="32" y="85" text-anchor="middle" font-size="13" fill="#7d98a8" font-family="ui-monospace, monospace">W</text>
+          </g>
+          <path d="M80 8 L74 18 L86 18 Z" fill="#37d0c4"></path>
+          <text id="hdgText" x="80" y="86" text-anchor="middle" font-size="17" fill="#dbe9f2" font-family="ui-monospace, monospace">000°</text>
+        </svg>
+      </div>
+
+      <div class="card readout-panel" style="padding:10px">
+        <div class="readout-grid">
+          <div class="readout"><div class="k">Ground speed</div><div class="v"><span id="bigGs">0.0</span> <small>m/s</small></div></div>
+          <div class="readout"><div class="k">Altitude</div><div class="v"><span id="bigAlt">0</span> <small>m</small></div></div>
+          <div class="readout"><div class="k">Heading</div><div class="v"><span id="bigHdg">000</span> <small>deg</small></div></div>
+          <div class="readout"><div class="k">Vertical speed</div><div class="v"><span id="bigVs">+0.0</span> <small>m/s</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card transport">
+      <button class="btn primary" id="startBtn" type="button">START MISSION</button>
+      <button class="btn" id="resetBtn" type="button">RESET</button>
+      <div class="speed-group" role="group" aria-label="Simulation speed">
+        <button type="button" data-speed="1" class="active">1×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="5">5×</button>
+        <button type="button" data-speed="10">10×</button>
+      </div>
+      <div class="progress-wrap" title="Mission progress"><div id="missionProgress"></div></div>
+      <span class="chip" id="progressText">0%</span>
+    </div>
+  </section>
+
+  <!-- ==================== OPS ==================== -->
+  <aside class="panel" aria-label="Operations">
+    <section class="card">
+      <div class="card-head"><strong>Telemetry</strong><span id="telSource">FUSED · HOST</span></div>
+      <div class="card-body">
+        <table class="tel-table">
+          <tbody>
+            <tr><td>Position</td><td id="telPos">39.925000, 32.836900</td></tr>
+            <tr><td>Local N / E</td><td id="telNe">0.0 / 0.0 m</td></tr>
+            <tr><td>Mass / CG</td><td id="telMass">105 kg / 0.09 m</td></tr>
+            <tr><td>Battery</td><td id="telBatt">100 %</td></tr>
+            <tr><td>Wind</td><td id="telWind">4.2 m/s from 240°</td></tr>
+            <tr><td>Range to DZ</td><td id="telDz">–</td></tr>
+          </tbody>
+        </table>
+        <div class="battery" aria-label="Battery level"><div id="battBar"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Payload</strong><span>single release path</span></div>
+      <div class="card-body">
+        <div class="payload-state">
+          <span class="state secured" id="payloadState">SECURED</span>
+          <span class="hint" id="payloadMass">10 kg relief package</span>
+        </div>
+        <ul class="interlock-list" id="interlockList"></ul>
+        <div id="approvalTimer" aria-live="polite"></div>
+        <div class="release-actions">
+          <button class="btn warn" id="approveBtn" type="button">REQUEST APPROVAL</button>
+          <button class="btn danger" id="releaseBtn" type="button" disabled>RELEASE</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn" id="skipDropBtn" type="button" disabled>Skip payload · continue</button>
+        </div>
+        <p class="hint" style="margin:8px 0 0">
+          Fail-closed gate: release requires every interlock to pass. After release the
+          path is spent and cannot be re-armed in this mission.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Event log</strong><span id="logCount">0</span></div>
+      <div class="card-body">
+        <ol id="eventLog" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <section class="card" id="summaryCard" hidden>
+      <div class="card-head"><strong>Mission summary</strong><span id="summaryStatus">–</span></div>
+      <div class="card-body">
+        <div class="summary-metrics">
+          <div class="readout"><div class="k">Duration</div><div class="v" id="sumDuration">0 s</div></div>
+          <div class="readout"><div class="k">Distance</div><div class="v" id="sumDistance">0 m</div></div>
+          <div class="readout"><div class="k">Max speed</div><div class="v" id="sumMaxSpeed">0 m/s</div></div>
+          <div class="readout"><div class="k">Min battery</div><div class="v" id="sumBattery">100 %</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="exportReport" type="button">Export report JSON</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <span>Hybrid-VTOL Mission Simulator · host-simulation reference</span>
+  <span class="sep">|</span>
+  <span>Not flight software · no real aircraft control · not for operational use</span>
+  <span class="sep">|</span>
+  <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems">repository</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------
+  // Reference data (kept consistent with the Stage 2 P3 model)
+  // ------------------------------------------------------------------
+  var BASE = { lat: 39.9250, lon: 32.8369 };
+  var M_PER_DEG_LAT = 111320;
+  var ENVELOPE = {
+    zoneRadius: 30, minAlt: 15, maxAlt: 80, maxSpeed: 8, maxWind: 10,
+    minQuality: 0.8, minFriendly: 0.85, approvalS: 60, maxCg: 0.25
+  };
+  var AC = {
+    emptyMass: 95, payloadMass: 10, cruise: 22, maxClimb: 3, maxTurnDeg: 22,
+    hoverSpeed: 5, takeoffAlt: 30, accel: 2.0, stationOffset: 0.9
+  };
+  var PAYLOAD_FRIENDLY = 0.93;
+
+  // ------------------------------------------------------------------
+  // State
+  // ------------------------------------------------------------------
+  var S = {
+    time: 0,
+    running: false,
+    speed: 1,
+    phase: 'GROUND',
+    ac: { north: 0, east: 0, alt: 0, hdg: 0, gs: 0, vs: 0, batt: 100 },
+    wps: [],
+    nextWp: 0,
+    trail: [],
+    lastTrail: -10,
+    drop: { released: false, approvalUntil: 0, anim: null, releasedAt: 0 },
+    wind: { speed: 4.2, fromDeg: 240 },
+    events: [],
+    distance: 0,
+    maxSpeed: 0,
+    minBatt: 100,
+    summary: null,
+    lowBattWarned: false,
+    visited: 0
+  };
+
+  // ------------------------------------------------------------------
+  // Small helpers
+  // ------------------------------------------------------------------
+  var DEG = Math.PI / 180;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function wrapPi(a) { return ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; }
+  function fmt(v, d) { d = (d === undefined) ? 1 : d; return Number(v).toFixed(d); }
+  function el(id) { return document.getElementById(id); }
+  function toLocal(lat, lon) {
+    return {
+      north: (lat - BASE.lat) * M_PER_DEG_LAT,
+      east: (lon - BASE.lon) * M_PER_DEG_LAT * Math.cos(BASE.lat * DEG)
+    };
+  }
+  function toGeo(north, east) {
+    return {
+      lat: BASE.lat + north / M_PER_DEG_LAT,
+      lon: BASE.lon + east / (M_PER_DEG_LAT * Math.cos(BASE.lat * DEG))
+    };
+  }
+  function payloadMass() { return S.drop.released ? 0 : AC.payloadMass; }
+  function totalMass() { return AC.emptyMass + payloadMass(); }
+  function cgOffset() { return (payloadMass() * AC.stationOffset) / totalMass(); }
+  function dropWaypoint() {
+    for (var i = Math.max(S.nextWp - 1, 0); i < S.wps.length; i++) {
+      if (S.wps[i].kind === 'DROP') return S.wps[i];
+    }
+    return null;
+  }
+  function distTo(x, y) { return Math.hypot(S.ac.north - x, S.ac.east - y); }
+
+  // ------------------------------------------------------------------
+  // Event log
+  // ------------------------------------------------------------------
+  function log(level, msg) {
+    S.events.push({ t: S.time, level: level, msg: msg });
+    if (S.events.length > 200) S.events.shift();
+    renderLog();
+  }
+  function clockText(t) {
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return 'T+' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  function renderLog() {
+    var list = el('eventLog');
+    var html = '';
+    for (var i = S.events.length - 1; i >= 0; i--) {
+      var e = S.events[i];
+      html += '<li><span class="t">' + clockText(e.t) + '</span>' +
+        '<span class="lvl ' + e.level + '">' + e.level + '</span>' +
+        '<span class="msg"></span></li>';
+    }
+    list.innerHTML = html;
+    var items = list.querySelectorAll('li .msg');
+    for (var j = 0; j < items.length; j++) items[j].textContent = S.events[S.events.length - 1 - j].msg;
+    el('logCount').textContent = String(S.events.length);
+  }
+
+  // ------------------------------------------------------------------
+  // Mission planning
+  // ------------------------------------------------------------------
+  function makePoint(lat, lon, alt, kind) {
+    var local = toLocal(lat, lon);
+    return {
+      id: 'WP-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+      lat: lat, lon: lon, north: local.north, east: local.east,
+      alt: clamp(alt, 5, 120), kind: kind || 'WAYPOINT'
+    };
+  }
+
+  function presetRelief() {
+    S.wps = [
+      makePoint.apply(null, geoOf(500, 0, 60, 'WAYPOINT')),
+      makePoint.apply(null, geoOf(900, 400, 30, 'DROP')),
+      makePoint.apply(null, geoOf(400, 900, 45, 'WAYPOINT'))
+    ];
+    renderWaypoints();
+    log('MODE', 'Relief-drop plan loaded: 3 points, 1 drop zone');
+  }
+  function presetSurvey() {
+    var pts = [[250, -250], [600, -250], [600, 250], [250, 250]];
+    S.wps = pts.map(function (p) {
+      return makePoint.apply(null, geoOf(p[0], p[1], 60, 'WAYPOINT'));
+    });
+    renderWaypoints();
+    log('MODE', 'Survey plan loaded: 4 waypoints');
+  }
+  function geoOf(north, east, alt, kind) {
+    var g = toGeo(north, east);
+    return [g.lat, g.lon, alt, kind];
+  }
+
+  function renderWaypoints() {
+    var list = el('wpList');
+    list.innerHTML = '';
+    S.wps.forEach(function (wp, index) {
+      var li = document.createElement('li');
+      li.className = 'wp-item' + (wp.kind === 'DROP' ? ' drop' : '');
+      var idx = document.createElement('span'); idx.className = 'wp-index';
+      idx.textContent = String(index + 1).padStart(2, '0');
+      var coord = document.createElement('span'); coord.className = 'wp-coord';
+      coord.textContent = wp.lat.toFixed(5) + ', ' + wp.lon.toFixed(5);
+      coord.title = wp.lat.toFixed(6) + ', ' + wp.lon.toFixed(6);
+      var meta = document.createElement('span'); meta.className = 'wp-meta';
+      meta.textContent = wp.kind === 'DROP' ? 'DROP · ' + Math.round(wp.alt) + ' m' : Math.round(wp.alt) + ' m';
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'wp-del'; del.textContent = '✕';
+      del.setAttribute('aria-label', 'Remove waypoint ' + (index + 1));
+      del.addEventListener('click', function () {
+        if (S.running) { log('WARN', 'Cannot edit the plan while the mission is running'); return; }
+        S.wps.splice(index, 1);
+        renderWaypoints();
+        drawPlan();
+      });
+      li.appendChild(idx); li.appendChild(coord); li.appendChild(meta); li.appendChild(del);
+      list.appendChild(li);
+    });
+    el('wpCount').textContent = S.wps.length + (S.wps.length === 1 ? ' waypoint' : ' waypoints');
+    drawPlan();
+  }
+
+  function exportJson(name, payload) {
+    var blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // ------------------------------------------------------------------
+  // Mission state machine
+  // ------------------------------------------------------------------
+  function setPhase(next) {
+    if (S.phase === next) return;
+    S.phase = next;
+    el('phaseBadge').textContent = next;
+    log('MODE', 'Phase → ' + next);
+  }
+
+  function currentTarget() {
+    if (S.nextWp < S.wps.length) return S.wps[S.nextWp];
+    return { north: 0, east: 0, alt: 40, kind: 'HOME' };
+  }
+
+  function step(dt) {
+    S.time += dt;
+    var ac = S.ac;
+
+    // battery
+    var drain = (0.02 + 0.00025 * ac.gs * ac.gs) * dt;
+    ac.batt = Math.max(0, ac.batt - drain);
+    S.minBatt = Math.min(S.minBatt, ac.batt);
+    if (ac.batt < 20 && !S.lowBattWarned) {
+      S.lowBattWarned = true;
+      log('WARN', 'Battery below 20 %: returning to base');
+      if (S.phase === 'WING_CRUISE' || S.phase === 'DROP_HOLD' || S.phase === 'TRANSITION_TO_WING') {
+        S.nextWp = S.wps.length;
+        setPhase('RTB');
+      }
+    }
+
+    var targetAlt = ac.alt;
+    var targetGs = ac.gs;
+    var desired = ac.hdg;
+
+    if (S.phase === 'GROUND') {
+      targetGs = 0;
+    } else if (S.phase === 'VTOL_TAKEOFF') {
+      targetAlt = AC.takeoffAlt;
+      targetGs = 0;
+      if (ac.alt >= AC.takeoffAlt - 0.2) setPhase('TRANSITION_TO_WING');
+    } else if (S.phase === 'TRANSITION_TO_WING') {
+      var t0 = currentTarget();
+      targetAlt = t0.alt;
+      targetGs = AC.cruise;
+      desired = Math.atan2(t0.east - ac.east, t0.north - ac.north);
+      if (ac.gs >= AC.cruise - 0.8) setPhase(S.nextWp >= S.wps.length ? 'RTB' : 'WING_CRUISE');
+    } else if (S.phase === 'WING_CRUISE') {
+      var t1 = currentTarget();
+      var dist = distTo(t1.north, t1.east);
+      targetAlt = t1.alt;
+      desired = Math.atan2(t1.east - ac.east, t1.north - ac.north);
+      targetGs = AC.cruise;
+      if (t1.kind === 'DROP') {
+        if (dist < 160) targetGs = AC.hoverSpeed;
+        if (dist <= ENVELOPE.zoneRadius) {
+          setPhase('DROP_HOLD');
+          log('MODE', 'Over drop zone: holding, release interlocks active');
+        }
+      } else if (t1.kind === 'HOME') {
+        if (dist < 220) targetGs = 8;
+        if (dist < 120) targetGs = 4;
+        if (dist < 25) setPhase('TRANSITION_TO_HOVER');
+      } else if (dist < 15) {
+        S.nextWp++;
+        S.visited++;
+        log('INFO', 'Waypoint ' + S.visited + ' reached (' + Math.round(t1.alt) + ' m)');
+        if (S.nextWp >= S.wps.length) {
+          log('MODE', 'All waypoints complete: returning to base');
+          setPhase('RTB');
+        }
+      }
+    } else if (S.phase === 'DROP_HOLD') {
+      var dz = dropWaypoint();
+      if (!dz) { setPhase('RTB'); }
+      else {
+        targetAlt = clamp(dz.alt, ENVELOPE.minAlt, 45);
+        targetGs = AC.hoverSpeed;
+        var dN = dz.north - ac.north, dE = dz.east - ac.east;
+        var d = Math.hypot(dN, dE);
+        var bearing = Math.atan2(dE, dN);
+        desired = d > 25 ? bearing : bearing + Math.PI / 2;
+        if (S.drop.released && S.time - S.drop.releasedAt > 3) {
+          S.nextWp++;
+          setPhase(S.nextWp >= S.wps.length ? 'RTB' : 'WING_CRUISE');
+        }
+      }
+    } else if (S.phase === 'RTB') {
+      var distHome = Math.hypot(ac.north, ac.east);
+      targetAlt = 40;
+      desired = Math.atan2(-ac.east, -ac.north);
+      targetGs = distHome > 150 ? AC.cruise : 5;
+      if (distHome < 30) setPhase('TRANSITION_TO_HOVER');
+    } else if (S.phase === 'TRANSITION_TO_HOVER') {
+      targetAlt = 20;
+      targetGs = 0;
+      if (ac.alt <= 20.5 && ac.gs < 0.6) setPhase('LANDING');
+    } else if (S.phase === 'LANDING') {
+      targetAlt = 0;
+      targetGs = 0;
+      if (ac.alt <= 0.05) {
+        ac.alt = 0;
+        setPhase('LANDED');
+        finishMission();
+      }
+    } else if (S.phase === 'LANDED') {
+      targetGs = 0;
+    }
+
+    // heading, speed, altitude, position
+    var maxTurn = AC.maxTurnDeg * DEG * dt;
+    var diff = wrapPi(desired - ac.hdg);
+    ac.hdg = wrapPi(ac.hdg + clamp(diff, -maxTurn, maxTurn));
+    ac.gs += clamp(targetGs - ac.gs, -AC.accel * dt, AC.accel * dt);
+    ac.gs = Math.max(0, ac.gs);
+    ac.vs = clamp(targetAlt - ac.alt, -AC.maxClimb, AC.maxClimb);
+    ac.alt = Math.max(0, ac.alt + ac.vs * dt);
+    if (Math.abs(targetAlt - ac.alt) < 0.05) ac.vs = 0;
+    ac.north += Math.cos(ac.hdg) * ac.gs * dt;
+    ac.east += Math.sin(ac.hdg) * ac.gs * dt;
+    S.distance += ac.gs * dt;
+    S.maxSpeed = Math.max(S.maxSpeed, ac.gs);
+
+    // trail
+    if (S.time - S.lastTrail > 0.7 && ac.gs > 0.5) {
+      S.lastTrail = S.time;
+      S.trail.push([ac.north, ac.east]);
+      if (S.trail.length > 500) S.trail.shift();
+      updateTrail();
+    }
+
+    // payload animation
+    if (S.drop.anim) {
+      S.drop.anim.t += dt;
+      S.drop.anim.alt = Math.max(0, S.drop.anim.alt0 - 4.905 * S.drop.anim.t * S.drop.anim.t);
+      if (S.drop.anim.alt <= 0 && S.drop.anim.t > 5) S.drop.anim = null;
+      drawPayload();
+    }
+
+    // approval expiry
+    if (S.drop.approvalUntil > 0 && S.time > S.drop.approvalUntil + 0.001) {
+      S.drop.approvalUntil = 0;
+      log('WARN', 'Operator approval window expired');
+    }
+  }
+
+  function finishMission() {
+    S.running = false;
+    el('startBtn').textContent = 'START MISSION';
+    el('startBtn').disabled = true;
+    el('simStateBadge').textContent = 'COMPLETE';
+    el('simStateBadge').className = 'chip done';
+    S.summary = {
+      status: S.drop.released ? 'COMPLETE · PAYLOAD DELIVERED' : 'COMPLETE · PAYLOAD RETAINED',
+      duration_s: Number(fmt(S.time, 1)),
+      distance_m: Number(fmt(S.distance, 1)),
+      max_speed_mps: Number(fmt(S.maxSpeed, 2)),
+      min_battery_percent: Number(fmt(S.minBatt, 1)),
+      waypoints_visited: S.visited,
+      payload_released: S.drop.released,
+      release_time_s: S.drop.released ? Number(fmt(S.drop.releasedAt, 1)) : null,
+      final_position: toGeo(S.ac.north, S.ac.east),
+      events: S.events
+    };
+    el('summaryCard').hidden = false;
+    el('summaryStatus').textContent = S.summary.status;
+    el('sumDuration').textContent = fmt(S.time, 0) + ' s';
+    el('sumDistance').textContent = fmt(S.distance, 0) + ' m';
+    el('sumMaxSpeed').textContent = fmt(S.maxSpeed, 1) + ' m/s';
+    el('sumBattery').textContent = fmt(S.minBatt, 0) + ' %';
+    log('MODE', 'Mission complete: ' + (S.drop.released ? 'payload delivered' : 'payload retained'));
+  }
+
+  // ------------------------------------------------------------------
+  // Payload
+  // ------------------------------------------------------------------
+  function interlocks() {
+    var ac = S.ac;
+    var dz = dropWaypoint();
+    var d = dz ? distTo(dz.north, dz.east) : Infinity;
+    var quality = clamp(1 - d / 150, 0, 1);
+    var approval = S.drop.approvalUntil > S.time;
+    return [
+      { id: 'zone', label: 'Inside drop zone (≤ 30 m)', pass: d <= ENVELOPE.zoneRadius, detail: isFinite(d) ? fmt(d, 0) + ' m' : '–' },
+      { id: 'alt', label: 'Altitude 15–80 m', pass: ac.alt >= ENVELOPE.minAlt && ac.alt <= ENVELOPE.maxAlt, detail: fmt(ac.alt, 0) + ' m' },
+      { id: 'speed', label: 'Ground speed ≤ 8 m/s', pass: ac.gs <= ENVELOPE.maxSpeed, detail: fmt(ac.gs, 1) + ' m/s' },
+      { id: 'wind', label: 'Wind ≤ 10 m/s', pass: S.wind.speed <= ENVELOPE.maxWind, detail: fmt(S.wind.speed, 1) + ' m/s' },
+      { id: 'marker', label: 'Marker quality ≥ 0.80', pass: quality >= ENVELOPE.minQuality, detail: fmt(quality, 2) },
+      { id: 'friendly', label: 'Friendly confidence ≥ 0.85', pass: PAYLOAD_FRIENDLY >= ENVELOPE.minFriendly, detail: fmt(PAYLOAD_FRIENDLY, 2) },
+      { id: 'approval', label: 'Operator approval valid (60 s)', pass: approval, detail: approval ? Math.ceil(S.drop.approvalUntil - S.time) + ' s' : 'none' },
+      { id: 'cg', label: 'CG offset ≤ 0.25 m', pass: cgOffset() <= ENVELOPE.maxCg, detail: fmt(cgOffset(), 2) + ' m' },
+      { id: 'single', label: 'Single release path armed', pass: !S.drop.released, detail: S.drop.released ? 'spent' : 'armed' }
+    ];
+  }
+
+  function renderPayload() {
+    var items = interlocks();
+    var all = items.every(function (i) { return i.pass; });
+    var list = el('interlockList');
+    var html = '';
+    items.forEach(function (i) {
+      html += '<li class="' + (i.pass ? 'pass' : 'fail') + '"><span class="' + (i.pass ? 'ok' : 'no') + '">' +
+        (i.pass ? '✓' : '✕') + '</span><span>' + i.label + '</span><span class="detail">' + i.detail + '</span></li>';
+    });
+    list.innerHTML = html;
+
+    var stateEl = el('payloadState');
+    if (S.drop.released) { stateEl.textContent = 'RELEASED'; stateEl.className = 'state released'; }
+    else if (S.drop.approvalUntil > S.time) { stateEl.textContent = 'ARMED'; stateEl.className = 'state armed'; }
+    else { stateEl.textContent = 'SECURED'; stateEl.className = 'state secured'; }
+
+    var inZone = items[0].pass, canApprove = inZone && !S.drop.released && S.phase === 'DROP_HOLD';
+    el('approveBtn').disabled = !canApprove || S.drop.approvalUntil > S.time;
+    el('releaseBtn').disabled = !(all && S.phase === 'DROP_HOLD');
+    el('releaseBtn').title = all ? 'All interlocks satisfied' : 'Release inhibited: interlock(s) not satisfied';
+    el('skipDropBtn').disabled = S.phase !== 'DROP_HOLD' || S.drop.released;
+
+    if (S.drop.approvalUntil > S.time) {
+      el('approvalTimer').textContent = 'Approval valid for ' + Math.ceil(S.drop.approvalUntil - S.time) + ' s';
+    } else {
+      el('approvalTimer').textContent = '';
+    }
+    el('payloadMass').textContent = S.drop.released ? 'released · 0 kg' : AC.payloadMass + ' kg relief package';
+  }
+
+  function requestApproval() {
+    S.drop.approvalUntil = S.time + ENVELOPE.approvalS;
+    log('INFO', 'Operator approval granted for ' + ENVELOPE.approvalS + ' s');
+  }
+  function releasePayload() {
+    var all = interlocks().every(function (i) { return i.pass; });
+    if (!all || S.drop.released) return;
+    S.drop.released = true;
+    S.drop.approvalUntil = 0;
+    S.drop.releasedAt = S.time;
+    S.drop.anim = { north: S.ac.north, east: S.ac.east, alt: S.ac.alt, alt0: S.ac.alt, t: 0 };
+    log('RELEASE', 'Payload released at ' + fmt(S.ac.alt, 0) + ' m · single release path spent');
+  }
+
+  // ------------------------------------------------------------------
+  // Map projection and drawing
+  // ------------------------------------------------------------------
+  var MAP_W = 1000, MAP_H = 620, MAP_PAD = 70;
+  var view = { s: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
+  function sx(east) { return view.cx + east * view.s; }
+  function sy(north) { return view.cy - north * view.s; }
+  function svgEl(tag, attrs, parent) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function fitView() {
+    var pts = [{ north: 0, east: 0 }].concat(S.wps);
+    var minN = Infinity, maxN = -Infinity, minE = Infinity, maxE = -Infinity;
+    pts.forEach(function (p) {
+      minN = Math.min(minN, p.north); maxN = Math.max(maxN, p.north);
+      minE = Math.min(minE, p.east); maxE = Math.max(maxE, p.east);
+    });
+    var r = ENVELOPE.zoneRadius + 80;
+    minN -= r; maxN += r; minE -= r; maxE += r;
+    var spanN = Math.max(maxN - minN, 420);
+    var spanE = Math.max(maxE - minE, 680);
+    view.s = Math.min((MAP_W - 2 * MAP_PAD) / spanE, (MAP_H - 2 * MAP_PAD) / spanN);
+    view.cx = MAP_W / 2 - ((minE + maxE) / 2) * view.s;
+    view.cy = MAP_H / 2 + ((minN + maxN) / 2) * view.s;
+    el('scaleText').textContent = fmt(1 / view.s, 1) + ' m';
+  }
+
+  function drawGrid() {
+    var grid = el('mapGrid');
+    clear(grid);
+    var steps = [50, 100, 200, 250, 500, 1000, 2000, 5000];
+    var step = steps[steps.length - 1];
+    for (var i = 0; i < steps.length; i++) { if (steps[i] * view.s >= 56) { step = steps[i]; break; } }
+    var worldMinE = (0 - view.cx) / view.s, worldMaxE = (MAP_W - view.cx) / view.s;
+    var worldMaxN = (view.cy - 0) / view.s, worldMinN = (view.cy - MAP_H) / view.s;
+    var e, n;
+    for (e = Math.ceil(worldMinE / step) * step; e <= worldMaxE; e += step) {
+      var x = sx(e);
+      svgEl('line', { x1: x, y1: 0, x2: x, y2: MAP_H, stroke: e === 0 ? '#22475c' : '#102534', 'stroke-width': e === 0 ? 1.2 : 1 }, grid);
+      svgEl('text', { x: x + 4, y: MAP_H - 8, fill: '#4d6b7d', 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, grid).textContent = Math.round(e) + 'E';
+    }
+    for (n = Math.ceil(worldMinN / step) * step; n <= worldMaxN; n += step) {
+      var y = sy(n);
+      svgEl('line', { x1: 0, y1: y, x2: MAP_W, y2: y, stroke: n === 0 ? '#22475c' : '#102534', 'stroke-width': n === 0 ? 1.2 : 1 }, grid);
+      svgEl('text', { x: 8, y: y - 4, fill: '#4d6b7d', 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, grid).textContent = Math.round(n) + 'N';
+    }
+  }
+
+  function drawPlan() {
+    fitView();
+    drawGrid();
+    var zones = el('mapZones'), route = el('mapRoute'), wps = el('mapWaypoints'), home = el('mapHome');
+    clear(zones); clear(route); clear(wps); clear(home);
+
+    // home
+    svgEl('circle', { cx: sx(0), cy: sy(0), r: 9, fill: '#0a1a12', stroke: '#4fc26b', 'stroke-width': 2 }, home);
+    svgEl('path', { d: 'M' + (sx(0) - 5) + ' ' + (sy(0) + 2) + ' L' + sx(0) + ' ' + (sy(0) - 5) + ' L' + (sx(0) + 5) + ' ' + (sy(0) + 2) + ' Z', fill: '#4fc26b' }, home);
+    svgEl('text', { x: sx(0) + 12, y: sy(0) + 4, fill: '#4fc26b', 'font-size': 11, 'font-family': 'ui-monospace, monospace' }, home).textContent = 'HOME';
+
+    // route
+    var pts = [[sx(0), sy(0)]];
+    S.wps.forEach(function (w) { pts.push([sx(w.east), sy(w.north)]); });
+    pts.push([sx(0), sy(0)]);
+    svgEl('polyline', {
+      points: pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '),
+      fill: 'none', stroke: '#5aa9e6', 'stroke-width': 1.6, 'stroke-dasharray': '7 6', opacity: 0.8
+    }, route);
+
+    // drop zone and waypoints
+    S.wps.forEach(function (w, index) {
+      if (w.kind === 'DROP') {
+        svgEl('circle', {
+          cx: sx(w.east), cy: sy(w.north), r: ENVELOPE.zoneRadius * view.s,
+          fill: 'rgba(245,179,80,.06)', stroke: '#f5b350', 'stroke-width': 1.4, 'stroke-dasharray': '5 5'
+        }, zones);
+        svgEl('text', {
+          x: sx(w.east), y: sy(w.north) - ENVELOPE.zoneRadius * view.s - 8,
+          fill: '#f5b350', 'font-size': 11, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace'
+        }, zones).textContent = 'DROP ZONE R30';
+      }
+      var colour = w.kind === 'DROP' ? '#f5b350' : '#5aa9e6';
+      svgEl('circle', { cx: sx(w.east), cy: sy(w.north), r: 11, fill: '#08131c', stroke: colour, 'stroke-width': 2 }, wps);
+      svgEl('text', {
+        x: sx(w.east), y: sy(w.north) + 4, fill: colour, 'font-size': 11, 'text-anchor': 'middle',
+        'font-family': 'ui-monospace, monospace', 'font-weight': 700
+      }, wps).textContent = String(index + 1);
+      svgEl('text', {
+        x: sx(w.east) + 15, y: sy(w.north) + 4, fill: '#7d98a8', 'font-size': 10,
+        'font-family': 'ui-monospace, monospace'
+      }, wps).textContent = Math.round(w.alt) + 'm';
+    });
+
+    // world-scale bar
+    var hud = el('mapHud');
+    clear(hud);
+    var barM = [10, 20, 50, 100, 200, 500, 1000, 2000].find(function (m) { return m * view.s >= 90; }) || 2000;
+    var barPx = barM * view.s;
+    svgEl('line', { x1: 18, y1: MAP_H - 26, x2: 18 + barPx, y2: MAP_H - 26, stroke: '#7d98a8', 'stroke-width': 2 }, hud);
+    svgEl('line', { x1: 18, y1: MAP_H - 30, x2: 18, y2: MAP_H - 22, stroke: '#7d98a8', 'stroke-width': 2 }, hud);
+    svgEl('line', { x1: 18 + barPx, y1: MAP_H - 30, x2: 18 + barPx, y2: MAP_H - 22, stroke: '#7d98a8', 'stroke-width': 2 }, hud);
+    svgEl('text', { x: 18 + barPx / 2, y: MAP_H - 32, fill: '#7d98a8', 'font-size': 10, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, hud).textContent = barM + ' m';
+    svgEl('path', { d: 'M' + (MAP_W - 46) + ' 34 L' + (MAP_W - 38) + ' 54 L' + (MAP_W - 54) + ' 54 Z', fill: '#37d0c4', opacity: 0.9 }, hud);
+    svgEl('text', { x: MAP_W - 46, y: 70, fill: '#37d0c4', 'font-size': 11, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, hud).textContent = 'N';
+    updateTrail();
+    renderAircraftOnMap();
+  }
+
+  function updateTrail() {
+    var trail = el('mapTrail');
+    if (!S.trail.length) { clear(trail); return; }
+    var pts = S.trail.map(function (p) { return sx(p[1]).toFixed(1) + ',' + sy(p[0]).toFixed(1); }).join(' ');
+    var line = trail.firstChild;
+    if (!line) line = svgEl('polyline', { fill: 'none', stroke: '#37d0c4', 'stroke-width': 2, opacity: 0.75 }, trail);
+    line.setAttribute('points', pts);
+  }
+
+  function renderAircraftOnMap() {
+    var node = el('mapAircraft');
+    node.setAttribute('transform', 'translate(' + sx(S.ac.east).toFixed(1) + ' ' + sy(S.ac.north).toFixed(1) + ') rotate(' + (S.ac.hdg / DEG).toFixed(1) + ') scale(0.55)');
+  }
+
+  function drawPayload() {
+    var layer = el('mapPayload');
+    clear(layer);
+    var anim = S.drop.anim;
+    if (!anim) return;
+    var x = sx(anim.east), y = sy(anim.north);
+    var fallY = y + Math.min(anim.t * 26, 120);
+    svgEl('line', { x1: x, y1: y, x2: x, y2: fallY, stroke: '#f5b350', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, layer);
+    svgEl('path', { d: 'M' + (x - 10) + ' ' + (fallY - 4) + ' Q' + x + ' ' + (fallY - 22) + ' ' + (x + 10) + ' ' + (fallY - 4) + ' Z', fill: 'rgba(245,179,80,.25)', stroke: '#f5b350', 'stroke-width': 1 }, layer);
+    svgEl('rect', { x: x - 5, y: fallY, width: 10, height: 8, rx: 2, fill: '#f5b350' }, layer);
+    svgEl('text', { x: x + 14, y: fallY + 7, fill: '#f5b350', 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, layer).textContent = 'ALT ' + fmt(anim.alt, 0) + ' m';
+  }
+
+  // ------------------------------------------------------------------
+  // Instruments
+  // ------------------------------------------------------------------
+  function renderInstruments() {
+    var ac = S.ac;
+    var hdgDeg = ((ac.hdg / DEG) % 360 + 360) % 360;
+    el('bigGs').textContent = fmt(ac.gs, 1);
+    el('bigAlt').textContent = fmt(ac.alt, 0);
+    el('bigHdg').textContent = String(Math.round(hdgDeg) % 360).padStart(3, '0');
+    el('bigVs').textContent = (ac.vs >= 0 ? '+' : '') + fmt(ac.vs, 1);
+    el('hdgText').textContent = String(Math.round(hdgDeg) % 360).padStart(3, '0') + '°';
+    el('compassTicks').setAttribute('transform', 'rotate(' + (-hdgDeg).toFixed(1) + ' 80 80)');
+    var roseLabels = [['roseN', 'N'], ['roseE', 'E'], ['roseS', 'S'], ['roseW', 'W']];
+    roseLabels.forEach(function (pair) {
+      var node = el(pair[0]);
+      var angle = (-hdgDeg) * DEG;
+      var base = { N: [80, 34], E: [128, 85], S: [80, 132], W: [32, 85] }[pair[1]];
+      var dx = base[0] - 80, dy = base[1] - 80;
+      node.setAttribute('x', 80 + dx * Math.cos(angle) - dy * Math.sin(angle));
+      node.setAttribute('y', 80 + dx * Math.sin(angle) + dy * Math.cos(angle) + 4);
+    });
+
+    var bank = Math.atan2((S.turnRate || 0) * Math.max(ac.gs, 12), 9.80665) / DEG;
+    var pitch = clamp(Math.atan2(ac.vs, Math.max(ac.gs, 8)) / DEG * 4, -18, 18);
+    el('adiHorizon').setAttribute('transform', 'translate(120 75) rotate(' + bank.toFixed(1) + ') translate(0 ' + (pitch * 2.2).toFixed(1) + ') translate(-120 -75)');
+  }
+
+  // ------------------------------------------------------------------
+  // Telemetry / general render
+  // ------------------------------------------------------------------
+  function renderTelemetry() {
+    var ac = S.ac;
+    var g = toGeo(ac.north, ac.east);
+    el('telPos').textContent = g.lat.toFixed(6) + ', ' + g.lon.toFixed(6);
+    el('telNe').textContent = fmt(ac.north, 1) + ' / ' + fmt(ac.east, 1) + ' m';
+    el('telMass').textContent = fmt(totalMass(), 0) + ' kg / ' + fmt(cgOffset(), 2) + ' m';
+    el('telBatt').textContent = fmt(ac.batt, 0) + ' %';
+    el('battBar').style.width = ac.batt.toFixed(1) + '%';
+    el('battBar').style.background = ac.batt > 40 ? 'var(--success)' : ac.batt > 20 ? 'var(--amber)' : 'var(--danger)';
+    var fromText = String(Math.round(S.wind.fromDeg)).padStart(3, '0');
+    el('telWind').textContent = fmt(S.wind.speed, 1) + ' m/s from ' + fromText + '°';
+    var dz = dropWaypoint();
+    el('telDz').textContent = dz ? fmt(Math.max(0, distTo(dz.north, dz.east)), 0) + ' m' : '–';
+  }
+
+  function renderClock() {
+    el('missionClock').textContent = clockText(S.time);
+  }
+
+  var lastSlow = -10;
+  function renderSlow() {
+    if (S.time - lastSlow < 0.2 && S.running) return;
+    lastSlow = S.time;
+    renderPayload();
+    renderTelemetry();
+    renderInstruments();
+    renderClock();
+    var progress = S.phase === 'LANDED' ? 100 : Math.min(99, Math.round(100 * S.distance / Math.max(1, missionLengthEstimate())));
+    el('missionProgress').style.width = progress + '%';
+    el('progressText').textContent = progress + '%';
+  }
+  function missionLengthEstimate() {
+    var total = 0, prev = { north: 0, east: 0 };
+    S.wps.forEach(function (w) { total += Math.hypot(w.north - prev.north, w.east - prev.east); prev = w; });
+    total += Math.hypot(prev.north, prev.east);
+    return Math.max(total, 100);
+  }
+
+  // ------------------------------------------------------------------
+  // Controls
+  // ------------------------------------------------------------------
+  function startMission() {
+    if (S.phase !== 'GROUND') return;
+    if (!S.wps.length) { log('WARN', 'No waypoints: the aircraft will return to base'); }
+    S.running = true;
+    setPhase('VTOL_TAKEOFF');
+    log('INFO', 'Autonomous takeoff: VTOL climb to ' + AC.takeoffAlt + ' m');
+    el('startBtn').textContent = 'PAUSE';
+    el('simStateBadge').textContent = 'RUNNING';
+    el('simStateBadge').className = 'chip run';
+  }
+  function toggleRun() {
+    if (S.phase === 'GROUND') { startMission(); return; }
+    if (S.phase === 'LANDED') return;
+    S.running = !S.running;
+    el('startBtn').textContent = S.running ? 'PAUSE' : 'RESUME';
+    el('simStateBadge').textContent = S.running ? 'RUNNING' : 'PAUSED';
+    el('simStateBadge').className = 'chip ' + (S.running ? 'run' : 'pause');
+  }
+  function resetMission() {
+    S.time = 0; S.running = false; S.phase = 'GROUND';
+    S.ac = { north: 0, east: 0, alt: 0, hdg: 0, gs: 0, vs: 0, batt: 100 };
+    S.nextWp = 0; S.trail = []; S.lastTrail = -10; S.distance = 0; S.maxSpeed = 0;
+    S.minBatt = 100; S.summary = null; S.lowBattWarned = false; S.visited = 0; S.turnRate = 0;
+    S.drop = { released: false, approvalUntil: 0, anim: null, releasedAt: 0 };
+    S.events = [];
+    el('phaseBadge').textContent = 'GROUND';
+    el('simStateBadge').textContent = 'READY';
+    el('simStateBadge').className = 'chip run';
+    el('startBtn').textContent = 'START MISSION';
+    el('startBtn').disabled = false;
+    el('summaryCard').hidden = true;
+    el('missionProgress').style.width = '0%';
+    el('progressText').textContent = '0%';
+    renderLog();
+    drawPlan();
+    renderSlow();
+    log('MODE', 'Simulation reset');
+  }
+
+  // ------------------------------------------------------------------
+  // Wiring
+  // ------------------------------------------------------------------
+  function addWaypointFromForm(ev) {
+    ev.preventDefault();
+    var lat = parseFloat(el('wpLat').value);
+    var lon = parseFloat(el('wpLon').value);
+    var alt = parseFloat(el('wpAlt').value);
+    var kind = el('wpKind').value;
+    var err = '';
+    if (!isFinite(lat) || lat < -90 || lat > 90) err = 'Latitude must be within −90…90.';
+    else if (!isFinite(lon) || lon < -180 || lon > 180) err = 'Longitude must be within −180…180.';
+    else if (!isFinite(alt) || alt < 5 || alt > 120) err = 'Altitude must be within 5…120 m.';
+    else {
+      var local = toLocal(lat, lon);
+      if (Math.hypot(local.north, local.east) > 5000) err = 'Point is more than 5 km from the reference site.';
+    }
+    if (S.running) err = 'Cannot edit the plan while the mission is running.';
+    el('wpError').textContent = err;
+    if (err) return;
+    S.wps.push(makePoint(lat, lon, alt, kind));
+    el('wpLat').value = ''; el('wpLon').value = '';
+    renderWaypoints();
+    log('MODE', (kind === 'DROP' ? 'Drop zone' : 'Waypoint') + ' added at ' + lat.toFixed(5) + ', ' + lon.toFixed(5));
+  }
+
+  function init() {
+    presetRelief();
+    el('wpForm').addEventListener('submit', addWaypointFromForm);
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (S.running) { log('WARN', 'Stop the simulation before changing the plan'); return; }
+        if (btn.getAttribute('data-preset') === 'relief') presetRelief(); else presetSurvey();
+      });
+    });
+    el('clearMission').addEventListener('click', function () {
+      if (S.running) { log('WARN', 'Stop the simulation before changing the plan'); return; }
+      S.wps = []; renderWaypoints(); log('MODE', 'Mission plan cleared');
+    });
+    el('exportMission').addEventListener('click', function () {
+      exportJson('mission-plan.json', {
+        schema: 'hybrid-vtol-mission-plan/1.0',
+        reference_site: BASE,
+        waypoints: S.wps.map(function (w) {
+          return { lat: Number(w.lat.toFixed(6)), lon: Number(w.lon.toFixed(6)), altitude_m: w.alt, kind: w.kind };
+        })
+      });
+    });
+    el('importMission').addEventListener('click', function () { el('missionFile').click(); });
+    el('missionFile').addEventListener('change', function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var data = JSON.parse(String(reader.result));
+          var list = Array.isArray(data) ? data : data.waypoints;
+          if (!Array.isArray(list) || !list.length) throw new Error('no waypoints');
+          S.wps = list.map(function (w) {
+            var lat = Number(w.lat), lon = Number(w.lon);
+            if (!isFinite(lat) || !isFinite(lon)) throw new Error('bad coordinate');
+            return makePoint(lat, lon, Number(w.altitude_m || w.alt || 50), w.kind === 'DROP' ? 'DROP' : 'WAYPOINT');
+          });
+          renderWaypoints();
+          log('MODE', 'Mission plan imported: ' + S.wps.length + ' points');
+        } catch (e) {
+          log('WARN', 'Import failed: ' + e.message);
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    });
+    el('startBtn').addEventListener('click', toggleRun);
+    el('resetBtn').addEventListener('click', resetMission);
+    document.querySelectorAll('[data-speed]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        S.speed = Number(btn.getAttribute('data-speed'));
+        document.querySelectorAll('[data-speed]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      });
+    });
+    el('approveBtn').addEventListener('click', requestApproval);
+    el('releaseBtn').addEventListener('click', releasePayload);
+    el('skipDropBtn').addEventListener('click', function () {
+      if (S.phase !== 'DROP_HOLD' || S.drop.released) return;
+      log('WARN', 'Payload retained by operator · continuing mission');
+      S.nextWp++;
+      setPhase(S.nextWp >= S.wps.length ? 'RTB' : 'WING_CRUISE');
+    });
+    el('exportReport').addEventListener('click', function () {
+      if (S.summary) exportJson('mission-report.json', S.summary);
+    });
+    document.addEventListener('keydown', function (ev) {
+      var tag = (ev.target && ev.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (ev.code === 'Space') { ev.preventDefault(); toggleRun(); }
+      else if (ev.key === 'r' || ev.key === 'R') { resetMission(); }
+    });
+    renderLog();
+    renderWaypoints();
+    renderSlow();
+
+    var last = performance.now();
+    function frame(now) {
+      var realDt = Math.min(0.25, (now - last) / 1000);
+      last = now;
+      if (S.running) {
+        var acc = realDt * S.speed;
+        var guard = 0;
+        while (acc > 1e-6 && guard < 400) {
+          var dt = Math.min(0.05, acc);
+          var prevHdg = S.ac.hdg;
+          step(dt);
+          S.turnRate = wrapPi(S.ac.hdg - prevHdg) / dt;
+          acc -= dt; guard++;
+        }
+      }
+      renderAircraftOnMap();
+      renderSlow();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

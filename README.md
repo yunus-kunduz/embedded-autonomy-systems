@@ -11,6 +11,8 @@ projects under [`stage-1/`](stage-1/README.md) and two integrated vehicle progra
 
 **Project page:** [yunus-kunduz.github.io/embedded-autonomy-systems](https://yunus-kunduz.github.io/embedded-autonomy-systems/)
 
+**Aircraft mission simulator:** [embedded-autonomy-systems/simulator](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/) — interactive waypoint flight and payload-release reference (host simulation only).
+
 > **Safety and scope**
 >
 > These projects are research/education prototypes, not certified or operational weapon
@@ -215,7 +217,7 @@ embedded-autonomy-systems/
 │   │   ├── pyproject.toml
 │   │   └── README.md
 ├── stage-2/                     # integrated vehicle programs (see stage-2/README.md)
-├── docs/                        # Requirements, architecture, validation, risks, ADR, Pages
+├── docs/                        # Requirements, architecture, validation, risks, ADR, Pages site, mission simulator
 ├── .github/workflows/ci.yml     # Lint, type check, coverage tests, package builds
 ├── CITATION.cff                 # Citation metadata (also shown in GitHub "Cite this repository")
 ├── LICENSE                      # MIT License
