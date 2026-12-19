@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="P8 placement gate host-reference results">
+<rect x="0" y="0" width="760" height="430" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P8 placement gate host-reference results</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Deterministic host reference only - not hardware, bench, HIL, environmental or field evidence</text>
+<text x="20" y="82" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Nominal state path (SM-PG-001): one cell, one pulse, latch-out, fresh re-arm</text>
+<rect x="20" y="94" width="94" height="34" rx="6" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="67" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">SAFE_LOCKED</text>
+<text x="118" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">&#8594;</text>
+<rect x="122" y="94" width="94" height="34" rx="6" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="169" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">ARM_REQUESTED</text>
+<text x="220" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">&#8594;</text>
+<rect x="224" y="94" width="94" height="34" rx="6" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="271" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">ARMED</text>
+<text x="322" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">&#8594;</text>
+<rect x="326" y="94" width="94" height="34" rx="6" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="373" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">APPROVAL_PENDING</text>
+<text x="424" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">&#8594;</text>
+<rect x="428" y="94" width="94" height="34" rx="6" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="475" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">RELEASE_READY</text>
+<text x="526" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">&#8594;</text>
+<rect x="530" y="94" width="94" height="34" rx="6" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="577" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">RELEASED</text>
+<text x="628" y="115" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">&#8594;</text>
+<rect x="632" y="94" width="94" height="34" rx="6" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="679" y="115" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#0f172a">SAFE_LOCKED</text>
+<text x="20" y="152" font-family="sans-serif" font-size="11" fill="#334155">Nominal cell 2 | pulse one-hot mask 0x04 | release_count 1 | latched-out mask 0x04 | re-arm same cell denied</text>
+<text x="20" y="186" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Cases evaluated and failed closed (host reference)</text>
+<text x="20" y="216" font-family="sans-serif" font-size="11" fill="#0f172a">PG2 release interlocks + stale</text>
+<rect x="200" y="204" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="204" width="260.00" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="216" font-family="sans-serif" font-size="11" fill="#334155">12/12</text>
+<text x="20" y="244" font-family="sans-serif" font-size="11" fill="#0f172a">PG3 arm, site and critical guards</text>
+<rect x="200" y="232" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="232" width="260.00" height="16" rx="3" fill="#7c3aed"/>
+<text x="470" y="244" font-family="sans-serif" font-size="11" fill="#334155">29/29</text>
+<text x="20" y="272" font-family="sans-serif" font-size="11" fill="#0f172a">PG4 approval, cancel, stale, driver</text>
+<rect x="200" y="260" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="260" width="260.00" height="16" rx="3" fill="#0891b2"/>
+<text x="470" y="272" font-family="sans-serif" font-size="11" fill="#334155">14/14</text>
+<text x="20" y="300" font-family="sans-serif" font-size="11" fill="#0f172a">PG5 confirmation, faults, service reset</text>
+<rect x="200" y="288" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="288" width="260.00" height="16" rx="3" fill="#16a34a"/>
+<text x="470" y="300" font-family="sans-serif" font-size="11" fill="#334155">7/7</text>
+<text x="20" y="328" font-family="sans-serif" font-size="11" fill="#0f172a">PG6 one-hot claim, 8 cells</text>
+<rect x="200" y="316" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="316" width="260.00" height="16" rx="3" fill="#ea580c"/>
+<text x="470" y="328" font-family="sans-serif" font-size="11" fill="#334155">8/8</text>
+<text x="20" y="366" font-family="sans-serif" font-size="11" fill="#334155">SM-PG-001 transition rows: 286; all 13 transitions + 3 global transitions observed: True; release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE</text>
+<text x="20" y="390" font-family="sans-serif" font-size="11" fill="#475569">Host reference model mirrors P5 payload_gate.c; no hardware execution, bench test or certification is claimed.</text>
+</svg>

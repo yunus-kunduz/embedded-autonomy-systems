@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="P8 retention and inverted-release margins">
+<rect x="0" y="0" width="760" height="400" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P8 retention and inverted-release margins</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Closed-form recomputation from P3 inputs - analysis only, not bench or drop-test evidence</text>
+<text x="20" y="82" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Retention safety factors (minimum target 2.0)</text>
+<text x="20" y="108" font-family="sans-serif" font-size="11" fill="#0f172a">Shock 30 g, 60.5 g cell</text>
+<rect x="200" y="96" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="96" width="77.88" height="16" rx="3" fill="#2563eb"/>
+<text x="470" y="108" font-family="sans-serif" font-size="11" fill="#334155">13.48</text>
+<text x="20" y="134" font-family="sans-serif" font-size="11" fill="#0f172a">Shock, 0.8 mm minimum pawl</text>
+<rect x="200" y="122" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="122" width="51.94" height="16" rx="3" fill="#7c3aed"/>
+<text x="470" y="134" font-family="sans-serif" font-size="11" fill="#334155">8.99</text>
+<text x="20" y="160" font-family="sans-serif" font-size="11" fill="#0f172a">Vibration 10 g rms</text>
+<rect x="200" y="148" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="148" width="233.65" height="16" rx="3" fill="#0891b2"/>
+<text x="470" y="160" font-family="sans-serif" font-size="11" fill="#334155">40.44</text>
+<text x="20" y="186" font-family="sans-serif" font-size="11" fill="#0f172a">Target</text>
+<rect x="200" y="174" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="174" width="11.56" height="16" rx="3" fill="#94a3b8"/>
+<text x="470" y="186" font-family="sans-serif" font-size="11" fill="#334155">2.00</text>
+<text x="20" y="210" font-family="sans-serif" font-size="11" fill="#334155">Actuation: solenoid 0.90 N - spring 0.35 N - friction 0.15 N = 0.40 N net; margin ratio 0.80; stored energy 0.050 J at 0.050 J limit</text>
+<text x="20" y="242" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Exit time by orientation (confirmation timeout 2.0 s)</text>
+<text x="20" y="268" font-family="sans-serif" font-size="11" fill="#0f172a">inverted_up (0.269 m/s)</text>
+<rect x="200" y="256" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="256" width="24.13" height="16" rx="3" fill="#16a34a"/>
+<text x="470" y="268" font-family="sans-serif" font-size="11" fill="#334155">0.186 s</text>
+<text x="20" y="294" font-family="sans-serif" font-size="11" fill="#0f172a">horizontal (0.750 m/s)</text>
+<rect x="200" y="282" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="282" width="8.66" height="16" rx="3" fill="#16a34a"/>
+<text x="470" y="294" font-family="sans-serif" font-size="11" fill="#334155">0.067 s</text>
+<text x="20" y="320" font-family="sans-serif" font-size="11" fill="#0f172a">downward_gravity_assist (1.026 m/s)</text>
+<rect x="200" y="308" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="308" width="6.33" height="16" rx="3" fill="#16a34a"/>
+<text x="470" y="320" font-family="sans-serif" font-size="11" fill="#334155">0.049 s</text>
+<text x="20" y="352" font-family="sans-serif" font-size="11" fill="#334155">Guide impulse 0.0492 kg m/s; body recoil 0.0248 m/s <= 0.05 m/s; zero-launch recoil pass=True</text>
+<text x="20" y="376" font-family="sans-serif" font-size="11" fill="#475569">One-hot release path only; no energetic component; stored spring energy is bounded to 0.05 J per marker.</text>
+</svg>

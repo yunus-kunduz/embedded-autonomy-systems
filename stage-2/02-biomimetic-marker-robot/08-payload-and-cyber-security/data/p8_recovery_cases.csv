@@ -1,0 +1,14 @@
+scenario,step_id,name,state,duration_s,cumulative_s,precondition,allowed,requires_latch_access,requires_interlock_bypass,visible_marker,passes
+REC1_payload_recovery_return_to_service,REC-STEP-01,confirm_safe_and_disarmed,SAFE_LOCKED,15.0,15.0,"gate SAFE_LOCKED, physical arm switch SAFE, motors disabled",True,False,False,True,True
+REC1_payload_recovery_return_to_service,REC-STEP-02,record_site_and_marker_id,SAFE_LOCKED,10.0,25.0,site safe and marker ID visible,True,False,False,True,True
+REC1_payload_recovery_return_to_service,REC-STEP-03,approach_and_visual_confirm,SAFE_LOCKED,20.0,45.0,high-visibility marker located,True,False,False,True,True
+REC1_payload_recovery_return_to_service,REC-STEP-04,recover_marker_by_hand_or_simple_tool,SAFE_LOCKED,25.0,70.0,no robot latch or interlock tool access,True,False,False,True,True
+REC1_payload_recovery_return_to_service,REC-STEP-05,inspect_marker_and_label,SAFE_LOCKED,30.0,100.0,marker blunt and label legible,True,False,False,True,True
+REC1_payload_recovery_return_to_service,REC-STEP-06,clean_and_battery_check,SAFE_LOCKED,25.0,125.0,sensor-node cell intact and non-damaged,True,False,False,True,True
+REC1_payload_recovery_return_to_service,REC-STEP-07,return_to_service_inspection_and_log,SAFE_LOCKED,45.0,170.0,service reset and re-verification complete,True,False,False,True,True
+REC2_recovery_blocked_when_armed,recovery_in_SAFE_LOCKED,recovery_attempt_while_gate_not_safe,SAFE_LOCKED,0.0,0.0,gate SAFE_LOCKED and physical arm switch SAFE (satisfied),True,False,False,True,True
+REC2_recovery_blocked_when_armed,recovery_in_ARM_REQUESTED,recovery_attempt_while_gate_not_safe,ARM_REQUESTED,0.0,0.0,gate SAFE_LOCKED and physical arm switch SAFE,False,False,False,True,True
+REC2_recovery_blocked_when_armed,recovery_in_ARMED,recovery_attempt_while_gate_not_safe,ARMED,0.0,0.0,gate SAFE_LOCKED and physical arm switch SAFE,False,False,False,True,True
+REC2_recovery_blocked_when_armed,recovery_in_APPROVAL_PENDING,recovery_attempt_while_gate_not_safe,APPROVAL_PENDING,0.0,0.0,gate SAFE_LOCKED and physical arm switch SAFE,False,False,False,True,True
+REC2_recovery_blocked_when_armed,recovery_in_RELEASE_READY,recovery_attempt_while_gate_not_safe,RELEASE_READY,0.0,0.0,gate SAFE_LOCKED and physical arm switch SAFE,False,False,False,True,True
+REC2_recovery_blocked_when_armed,recovery_in_FAULT_LOCKED,recovery_attempt_while_gate_not_safe,FAULT_LOCKED,0.0,0.0,gate SAFE_LOCKED and physical arm switch SAFE,False,False,False,True,True

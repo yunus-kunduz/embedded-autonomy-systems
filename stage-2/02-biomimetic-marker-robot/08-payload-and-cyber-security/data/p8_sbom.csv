@@ -1,0 +1,15 @@
+component_id,name,category,version,supplier,license,source,status,source_exists,notes
+CMP-01,payload_gate.c,firmware,P5-RevA,internal,MIT,05-embedded-control-and-avionics/firmware/src/payload_gate.c,integrated_baseline,True,single placement gate; sole release path
+CMP-02,hal_sim.c,firmware,P5-RevA,internal,MIT,05-embedded-control-and-avionics/firmware/src/hal_sim.c,host_reference_only,True,deterministic simulated HAL; no target build
+CMP-03,c11_firmware_baseline,firmware,P5-RevA,internal,MIT,05-embedded-control-and-avionics/firmware,host_reference_only,True,12 production sources; target build BLOCKED_NOT_EXECUTED
+CMP-04,run_p8_analysis.py,host_tool,P8-RevA,internal,MIT,08-payload-and-cyber-security/analysis/run_p8_analysis.py,host_reference_only,True,deterministic Python standard-library reference model
+CMP-05,python_stdlib,runtime,3.10-3.12,Python Software Foundation,PSF-2.0,system,host_only,,"generator, validator and tests use the standard library only"
+CMP-06,pytest,dev_tool,CI-managed,pytest-dev,MIT,CI,dev_only,,host test runner; not shipped in product
+CMP-07,ruff,dev_tool,CI-managed,Astral,MIT,CI,dev_only,,host linter; not shipped in product
+CMP-08,mypy,dev_tool,CI-managed,mypy project,MIT,CI,dev_only,,host type checker; not shipped in product
+CMP-09,STM32H743_H747,hardware,selection_pending,STMicroelectronics,proprietary,TBD,planned,,MCU target; not selected; target build blocked
+CMP-10,Jetson_Orin_Nano,hardware,selection_pending,NVIDIA,proprietary,TBD,planned,,SoC option A; advisory only
+CMP-11,i_MX8,hardware,selection_pending,NXP,proprietary,TBD,planned,,SoC option B; advisory only
+CMP-12,AES-256-GCM_implementation,crypto_library,not_selected,TBD,TBD,TBD,planned,,P7 uses encapsulated reference AEAD stand-in; not validated
+CMP-13,secure_bootloader,boot_firmware,not_implemented,internal,MIT,TBD,planned,,P8 reference state model only; no ROM or target boot
+CMP-14,service_node_cell,payload_cell,planned,TBD,TBD,TBD,planned,,ER14505-class Li-SOCl2 sensor-node cell; supplier TBD

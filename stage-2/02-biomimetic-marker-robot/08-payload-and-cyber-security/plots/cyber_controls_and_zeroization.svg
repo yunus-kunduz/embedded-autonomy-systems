@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-label="P8 anti-tamper, secure boot and key zeroization reference">
+<rect x="0" y="0" width="760" height="390" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P8 anti-tamper, secure boot and key zeroization reference</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Host reference state models only - reference signature and keyed tag stand-ins are not cryptographic or hardware validation</text>
+<text x="20" y="82" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Tamper response model latency against 1.0 s budget</text>
+<text x="20" y="108" font-family="sans-serif" font-size="11" fill="#0f172a">Keys zeroized (model latency)</text>
+<rect x="200" y="96" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="96" width="52.00" height="16" rx="3" fill="#dc2626"/>
+<text x="470" y="108" font-family="sans-serif" font-size="11" fill="#334155">0.2 s</text>
+<text x="20" y="134" font-family="sans-serif" font-size="11" fill="#0f172a">Safe lock (model latency)</text>
+<rect x="200" y="122" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="122" width="26.00" height="16" rx="3" fill="#ea580c"/>
+<text x="470" y="134" font-family="sans-serif" font-size="11" fill="#334155">0.1 s</text>
+<text x="20" y="160" font-family="sans-serif" font-size="11" fill="#0f172a">Budget</text>
+<rect x="200" y="148" width="260" height="16" rx="3" fill="#e2e8f0"/>
+<rect x="200" y="148" width="260.00" height="16" rx="3" fill="#94a3b8"/>
+<text x="470" y="160" font-family="sans-serif" font-size="11" fill="#334155">1.0 s</text>
+<text x="20" y="190" font-family="sans-serif" font-size="11" fill="#334155">Tamper response: NON_DESTRUCTIVE_KEYS_ZEROIZED_SAFE_LOCKED; zeroized slots: 4 key + 2 backup domain; zeroized bytes 192 -> 192; all zero=True; backup_domain_verified=false</text>
+<text x="20" y="222" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">Secure boot/update verification rows and key lifecycle events</text>
+<text x="20" y="244" font-family="sans-serif" font-size="11" fill="#334155">Boot/update verification rows: accepted/reference-valid 5, rejected 8; 8/8 scenarios pass; reference signature stand-in=REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED</text>
+<text x="20" y="266" font-family="sans-serif" font-size="11" fill="#334155">Key lifecycle: 52/52 events pass; prohibited operations rejected=True; current epoch frames 50/50; stale/revoked/zeroized rejected=True/True/True</text>
+<text x="20" y="288" font-family="sans-serif" font-size="11" fill="#334155">Reference keyed tag: REFERENCE_KEYED_TAG_STANDIN_NOT_AES_GCM; AES-256-GCM validation=false; crypto_validation=false; hardware_secure_boot_verified=false</text>
+<text x="20" y="330" font-family="sans-serif" font-size="11" fill="#475569">All keys, signatures and buffers are deterministic public reference material, not deployed secrets.</text>
+<text x="20" y="352" font-family="sans-serif" font-size="11" fill="#475569">No hardware root of trust, secure boot ROM, key storage, HSM, tamper switch, bench or field measurement exists.</text>
+</svg>

@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0",
+  "phase": "P8",
+  "revision": "P8-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_AND_SIMULATION_NOT_BENCH_VERIFIED",
+  "units": {
+    "length": "m / mm",
+    "time": "s / ms / us",
+    "force": "N",
+    "energy": "J",
+    "power": "W",
+    "speed": "m/s",
+    "mass": "g / kg",
+    "pressure": "MPa",
+    "voltage": "V",
+    "current": "A"
+  },
+  "gate": {
+    "state_count": 8,
+    "interlock_count": 11,
+    "transition_count": 13,
+    "global_transition_count": 3,
+    "cell_count": 8,
+    "max_pulse_s": 1.0,
+    "max_pulse_current_a": 0.5,
+    "latch_rail_v": 5.0,
+    "max_pulse_energy_j": 2.5,
+    "confirmation_timeout_s": 2.0,
+    "approval_timeout_s": 30.0,
+    "nominal_target_cell": 2,
+    "second_target_cell": 3,
+    "alternate_cell": 5,
+    "states": [
+      "SAFE_LOCKED",
+      "ARM_REQUESTED",
+      "ARMED",
+      "APPROVAL_PENDING",
+      "RELEASE_READY",
+      "RELEASED",
+      "DENIED",
+      "FAULT_LOCKED"
+    ],
+    "interlocks": [
+      "site_verified_within_0p15m",
+      "geofence_valid",
+      "clearance_zone_clear",
+      "payload_cell_present_locked",
+      "physical_arm_switch_armed",
+      "hitl_approval_valid_unexpired",
+      "authority_and_link_valid",
+      "health_battery_seal_tamper_ok",
+      "localization_valid",
+      "stationary_stance",
+      "actuator_rail_enabled_continuity_ok"
+    ],
+    "transition_ids": [
+      "PG-T01",
+      "PG-T02",
+      "PG-T03",
+      "PG-T04",
+      "PG-T05",
+      "PG-T06",
+      "PG-T07",
+      "PG-T08",
+      "PG-T09",
+      "PG-T10",
+      "PG-T11",
+      "PG-T12",
+      "PG-T13"
+    ],
+    "global_transition_ids": ["PG-G01", "PG-G02", "PG-G03"],
+    "scenario_seeds": {
+      "PG1_nominal_single_release": 801,
+      "PG2_release_interlock_negative_matrix": 802,
+      "PG3_arm_and_site_guard_negative_matrix": 803,
+      "PG4_approval_and_ready_negative_matrix": 804,
+      "PG5_confirmation_fault_latch_and_service_reset": 805,
+      "PG6_one_hot_claim_all_cells": 806
+    }
+  },
+  "retention": {
+    "cell_mass_nominal_g": 56.25,
+    "cell_mass_worst_g": 60.5,
+    "gravity_m_s2": 9.81,
+    "retention_shock_g": 30.0,
+    "retention_vibration_g_rms": 10.0,
+    "latch_pins_per_cell": 2,
+    "pawl_protrusion_mm": 1.2,
+    "pawl_min_protrusion_mm": 0.8,
+    "latch_pin_diameter_mm": 2.0,
+    "latch_pawl_shear_strength_mpa": 50.0,
+    "min_retention_safety_factor": 2.0,
+    "solenoid_force_at_1p5mm_n": 0.9,
+    "return_spring_force_n": 0.35,
+    "latch_friction_n": 0.15,
+    "latch_rail_nominal_v": 5.0,
+    "latch_pulse_max_a": 0.5,
+    "latch_pulse_max_s": 1.0,
+    "guide_spring_energy_j": 0.02,
+    "hinge_spring_energy_j": 0.03,
+    "max_stored_energy_per_marker_j": 0.05,
+    "ejection_stroke_mm": 25.0,
+    "cell_guide_friction_coefficient": 0.2,
+    "body_mass_for_recoil_kg": 1.982,
+    "max_body_recoil_speed_m_s": 0.05,
+    "release_confirmation_timeout_s": 2.0,
+    "orientations": ["inverted_up", "horizontal", "downward_gravity_assist"],
+    "scenario_seeds": {
+      "RET1_retention_and_actuation_margins": 807,
+      "RET2_inverted_orientation_and_recoil": 808
+    }
+  },
+  "tamper": {
+    "zeroization_budget_s": 1.0,
+    "safe_lock_budget_s": 1.0,
+    "detection_to_safe_lock_s": 0.1,
+    "detection_to_zeroization_s": 0.2,
+    "service_reset_budget_s": 2.0,
+    "key_slots": 4,
+    "key_bytes": 32,
+    "backup_domain_slots": 2,
+    "zeroized_bytes_total": 192,
+    "response": "NON_DESTRUCTIVE_KEYS_ZEROIZED_SAFE_LOCKED",
+    "scenario_seeds": {
+      "TM1_seal_break_safe_locked": 811,
+      "TM2_tamper_armed_and_approval": 812,
+      "TM3_tamper_during_active_pulse": 813,
+      "TM4_tamper_persistence_service_reset": 814
+    }
+  },
+  "secure_boot": {
+    "reference_signature": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED",
+    "hash_algorithm": "SHA-256",
+    "hash_bytes": 32,
+    "slot_count": 2,
+    "active_slot": "A",
+    "staging_slot": "B",
+    "current_version": 3,
+    "rollback_floor_version": 3,
+    "boot_timeout_s": 1.0,
+    "recovery_mode": "SAFE_LOCKED_RECOVERY",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "scenario_seeds": {
+      "SB1_valid_image_boot": 821,
+      "SB2_corrupt_image_hash": 822,
+      "SB3_invalid_signature": 823,
+      "SB4_rollback_version": 824,
+      "SB5_revoked_signing_key": 825,
+      "SB6_interrupted_update_ab_fallback": 826,
+      "SB7_signed_key_rotation_envelope": 827,
+      "SB8_unsigned_recovery_path": 828
+    }
+  },
+  "keys": {
+    "key_bytes": 32,
+    "key_slots": 4,
+    "backup_domain_slots": 2,
+    "slot_names": ["device_identity", "link_session", "update_verify", "backup_wrap"],
+    "rotation_interval_days": 30,
+    "rotation_frames": 50,
+    "current_epoch": 2,
+    "prohibited_operations": ["plaintext_key_export", "debug_readout", "test_bypass"],
+    "max_zeroization_time_s": 0.2,
+    "scenario_seeds": {
+      "KM1_key_lifecycle_transitions": 831,
+      "KM2_key_slots_and_zeroization": 832,
+      "KM3_key_rotation_epoch_and_revocation": 833
+    }
+  },
+  "sbom": {
+    "format": "PROJECT02-P8-SBOM-REFERENCE-1.0",
+    "notes": "Host software and planned hardware inventory only; no supplier selection, production build, certification or validated cryptographic module is claimed.",
+    "components": [
+      {
+        "component_id": "CMP-01",
+        "name": "payload_gate.c",
+        "category": "firmware",
+        "version": "P5-RevA",
+        "supplier": "internal",
+        "license": "MIT",
+        "source": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+        "status": "integrated_baseline",
+        "notes": "single placement gate; sole release path"
+      },
+      {
+        "component_id": "CMP-02",
+        "name": "hal_sim.c",
+        "category": "firmware",
+        "version": "P5-RevA",
+        "supplier": "internal",
+        "license": "MIT",
+        "source": "05-embedded-control-and-avionics/firmware/src/hal_sim.c",
+        "status": "host_reference_only",
+        "notes": "deterministic simulated HAL; no target build"
+      },
+      {
+        "component_id": "CMP-03",
+        "name": "c11_firmware_baseline",
+        "category": "firmware",
+        "version": "P5-RevA",
+        "supplier": "internal",
+        "license": "MIT",
+        "source": "05-embedded-control-and-avionics/firmware",
+        "status": "host_reference_only",
+        "notes": "12 production sources; target build BLOCKED_NOT_EXECUTED"
+      },
+      {
+        "component_id": "CMP-04",
+        "name": "run_p8_analysis.py",
+        "category": "host_tool",
+        "version": "P8-RevA",
+        "supplier": "internal",
+        "license": "MIT",
+        "source": "08-payload-and-cyber-security/analysis/run_p8_analysis.py",
+        "status": "host_reference_only",
+        "notes": "deterministic Python standard-library reference model"
+      },
+      {
+        "component_id": "CMP-05",
+        "name": "python_stdlib",
+        "category": "runtime",
+        "version": "3.10-3.12",
+        "supplier": "Python Software Foundation",
+        "license": "PSF-2.0",
+        "source": "system",
+        "status": "host_only",
+        "notes": "generator, validator and tests use the standard library only"
+      },
+      {
+        "component_id": "CMP-06",
+        "name": "pytest",
+        "category": "dev_tool",
+        "version": "CI-managed",
+        "supplier": "pytest-dev",
+        "license": "MIT",
+        "source": "CI",
+        "status": "dev_only",
+        "notes": "host test runner; not shipped in product"
+      },
+      {
+        "component_id": "CMP-07",
+        "name": "ruff",
+        "category": "dev_tool",
+        "version": "CI-managed",
+        "supplier": "Astral",
+        "license": "MIT",
+        "source": "CI",
+        "status": "dev_only",
+        "notes": "host linter; not shipped in product"
+      },
+      {
+        "component_id": "CMP-08",
+        "name": "mypy",
+        "category": "dev_tool",
+        "version": "CI-managed",
+        "supplier": "mypy project",
+        "license": "MIT",
+        "source": "CI",
+        "status": "dev_only",
+        "notes": "host type checker; not shipped in product"
+      },
+      {
+        "component_id": "CMP-09",
+        "name": "STM32H743_H747",
+        "category": "hardware",
+        "version": "selection_pending",
+        "supplier": "STMicroelectronics",
+        "license": "proprietary",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "MCU target; not selected; target build blocked"
+      },
+      {
+        "component_id": "CMP-10",
+        "name": "Jetson_Orin_Nano",
+        "category": "hardware",
+        "version": "selection_pending",
+        "supplier": "NVIDIA",
+        "license": "proprietary",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "SoC option A; advisory only"
+      },
+      {
+        "component_id": "CMP-11",
+        "name": "i_MX8",
+        "category": "hardware",
+        "version": "selection_pending",
+        "supplier": "NXP",
+        "license": "proprietary",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "SoC option B; advisory only"
+      },
+      {
+        "component_id": "CMP-12",
+        "name": "AES-256-GCM_implementation",
+        "category": "crypto_library",
+        "version": "not_selected",
+        "supplier": "TBD",
+        "license": "TBD",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "P7 uses encapsulated reference AEAD stand-in; not validated"
+      },
+      {
+        "component_id": "CMP-13",
+        "name": "secure_bootloader",
+        "category": "boot_firmware",
+        "version": "not_implemented",
+        "supplier": "internal",
+        "license": "MIT",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "P8 reference state model only; no ROM or target boot"
+      },
+      {
+        "component_id": "CMP-14",
+        "name": "service_node_cell",
+        "category": "payload_cell",
+        "version": "planned",
+        "supplier": "TBD",
+        "license": "TBD",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "ER14505-class Li-SOCl2 sensor-node cell; supplier TBD"
+      }
+    ],
+    "scenario_seeds": {
+      "SBOM1_component_inventory": 841
+    }
+  },
+  "recovery": {
+    "steps": [
+      {
+        "step_id": "REC-STEP-01",
+        "name": "confirm_safe_and_disarmed",
+        "duration_s": 15.0,
+        "precondition": "gate SAFE_LOCKED, physical arm switch SAFE, motors disabled"
+      },
+      {
+        "step_id": "REC-STEP-02",
+        "name": "record_site_and_marker_id",
+        "duration_s": 10.0,
+        "precondition": "site safe and marker ID visible"
+      },
+      {
+        "step_id": "REC-STEP-03",
+        "name": "approach_and_visual_confirm",
+        "duration_s": 20.0,
+        "precondition": "high-visibility marker located"
+      },
+      {
+        "step_id": "REC-STEP-04",
+        "name": "recover_marker_by_hand_or_simple_tool",
+        "duration_s": 25.0,
+        "precondition": "no robot latch or interlock tool access"
+      },
+      {
+        "step_id": "REC-STEP-05",
+        "name": "inspect_marker_and_label",
+        "duration_s": 30.0,
+        "precondition": "marker blunt and label legible"
+      },
+      {
+        "step_id": "REC-STEP-06",
+        "name": "clean_and_battery_check",
+        "duration_s": 25.0,
+        "precondition": "sensor-node cell intact and non-damaged"
+      },
+      {
+        "step_id": "REC-STEP-07",
+        "name": "return_to_service_inspection_and_log",
+        "duration_s": 45.0,
+        "precondition": "service reset and re-verification complete"
+      }
+    ],
+    "total_budget_s": 600.0,
+    "simple_tool_count": 1,
+    "hand_removable": true,
+    "blocked_when_armed": true,
+    "service_reset_for_cell_reuse": true,
+    "reprovision_only_after_tamper": true,
+    "scenario_seeds": {
+      "REC1_payload_recovery_return_to_service": 851,
+      "REC2_recovery_blocked_when_armed": 852
+    }
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "firmware_root": "05-embedded-control-and-avionics/firmware",
+    "single_placement_gate_callers_expected": [
+      "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+    ],
+    "max_forbidden_hits": 0,
+    "scenario_seeds": {
+      "BA1_boundary_and_second_path_audit": 861
+    }
+  },
+  "safety": {
+    "single_placement_gate_sole_release_path": true,
+    "fail_closed_every_negative_case": true,
+    "no_direct_release_authority": true,
+    "soc_advisory_only": true,
+    "no_second_release_path": true,
+    "no_destructive_anti_tamper": true,
+    "zeroization_non_destructive": true,
+    "no_excluded_functionality": true,
+    "visible_recoverable_payload": true,
+    "host_reference_only_not_hardware_validated": true,
+    "no_crypto_or_secure_boot_validation_claim": true
+  }
+}
