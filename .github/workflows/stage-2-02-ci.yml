@@ -93,6 +93,9 @@ jobs:
 
       - name: Regenerate P9 verification/validation outputs and verify determinism
         run: |
+          # P9 consumes the committed P5 host report; restore it after the host rerun because
+          # the CI runner GCC can report a different host stack figure than the committed baseline.
+          git checkout -- 05-embedded-control-and-avionics/firmware/reports/host_verification.json
           python3 09-verification-and-validation/analysis/run_p9_analysis.py
           git diff --exit-code -- 09-verification-and-validation/data 09-verification-and-validation/plots 09-verification-and-validation/procedures
 
