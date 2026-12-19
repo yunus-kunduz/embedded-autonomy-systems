@@ -51,7 +51,7 @@ Overall: `PASS_HOST_REFERENCE` with disposition `REFERENCE_BASELINE_COMPLETE_WIT
 | Compliance/EMC/gap counts | items 34; EMC 13 (12 planned + 1 tailored); gaps 33 | re-read P2 matrix and catalog; counts and zero claims match |
 | Release checklist | 3 pass / 6 limitation / 5 external / 4 blocked; 9 blocking | rule statuses and blocking flags recomputed: match |
 | Risk escalation | 13 rows (8 FMEA + 5 STRIDE) | matches all residual HIGH/CRITICAL sources: match |
-| Artifact index and manifest | 244 entries; 3997764 bytes; 10 phase digests | independent file walk, SHA-256 and phase digests: match |
+| Artifact index and manifest | 244 entries; 4012247 bytes; 10 phase digests | independent file walk, SHA-256 and phase digests: match |
 | Boundary scan | 10/10 checks; 0 hits | independent caller and identifier scan: match |
 
 ## 4. Requirement coverage and residual gaps

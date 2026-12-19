@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="P11 end-to-end traceability audit">
+<rect x="0" y="0" width="1000" height="260" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P11 end-to-end traceability audit</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">P1 -&gt; P2 -&gt; P9 coverage for 92 requirements; host-reference only, all 28 physical cards NOT_EXECUTED</text>
+<rect x="20.0" y="70.0" width="14.00" height="14.0" rx="2" fill="#2563eb" opacity="1"/>
+<text x="40.0" y="81.0" font-family="sans-serif" font-size="11" font-weight="400" fill="#334155">host-mapped requirement (EXECUTED_HOST_REFERENCE)</text>
+<rect x="320.0" y="70.0" width="14.00" height="14.0" rx="2" fill="#d97706" opacity="1"/>
+<text x="340.0" y="81.0" font-family="sans-serif" font-size="11" font-weight="400" fill="#334155">justified physical-only gap (no host card)</text>
+<text x="24.0" y="130.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SYS (36)</text>
+<rect x="120.0" y="112.0" width="654.44" height="26.0" rx="2" fill="#2563eb" opacity="1"/>
+<rect x="774.4" y="112.0" width="105.56" height="26.0" rx="2" fill="#d97706" opacity="1"/>
+<text x="128.0" y="130.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">31 host-mapped / 36</text>
+<text x="780.4" y="130.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#7c2d12">5 physical-only</text>
+<text x="24.0" y="172.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SWR (33)</text>
+<rect x="120.0" y="154.0" width="675.56" height="26.0" rx="2" fill="#2563eb" opacity="1"/>
+<rect x="795.6" y="154.0" width="21.11" height="26.0" rx="2" fill="#d97706" opacity="1"/>
+<text x="128.0" y="172.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">32 host-mapped / 33</text>
+<text x="801.6" y="172.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#7c2d12">1 physical-only</text>
+<text x="24.0" y="214.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SAF (23)</text>
+<rect x="120.0" y="196.0" width="464.44" height="26.0" rx="2" fill="#2563eb" opacity="1"/>
+<rect x="584.4" y="196.0" width="21.11" height="26.0" rx="2" fill="#d97706" opacity="1"/>
+<text x="128.0" y="214.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">22 host-mapped / 23</text>
+<text x="590.4" y="214.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#7c2d12">1 physical-only</text>
+<text x="20.0" y="242.0" font-family="sans-serif" font-size="11" font-weight="400" fill="#334155">unexplained gaps=0 | P1 links SWR=79 SAF=55 | P2 links SYS=128 SWR=37 SAF=72 | closure OPEN=92/92</text>
+</svg>

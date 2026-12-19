@@ -1,0 +1,9 @@
+scenario_id,title,steps,expected_states,actual_states,expected_release_count,actual_release_count,expected_deny_reason,actual_deny_reason,expected_fault_reason,actual_fault_reason,expected_latched_mask,actual_latched_mask,final_rail_powered,final_any_driver_on,passes
+BR-01_nominal_release_cell2,"Nominal release of target cell 2 through ARM_REQUESTED, ARMED, APPROVAL_PENDING, RELEASE_READY, RELEASED and SAFE_LOCKED",7,1; 2; 3; 4; 4; 5; 0,1; 2; 3; 4; 4; 5; 0,1,1,0,0,0,0,4,4,false,false,true
+BR-02_approval_expiry_denied,Approval timeout expiry in APPROVAL_PENDING denies with EXPIRED (6) and preserves zero releases,5,1; 2; 3; 6; 0,1; 2; 3; 6; 0,0,0,6,6,0,0,0,0,false,false,true
+BR-03_approval_denied,Operator/HITL approval denial in APPROVAL_PENDING denies with APPROVAL (4),5,1; 2; 3; 6; 0,1; 2; 3; 6; 0,0,0,4,4,0,0,0,0,false,false,true
+BR-04_estop_in_armed,Emergency stop while ARMED clears latch rail and returns to SAFE_LOCKED with deny CRITICAL (8),3,1; 2; 0,1; 2; 0,0,0,8,8,0,0,0,0,false,false,true
+BR-05_tamper_fault_and_service_reset,Tamper enters FAULT_LOCKED with TAMPER (1); disarmed service reset returns SAFE_LOCKED without release,2,7; 0,7; 0,0,0,0,0,1,1,0,0,false,false,true
+BR-06_same_cell_rearm_denied_site_guard,Rearming and arriving for the latched-out cell 2 is denied with SITE_GUARD (3) and no second release,11,1; 2; 3; 4; 4; 5; 0; 1; 2; 6; 0,1; 2; 3; 4; 4; 5; 0; 1; 2; 6; 0,1,1,3,3,0,0,4,4,false,false,true
+BR-07_wrong_cell_lost_during_pulse,Loss of a non-target cell during the release pulse enters FAULT_LOCKED with WRONG_CELL (3) and zero releases,6,1; 2; 3; 4; 4; 7,1; 2; 3; 4; 4; 7,0,0,0,0,3,3,0,0,false,false,true
+BR-08_stale_approval_age_interlock_denied,Approval age 30001 ms above the 30000 ms timeout in APPROVAL_PENDING denies with INTERLOCK (5),5,1; 2; 3; 6; 0,1; 2; 3; 6; 0,0,0,5,5,0,0,0,0,false,false,true

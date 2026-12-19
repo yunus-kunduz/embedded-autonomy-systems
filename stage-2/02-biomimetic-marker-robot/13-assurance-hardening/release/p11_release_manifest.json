@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED",
+  "disposition": "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS",
+  "overall": "PASS_HOST_REFERENCE",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "flags": {
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false,
+    "target_build_executed": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "crypto_validation": false,
+    "external_evidence": "NONE",
+    "physical_execution": "NOT_EXECUTED",
+    "bench_or_field_evidence": "NONE"
+  },
+  "artifact_index": {
+    "path": "13-assurance-hardening/data/p11_artifact_index.csv",
+    "sha256": "309b0be995fbcb0c9beaae160b653d4dc707677f7dabe9a7889744f2e748df50",
+    "entry_count": 272,
+    "total_bytes": 4895721,
+    "hash_algorithm": "SHA-256",
+    "index_digest_sha256": "59bc32f864518194e0ddf505c9ddb042c11d92fb0321c2cf748519c699ee08a9",
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ],
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-design-and-manufacturing",
+      "04-power-and-energy",
+      "05-embedded-control-and-avionics",
+      "06-perception-and-autonomy",
+      "07-mission-comms-and-hmi",
+      "08-payload-and-cyber-security",
+      "09-verification-and-validation",
+      "10-safety-security-and-compliance"
+    ],
+    "phase_digests": [
+      {
+        "phase": "00-program-management",
+        "entries": 7,
+        "total_bytes": 151858,
+        "digest_sha256": "2f10cb42198eaad52ab51bd849cea1bd7256bb425bc2c992b987b9ce08e6ca4c"
+      },
+      {
+        "phase": "01-requirements",
+        "entries": 7,
+        "total_bytes": 116560,
+        "digest_sha256": "ab91dec7350ca0a8cdf005a4a3f3a6cee9bb1e06a8a4562877432e4381d53f8c"
+      },
+      {
+        "phase": "02-architecture",
+        "entries": 18,
+        "total_bytes": 258230,
+        "digest_sha256": "a9456219c1055b77141feb2bbd3cb9e3695930f63088e6554db95e32f960b52d"
+      },
+      {
+        "phase": "03-mechanical-design-and-manufacturing",
+        "entries": 49,
+        "total_bytes": 666178,
+        "digest_sha256": "7918e94ba4d65dc4ab10827346d805759f4b6f5f7de83bc45a5774852549084c"
+      },
+      {
+        "phase": "04-power-and-energy",
+        "entries": 18,
+        "total_bytes": 166779,
+        "digest_sha256": "2e88b57082561e589a5c8d9975e69c29367d35b2f479d64afc17e7a9f6305ae2"
+      },
+      {
+        "phase": "05-embedded-control-and-avionics",
+        "entries": 56,
+        "total_bytes": 460623,
+        "digest_sha256": "92bf02b3665d242e6e21f0ba09d526ae5bf2607ef8c946e5d104d27a8fa0a968"
+      },
+      {
+        "phase": "06-perception-and-autonomy",
+        "entries": 20,
+        "total_bytes": 220579,
+        "digest_sha256": "966bc33e45f29b9e9faebd4e749ebbd17282eb7a78f10c57decb8e3a4f1a7f52"
+      },
+      {
+        "phase": "07-mission-comms-and-hmi",
+        "entries": 20,
+        "total_bytes": 255392,
+        "digest_sha256": "52a732540c2989ea272d23d5f2cdfe5d60e4a8cc91e713c2544c4e5d0f050f8a"
+      },
+      {
+        "phase": "08-payload-and-cyber-security",
+        "entries": 27,
+        "total_bytes": 728499,
+        "digest_sha256": "15257c16949b88945850d0852be1fb4c4578a0813626d2312cbac60a0107de9c"
+      },
+      {
+        "phase": "09-verification-and-validation",
+        "entries": 22,
+        "total_bytes": 987549,
+        "digest_sha256": "d45b452dab05df9bfb568a3bb0fa3a77b7e33482749055f439508737fcfd60c7"
+      },
+      {
+        "phase": "10-safety-security-and-compliance",
+        "entries": 28,
+        "total_bytes": 883474,
+        "digest_sha256": "d7a903a76183a0263bf219b09c87c2c07aac1e61adbb85f08989fe962506f28f"
+      }
+    ],
+    "scope_note": "P0-P10 phase artifacts only; top-level programme docs, P11 package, toolchain scripts and evidence summaries are outside the P0-P10 artifact index."
+  },
+  "referenced_baselines": [
+    {
+      "path": "00-program-management/traceability/traceability_matrix.csv",
+      "sha256": "b3a74c312be859f88f99e191bdfcfac9765b7c496fd3a050bfef2f0e815d5279"
+    },
+    {
+      "path": "01-requirements/system-requirements/system_requirements.md",
+      "sha256": "4f35b17d5c5d52ea9b7f010dbc130715a0147fcb8af1a56e49c011a064a06273"
+    },
+    {
+      "path": "01-requirements/software-requirements/software_requirements.md",
+      "sha256": "ac2b496d32325f27d5c53e50e68d6b3e4dbfd8469f245594606ed891075a731e"
+    },
+    {
+      "path": "01-requirements/safety-requirements/safety_requirements.md",
+      "sha256": "3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d"
+    },
+    {
+      "path": "02-architecture/traceability/component_traceability.csv",
+      "sha256": "2646107e39007d2f4a4d69e3639e279dc404b0e0a7b857a140ed6cde7800fee2"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+      "sha256": "22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sha256": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_analysis_results.json",
+      "sha256": "2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_boundary_scan.json",
+      "sha256": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
+      "sha256": "6da7a4db75cc787ced01b08651a85debdd4beb0600839527fa0601f9fd4e3335"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
+      "sha256": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c"
+    },
+    {
+      "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
+      "sha256": "e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3"
+    }
+  ],
+  "summary": {
+    "traceability_requirements": 92,
+    "traceability_host_card_mapped": 85,
+    "traceability_physical_only_gaps": 7,
+    "traceability_unexplained_gaps": 0,
+    "traceability_sys": 36,
+    "traceability_swr": 33,
+    "traceability_saf": 23,
+    "sbom_components": 39,
+    "update_scenarios": 12,
+    "update_verification_rows": 17,
+    "update_accepted_rows": 5,
+    "update_rejected_rows": 12,
+    "bridge_scenarios": 8,
+    "bridge_scenarios_passed": 8,
+    "physical_cards_not_executed": 28,
+    "artifact_index_entries": 272
+  },
+  "notes": [
+    "Operational release is not authorized; this manifest records a host-reference assurance hardening baseline only.",
+    "No certification, compliance, target-build, hardware secure-boot, cryptographic-validation, bench, HIL, environmental, EMC, drop or field evidence is claimed.",
+    "P0-P10 artifact hashes are computed from phase directories only; P11 outputs, toolchain scripts, top-level programme documents and evidence summaries are outside the index.",
+    "The reference update verifier uses HMAC-SHA256 stand-in signatures on public test material only; it is not validated cryptography and no boot time was measured."
+  ]
+}

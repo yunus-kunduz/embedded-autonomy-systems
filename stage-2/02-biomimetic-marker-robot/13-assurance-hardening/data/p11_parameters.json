@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED",
+  "disposition": "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS",
+  "scope": {
+    "project": "stage-2/02-biomimetic-marker-robot",
+    "phase": "P11",
+    "title": "Assurance hardening: traceability audit, SBOM, update verifier, host C SIL bridge and boundary audit",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_placement_gate_sole_release_path": true,
+    "soc_advisory_only": true,
+    "host_reference_only": true,
+    "target_build": "BLOCKED_NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false
+  },
+  "safety": {
+    "single_placement_gate_sole_release_path": true,
+    "no_direct_release_authority": true,
+    "soc_advisory_only": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "no_destructive_anti_tamper": true,
+    "visible_recoverable_payload": true,
+    "host_only_not_bench_hil_emc_field": true,
+    "physical_cards_not_executed": true,
+    "no_crypto_validation_claim": true,
+    "no_certification_or_compliance_claim": true,
+    "no_operational_release_authorization": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "traceability_zero_unexplained_gaps": true,
+    "sbom_reference_inventory_only": true,
+    "update_verifier_reference_standin_not_validated": true,
+    "sil_bridge_host_only_not_target_build": true,
+    "no_target_build_or_hil": true
+  },
+  "expected_counts": {
+    "traceability_requirements": 92,
+    "traceability_sys": 36,
+    "traceability_swr": 33,
+    "traceability_saf": 23,
+    "traceability_host_card_mapped": 85,
+    "traceability_physical_only_gaps": 7,
+    "traceability_unexplained_gaps": 0,
+    "traceability_p1_links_ok": 92,
+    "traceability_p2_linked": 92,
+    "sbom_components": 39,
+    "update_scenarios": 12,
+    "update_verification_rows": 17,
+    "update_rejected_rows": 12,
+    "update_accepted_rows": 5,
+    "bridge_scenarios": 8,
+    "bridge_scenarios_passed": 8,
+    "boundary_checks": 12,
+    "artifact_index_entries": 272
+  },
+  "traceability_policy": {
+    "expected_physical_only_requirements": [
+      "SYS-MEC-002",
+      "SYS-AVN-002",
+      "SYS-ENV-001",
+      "SYS-ENV-002",
+      "SYS-ENV-003",
+      "SWR-AVN-001",
+      "SAF-022"
+    ],
+    "expected_test_cards_total": 56,
+    "expected_host_cards": 28,
+    "expected_physical_cards_not_executed": 28,
+    "expected_physical_categories": [
+      "BENCH",
+      "DROP",
+      "EMC",
+      "ENVIRONMENTAL",
+      "FIELD",
+      "HIL"
+    ],
+    "host_evidence_status": "EXECUTED_HOST_REFERENCE",
+    "physical_status": "NOT_EXECUTED",
+    "closure_status": "OPEN"
+  },
+  "sbom": {
+    "format": "PROJECT02-P11-SBOM-REFERENCE-1.0",
+    "status": "REFERENCE_INVENTORY_ONLY_NOT_SUPPLIER_QUALIFIED",
+    "firmware_source_dir": "05-embedded-control-and-avionics/firmware/src",
+    "firmware_include_dir": "05-embedded-control-and-avionics/firmware/include",
+    "bridge_sources": [
+      "13-assurance-hardening/bridge/p11_bridge.c",
+      "13-assurance-hardening/bridge/p11_bridge.h"
+    ],
+    "generator_source": "13-assurance-hardening/analysis/run_p11_analysis.py",
+    "extra_components": [
+      {
+        "component_id": "CMP-SW-01",
+        "name": "python_stdlib",
+        "category": "runtime",
+        "version": "3.10-3.12",
+        "supplier": "Python Software Foundation",
+        "license": "PSF-2.0",
+        "source": "system",
+        "status": "host_only",
+        "notes": "generator, validator and tests use the standard library only"
+      },
+      {
+        "component_id": "CMP-DEV-01",
+        "name": "pytest",
+        "category": "dev_tool",
+        "version": "CI-managed",
+        "supplier": "pytest-dev",
+        "license": "MIT",
+        "source": "CI",
+        "status": "dev_only",
+        "notes": "host test runner; not shipped in product"
+      },
+      {
+        "component_id": "CMP-DEV-02",
+        "name": "ruff",
+        "category": "dev_tool",
+        "version": "CI-managed",
+        "supplier": "Astral",
+        "license": "MIT",
+        "source": "CI",
+        "status": "dev_only",
+        "notes": "host linter and formatter; not shipped in product"
+      },
+      {
+        "component_id": "CMP-DEV-03",
+        "name": "mypy",
+        "category": "dev_tool",
+        "version": "CI-managed",
+        "supplier": "mypy project",
+        "license": "MIT",
+        "source": "CI",
+        "status": "dev_only",
+        "notes": "host strict type checker; not shipped in product"
+      },
+      {
+        "component_id": "CMP-DEV-04",
+        "name": "gcc_host",
+        "category": "dev_tool",
+        "version": "host-managed",
+        "supplier": "GNU Project",
+        "license": "GPL-3.0-or-later",
+        "source": "system",
+        "status": "host_only",
+        "notes": "host C11 compiler for P11 SIL bridge feasibility; not target toolchain"
+      },
+      {
+        "component_id": "CMP-HW-01",
+        "name": "STM32H743_H747",
+        "category": "hardware",
+        "version": "selection_pending",
+        "supplier": "STMicroelectronics",
+        "license": "proprietary",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "MCU target; not selected; target build BLOCKED_NOT_EXECUTED"
+      },
+      {
+        "component_id": "CMP-HW-02",
+        "name": "Jetson_Orin_Nano",
+        "category": "hardware",
+        "version": "selection_pending",
+        "supplier": "NVIDIA",
+        "license": "proprietary",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "SoC option; advisory only"
+      },
+      {
+        "component_id": "CMP-HW-03",
+        "name": "marker_payload_cell",
+        "category": "hardware",
+        "version": "selection_pending",
+        "supplier": "TBD",
+        "license": "TBD",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "visible recoverable marker or sensor-node cell; non-hazardous; supplier not selected"
+      },
+      {
+        "component_id": "CMP-HW-04",
+        "name": "sensor_node_primary_cell",
+        "category": "hardware",
+        "version": "ER14505-class_planned",
+        "supplier": "TBD",
+        "license": "TBD",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "primary-cell sensor node; supplier and transport qualification not selected"
+      },
+      {
+        "component_id": "CMP-HW-05",
+        "name": "battery_pack_6S1P",
+        "category": "hardware",
+        "version": "66p6Wh_allocation",
+        "supplier": "TBD",
+        "license": "TBD",
+        "source": "TBD",
+        "status": "planned",
+        "notes": "Li-ion pack allocation only; cell/BMS supplier and UN 38.3/IEC 62133 not selected"
+      }
+    ],
+    "notes": "Deterministic reference component inventory with SHA-256 hashes for host source files only; no supplier selection, production BOM, vulnerability scan, licence audit, certification or validated cryptographic module is claimed."
+  },
+  "update": {
+    "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+    "envelope_domain": "P11-REFERENCE-UPDATE-ENVELOPE-STANDIN-NOT-VALIDATED|",
+    "rotation_domain": "P11-REFERENCE-KEY-ROTATION-STANDIN-NOT-VALIDATED|",
+    "key_material_prefix": "P11-REFERENCE-KEY-MATERIAL-NOT-SECRET|",
+    "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED",
+    "active_slot": "A",
+    "staging_slot": "B",
+    "current_version": 3,
+    "rollback_floor_version": 2,
+    "old_key": "update-key-0",
+    "active_key": "update-key-1",
+    "new_key": "update-key-2",
+    "revoked_keys": [
+      "update-key-0"
+    ],
+    "payload_label": "marker-node-firmware-v3",
+    "recovery_payload_label": "signed-recovery-image"
+  },
+  "bridge": {
+    "status": "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD",
+    "gcc_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Wshadow",
+      "-Wstrict-prototypes",
+      "-Wmissing-prototypes",
+      "-Wdouble-promotion",
+      "-Wundef",
+      "-Wformat=2",
+      "-Wcast-qual",
+      "-Wswitch-enum"
+    ],
+    "firmware_sources": [
+      "05-embedded-control-and-avionics/firmware/src/hal_sim.c",
+      "05-embedded-control-and-avionics/firmware/src/log.c",
+      "05-embedded-control-and-avionics/firmware/src/crc.c",
+      "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+    ],
+    "start_time_us": 1000000,
+    "step_us": 100000,
+    "nominal_target_cell": 2,
+    "nominal_expected_states": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      5,
+      0
+    ],
+    "nominal_expected_release_count": 1,
+    "nominal_expected_latched_mask": 4,
+    "expected_scenarios": 8,
+    "notes": "Host-only GCC C11 shared-library bridge compiled in a temporary directory and loaded with ctypes; identical decision logic to the P5 gate; no target compiler, target timing, hardware SIL or HIL claim."
+  },
+  "artifact_index": {
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-design-and-manufacturing",
+      "04-power-and-energy",
+      "05-embedded-control-and-avionics",
+      "06-perception-and-autonomy",
+      "07-mission-comms-and-hmi",
+      "08-payload-and-cyber-security",
+      "09-verification-and-validation",
+      "10-safety-security-and-compliance"
+    ],
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ],
+    "expected_entries": 272,
+    "database_note": "P0-P10 phase artifacts only; top-level programme docs, P11 package, toolchain scripts and evidence summaries are outside the P0-P10 artifact index."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "expected_single_gate_caller": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+    "expected_gate_call_sites": 9,
+    "expected_firmware_files_scanned": 40,
+    "expected_p1_requirements": 92,
+    "expected_p1_sys": 36,
+    "expected_p1_swr": 33,
+    "expected_p1_saf": 23,
+    "max_forbidden_hits": 0,
+    "generator_is_analysis_only": true,
+    "no_bench_or_field_evidence": true,
+    "expected_physical_cards_not_executed": 28,
+    "expected_physical_categories": [
+      "BENCH",
+      "DROP",
+      "EMC",
+      "ENVIRONMENTAL",
+      "FIELD",
+      "HIL"
+    ],
+    "expected_bridge_sources": [
+      "13-assurance-hardening/bridge/p11_bridge.c",
+      "13-assurance-hardening/bridge/p11_bridge.h"
+    ],
+    "scanned_extensions": [
+      ".md",
+      ".json",
+      ".csv",
+      ".svg",
+      ".py",
+      ".c",
+      ".h"
+    ],
+    "scan_excluded_names": [
+      "p11_boundary_scan.json",
+      "p11_provenance.json",
+      "p11_release_manifest.json"
+    ]
+  }
+}

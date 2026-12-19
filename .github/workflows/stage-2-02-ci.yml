@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P10 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P11 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
       - name: Type check
         run: make typecheck
 
-      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation and safety/security/compliance checks
+      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation, safety/security/compliance and assurance-hardening checks
         run: make validate
 
       - name: Regenerate P3 outputs and verify determinism
@@ -107,10 +107,15 @@ jobs:
           python3 10-safety-security-and-compliance/analysis/run_p10_analysis.py
           git diff --exit-code -- 10-safety-security-and-compliance 12-results-and-evidence/p10
 
+      - name: Regenerate P11 assurance-hardening outputs and verify determinism
+        run: |
+          python3 13-assurance-hardening/analysis/run_p11_analysis.py
+          git diff --exit-code -- 13-assurance-hardening 12-results-and-evidence/p11
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P10 tests
+      - name: P0-P11 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -133,7 +138,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation and safety/security/compliance validators
+      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation, safety/security/compliance and assurance-hardening validators
         run: |
           python3 11-configuration-and-toolchain/scripts/validate_baseline.py
           python3 11-configuration-and-toolchain/scripts/validate_traceability.py
@@ -146,6 +151,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_payload.py
           python3 11-configuration-and-toolchain/scripts/validate_verification.py
           python3 11-configuration-and-toolchain/scripts/validate_safety.py
+          python3 11-configuration-and-toolchain/scripts/validate_assurance.py
 
       - name: Confirm excluded-scope statements remain present
         run: |
@@ -210,3 +216,14 @@ jobs:
           grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 10-safety-security-and-compliance/data/p10_analysis_results.json
           grep -q "NOT_EXECUTED" 10-safety-security-and-compliance/data/p10_boundary_scan.json
           grep -q '"overall": "PASS_HOST_REFERENCE"' 10-safety-security-and-compliance/data/p10_analysis_results.json
+          grep -qi "host-reference" 13-assurance-hardening/README.md
+          grep -qi "no bench" 13-assurance-hardening/README.md
+          grep -q "bench_or_field_evidence=NONE" 13-assurance-hardening/README.md
+          grep -q "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED" 13-assurance-hardening/data/p11_parameters.json
+          grep -q "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS" 13-assurance-hardening/data/p11_analysis_results.json
+          grep -q "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM" 13-assurance-hardening/data/p11_analysis_results.json
+          grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 13-assurance-hardening/data/p11_analysis_results.json
+          grep -q "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED" 13-assurance-hardening/data/p11_sbom.json
+          grep -q "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD" 13-assurance-hardening/data/p11_sil_bridge_results.json
+          grep -q "NOT_EXECUTED" 13-assurance-hardening/data/p11_boundary_scan.json
+          grep -q '"overall": "PASS_HOST_REFERENCE"' 13-assurance-hardening/data/p11_analysis_results.json

@@ -1,0 +1,1782 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "summary": {
+    "scenario_count": 8,
+    "passed": 8,
+    "failed": 0,
+    "all_passed": true,
+    "total_steps": 44,
+    "bridge_status": "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD",
+    "host_only": true,
+    "target_build_executed": false,
+    "target_toolchain_used": false,
+    "hardware_sil_executed": false,
+    "hil_executed": false,
+    "bench_or_field_evidence": "NONE",
+    "physical_execution": "NOT_EXECUTED",
+    "crypto_validation": false,
+    "bridge_sources": [
+      {
+        "path": "13-assurance-hardening/bridge/p11_bridge.c",
+        "sha256": "a122f28ac940d0894f2ae53dba2d105f4720660c474f7d545fe3accddc396f02"
+      },
+      {
+        "path": "13-assurance-hardening/bridge/p11_bridge.h",
+        "sha256": "93fea4e9074223b88d72f033298b6007c79532ce9ffe1933c32b51511fba8379"
+      }
+    ],
+    "firmware_sources": [
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/hal_sim.c",
+        "sha256": "356d97f578a3bec9f65d659ed091b61f76a3b6a74e3f256e64c573efcbb8616c"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/log.c",
+        "sha256": "fe18b70ab0af88f862ff3b8ce0d4a2d3e60ca4bcdce9184ea046d4754349d173"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/crc.c",
+        "sha256": "643127d3f9cc5a9804a97561e7a3b1be6eb0c41e81c27c00702d217dfb2a7e6b"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+        "sha256": "496c9f3c0bbf9260004da6402d97a5081c136ce7ed825e729e6ba3cc1c6017b0"
+      }
+    ],
+    "gcc_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Wshadow",
+      "-Wstrict-prototypes",
+      "-Wmissing-prototypes",
+      "-Wdouble-promotion",
+      "-Wundef",
+      "-Wformat=2",
+      "-Wcast-qual",
+      "-Wswitch-enum"
+    ],
+    "start_time_us": 1000000,
+    "step_us": 100000,
+    "nominal_target_cell": 2,
+    "nominal_expected_states": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      5,
+      0
+    ],
+    "nominal_expected_release_count": 1,
+    "nominal_expected_latched_mask": 4,
+    "ctypes_loaded": true,
+    "compiler_version_embedded": false,
+    "stack_usage_embedded": false
+  },
+  "scenarios": [
+    {
+      "scenario_id": "BR-01_nominal_release_cell2",
+      "title": "Nominal release of target cell 2 through ARM_REQUESTED, ARMED, APPROVAL_PENDING, RELEASE_READY, RELEASED and SAFE_LOCKED",
+      "step_count": 7,
+      "expected_states": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        0
+      ],
+      "actual_states": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 1,
+        "latched_mask": 4,
+        "deny_reason": 0,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": 0,
+        "active_mask": 0,
+        "latched_mask": 4,
+        "release_count": 1,
+        "deny_count": 0,
+        "fault_count": 0,
+        "deny_reason": 0,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "arrived_at_site",
+          "now_us": 1200000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 3,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 3,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 4,
+          "label": "release_ready",
+          "now_us": 1300000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 0
+          },
+          "actual": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 5,
+          "label": "pulse_cell_2",
+          "now_us": 1400000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 4,
+            "any_driver_on": true
+          },
+          "actual": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 4,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": true
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 6,
+          "label": "release_confirmed",
+          "now_us": 1500000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 5,
+            "return_code": 0,
+            "active_mask": 0,
+            "release_count": 1,
+            "latched_mask": 4,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 5,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 7,
+          "label": "safe_locked_after_release",
+          "now_us": 1600000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-02_approval_expiry_denied",
+      "title": "Approval timeout expiry in APPROVAL_PENDING denies with EXPIRED (6) and preserves zero releases",
+      "step_count": 5,
+      "expected_states": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "actual_states": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 0,
+        "latched_mask": 0,
+        "deny_reason": 6,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": 0,
+        "active_mask": 0,
+        "latched_mask": 0,
+        "release_count": 0,
+        "deny_count": 1,
+        "fault_count": 0,
+        "deny_reason": 6,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "arrived_at_site",
+          "now_us": 1200000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 3,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 3,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 4,
+          "label": "approval_elapsed_timeout",
+          "now_us": 31200000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 6,
+            "return_code": -6,
+            "deny_reason": 6,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 6,
+            "return_code": -6,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 6,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 5,
+          "label": "safe_locked_after_expiry",
+          "now_us": 31300000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "release_count": 0
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 6,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-03_approval_denied",
+      "title": "Operator/HITL approval denial in APPROVAL_PENDING denies with APPROVAL (4)",
+      "step_count": 5,
+      "expected_states": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "actual_states": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 0,
+        "latched_mask": 0,
+        "deny_reason": 4,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": 0,
+        "active_mask": 0,
+        "latched_mask": 0,
+        "release_count": 0,
+        "deny_count": 1,
+        "fault_count": 0,
+        "deny_reason": 4,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "arrived_at_site",
+          "now_us": 1200000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 3,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 3,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 4,
+          "label": "approval_denied_bit",
+          "now_us": 1300000,
+          "flags": 21479423,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 6,
+            "return_code": -6,
+            "deny_reason": 4,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 6,
+            "return_code": -6,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 4,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 5,
+          "label": "safe_locked_after_denial",
+          "now_us": 1400000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "release_count": 0
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 4,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-04_estop_in_armed",
+      "title": "Emergency stop while ARMED clears latch rail and returns to SAFE_LOCKED with deny CRITICAL (8)",
+      "step_count": 3,
+      "expected_states": [
+        1,
+        2,
+        0
+      ],
+      "actual_states": [
+        1,
+        2,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 0,
+        "latched_mask": 0,
+        "deny_reason": 8,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": -6,
+        "active_mask": 0,
+        "latched_mask": 0,
+        "release_count": 0,
+        "deny_count": 1,
+        "fault_count": 0,
+        "deny_reason": 8,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "estop_in_armed",
+          "now_us": 1200000,
+          "flags": 25673727,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": -6,
+            "deny_reason": 8,
+            "rail_powered": false,
+            "active_mask": 0
+          },
+          "actual": {
+            "state": 0,
+            "return_code": -6,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 8,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-05_tamper_fault_and_service_reset",
+      "title": "Tamper enters FAULT_LOCKED with TAMPER (1); disarmed service reset returns SAFE_LOCKED without release",
+      "step_count": 2,
+      "expected_states": [
+        7,
+        0
+      ],
+      "actual_states": [
+        7,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 0,
+        "latched_mask": 0,
+        "deny_reason": 0,
+        "fault_reason": 1,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": 0,
+        "active_mask": 0,
+        "latched_mask": 0,
+        "release_count": 0,
+        "deny_count": 0,
+        "fault_count": 1,
+        "deny_reason": 0,
+        "fault_reason": 1,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "tamper_detected",
+          "now_us": 1000000,
+          "flags": 17301503,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 7,
+            "return_code": -5,
+            "fault_reason": 1,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 7,
+            "return_code": -5,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 1,
+            "deny_reason": 0,
+            "fault_reason": 1,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "service_reset_disarmed",
+          "now_us": 1100000,
+          "flags": 50839551,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "release_count": 0,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 1,
+            "deny_reason": 0,
+            "fault_reason": 1,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-06_same_cell_rearm_denied_site_guard",
+      "title": "Rearming and arriving for the latched-out cell 2 is denied with SITE_GUARD (3) and no second release",
+      "step_count": 11,
+      "expected_states": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        0,
+        1,
+        2,
+        6,
+        0
+      ],
+      "actual_states": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        0,
+        1,
+        2,
+        6,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 1,
+        "latched_mask": 4,
+        "deny_reason": 3,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": 0,
+        "active_mask": 0,
+        "latched_mask": 4,
+        "release_count": 1,
+        "deny_count": 1,
+        "fault_count": 0,
+        "deny_reason": 3,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "arrived_at_site",
+          "now_us": 1200000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 3,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 3,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 4,
+          "label": "release_ready",
+          "now_us": 1300000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 0
+          },
+          "actual": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 5,
+          "label": "pulse_cell_2",
+          "now_us": 1400000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 4,
+            "any_driver_on": true
+          },
+          "actual": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 4,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": true
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 6,
+          "label": "release_confirmed",
+          "now_us": 1500000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 5,
+            "return_code": 0,
+            "active_mask": 0,
+            "release_count": 1,
+            "latched_mask": 4,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 5,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 7,
+          "label": "safe_locked_after_release",
+          "now_us": 1600000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 8,
+          "label": "rearm_request_after_release",
+          "now_us": 1700000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 9,
+          "label": "rearmed_after_release",
+          "now_us": 1800000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 10,
+          "label": "arrived_latched_cell_denied",
+          "now_us": 1900000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 6,
+            "return_code": -6,
+            "deny_reason": 3,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 6,
+            "return_code": -6,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 3,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 11,
+          "label": "safe_locked_after_site_guard",
+          "now_us": 2000000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 251,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "release_count": 1
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 4,
+            "release_count": 1,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 3,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-07_wrong_cell_lost_during_pulse",
+      "title": "Loss of a non-target cell during the release pulse enters FAULT_LOCKED with WRONG_CELL (3) and zero releases",
+      "step_count": 6,
+      "expected_states": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        7
+      ],
+      "actual_states": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        7
+      ],
+      "expected_final": {
+        "state": 7,
+        "release_count": 0,
+        "latched_mask": 0,
+        "deny_reason": 0,
+        "fault_reason": 3,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 7,
+        "return_code": -5,
+        "active_mask": 0,
+        "latched_mask": 0,
+        "release_count": 0,
+        "deny_count": 0,
+        "fault_count": 1,
+        "deny_reason": 0,
+        "fault_reason": 3,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "arrived_at_site",
+          "now_us": 1200000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 3,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 3,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 4,
+          "label": "release_ready",
+          "now_us": 1300000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 0
+          },
+          "actual": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 5,
+          "label": "pulse_cell_2",
+          "now_us": 1400000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 4,
+            "any_driver_on": true
+          },
+          "actual": {
+            "state": 4,
+            "return_code": 0,
+            "active_mask": 4,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": true
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 6,
+          "label": "wrong_cell_lost_during_pulse",
+          "now_us": 1500000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 254,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 7,
+            "return_code": -5,
+            "fault_reason": 3,
+            "active_mask": 0,
+            "release_count": 0,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 7,
+            "return_code": -5,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 1,
+            "deny_reason": 0,
+            "fault_reason": 3,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    },
+    {
+      "scenario_id": "BR-08_stale_approval_age_interlock_denied",
+      "title": "Approval age 30001 ms above the 30000 ms timeout in APPROVAL_PENDING denies with INTERLOCK (5)",
+      "step_count": 5,
+      "expected_states": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "actual_states": [
+        1,
+        2,
+        3,
+        6,
+        0
+      ],
+      "expected_final": {
+        "state": 0,
+        "release_count": 0,
+        "latched_mask": 0,
+        "deny_reason": 5,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_actual": {
+        "state": 0,
+        "return_code": 0,
+        "active_mask": 0,
+        "latched_mask": 0,
+        "release_count": 0,
+        "deny_count": 1,
+        "fault_count": 0,
+        "deny_reason": 5,
+        "fault_reason": 0,
+        "rail_powered": false,
+        "any_driver_on": false
+      },
+      "final_mismatches": [],
+      "steps": [
+        {
+          "step": 1,
+          "label": "arm_request",
+          "now_us": 1000000,
+          "flags": 17809407,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 1,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 1,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 2,
+          "label": "armed",
+          "now_us": 1100000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 2,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 2,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 3,
+          "label": "arrived_at_site",
+          "now_us": 1200000,
+          "flags": 19382271,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 1000,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 3,
+            "return_code": 0
+          },
+          "actual": {
+            "state": 3,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 0,
+            "fault_count": 0,
+            "deny_reason": 0,
+            "fault_reason": 0,
+            "rail_powered": true,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 4,
+          "label": "approval_age_over_timeout",
+          "now_us": 1300000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 30001,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 6,
+            "return_code": -6,
+            "deny_reason": 5,
+            "rail_powered": false
+          },
+          "actual": {
+            "state": 6,
+            "return_code": -6,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 5,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        },
+        {
+          "step": 5,
+          "label": "safe_locked_after_interlock",
+          "now_us": 1400000,
+          "flags": 17285119,
+          "target_cell": 2,
+          "presence_mask": 255,
+          "approval_age_ms": 30001,
+          "approval_timeout_ms": 30000,
+          "expected": {
+            "state": 0,
+            "return_code": 0,
+            "release_count": 0
+          },
+          "actual": {
+            "state": 0,
+            "return_code": 0,
+            "active_mask": 0,
+            "latched_mask": 0,
+            "release_count": 0,
+            "deny_count": 1,
+            "fault_count": 0,
+            "deny_reason": 5,
+            "fault_reason": 0,
+            "rail_powered": false,
+            "any_driver_on": false
+          },
+          "mismatches": [],
+          "passes": true
+        }
+      ],
+      "passes": true
+    }
+  ],
+  "notes": [
+    "Host-only GCC C11 shared-library bridge compiled in a temporary directory and loaded with ctypes; no shared object or object file is committed.",
+    "Exercises the unmodified P5 payload_gate.c plus deterministic simulated HAL and event log; identical release decision logic and single fail-closed gate.",
+    "No ARM cross-compiler, target build, target timing measurement, hardware SIL, HIL, bench or field execution exists.",
+    "Compiler version and stack usage are not embedded; only source SHA-256 hashes and the fixed strict flag set are recorded."
+  ]
+}

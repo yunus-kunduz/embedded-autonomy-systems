@@ -1,5 +1,5 @@
 # Stage 2 / Project 02 — Autonomous Biomimetic Marker Robot
-# P0-P10 baseline entry points. Targets are extended as phases P11-P12 are added.
+# P0-P11 baseline entry points. Targets are extended as phases P12 is added.
 
 PYTHON ?= python3
 RUFF ?= ruff
@@ -14,6 +14,7 @@ MISSION_DIR := 07-mission-comms-and-hmi
 PAYLOAD_DIR := 08-payload-and-cyber-security
 VERIFICATION_DIR := 09-verification-and-validation
 SAFETY_DIR := 10-safety-security-and-compliance
+ASSURANCE_DIR := 13-assurance-hardening
 
 .PHONY: check-toolchain validate lint typecheck test check
 
@@ -34,13 +35,14 @@ validate:
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_payload.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_verification.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_safety.py
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_assurance.py
 
 lint:
-	$(RUFF) check $(TOOLCHAIN_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR)
-	$(RUFF) format --check $(TOOLCHAIN_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR)
+	$(RUFF) check $(TOOLCHAIN_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR)
+	$(RUFF) format --check $(TOOLCHAIN_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR)
 
 typecheck:
-	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR)
+	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR)
 
 test:
 	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests -q
