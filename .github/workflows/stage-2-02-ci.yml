@@ -180,7 +180,7 @@ jobs:
           grep -qi "no bench" 09-verification-and-validation/README.md
           grep -q "bench_or_field_evidence=NONE" 09-verification-and-validation/README.md
           grep -qi "not a physics engine" 09-verification-and-validation/simulation/p9_simulation_report.md
-          grep -q "ALL 28 PHYSICAL CARDS NOT EXECUTED" 09-verification-and-validation/procedures/p9_physical_test_procedures.md
+          grep -q "ALL 28 PHYSICAL CARDS NOT_EXECUTED" 09-verification-and-validation/procedures/p9_physical_test_procedures.md
           grep -q "HOST_REFERENCE_AND_SIMULATION_NOT_BENCH_VERIFIED" 09-verification-and-validation/data/p9_parameters.json
           grep -q "PASS_HOST_REFERENCE" 09-verification-and-validation/data/p9_analysis_results.json
           grep -q "HOST_REFERENCE_ONLY_NOT_BENCH_VERIFIED" 09-verification-and-validation/README.md
