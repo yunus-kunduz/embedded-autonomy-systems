@@ -223,7 +223,7 @@ jobs:
           grep -q "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS" 13-assurance-hardening/data/p11_analysis_results.json
           grep -q "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM" 13-assurance-hardening/data/p11_analysis_results.json
           grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 13-assurance-hardening/data/p11_analysis_results.json
-          grep -q "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED" 13-assurance-hardening/data/p11_sbom.json
+          grep -q "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED" 13-assurance-hardening/data/p11_update_envelopes.json
           grep -q "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD" 13-assurance-hardening/data/p11_sil_bridge_results.json
           grep -q "NOT_EXECUTED" 13-assurance-hardening/data/p11_boundary_scan.json
           grep -q '"overall": "PASS_HOST_REFERENCE"' 13-assurance-hardening/data/p11_analysis_results.json
