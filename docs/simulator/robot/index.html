@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive host-simulation reference for the Stage 2 biomimetic hexapod marker robot: terrain-adaptive tripod gait, static-margin monitoring, surveyed-site verification and a single fail-closed placement gate. Simulation only.">
+<title>Biomimetic Hexapod · Placement Simulator</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060b12;
+    --panel: #0b1620;
+    --panel-2: #0f1e2b;
+    --line: #17303f;
+    --line-2: #22475c;
+    --text: #dbe9f2;
+    --muted: #7d98a8;
+    --accent: #55d18f;
+    --accent-dim: rgba(85, 209, 143, .16);
+    --amber: #f5b350;
+    --danger: #e2574c;
+    --success: #4fc26b;
+    --info: #5aa9e6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(85,209,143,.06), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(90,169,230,.05), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3 { font-weight: 600; margin: 0; }
+
+  .topbar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px 18px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(15,30,43,.92), rgba(11,22,32,.92));
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 42px; height: 42px; flex: none; }
+  .brand h1 { font-size: 15px; letter-spacing: .14em; }
+  .brand .sub { color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .topbar-spacer { flex: 1; }
+  .status-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
+    border: 1px solid var(--line-2); border-radius: 999px;
+    padding: 4px 10px; color: var(--muted); white-space: nowrap;
+  }
+  .chip.sim { color: var(--amber); border-color: rgba(245,179,80,.45); background: rgba(245,179,80,.07); }
+  .chip.phase { color: var(--accent); border-color: rgba(85,209,143,.45); background: var(--accent-dim); }
+  .chip.run { color: var(--success); border-color: rgba(79,194,107,.45); }
+  .chip.pause { color: var(--amber); border-color: rgba(245,179,80,.45); }
+  .chip.done { color: var(--info); border-color: rgba(90,169,230,.45); }
+
+  .workspace {
+    display: grid; grid-template-columns: 320px minmax(0, 1fr) 350px;
+    gap: 14px; padding: 14px 18px 8px; align-items: start;
+    max-width: 1800px; margin: 0 auto;
+  }
+  .panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card {
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-bottom: 1px solid var(--line);
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+  }
+  .card-head strong { color: var(--text); font-weight: 600; letter-spacing: .12em; }
+  .card-body { padding: 12px; }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  input[type=number], input[type=text], select {
+    width: 100%; background: #08111a; color: var(--text);
+    border: 1px solid var(--line-2); border-radius: 7px;
+    padding: 7px 9px; font-family: var(--mono); font-size: 12px;
+  }
+  input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line-2); background: #0d1a26; color: var(--text);
+    border-radius: 7px; padding: 7px 12px; cursor: pointer;
+    font-size: 12px; letter-spacing: .05em;
+    transition: background .15s ease, border-color .15s ease, transform .05s ease;
+  }
+  .btn:hover:not(:disabled) { background: #122535; border-color: var(--accent); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); color: #04140c; border-color: var(--accent); font-weight: 700; }
+  .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn.warn { border-color: rgba(245,179,80,.5); color: var(--amber); }
+  .btn.danger { border-color: rgba(226,87,76,.6); color: #ff8d84; }
+  .btn:disabled { opacity: .38; cursor: not-allowed; border-color: var(--line); color: var(--muted); background: #0a141d; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .error-text { color: var(--danger); font-size: 11px; min-height: 14px; }
+  .hint { color: var(--muted); font-size: 11px; }
+
+  .site-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow: auto; }
+  .site-item {
+    display: grid; grid-template-columns: 74px 1fr auto; gap: 8px; align-items: center;
+    border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px;
+    background: #091520; font-family: var(--mono); font-size: 11px;
+  }
+  .site-item.queued { border-color: rgba(85,209,143,.5); background: rgba(85,209,143,.06); }
+  .site-item.placed { border-color: rgba(90,169,230,.4); opacity: .8; }
+  .site-id { color: var(--accent); }
+  .site-coord { color: var(--muted); }
+
+  .stage { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .map-card { position: relative; }
+  .map-wrap { position: relative; background: #050c13; }
+  #map { display: block; width: 100%; height: auto; min-height: 320px; }
+  .map-legend {
+    position: absolute; left: 12px; bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap;
+    font-size: 10px; letter-spacing: .06em; color: var(--muted);
+    background: rgba(6,11,18,.72); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px;
+  }
+  .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+
+  .instruments { display: grid; grid-template-columns: 250px 170px minmax(0,1fr); gap: 14px; }
+  .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .readout { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: #091520; }
+  .readout .k { font-size: 10px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .readout .v { font-family: var(--mono); font-size: 20px; color: var(--text); }
+  .readout .v small { font-size: 10px; color: var(--muted); }
+  .attitude-box, .compass-box { display: flex; align-items: center; justify-content: center; padding: 8px; }
+  #supportMap, #compass { width: 100%; height: auto; }
+
+  .transport { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; }
+  .speed-group { display: inline-flex; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+  .speed-group button { background: #0a141d; border: none; padding: 6px 10px; cursor: pointer; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .speed-group button.active { background: var(--accent); color: #04140c; font-weight: 700; }
+  .progress-wrap { flex: 1; min-width: 120px; height: 6px; background: #0a141d; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+  #missionProgress { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #a7ecc4); transition: width .2s linear; }
+
+  .tel-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+  .tel-table td { padding: 3px 0; border-bottom: 1px dashed rgba(23,48,63,.7); }
+  .tel-table td:first-child { color: var(--muted); }
+  .tel-table td:last-child { text-align: right; color: var(--text); }
+  .battery { height: 8px; border-radius: 99px; background: #0a141d; border: 1px solid var(--line); overflow: hidden; margin-top: 6px; }
+  #battBar { height: 100%; width: 100%; background: var(--success); transition: width .3s linear, background .3s linear; }
+
+  .payload-state { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .payload-state .state { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+  .payload-state .state.secured { color: var(--info); }
+  .payload-state .state.armed { color: var(--amber); }
+  .payload-state .state.placed { color: var(--success); }
+  .interlock-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .interlock-list li {
+    display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; align-items: center;
+    font-size: 11px; padding: 3px 6px; border-radius: 5px; background: #08121b; border: 1px solid transparent;
+  }
+  .interlock-list li.pass { border-color: rgba(79,194,107,.22); }
+  .interlock-list li.fail { border-color: rgba(226,87,76,.18); color: var(--muted); }
+  .interlock-list .ok { color: var(--success); }
+  .interlock-list .no { color: var(--danger); }
+  .interlock-list .detail { font-family: var(--mono); color: var(--muted); font-size: 10px; }
+  .release-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .release-actions .btn { flex: 1; }
+  #approvalTimer { font-family: var(--mono); font-size: 11px; color: var(--amber); min-height: 15px; }
+  .fault-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fault-buttons .btn { flex: 1; padding: 6px 8px; font-size: 11px; }
+
+  #eventLog { list-style: none; margin: 0; padding: 0; max-height: 210px; overflow: auto; display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 11px; }
+  #eventLog li { display: grid; grid-template-columns: 58px 52px 1fr; gap: 6px; padding: 2px 4px; border-radius: 4px; }
+  #eventLog li:nth-child(odd) { background: rgba(23,48,63,.28); }
+  #eventLog .t { color: var(--muted); }
+  #eventLog .lvl.INFO { color: var(--info); }
+  #eventLog .lvl.MODE { color: var(--accent); }
+  #eventLog .lvl.WARN { color: var(--amber); }
+  #eventLog .lvl.SAFE { color: var(--danger); }
+  #eventLog .lvl.PLACE { color: var(--success); }
+
+  #summaryCard[hidden] { display: none; }
+  .summary-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
+  .summary-metrics .readout .v { font-size: 16px; }
+
+  .footer {
+    max-width: 1800px; margin: 4px auto 0; padding: 8px 18px 22px;
+    color: var(--muted); font-size: 11px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+  .footer .sep { opacity: .4; }
+
+  @media (max-width: 1280px) {
+    .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
+    .instruments { grid-template-columns: 220px 150px minmax(0,1fr); }
+  }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr 1fr; }
+    .workspace .stage { grid-column: 1 / -1; order: -1; }
+  }
+  @media (max-width: 720px) {
+    .workspace { grid-template-columns: 1fr; padding: 10px; }
+    .instruments { grid-template-columns: 1fr 1fr; }
+    .instruments .readout-panel { grid-column: 1 / -1; }
+    .topbar { padding: 8px 10px; }
+    .brand h1 { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#0b1620" stroke="#17303f"/>
+      <g stroke="#55d18f" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M32 32 L18 18 M32 32 L48 18 M32 32 L12 32 M32 32 L52 32 M32 32 L18 46 M32 32 L48 46"/>
+      </g>
+      <ellipse cx="32" cy="32" rx="7" ry="10" fill="#0f2433" stroke="#8fd3e8" stroke-width="1.4"/>
+      <circle cx="32" cy="30" r="2.2" fill="#f5b350"/>
+    </svg>
+    <div>
+      <h1>HEXAPOD-MKR</h1>
+      <div class="sub">Placement Simulator</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="status-strip">
+    <span class="chip sim">SIMULATION ONLY</span>
+    <span class="chip" id="missionClock">T+00:00</span>
+    <span class="chip phase" id="phaseBadge">DOCKED</span>
+    <span class="chip run" id="simStateBadge">READY</span>
+    <a class="chip" href="../">← Aircraft simulator</a>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <!-- ==================== MISSION PLANNER ==================== -->
+  <aside class="panel" aria-label="Mission planning">
+    <section class="card">
+      <div class="card-head"><strong>Surveyed sites</strong><span>versioned list</span></div>
+      <div class="card-body">
+        <p class="hint" style="margin:0 0 8px">
+          Placement is only permitted at surveyed, geofenced, operator-approved sites.
+          Queue sites in visit order; the robot walks and holds at each one.
+        </p>
+        <ul class="site-list" id="siteList"></ul>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn primary" id="startBtn" type="button">START MISSION</button>
+          <button class="btn" id="resetBtn" type="button">RESET</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Manual target</strong><span>field coordinates</span></div>
+      <div class="card-body">
+        <form id="coordForm" novalidate>
+          <div class="field-grid">
+            <label class="field">North (m)
+              <input id="coordN" type="number" step="0.1" min="-200" max="200" placeholder="18">
+            </label>
+            <label class="field">East (m)
+              <input id="coordE" type="number" step="0.1" min="-200" max="200" placeholder="24">
+            </label>
+          </div>
+          <div class="error-text" id="coordError" role="alert"></div>
+          <div class="btn-row" style="margin-top:4px">
+            <button class="btn" type="submit">WALK TO COORDINATE</button>
+          </div>
+        </form>
+        <p class="hint" style="margin:8px 0 0">
+          UnsURveyed coordinates are allowed for walking, but the placement gate will
+          reject them (SITE_UNKNOWN) - fail-closed by design.
+        </p>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ==================== STAGE ==================== -->
+  <section class="stage" aria-label="Robot simulation">
+    <div class="card map-card">
+      <div class="card-head"><strong>Placement field</strong><span id="mapInfo">60 m × 60 m · grid 10 m</span></div>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down field map with hexapod robot, surveyed sites and slope zones">
+          <g id="mapGrid"></g>
+          <g id="mapZones"></g>
+          <g id="mapTrail"></g>
+          <g id="mapRoute"></g>
+          <g id="mapSites"></g>
+          <g id="mapStakes"></g>
+          <g id="mapRobot" transform="translate(500 310) rotate(0)">
+            <g stroke="#55d18f" stroke-width="2.2" stroke-linecap="round" fill="none" id="robotLegs">
+              <path d="M-6 -3 L-22 -14"></path><path d="M-7 0 L-24 0"></path><path d="M-6 3 L-22 14"></path>
+              <path d="M6 -3 L22 -14"></path><path d="M7 0 L24 0"></path><path d="M6 3 L22 14"></path>
+            </g>
+            <ellipse cx="0" cy="0" rx="8" ry="11" fill="#0f2433" stroke="#8fd3e8" stroke-width="1.5"></ellipse>
+            <circle cx="0" cy="-4" r="2.6" fill="#f5b350"></circle>
+          </g>
+          <g id="mapHud"></g>
+        </svg>
+        <div class="map-legend" aria-hidden="true">
+          <span><span class="legend-dot" style="background:#55d18f"></span>robot</span>
+          <span><span class="legend-dot" style="background:#5aa9e6"></span>route</span>
+          <span><span class="legend-dot" style="background:#f5b350"></span>slope zone</span>
+          <span><span class="legend-dot" style="background:#e2574c"></span>20° ridge</span>
+          <span><span class="legend-dot" style="background:#4fc26b"></span>placed stake</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="instruments">
+      <div class="card attitude-box">
+        <svg id="supportMap" viewBox="0 0 240 190" role="img" aria-label="Support polygon and static margin">
+          <rect x="10" y="10" width="220" height="150" rx="10" fill="#0a141d" stroke="#17303f"></rect>
+          <circle cx="120" cy="85" r="58" fill="none" stroke="#102534"></circle>
+          <circle cx="120" cy="85" r="29" fill="none" stroke="#102534"></circle>
+          <g id="supportTriangle"></g>
+          <g id="comPoint"></g>
+          <text x="120" y="150" text-anchor="middle" font-size="9" fill="#7d98a8" font-family="ui-monospace, monospace">SUPPORT POLYGON · STANCE TRIPOD</text>
+          <text id="marginText" x="120" y="178" text-anchor="middle" font-size="15" fill="#55d18f" font-family="ui-monospace, monospace">– mm</text>
+          <text x="120" y="192" text-anchor="middle" font-size="8" fill="#7d98a8" font-family="ui-monospace, monospace">STATIC MARGIN (MIN OVER CYCLE)</text>
+        </svg>
+      </div>
+
+      <div class="card compass-box">
+        <svg id="compass" viewBox="0 0 160 160" role="img" aria-label="Phase wheel">
+          <circle cx="80" cy="80" r="72" fill="#0a141d" stroke="#17303f"></circle>
+          <g id="phaseTicks" stroke="#22384a" stroke-width="8" fill="none">
+            <circle cx="80" cy="80" r="58" stroke-dasharray="182 182" transform="rotate(-90 80 80)"></circle>
+            <circle id="phaseArc" cx="80" cy="80" r="58" stroke="#55d18f" stroke-dasharray="0 365" transform="rotate(-90 80 80)"></circle>
+          </g>
+          <text id="phaseText" x="80" y="78" text-anchor="middle" font-size="17" fill="#dbe9f2" font-family="ui-monospace, monospace">0 %</text>
+          <text id="tripodText" x="80" y="98" text-anchor="middle" font-size="10" fill="#7d98a8" font-family="ui-monospace, monospace">TRIPOD A</text>
+        </svg>
+      </div>
+
+      <div class="card readout-panel" style="padding:10px">
+        <div class="readout-grid">
+          <div class="readout"><div class="k">Ground speed</div><div class="v"><span id="bigGs">0.00</span> <small>m/s</small></div></div>
+          <div class="readout"><div class="k">Stride</div><div class="v"><span id="bigStride">100</span> <small>mm</small></div></div>
+          <div class="readout"><div class="k">Static margin</div><div class="v"><span id="bigMargin">36.7</span> <small>mm</small></div></div>
+          <div class="readout"><div class="k">Local slope</div><div class="v"><span id="bigSlope">0</span> <small>deg</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card transport">
+      <span class="chip" id="stanceChip">STANCE 3 legs</span>
+      <div class="speed-group" role="group" aria-label="Simulation speed">
+        <button type="button" data-speed="1" class="active">1×</button>
+        <button type="button" data-speed="2">2×</button>
+        <button type="button" data-speed="5">5×</button>
+        <button type="button" data-speed="10">10×</button>
+      </div>
+      <div class="progress-wrap" title="Mission progress"><div id="missionProgress"></div></div>
+      <span class="chip" id="progressText">0%</span>
+    </div>
+  </section>
+
+  <!-- ==================== OPS ==================== -->
+  <aside class="panel" aria-label="Operations">
+    <section class="card">
+      <div class="card-head"><strong>Telemetry</strong><span id="telSource">FUSED · HOST</span></div>
+      <div class="card-body">
+        <table class="tel-table">
+          <tbody>
+            <tr><td>Position N / E</td><td id="telNe">0.0 / 0.0 m</td></tr>
+            <tr><td>Heading</td><td id="telHdg">000°</td></tr>
+            <tr><td>Mass</td><td id="telMass">1.98 kg</td></tr>
+            <tr><td>Battery</td><td id="telBatt">66.6 Wh · 100 %</td></tr>
+            <tr><td>Cells remaining</td><td id="telCells">8</td></tr>
+            <tr><td>Stance legs</td><td id="telStance">3</td></tr>
+          </tbody>
+        </table>
+        <div class="battery" aria-label="Battery level"><div id="battBar"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Placement gate</strong><span>single release path</span></div>
+      <div class="card-body">
+        <div class="payload-state">
+          <span class="state secured" id="payloadState">SECURED</span>
+          <span class="hint" id="payloadMass">8 cells · 478 g</span>
+        </div>
+        <ul class="interlock-list" id="interlockList"></ul>
+        <div id="approvalTimer" aria-live="polite"></div>
+        <div class="release-actions">
+          <button class="btn warn" id="approveBtn" type="button">REQUEST APPROVAL</button>
+          <button class="btn danger" id="placeBtn" type="button" disabled>PLACE STAKE</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn" id="skipSiteBtn" type="button" disabled>Skip site · continue</button>
+        </div>
+        <p class="hint" style="margin:8px 0 0">
+          Fail-closed site gate: every interlock must pass and the operator approval is
+          valid for 60 s. Each placement consumes one cell.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Fault injection</strong><span>host reference</span></div>
+      <div class="card-body">
+        <div class="fault-buttons">
+          <button class="btn" id="slipBtn" type="button">Foot slip</button>
+          <button class="btn" id="stuckBtn" type="button">Stuck leg</button>
+          <button class="btn" id="vioBtn" type="button">VIO dropout</button>
+          <button class="btn" id="clearFaultBtn" type="button" disabled>CLEAR FAULT</button>
+        </div>
+        <p class="hint" style="margin:8px 0 0" id="faultText">
+          Slip triggers stride reduction; a stuck leg commands a safe stop and locks the payload.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Event log</strong><span id="logCount">0</span></div>
+      <div class="card-body"><ol id="eventLog" aria-live="polite"></ol></div>
+    </section>
+
+    <section class="card" id="summaryCard" hidden>
+      <div class="card-head"><strong>Mission summary</strong><span id="summaryStatus">–</span></div>
+      <div class="card-body">
+        <div class="summary-metrics">
+          <div class="readout"><div class="k">Duration</div><div class="v" id="sumDuration">0 s</div></div>
+          <div class="readout"><div class="k">Distance</div><div class="v" id="sumDistance">0 m</div></div>
+          <div class="readout"><div class="k">Placed</div><div class="v" id="sumPlaced">0</div></div>
+          <div class="readout"><div class="k">Min battery</div><div class="v" id="sumBattery">100 %</div></div>
+        </div>
+        <div class="btn-row"><button class="btn" id="exportReport" type="button">Export report JSON</button></div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <span>Biomimetic Hexapod Placement Simulator · host-simulation reference</span>
+  <span class="sep">|</span>
+  <span>Not flight/field software · no real robot control · not for operational use</span>
+  <span class="sep">|</span>
+  <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems">repository</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------
+  // Reference data (Stage 2 / Project 02, P3-P6 baseline)
+  // ------------------------------------------------------------------
+  var LEG_AZ = { FL: 30, FR: -30, ML: 90, MR: -90, RL: 150, RR: -150 };
+  var LEG_NAMES = ['FL', 'FR', 'ML', 'MR', 'RL', 'RR'];
+  var TRIPOD_A = ['FL', 'RL', 'MR'];
+  var TRIPOD_B = ['FR', 'RR', 'ML'];
+  var GAIT = {
+    stanceRadius: 200, comOffset: 20, cgHeight: 80, period: 0.6,
+    flatStride: 100, minSlopeStride: 40, strideReductionPerDeg: 3,
+    lift: 30, maxLift: 40, minMargin: 30, maxSlope: 20
+  };
+  var SITE_GATE = {
+    positionTolerance: 0.15, slopeLimit: 15, clearanceMin: 0.2, poseAgeMax: 500,
+    minLocConf: 0.7, minSiteConf: 0.75, operatorFloor: 0.9, minVisual: 0.8,
+    wLoc: 0.5, wVis: 0.5, approvalS: 60
+  };
+  var CELLS = { count: 8, markerMass: 0.052, sensorMass: 0.0605 };
+  var BATTERY = { wh: 66.6, full: 25.2, empty: 19.8 };
+  var FIELD = { half: 30 };
+  var HOME = { north: -22, east: -22 };
+
+  // Surveyed site list (versioned): coordinates are simulation fixtures.
+  var SITE_LIST = [
+    { id: 'SITE-001', north: 12, east: 8, slope: 2.0 },
+    { id: 'SITE-002', north: 24, east: 22, slope: 6.0 },
+    { id: 'SITE-003', north: 6, east: 24, slope: 1.5 }
+  ];
+  // Terrain slope zones (polygons in field metres).
+  var SLOPE_ZONES = [
+    { name: 'Gentle ridge', slope: 8, colour: 'rgba(245,179,80,.09)', stroke: 'rgba(245,179,80,.45)', poly: [[-4, -6], [14, -10], [20, 6], [4, 12]] },
+    { name: 'Steep ridge', slope: 20, colour: 'rgba(226,87,76,.10)', stroke: 'rgba(226,87,76,.55)', poly: [[16, 8], [30, 4], [32, 20], [18, 24]] }
+  ];
+
+  // ------------------------------------------------------------------
+  // State
+  // ------------------------------------------------------------------
+  var S = {
+    time: 0, running: false, speed: 1, phase: 'DOCKED',
+    rb: { north: HOME.north, east: HOME.east, hdg: 90, gs: 0 },
+    gaitPhase: 0, stride: GAIT.flatStride,
+    queue: [], target: null, placedSites: {}, cellsLeft: CELLS.count,
+    approvalUntil: 0, operatorConfirmed: false,
+    batteryWh: BATTERY.wh, minBattery: 100,
+    events: [], distance: 0, placed: 0,
+    fault: null, faultUntil: 0, locConf: 0.95, poseAgeMs: 120,
+    trail: [], lastTrail: -10, summary: null
+  };
+
+  // ------------------------------------------------------------------
+  // Helpers
+  // ------------------------------------------------------------------
+  var DEG = Math.PI / 180;
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function wrapPi(a) { return ((a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; }
+  function fmt(v, d) { d = (d === undefined) ? 1 : d; return Number(v).toFixed(d); }
+  function el(id) { return document.getElementById(id); }
+  function dist(a, b) { return Math.hypot(a.north - b.north, a.east - b.east); }
+
+  function pointInPolygon(poly, x, y) {
+    var inside = false, j = poly.length - 1;
+    for (var i = 0; i < poly.length; i++) {
+      var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      j = i;
+    }
+    return inside;
+  }
+
+  function slopeAt(north, east) {
+    var slope = 0;
+    SLOPE_ZONES.forEach(function (z) {
+      if (pointInPolygon(z.poly, north, east)) slope = Math.max(slope, z.slope);
+    });
+    return slope;
+  }
+
+  // ------------------------------------------------------------------
+  // Gait / static-margin model (same math as the P6 reference analysis)
+  // ------------------------------------------------------------------
+  function polygonMargin(triangle, point) {
+    function cross(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+    var signs = [0, 1, 2].map(function (i) { return cross(triangle[i], triangle[(i + 1) % 3], point); });
+    var hasNeg = signs.some(function (s) { return s < -1e-9; });
+    var hasPos = signs.some(function (s) { return s > 1e-9; });
+    if (hasNeg && hasPos) {
+      return -Math.min.apply(null, triangle.map(function (v) { return Math.hypot(point[0] - v[0], point[1] - v[1]); }));
+    }
+    return Math.min.apply(null, triangle.map(function (v, i) {
+      var w = triangle[(i + 1) % 3];
+      var len = Math.hypot(w[0] - v[0], w[1] - v[1]);
+      if (len < 1e-9) return Math.hypot(point[0] - v[0], point[1] - v[1]);
+      return Math.abs((w[0] - v[0]) * (v[1] - point[1]) - (v[0] - point[0]) * (w[1] - v[1])) / len;
+    }));
+  }
+
+  var marginCache = new Map();
+  function staticMargin(stride, slopeDeg) {
+    var key = Math.round(stride) + '|' + Math.round(slopeDeg * 2) / 2;
+    if (marginCache.has(key)) return marginCache.get(key);
+    var samples = 90, dirs = 16;
+    var shift = GAIT.cgHeight * Math.tan(slopeDeg * DEG);
+    var min = Infinity;
+    for (var s = 0; s < samples; s++) {
+      var phase = s / samples;
+      var group = phase < 0.5 ? TRIPOD_B : TRIPOD_A;
+      var sp = (phase % 0.5) / 0.5;
+      var tri = group.map(function (name) {
+        var a = LEG_AZ[name] * DEG;
+        return [Math.cos(a) * GAIT.stanceRadius + stride / 2 - stride * sp, Math.sin(a) * GAIT.stanceRadius];
+      });
+      for (var d = 0; d < dirs; d++) {
+        var ang = 2 * Math.PI * d / dirs;
+        var m = polygonMargin(tri, [-shift + GAIT.comOffset * Math.cos(ang), GAIT.comOffset * Math.sin(ang)]);
+        if (m < min) min = m;
+      }
+    }
+    marginCache.set(key, min);
+    return min;
+  }
+
+  function strideForSlope(slopeDeg) {
+    return Math.max(GAIT.minSlopeStride, Math.min(GAIT.flatStride, GAIT.flatStride - GAIT.strideReductionPerDeg * slopeDeg));
+  }
+  function speedForStride(stride) { return 2 * stride / 1000 / GAIT.period; }
+
+  // ------------------------------------------------------------------
+  // Event log
+  // ------------------------------------------------------------------
+  function clockText(t) {
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return 'T+' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  function log(level, msg) {
+    S.events.push({ t: S.time, level: level, msg: msg });
+    if (S.events.length > 200) S.events.shift();
+    renderLog();
+  }
+  function renderLog() {
+    var list = el('eventLog'), html = '';
+    for (var i = S.events.length - 1; i >= 0; i--) {
+      var e = S.events[i];
+      html += '<li><span class="t">' + clockText(e.t) + '</span><span class="lvl ' + e.level + '">' + e.level + '</span><span class="msg"></span></li>';
+    }
+    list.innerHTML = html;
+    var items = list.querySelectorAll('li .msg');
+    for (var j = 0; j < items.length; j++) items[j].textContent = S.events[S.events.length - 1 - j].msg;
+    el('logCount').textContent = String(S.events.length);
+  }
+
+  // ------------------------------------------------------------------
+  // Mission state machine
+  // ------------------------------------------------------------------
+  function setPhase(next) {
+    if (S.phase === next) return;
+    S.phase = next;
+    el('phaseBadge').textContent = next;
+    log('MODE', 'Mode → ' + next);
+  }
+
+  function queueSite(site) {
+    if (S.running) { log('WARN', 'Stop the simulation before editing the route'); return; }
+    if (S.placedSites[site.id]) { log('WARN', site.id + ' already has a placed stake'); return; }
+    S.queue.push({ kind: 'SITE', id: site.id, north: site.north, east: site.east });
+    log('MODE', site.id + ' queued');
+    renderSites();
+    drawRoute();
+  }
+
+  function step(dt) {
+    S.time += dt;
+    var rb = S.rb;
+
+    // battery drain: walking ~45 W, idle ~15 W
+    var powerW = S.phase === 'WALKING' ? 45 : 15;
+    if (S.fault === 'VIO_DROPOUT') powerW += 5;
+    var whUsed = powerW / 3600 * dt;
+    S.batteryWh = Math.max(0, S.batteryWh - whUsed);
+    S.minBattery = Math.min(S.minBattery, batteryPercent());
+
+    // fault timers
+    if (S.fault === 'SLIP' && S.time > S.faultUntil) {
+      clearFault('Foot slip recovered: stride restored');
+    }
+    if (S.fault === 'VIO_DROPOUT' && S.time > S.faultUntil) {
+      clearFault('VIO signal restored');
+    }
+
+    var targetSpeed = 0;
+    if (S.phase === 'WALKING' && S.target) {
+      var slope = slopeAt(rb.north, rb.east);
+      S.stride = S.fault === 'SLIP' ? 80 : strideForSlope(slope);
+      targetSpeed = speedForStride(S.stride);
+      if (S.fault === 'STUCK') targetSpeed = 0;
+      var dx = S.target.north - rb.north, dy = S.target.east - rb.east;
+      var desired = Math.atan2(dy, dx);
+      var diff = wrapPi(desired - rb.hdg);
+      rb.hdg = wrapPi(rb.hdg + clamp(diff, -1.6 * dt, 1.6 * dt));
+      rb.gs += clamp(targetSpeed - rb.gs, -0.6 * dt, 0.6 * dt);
+      rb.north += Math.cos(rb.hdg) * rb.gs * dt;
+      rb.east += Math.sin(rb.hdg) * rb.gs * dt;
+      S.distance += rb.gs * dt;
+      S.gaitPhase = (S.gaitPhase + dt / GAIT.period) % 1;
+      if (dist(rb, S.target) < 0.12) {
+        rb.gs = 0;
+        if (S.cellsLeft === 0) {
+          log('WARN', 'No payload cells remaining · continuing');
+          continueMission();
+        } else {
+          setPhase('SITE_HOLD');
+          S.approvalUntil = 0; S.operatorConfirmed = false;
+          log('INFO', 'Arrived at ' + (S.target.id || 'manual coordinate') + ' · placement gate active');
+        }
+      }
+    } else if (S.phase === 'SITE_HOLD') {
+      rb.gs = Math.max(0, rb.gs - dt);
+      S.gaitPhase = (S.gaitPhase + dt / GAIT.period) % 1;
+    } else if (S.phase === 'SAFE_STOP') {
+      rb.gs = Math.max(0, rb.gs - 2 * dt);
+    } else if (S.phase === 'RETURNING') {
+      targetSpeed = dist(rb, HOME) > 4 ? 0.25 : 0.08;
+      var dh = wrapPi(Math.atan2(HOME.east - rb.east, HOME.north - rb.north) - rb.hdg);
+      rb.hdg = wrapPi(rb.hdg + clamp(dh, -1.6 * dt, 1.6 * dt));
+      rb.gs += clamp(targetSpeed - rb.gs, -0.6 * dt, 0.6 * dt);
+      rb.north += Math.cos(rb.hdg) * rb.gs * dt;
+      rb.east += Math.sin(rb.hdg) * rb.gs * dt;
+      S.distance += rb.gs * dt;
+      S.gaitPhase = (S.gaitPhase + dt / GAIT.period) % 1;
+      if (dist(rb, HOME) < 0.25) { rb.gs = 0; setPhase('DOCKED'); finishMission(); }
+    }
+
+    // trail
+    if (S.time - S.lastTrail > 0.6 && rb.gs > 0.03) {
+      S.lastTrail = S.time;
+      S.trail.push([rb.north, rb.east]);
+      if (S.trail.length > 600) S.trail.shift();
+      updateTrail();
+    }
+    if (S.approvalUntil > 0 && S.time > S.approvalUntil + 0.001) {
+      S.approvalUntil = 0; S.operatorConfirmed = false;
+      log('WARN', 'Operator approval window expired');
+    }
+  }
+
+  function batteryPercent() {
+    var volts = BATTERY.empty + (BATTERY.full - BATTERY.empty) * (S.batteryWh / BATTERY.wh);
+    return clamp(100 * (volts - BATTERY.empty) / (BATTERY.full - BATTERY.empty), 0, 100);
+  }
+
+  function startMission() {
+    if (S.phase !== 'DOCKED') return;
+    if (!S.queue.length) { log('WARN', 'No sites queued: queue a surveyed site first'); return; }
+    S.running = true;
+    S.target = S.queue.shift();
+    setPhase('WALKING');
+    log('INFO', 'Autonomous walk to ' + (S.target.id || 'coordinate'));
+    el('startBtn').textContent = 'PAUSE';
+    el('simStateBadge').textContent = 'RUNNING';
+    el('simStateBadge').className = 'chip run';
+  }
+  function toggleRun() {
+    if (S.phase === 'DOCKED') { startMission(); return; }
+    S.running = !S.running;
+    el('startBtn').textContent = S.running ? 'PAUSE' : 'RESUME';
+    el('simStateBadge').textContent = S.running ? 'RUNNING' : 'PAUSED';
+    el('simStateBadge').className = 'chip ' + (S.running ? 'run' : 'pause');
+  }
+  function continueMission() {
+    if (S.queue.length) {
+      S.target = S.queue.shift();
+      setPhase('WALKING');
+      log('INFO', 'Next site: ' + (S.target.id || 'coordinate'));
+    } else {
+      S.target = null;
+      setPhase('RETURNING');
+      log('MODE', 'Route complete: returning to dock');
+    }
+  }
+  function finishMission() {
+    S.running = false;
+    el('startBtn').textContent = 'START MISSION';
+    el('startBtn').disabled = true;
+    el('simStateBadge').textContent = 'COMPLETE';
+    el('simStateBadge').className = 'chip done';
+    S.summary = {
+      status: 'COMPLETE · ' + S.placed + ' PLACED',
+      duration_s: Number(fmt(S.time, 1)),
+      distance_m: Number(fmt(S.distance, 1)),
+      placed_cells: S.placed,
+      cells_remaining: S.cellsLeft,
+      min_battery_percent: Number(fmt(S.minBattery, 1)),
+      sites: Object.keys(S.placedSites),
+      events: S.events
+    };
+    el('summaryCard').hidden = false;
+    el('summaryStatus').textContent = S.summary.status;
+    el('sumDuration').textContent = fmt(S.time, 0) + ' s';
+    el('sumDistance').textContent = fmt(S.distance, 0) + ' m';
+    el('sumPlaced').textContent = String(S.placed);
+    el('sumBattery').textContent = fmt(S.minBattery, 0) + ' %';
+    log('MODE', 'Mission complete · ' + S.placed + ' stake(s) placed');
+  }
+  function resetMission() {
+    S.time = 0; S.running = false; S.phase = 'DOCKED'; S.gaitPhase = 0;
+    S.rb = { north: HOME.north, east: HOME.east, hdg: 90, gs: 0 };
+    S.queue = defaultQueue(); S.target = null; S.placedSites = {}; S.cellsLeft = CELLS.count;
+    S.approvalUntil = 0; S.operatorConfirmed = false; S.batteryWh = BATTERY.wh;
+    S.events = []; S.distance = 0; S.placed = 0; S.fault = null; S.faultUntil = 0;
+    S.locConf = 0.95; S.poseAgeMs = 120; S.trail = []; S.lastTrail = -10; S.summary = null;
+    S.stride = GAIT.flatStride;
+    el('phaseBadge').textContent = 'DOCKED';
+    el('simStateBadge').textContent = 'READY';
+    el('simStateBadge').className = 'chip run';
+    el('startBtn').textContent = 'START MISSION';
+    el('startBtn').disabled = false;
+    el('summaryCard').hidden = true;
+    el('missionProgress').style.width = '0%';
+    el('progressText').textContent = '0%';
+    el('clearFaultBtn').disabled = true;
+    renderSites(); drawPlan(); renderSlow(); renderLog();
+    log('MODE', 'Simulation reset');
+  }
+
+  // ------------------------------------------------------------------
+  // Fault injection
+  // ------------------------------------------------------------------
+  function injectFault(kind) {
+    if (!S.running) { log('WARN', 'Start the mission before injecting faults'); return; }
+    if (S.fault) { log('WARN', 'Clear the active fault first'); return; }
+    S.fault = kind;
+    el('clearFaultBtn').disabled = false;
+    if (kind === 'SLIP') {
+      S.faultUntil = S.time + 1.0;
+      log('WARN', 'Foot slip detected · stride reduced to 80 mm for recovery');
+    } else if (kind === 'STUCK') {
+      setPhase('SAFE_STOP');
+      log('SAFE', 'Stuck leg: safe stop commanded · payload locked · 5 stance legs');
+    } else if (kind === 'VIO_DROPOUT') {
+      S.faultUntil = S.time + 6.0;
+      S.locConf = 0.55; S.poseAgeMs = 800;
+      log('WARN', 'VIO dropout: localization confidence 0.55 · pose age 800 ms');
+    }
+    el('faultText').textContent = 'Active fault: ' + kind;
+  }
+  function clearFault(message) {
+    if (!S.fault) return;
+    var was = S.fault;
+    S.fault = null;
+    S.locConf = 0.95; S.poseAgeMs = 120;
+    el('clearFaultBtn').disabled = true;
+    el('faultText').textContent = 'Slip triggers stride reduction; a stuck leg commands a safe stop and locks the payload.';
+    log('INFO', message || (was + ' cleared'));
+    if (was === 'STUCK' && S.phase === 'SAFE_STOP') {
+      if (S.target) setPhase('WALKING');
+      else if (S.queue.length) { S.target = S.queue.shift(); setPhase('WALKING'); }
+      else setPhase('RETURNING');
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Placement gate
+  // ------------------------------------------------------------------
+  function nearbySite() {
+    var best = null, bestD = Infinity;
+    SITE_LIST.forEach(function (site) {
+      var d = dist(S.rb, site);
+      if (d < bestD) { bestD = d; best = site; }
+    });
+    return { site: best, distance: bestD };
+  }
+
+  function gateInputs() {
+    var near = nearbySite();
+    var atKnown = near.distance <= SITE_GATE.positionTolerance;
+    var slope = slopeAt(S.rb.north, S.rb.east);
+    var visual = clamp(1 - near.distance / 120, 0, 1);
+    return {
+      planned: atKnown ? near.site.id : 'UNSURVEYED',
+      known: atKnown,
+      geofence: Math.abs(S.rb.north) <= FIELD.half && Math.abs(S.rb.east) <= FIELD.half,
+      poseValid: S.fault !== 'STUCK',
+      poseAgeMs: S.poseAgeMs,
+      locConf: S.locConf,
+      posError: near.distance,
+      slope: slope,
+      clearance: 0.8,
+      clearanceKnown: true,
+      visual: visual,
+      operator: S.operatorConfirmed
+    };
+  }
+
+  function gateResults() {
+    var g = gateInputs();
+    var visualOrOp = g.operator ? Math.max(g.visual, SITE_GATE.operatorFloor) : g.visual;
+    var siteConf = SITE_GATE.wLoc * g.locConf + SITE_GATE.wVis * visualOrOp;
+    var approval = S.approvalUntil > S.time;
+    var items = [
+      { code: 'SITE_UNKNOWN', label: 'Known surveyed site', pass: g.known, detail: g.planned },
+      { code: 'GEOFENCE_MISMATCH', label: 'Inside geofence', pass: g.geofence, detail: g.geofence ? 'inside' : 'outside' },
+      { code: 'POSE_INVALID', label: 'Pose valid', pass: g.poseValid, detail: g.poseValid ? 'valid' : 'invalid' },
+      { code: 'POSE_STALE', label: 'Pose age ≤ 500 ms', pass: g.poseAgeMs <= SITE_GATE.poseAgeMax, detail: fmt(g.poseAgeMs, 0) + ' ms' },
+      { code: 'LOCALIZATION_CONFIDENCE_LOW', label: 'Localization ≥ 0.70', pass: g.locConf >= SITE_GATE.minLocConf, detail: fmt(g.locConf, 2) },
+      { code: 'POSITION_TOLERANCE', label: 'Position error ≤ 0.15 m', pass: g.posError <= SITE_GATE.positionTolerance, detail: fmt(g.posError, 3) + ' m' },
+      { code: 'SLOPE_LIMIT', label: 'Terrain slope ≤ 15°', pass: g.slope <= SITE_GATE.slopeLimit, detail: fmt(g.slope, 1) + '°' },
+      { code: 'CLEARANCE_LOW', label: 'Clearance ≥ 0.20 m', pass: g.clearanceKnown && g.clearance >= SITE_GATE.clearanceMin, detail: fmt(g.clearance, 2) + ' m' },
+      { code: 'VISUAL_OR_OPERATOR_MISSING', label: 'Visual ≥ 0.80 or operator', pass: g.operator || g.visual >= SITE_GATE.minVisual, detail: g.operator ? 'operator' : fmt(g.visual, 2) },
+      { code: 'SITE_CONFIDENCE_LOW', label: 'Site confidence ≥ 0.75', pass: siteConf >= SITE_GATE.minSiteConf, detail: fmt(siteConf, 3) },
+      { code: 'APPROVAL', label: 'Operator approval (60 s)', pass: approval, detail: approval ? Math.ceil(S.approvalUntil - S.time) + ' s' : 'none' },
+      { code: 'CELLS', label: 'Payload cell available', pass: S.cellsLeft > 0, detail: S.cellsLeft + ' left' }
+    ];
+    return { items: items, siteConf: siteConf, all: items.every(function (i) { return i.pass; }) };
+  }
+
+  function renderPayload() {
+    var gate = gateResults();
+    var list = el('interlockList'), html = '';
+    gate.items.forEach(function (i) {
+      html += '<li class="' + (i.pass ? 'pass' : 'fail') + '"><span class="' + (i.pass ? 'ok' : 'no') + '">' +
+        (i.pass ? '✓' : '✕') + '</span><span>' + i.label + '</span><span class="detail">' + i.detail + '</span></li>';
+    });
+    list.innerHTML = html;
+
+    var stateEl = el('payloadState');
+    if (S.cellsLeft === 0) { stateEl.textContent = 'SPENT'; stateEl.className = 'state placed'; }
+    else if (S.approvalUntil > S.time) { stateEl.textContent = 'ARMED'; stateEl.className = 'state armed'; }
+    else { stateEl.textContent = 'SECURED'; stateEl.className = 'state secured'; }
+
+    el('approveBtn').disabled = S.phase !== 'SITE_HOLD' || S.approvalUntil > S.time || S.cellsLeft === 0;
+    el('placeBtn').disabled = !(gate.all && S.phase === 'SITE_HOLD');
+    el('skipSiteBtn').disabled = S.phase !== 'SITE_HOLD';
+    el('placeBtn').title = gate.all ? 'All site interlocks satisfied' : 'Placement inhibited: interlock(s) not satisfied';
+    el('approvalTimer').textContent = S.approvalUntil > S.time ? 'Approval valid for ' + Math.ceil(S.approvalUntil - S.time) + ' s' : '';
+    el('payloadMass').textContent = S.cellsLeft + ' cells · ' + fmt(S.cellsLeft * (CELLS.markerMass + CELLS.sensorMass) * 500, 0) + ' g';
+  }
+
+  function requestApproval() {
+    S.approvalUntil = S.time + SITE_GATE.approvalS;
+    S.operatorConfirmed = true;
+    log('INFO', 'Operator approval granted for ' + SITE_GATE.approvalS + ' s');
+  }
+
+  function placeStake() {
+    var gate = gateResults();
+    if (!gate.all || S.phase !== 'SITE_HOLD') return;
+    var near = nearbySite();
+    S.cellsLeft -= 1;
+    S.placed += 1;
+    S.placedSites[near.site.id] = { north: near.site.north, east: near.site.east };
+    S.approvalUntil = 0; S.operatorConfirmed = false;
+    log('PLACE', 'Marker stake placed at ' + near.site.id + ' · ' + S.cellsLeft + ' cells remaining');
+    renderSites();
+    drawPlan();
+    continueMission();
+  }
+
+  // ------------------------------------------------------------------
+  // Map
+  // ------------------------------------------------------------------
+  var MAP_W = 1000, MAP_H = 620, MAP_PAD = 60;
+  var view = { s: 1, cx: MAP_W / 2, cy: MAP_H / 2 };
+  function sx(east) { return view.cx + east * view.s; }
+  function sy(north) { return view.cy - north * view.s; }
+  function svgEl(tag, attrs, parent) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function fitView() {
+    var span = FIELD.half * 2 + 6;
+    view.s = Math.min((MAP_W - 2 * MAP_PAD) / span, (MAP_H - 2 * MAP_PAD) / span);
+    view.cx = MAP_W / 2;
+    view.cy = MAP_H / 2;
+  }
+
+  function drawGrid() {
+    var grid = el('mapGrid');
+    clear(grid);
+    var step = 10;
+    for (var e = -FIELD.half; e <= FIELD.half; e += step) {
+      svgEl('line', { x1: sx(e), y1: sy(-FIELD.half), x2: sx(e), y2: sy(FIELD.half), stroke: e === 0 ? '#22475c' : '#102534', 'stroke-width': e === 0 ? 1.2 : 1 }, grid);
+      if (e !== 0) svgEl('text', { x: sx(e) + 4, y: MAP_H - 10, fill: '#4d6b7d', 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, grid).textContent = e + 'E';
+    }
+    for (var n = -FIELD.half; n <= FIELD.half; n += step) {
+      svgEl('line', { x1: sx(-FIELD.half), y1: sy(n), x2: sx(FIELD.half), y2: sy(n), stroke: n === 0 ? '#22475c' : '#102534', 'stroke-width': n === 0 ? 1.2 : 1 }, grid);
+      if (n !== 0) svgEl('text', { x: 8, y: sy(n) - 4, fill: '#4d6b7d', 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, grid).textContent = n + 'N';
+    }
+    svgEl('rect', { x: sx(-FIELD.half), y: sy(FIELD.half), width: FIELD.half * 2 * view.s, height: FIELD.half * 2 * view.s, fill: 'none', stroke: '#22475c', 'stroke-width': 1.5, 'stroke-dasharray': '8 6' }, grid);
+  }
+
+  function drawPlan() {
+    fitView();
+    drawGrid();
+    var zones = el('mapZones');
+    clear(zones);
+    SLOPE_ZONES.forEach(function (z) {
+      var pts = z.poly.map(function (p) { return sx(p[1]).toFixed(1) + ',' + sy(p[0]).toFixed(1); }).join(' ');
+      svgEl('polygon', { points: pts, fill: z.colour, stroke: z.stroke, 'stroke-width': 1.4 }, zones);
+      var c = z.poly.reduce(function (a, p) { return [a[0] + p[0] / z.poly.length, a[1] + p[1] / z.poly.length]; }, [0, 0]);
+      svgEl('text', { x: sx(c[1]), y: sy(c[0]), fill: z.stroke, 'font-size': 11, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, zones).textContent = z.slope + '° · ' + z.name;
+    });
+
+    var sites = el('mapSites');
+    clear(sites);
+    SITE_LIST.forEach(function (site) {
+      var placed = !!S.placedSites[site.id];
+      var colour = placed ? '#4fc26b' : '#5aa9e6';
+      svgEl('circle', { cx: sx(site.east), cy: sy(site.north), r: 12, fill: '#08131c', stroke: colour, 'stroke-width': 2 }, sites);
+      svgEl('text', { x: sx(site.east), y: sy(site.north) + 4, fill: colour, 'font-size': 10, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace', 'font-weight': 700 }, sites).textContent = site.id.slice(-1);
+      svgEl('text', { x: sx(site.east) + 16, y: sy(site.north) + 4, fill: '#7d98a8', 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, sites).textContent = site.id + (placed ? ' · placed' : '');
+    });
+
+    var hud = el('mapHud');
+    clear(hud);
+    svgEl('rect', { x: sx(HOME.east) - 9, y: sy(HOME.north) - 9, width: 18, height: 18, rx: 3, fill: '#0a1a12', stroke: '#4fc26b', 'stroke-width': 2 }, hud);
+    svgEl('text', { x: sx(HOME.east) + 14, y: sy(HOME.north) + 4, fill: '#4fc26b', 'font-size': 11, 'font-family': 'ui-monospace, monospace' }, hud).textContent = 'DOCK';
+    var barM = 5 * view.s;
+    svgEl('line', { x1: 18, y1: MAP_H - 26, x2: 18 + barM, y2: MAP_H - 26, stroke: '#7d98a8', 'stroke-width': 2 }, hud);
+    svgEl('text', { x: 18 + barM / 2, y: MAP_H - 32, fill: '#7d98a8', 'font-size': 10, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, hud).textContent = '5 m';
+    svgEl('path', { d: 'M' + (MAP_W - 46) + ' 34 L' + (MAP_W - 38) + ' 54 L' + (MAP_W - 54) + ' 54 Z', fill: '#55d18f', opacity: 0.9 }, hud);
+    svgEl('text', { x: MAP_W - 46, y: 70, fill: '#55d18f', 'font-size': 11, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, hud).textContent = 'N';
+
+    drawRoute();
+    drawStakes();
+    updateTrail();
+    renderRobot();
+  }
+
+  function drawRoute() {
+    var route = el('mapRoute');
+    clear(route);
+    var pts = [[sx(S.rb.east), sy(S.rb.north)]];
+    if (S.target) pts.push([sx(S.target.east), sy(S.target.north)]);
+    S.queue.forEach(function (q) { pts.push([sx(q.east), sy(q.north)]); });
+    if (pts.length < 2) return;
+    svgEl('polyline', {
+      points: pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '),
+      fill: 'none', stroke: '#5aa9e6', 'stroke-width': 1.8, 'stroke-dasharray': '7 6', opacity: 0.85
+    }, route);
+  }
+
+  function drawStakes() {
+    var layer = el('mapStakes');
+    clear(layer);
+    Object.keys(S.placedSites).forEach(function (id) {
+      var p = S.placedSites[id];
+      svgEl('line', { x1: sx(p.east), y1: sy(p.north), x2: sx(p.east), y2: sy(p.north) - 16, stroke: '#4fc26b', 'stroke-width': 2 }, layer);
+      svgEl('circle', { cx: sx(p.east), cy: sy(p.north) - 18, r: 5, fill: 'none', stroke: '#4fc26b', 'stroke-width': 2 }, layer);
+      svgEl('text', { x: sx(p.east) + 8, y: sy(p.north) - 14, fill: '#4fc26b', 'font-size': 9, 'font-family': 'ui-monospace, monospace' }, layer).textContent = id;
+    });
+  }
+
+  function updateTrail() {
+    var trail = el('mapTrail');
+    if (!S.trail.length) { clear(trail); return; }
+    var pts = S.trail.map(function (p) { return sx(p[1]).toFixed(1) + ',' + sy(p[0]).toFixed(1); }).join(' ');
+    var line = trail.firstChild;
+    if (!line) line = svgEl('polyline', { fill: 'none', stroke: '#55d18f', 'stroke-width': 2, opacity: 0.7 }, trail);
+    line.setAttribute('points', pts);
+  }
+
+  function renderRobot() {
+    el('mapRobot').setAttribute('transform', 'translate(' + sx(S.rb.east).toFixed(1) + ' ' + sy(S.rb.north).toFixed(1) + ') rotate(' + (S.rb.hdg / DEG).toFixed(1) + ')');
+    // animate legs: swing legs are lifted (shorter, lighter)
+    var legs = el('robotLegs').children;
+    LEG_NAMES.forEach(function (name, i) {
+      var swing = (S.gaitPhase < 0.5 ? TRIPOD_A : TRIPOD_B).indexOf(name) >= 0;
+      var node = legs[i];
+      if (!node) return;
+      node.setAttribute('opacity', swing ? 0.35 : 1);
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Instruments
+  // ------------------------------------------------------------------
+  function renderSupportPolygon() {
+    var group = el('supportTriangle');
+    clear(group);
+    var stancePhase = (S.gaitPhase % 0.5) / 0.5;
+    var groupLegs = S.gaitPhase < 0.5 ? TRIPOD_B : TRIPOD_A;
+    var scale = 0.24, cx = 120, cy = 80;
+    var pts = groupLegs.map(function (name) {
+      var a = LEG_AZ[name] * DEG;
+      var x = Math.cos(a) * GAIT.stanceRadius + S.stride / 2 - S.stride * stancePhase;
+      var y = Math.sin(a) * GAIT.stanceRadius;
+      return [cx + x * scale, cy - y * scale];
+    });
+    svgEl('polygon', { points: pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), fill: 'rgba(85,209,143,.12)', stroke: '#55d18f', 'stroke-width': 1.8 }, group);
+    pts.forEach(function (p) { svgEl('circle', { cx: p[0], cy: p[1], r: 4, fill: '#55d18f' }, group); });
+    var slope = slopeAt(S.rb.north, S.rb.east);
+    var shift = GAIT.cgHeight * Math.tan(slope * DEG);
+    var com = el('comPoint');
+    clear(com);
+    svgEl('circle', { cx: cx + (-shift) * scale, cy: cy, r: 5, fill: '#f5b350', stroke: '#08131c', 'stroke-width': 1.5 }, com);
+    svgEl('text', { x: cx + (-shift) * scale + 8, y: cy - 8, fill: '#f5b350', 'font-size': 9, 'font-family': 'ui-monospace, monospace' }, com).textContent = 'COM';
+  }
+
+  function renderInstruments() {
+    var slope = slopeAt(S.rb.north, S.rb.east);
+    var margin = staticMargin(S.stride, slope);
+    el('marginText').textContent = fmt(margin, 1) + ' mm';
+    el('marginText').setAttribute('fill', margin >= GAIT.minMargin ? '#55d18f' : '#e2574c');
+    el('bigMargin').textContent = fmt(margin, 1);
+    el('bigStride').textContent = fmt(S.stride, 0);
+    el('bigGs').textContent = fmt(S.rb.gs, 2);
+    el('bigSlope').textContent = fmt(slope, 0);
+    var pct = Math.round(S.gaitPhase * 100);
+    el('phaseText').textContent = pct + ' %';
+    el('tripodText').textContent = S.gaitPhase < 0.5 ? 'TRIPOD B STANCE' : 'TRIPOD A STANCE';
+    el('phaseArc').setAttribute('stroke-dasharray', (S.gaitPhase * 365).toFixed(1) + ' 365');
+    el('stanceChip').textContent = 'STANCE 3 legs';
+    renderSupportPolygon();
+  }
+
+  function renderTelemetry() {
+    el('telNe').textContent = fmt(S.rb.north, 1) + ' / ' + fmt(S.rb.east, 1) + ' m';
+    el('telHdg').textContent = String(Math.round((S.rb.hdg / DEG + 360) % 360) % 360).padStart(3, '0') + '°';
+    el('telMass').textContent = fmt(1.9816 - (CELLS.count - S.cellsLeft) * (CELLS.markerMass + CELLS.sensorMass), 3) + ' kg';
+    var battPct = batteryPercent();
+    el('telBatt').textContent = fmt(S.batteryWh, 1) + ' Wh · ' + fmt(battPct, 0) + ' %';
+    el('battBar').style.width = battPct.toFixed(1) + '%';
+    el('battBar').style.background = battPct > 40 ? 'var(--success)' : battPct > 20 ? 'var(--amber)' : 'var(--danger)';
+    el('telCells').textContent = String(S.cellsLeft);
+    el('telStance').textContent = S.phase === 'SAFE_STOP' ? '5' : '3';
+  }
+
+  var lastSlow = -10;
+  function renderSlow() {
+    if (S.running && S.time - lastSlow < 0.2) return;
+    lastSlow = S.time;
+    renderPayload(); renderTelemetry(); renderInstruments();
+    el('missionClock').textContent = clockText(S.time);
+    var progress = S.phase === 'DOCKED' && S.summary ? 100 : clamp(Math.round(100 * S.distance / Math.max(1, estimateLength())), 0, 99);
+    el('missionProgress').style.width = progress + '%';
+    el('progressText').textContent = progress + '%';
+  }
+  function estimateLength() {
+    var total = 0, prev = HOME;
+    if (S.target) { total += dist(prev, S.target); prev = S.target; }
+    S.queue.forEach(function (q) { total += dist(prev, q); prev = q; });
+    total += dist(prev, HOME);
+    return Math.max(total, 10);
+  }
+
+  // ------------------------------------------------------------------
+  // Sites panel
+  // ------------------------------------------------------------------
+  function renderSites() {
+    var list = el('siteList');
+    list.innerHTML = '';
+    SITE_LIST.forEach(function (site) {
+      var placed = !!S.placedSites[site.id];
+      var queued = S.queue.some(function (q) { return q.id === site.id; });
+      var li = document.createElement('li');
+      li.className = 'site-item' + (queued ? ' queued' : '') + (placed ? ' placed' : '');
+      var id = document.createElement('span'); id.className = 'site-id'; id.textContent = site.id;
+      var coord = document.createElement('span'); coord.className = 'site-coord';
+      coord.textContent = site.north + 'N, ' + site.east + 'E · ' + site.slope.toFixed(1) + '°';
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn'; btn.textContent = placed ? 'PLACED' : queued ? 'QUEUED' : 'QUEUE';
+      btn.disabled = placed || queued || S.running;
+      btn.addEventListener('click', function () { queueSite(site); });
+      li.appendChild(id); li.appendChild(coord); li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Wiring
+  // ------------------------------------------------------------------
+  function defaultQueue() {
+    return [
+      { kind: 'SITE', id: 'SITE-001', north: 12, east: 8 },
+      { kind: 'SITE', id: 'SITE-003', north: 6, east: 24 }
+    ];
+  }
+
+  function init() {
+    S.queue = defaultQueue();
+    renderSites();
+    drawPlan();
+    renderSlow();
+    log('MODE', 'Simulation ready · 8 cells, ' + SITE_LIST.length + ' surveyed sites');
+
+    el('startBtn').addEventListener('click', toggleRun);
+    el('resetBtn').addEventListener('click', resetMission);
+    el('approveBtn').addEventListener('click', requestApproval);
+    el('placeBtn').addEventListener('click', placeStake);
+    el('skipSiteBtn').addEventListener('click', function () {
+      if (S.phase !== 'SITE_HOLD') return;
+      log('WARN', 'Site skipped by operator · continuing');
+      continueMission();
+    });
+    el('slipBtn').addEventListener('click', function () { injectFault('SLIP'); });
+    el('stuckBtn').addEventListener('click', function () { injectFault('STUCK'); });
+    el('vioBtn').addEventListener('click', function () { injectFault('VIO_DROPOUT'); });
+    el('clearFaultBtn').addEventListener('click', function () { clearFault(); });
+    el('exportReport').addEventListener('click', function () {
+      if (S.summary) exportJson('hexapod-mission-report.json', S.summary);
+    });
+    el('coordForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var n = parseFloat(el('coordN').value), e = parseFloat(el('coordE').value);
+      var err = '';
+      if (!isFinite(n) || !isFinite(e)) err = 'Enter numeric north/east coordinates.';
+      else if (Math.abs(n) > FIELD.half || Math.abs(e) > FIELD.half) err = 'Coordinate is outside the 60 m × 60 m field.';
+      if (S.running) err = 'Stop the simulation before editing the route.';
+      el('coordError').textContent = err;
+      if (err) return;
+      S.queue.push({ kind: 'COORD', id: null, north: n, east: e });
+      log('MODE', 'Manual coordinate queued: ' + n + 'N, ' + e + 'E');
+      el('coordN').value = ''; el('coordE').value = '';
+      drawRoute();
+    });
+    document.querySelectorAll('[data-speed]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        S.speed = Number(btn.getAttribute('data-speed'));
+        document.querySelectorAll('[data-speed]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      });
+    });
+    document.addEventListener('keydown', function (ev) {
+      var tag = (ev.target && ev.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (ev.code === 'Space') { ev.preventDefault(); toggleRun(); }
+      else if (ev.key === 'r' || ev.key === 'R') resetMission();
+    });
+
+    var last = performance.now();
+    function frame(now) {
+      var realDt = Math.min(0.25, (now - last) / 1000);
+      last = now;
+      if (S.running) {
+        var acc = realDt * S.speed, guard = 0;
+        while (acc > 1e-6 && guard < 400) {
+          var dt = Math.min(0.05, acc);
+          step(dt);
+          acc -= dt; guard++;
+        }
+        renderRobot();
+        drawRoute();
+      }
+      renderSlow();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function exportJson(name, payload) {
+    var blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

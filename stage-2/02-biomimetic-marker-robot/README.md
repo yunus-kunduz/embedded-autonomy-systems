@@ -4,6 +4,8 @@ Stage 2 / Project 02 is a single industrial product baseline for an **unarmed, c
 
 The product targets boundary/perimeter marking, critical-infrastructure and industrial-site monitoring, mapping, environmental monitoring, and disaster-response support. It is **not** a mine, mine-laying system, booby trap, or weapon system, and it carries **no explosive, incendiary, pyrotechnic, or hidden injury-causing metal debris**.
 
+**Interactive reference:** [Hexapod Placement Simulator](../../docs/simulator/robot/) — host-simulation terrain-adaptive gait, static-margin monitoring, surveyed-site verification and the single fail-closed placement gate; no real robot control.
+
 - **Platform class:** six legs, 18 actuated joints, 20–30 cm class, 1.0–2.0 kg including payload (payload 20–30 % of total mass).
 - **Payload:** 6–12 individually identified visible markers or sensor nodes, released one at a time through a single fail-closed placement gate (non-pyrotechnic, normally-closed spring-biased latch).
 - **Avionics:** STM32H7-class real-time MCU with an independent watchdog for motion, safety, and payload interlocks; Jetson Orin Nano / i.MX8-class application SoC for perception, SLAM, and planning with no direct actuator or payload authority.

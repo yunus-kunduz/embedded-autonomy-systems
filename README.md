@@ -13,6 +13,8 @@ projects under [`stage-1/`](stage-1/README.md) and two integrated vehicle progra
 
 **Aircraft mission simulator:** [embedded-autonomy-systems/simulator](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/) — interactive waypoint flight and payload-release reference (host simulation only).
 
+**Hexapod placement simulator:** [embedded-autonomy-systems/simulator/robot](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/robot/) — terrain-adaptive gait, static-margin monitoring and the fail-closed placement gate (host simulation only).
+
 > **Safety and scope**
 >
 > These projects are research/education prototypes, not certified or operational weapon
