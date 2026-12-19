@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-19",
+  "determinism": "No timestamps, Python version, platform, hostname or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "10-safety-security-and-compliance/data/p10_parameters.json",
+      "sha256": "7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa"
+    },
+    "catalog": {
+      "path": "10-safety-security-and-compliance/data/p10_assessment_catalog.json",
+      "sha256": "60d15a9ecb2eecacefd27a00f744668a0fd77775616093d301fc33930db502cb"
+    },
+    "analysis_script": {
+      "path": "10-safety-security-and-compliance/analysis/run_p10_analysis.py",
+      "sha256": "abeb14f5b0384491476e565de23fe691ba98458334b4fbc14acbd9ce2c1f9d07"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/risk-register/risk_register.md",
+        "sha256": "767c21860a750e6d86c7abfeba7144e3a54403ec1d7548757fc38db97375e70a"
+      },
+      {
+        "path": "01-requirements/system-requirements/system_requirements.md",
+        "sha256": "4f35b17d5c5d52ea9b7f010dbc130715a0147fcb8af1a56e49c011a064a06273"
+      },
+      {
+        "path": "01-requirements/software-requirements/software_requirements.md",
+        "sha256": "ac2b496d32325f27d5c53e50e68d6b3e4dbfd8469f245594606ed891075a731e"
+      },
+      {
+        "path": "01-requirements/safety-requirements/safety_requirements.md",
+        "sha256": "3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d"
+      },
+      {
+        "path": "02-architecture/emc/emc_applicability_matrix.csv",
+        "sha256": "bc44e20e2cf1d250e55052e6ac726bacfb67e02861422c84e7ec0723c5ac77c0"
+      },
+      {
+        "path": "06-perception-and-autonomy/data/p6_analysis_results.json",
+        "sha256": "9431a480eed08ef6e3a3b05e34c4b05a6915d1ebbb1056068b2ae071e09b5d9a"
+      },
+      {
+        "path": "07-mission-comms-and-hmi/data/p7_analysis_results.json",
+        "sha256": "6457d4358b1679c6334c772002fdacd0a67ff5da68fdc866bd75b6f6f4aeec93"
+      },
+      {
+        "path": "08-payload-and-cyber-security/data/p8_analysis_results.json",
+        "sha256": "76fd2409e1d17f670478dc975904bbeb70c1a674d7267fce6a76b616827bb205"
+      },
+      {
+        "path": "08-payload-and-cyber-security/data/p8_boundary_audit.json",
+        "sha256": "49360dbc3e5009bfc989bfa5b8e382c78935560f9972ff75587a277f0e87d166"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_analysis_results.json",
+        "sha256": "2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+        "sha256": "22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_test_cards.csv",
+        "sha256": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_boundary_scan.json",
+        "sha256": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "10-safety-security-and-compliance/data/p10_fmea.csv",
+        "sha256": "3a1547a95a1cdbe257a9a3bb0ddee9573c11020c285ca491b84e9b57de86b984"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_fta_cut_sets.csv",
+        "sha256": "294eae382f3e505bd424730bc3839d389e46f1c5cdcd6873a1ddfd5bf6cf7625"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_fta_importance.csv",
+        "sha256": "ebac4a8fe5794808d59cc058b2b07c7ccaece41c2303e97e0b83e0e0f2b93724"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_fta_tree_summary.csv",
+        "sha256": "bfeb512b3be806ebd56731bfdc4ff818094b05cdd72ea7fccca755026753f9ee"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_threat_model.csv",
+        "sha256": "279d9781acf9ab0b84507443356ecac345e7882bee5a8bc1adbf9a67aa9bac33"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_safety_requirements.csv",
+        "sha256": "0f505bcaa06ed7de2334b2d7060d3bb9e645b97492f875314bcccaaa8b62d322"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_compliance_roadmap.csv",
+        "sha256": "e729fa61d7f2f5218fe13a0532648ad956ba41397fb14278bed5603d2094d729"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_external_gaps.csv",
+        "sha256": "7a0287f192cbdb48e52c97ea5ef79c8c1711712898e150bdc48d44f0da8f09e0"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
+        "sha256": "f0eac516e5befab22de1704b3c289918e7156f101fd07c1543b958b6f960c009"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_artifact_index.csv",
+        "sha256": "06fcbea94fc4189ab9d72894c5dfbf7f01919dec8a02948e63d8018f1377602d"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_traceability.csv",
+        "sha256": "b7ef6570f21c7c1e301507f27d0976e27a46bb4ee085aa120712f29073d60b40"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_risk_escalation.csv",
+        "sha256": "b92b1182316b41f896f8aa5ce3f4a46cb13ed0d13ea41c0b678c79a7db39b634"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
+        "sha256": "b421c1151f3a76a0b197ba660e1d136d62107a258ee993dd50b92b35d51978f6"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
+        "sha256": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c"
+      },
+      {
+        "path": "10-safety-security-and-compliance/plots/p10_fmea_rpn.svg",
+        "sha256": "d99e1e0b65666d1f3acc69c705d5aeb2f2558fe44ea586428f48492b266f2e52"
+      },
+      {
+        "path": "10-safety-security-and-compliance/plots/p10_fta_importance.svg",
+        "sha256": "40935f56148f4e1da3079833672313f5536ffe74ff518f3eddbd74123b110ff1"
+      },
+      {
+        "path": "10-safety-security-and-compliance/plots/p10_stride_risk.svg",
+        "sha256": "598c083dea0bf931da6da8e039c090a55cf01806fac2ca5d100ecbac53574983"
+      },
+      {
+        "path": "10-safety-security-and-compliance/plots/p10_compliance_readiness.svg",
+        "sha256": "b653df09df3bba976b771471568feab1ae2f50cf56ced17a0a3204ff7e6ad7dc"
+      },
+      {
+        "path": "10-safety-security-and-compliance/safety/p10_safety_security_case.md",
+        "sha256": "c9b11e1c900127b6936f983f9d2e5371ad0399e4e5d153fdb1ded5025df04c62"
+      },
+      {
+        "path": "10-safety-security-and-compliance/compliance/p10_compliance_roadmap.md",
+        "sha256": "239bfb2b63bfc0a7f99cdedbd06f30b22d6450e2a5dfcb3e7905e705c4e1e486"
+      },
+      {
+        "path": "10-safety-security-and-compliance/release/p10_release_checklist.md",
+        "sha256": "cab15e8d3c15bc2ed1d64fb440dff5770fc160335a3764cff1593767bed6b8e9"
+      },
+      {
+        "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
+        "sha256": "4cd58fe68e942e4cb26d6031d11e0e871b159fffd515f03f8e81b8f4ae29449b"
+      },
+      {
+        "path": "10-safety-security-and-compliance/verification/p10_assurance_report.md",
+        "sha256": "fdc8495e41162ab5847141a5e5c11909bbb24b438ee0e96c524d4798ceb899f9"
+      },
+      {
+        "path": "12-results-and-evidence/p10/p10_assurance_summary.md",
+        "sha256": "0e2ec9be8317f1deaa481ade16ac0e49276f291b9638918993eb2b7d93b7a9ae"
+      }
+    ]
+  },
+  "algorithms": {
+    "fmea": "RPN = severity * occurrence * detection on 1-10 scales; initial and residual bands CRITICAL>=200, HIGH>=100, MEDIUM>=50, LOW<50; residual HIGH/CRITICAL modes escalated with risk IDs and open actions. Engineering judgment only.",
+    "fta": "Exact truth-table enumeration over all 2^n basic-event states; minimal cut sets by Boolean subset minimality; exact top probability; Birnbaum, Fussell-Vesely, RAW and per-hour risk reduction/achievement importance. Illustrative per-hour allocations with independent events, not field reliability.",
+    "stride": "Likelihood * impact on 1-5 scales; bands CRITICAL>=20, HIGH>=12, MEDIUM>=6, LOW<6; six STRIDE categories with three threats each; residual HIGH/CRITICAL threats escalated. Workshop-style reference assessment, no penetration test.",
+    "safety_traceability": "Maps all 23 P1 safety requirements to FMEA modes, FTA trees, STRIDE threats and P9 coverage status; physical NOT_EXECUTED and verification closure OPEN preserved.",
+    "compliance": "Consumes 13 EMC methods read-only from the P2 applicability matrix (12 planned NOT_EXECUTED, 1 tailored out RS105) plus 21 catalog items across 10 categories; 33 external gaps; zero certification or compliance claims.",
+    "release_checklist": "18 rule-based checklist items with deterministic status lookup, computed evidence text, limitations and blocking flags; 9 blocking items; operational release not authorized.",
+    "risk_escalation": "All residual HIGH/CRITICAL FMEA and STRIDE items (13) escalated to risk-register IDs and open actions; disposition open, no formal risk acceptance.",
+    "artifact_index_manifest": "Walks P0-P9 phase directories with whitelist extensions and exclusions, computes SHA-256 and size per file, per-phase digests and index digest; manifest records index hash, phase digests, referenced baselines and all-false release flags.",
+    "boundary_scan": "Scans P10 files (excluding boundary scan, provenance and release manifest) and 40 firmware .c/.h files for forbidden identifier tokens; verifies payload_gate.c as sole caller with 9 call sites; checks safety flags, authority preservation, 28 NOT_EXECUTED physical cards, compliance honesty and manifest/index hashes.",
+    "limitations": "No HIL, bench, environmental, EMC, drop, endurance, radio or field execution; no target build, cryptographic validation, hardware root-of-trust, certification, compliance or operational release approval exists."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

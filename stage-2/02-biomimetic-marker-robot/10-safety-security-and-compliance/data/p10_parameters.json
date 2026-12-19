@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED",
+  "disposition": "REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS",
+  "units": {
+    "probability": "per hour (illustrative engineering allocation, not field reliability)",
+    "rpn": "dimensionless S*O*D (1-10 scales)",
+    "stride_score": "dimensionless likelihood*impact (1-5 scales)",
+    "mass": "g / kg"
+  },
+  "scope": {
+    "project": "stage-2/02-biomimetic-marker-robot",
+    "phase": "P10",
+    "title": "Safety, security, compliance and release baseline",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_placement_gate_sole_release_path": true,
+    "soc_advisory_only": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false
+  },
+  "safety": {
+    "single_placement_gate_sole_release_path": true,
+    "no_direct_release_authority": true,
+    "soc_advisory_only": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "no_destructive_anti_tamper": true,
+    "visible_recoverable_payload": true,
+    "host_only_not_bench_hil_emc_field": true,
+    "physical_cards_not_executed": true,
+    "no_crypto_validation_claim": true,
+    "no_certification_or_compliance_claim": true,
+    "no_operational_release_authorization": true,
+    "simulation_never_labelled_as_physical_evidence": true
+  },
+  "expected_counts": {
+    "safety_requirements": 23,
+    "fmea_modes": 23,
+    "fmea_residual_high_or_critical": 8,
+    "fta_trees": 2,
+    "fta_cut_sets": 12,
+    "fta_basic_events": 13,
+    "fta_min_cut_set_order": 2,
+    "fta_single_order_cut_sets": 0,
+    "stride_threats": 18,
+    "stride_categories": 6,
+    "stride_residual_high_or_critical": 5,
+    "compliance_items": 34,
+    "compliance_external_gaps": 33,
+    "compliance_tailored_out": 1,
+    "release_checklist_items": 18,
+    "release_checklist_pass_host_reference": 3,
+    "release_checklist_pass_with_limitation": 6,
+    "release_checklist_external_action_required": 5,
+    "release_checklist_blocked_not_executed": 4,
+    "release_checklist_blocking_true": 9,
+    "risk_escalations": 13,
+    "artifact_index_entries": 244,
+    "traceability_rows": 20,
+    "boundary_checks": 10
+  },
+  "scoring": {
+    "fmea": {
+      "scale_min": 1,
+      "scale_max": 10,
+      "critical_min": 200,
+      "high_min": 100,
+      "medium_min": 50
+    },
+    "stride": {
+      "scale_min": 1,
+      "scale_max": 5,
+      "critical_min": 20,
+      "high_min": 12,
+      "medium_min": 6
+    }
+  },
+  "compliance_policy": {
+    "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+    "execution_status_required": "NOT_EXECUTED",
+    "required_gap_categories": [
+      "BATTERY",
+      "EMC_MIL_STD_461_STYLE",
+      "ENVIRONMENTAL_MIL_STD_810H",
+      "FUNCTIONAL_SAFETY_LIFECYCLE",
+      "INGRESS_IP67",
+      "MACHINERY_ROBOT_SAFETY",
+      "MATERIALS_SUPPLY_CHAIN",
+      "PRIVACY",
+      "PRODUCT_SECURITY",
+      "RADIO_SPECTRUM"
+    ],
+    "emc_matrix_path": "02-architecture/emc/emc_applicability_matrix.csv",
+    "emc_expected_methods": 13,
+    "emc_expected_planned_not_executed": 12,
+    "emc_expected_tailored_out": 1,
+    "emc_owner": "Electrical + EMC + V&V",
+    "emc_open_actions": "OA-20; OA-21",
+    "emc_risk_ids": "RISK-008; RISK-020; RISK-024",
+    "emc_planned_gate": "P12",
+    "emc_source_ref": "02-architecture/emc/emc_applicability_matrix.csv"
+  },
+  "artifact_index": {
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-design-and-manufacturing",
+      "04-power-and-energy",
+      "05-embedded-control-and-avionics",
+      "06-perception-and-autonomy",
+      "07-mission-comms-and-hmi",
+      "08-payload-and-cyber-security",
+      "09-verification-and-validation"
+    ],
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ],
+    "expected_entries": 244,
+    "database_note": "P0-P9 phase artifacts only; top-level programme docs, P10 package and toolchain scripts are outside the P0-P9 artifact index."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "expected_single_gate_caller": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+    "expected_gate_call_sites": 9,
+    "expected_firmware_files_scanned": 40,
+    "max_forbidden_hits": 0,
+    "generator_is_analysis_only": true,
+    "no_bench_or_field_evidence": true,
+    "expected_physical_cards_not_executed": 28,
+    "expected_physical_categories": [
+      "BENCH",
+      "DROP",
+      "EMC",
+      "ENVIRONMENTAL",
+      "FIELD",
+      "HIL"
+    ],
+    "scanned_extensions": [
+      ".md",
+      ".json",
+      ".csv",
+      ".svg",
+      ".py"
+    ],
+    "scan_excluded_names": [
+      "p10_boundary_scan.json",
+      "p10_provenance.json",
+      "p10_release_manifest.json"
+    ]
+  }
+}
