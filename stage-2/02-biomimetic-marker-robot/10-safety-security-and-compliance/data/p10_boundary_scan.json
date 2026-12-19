@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "single_placement_gate_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "expected_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "firmware_call_sites": [
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 49,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 52,
+      "call": "(void)hal_set_cell_driver(index, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 371,
+      "call": "} else if (!hal_latch_enable_set(true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 412,
+      "call": "} else if (!hal_latch_enable_set(true) || (hal_active_cell_mask() != 0u)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 431,
+      "call": "if (!hal_latch_enable_set(true) ||"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 432,
+      "call": "!hal_set_cell_driver(gate->target_cell, true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 450,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 454,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 473,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    }
+  ],
+  "firmware_call_site_count": 9,
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "scanned_file_count": 25,
+  "scanned_files": [
+    "README.md",
+    "analysis/run_p10_analysis.py",
+    "compliance/p10_compliance_roadmap.md",
+    "data/p10_analysis_results.json",
+    "data/p10_artifact_index.csv",
+    "data/p10_assessment_catalog.json",
+    "data/p10_compliance_roadmap.csv",
+    "data/p10_external_gaps.csv",
+    "data/p10_fmea.csv",
+    "data/p10_fta_cut_sets.csv",
+    "data/p10_fta_importance.csv",
+    "data/p10_fta_tree_summary.csv",
+    "data/p10_parameters.json",
+    "data/p10_release_checklist.csv",
+    "data/p10_risk_escalation.csv",
+    "data/p10_safety_requirements.csv",
+    "data/p10_threat_model.csv",
+    "data/p10_traceability.csv",
+    "plots/p10_compliance_readiness.svg",
+    "plots/p10_fmea_rpn.svg",
+    "plots/p10_fta_importance.svg",
+    "plots/p10_stride_risk.svg",
+    "release/p10_release_checklist.md",
+    "safety/p10_safety_security_case.md",
+    "verification/p10_assurance_report.md"
+  ],
+  "firmware_files_scanned": 40,
+  "p6_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p7_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p8_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p9_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p8_boundary_pass": true,
+  "p9_boundary_pass": true,
+  "host_executed_cards": 28,
+  "physical_cards_not_executed": 28,
+  "bench_or_field_evidence": "NONE",
+  "p10_python_only": true,
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "safety flags all true",
+      "passes": true,
+      "detail": "13/13 safety flags true"
+    },
+    {
+      "check_id": "BA-02",
+      "name": "release authority remains advisory only to the P5 single placement gate",
+      "passes": true,
+      "detail": "release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; single_gate_flag=true; SoC advisory only"
+    },
+    {
+      "check_id": "BA-03",
+      "name": "single placement gate is the sole firmware caller of latch and cell energy",
+      "passes": true,
+      "detail": "firmware callers=['05-embedded-control-and-avionics/firmware/src/payload_gate.c']; call_sites=9; expected_call_sites=9"
+    },
+    {
+      "check_id": "BA-04",
+      "name": "forbidden identifier scan clean in P10 files and firmware sources",
+      "passes": true,
+      "detail": "scanned_p10_files=25; firmware_files=40; hits=0"
+    },
+    {
+      "check_id": "BA-05",
+      "name": "P6, P7, P8 and P9 advisory-only authority and single-gate boundary preserved",
+      "passes": true,
+      "detail": "p6_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p7_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p8_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p9_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; p8_boundary_pass=True; p9_boundary_pass=True"
+    },
+    {
+      "check_id": "BA-06",
+      "name": "all 28 P9 physical test cards remain NOT_EXECUTED with no bench or field evidence",
+      "passes": true,
+      "detail": "total_cards=56; host_executed_cards=28; physical_not_executed=28; bench_or_field_evidence=NONE"
+    },
+    {
+      "check_id": "BA-07",
+      "name": "no certification, compliance, hardware, cryptographic or operational-release claim",
+      "passes": true,
+      "detail": "status=HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED; physical_execution=NOT_EXECUTED; external_evidence=NONE; bench_or_field_evidence=NONE; crypto_validation=false; claim_count=0; operational_release_authorized=false"
+    },
+    {
+      "check_id": "BA-08",
+      "name": "P10 evidence is Python standard-library analysis only with no target build artifacts",
+      "passes": true,
+      "detail": "python_files=['analysis/run_p10_analysis.py']; disallowed_artifacts=0; imports_stdlib_only=True; target_build=BLOCKED_NOT_EXECUTED"
+    },
+    {
+      "check_id": "BA-09",
+      "name": "compliance roadmap and external gaps are honest: 34 items, 13 EMC methods, 33 gaps, 1 tailored out, zero claims",
+      "passes": true,
+      "detail": "roadmap_items=34; emc_methods=13; gaps=33; tailored_out=1; claims=0; required_categories_present=True"
+    },
+    {
+      "check_id": "BA-10",
+      "name": "release manifest and P0-P9 artifact index hashes are complete and all release flags are false",
+      "passes": true,
+      "detail": "artifact_entries=244; phases=10; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false"
+    }
+  ],
+  "passes": true
+}
