@@ -8,6 +8,8 @@ Industrial baseline for an **unarmed, civil/industrial hybrid fixed-wing/VTOL au
 >
 > This repository does not claim a certified aircraft, completed hardware, or executed flight tests. Real flight testing requires an authorised operator, regulatory/airspace approvals, a safety case, and an industry partner.
 
+**Interactive reference:** [Hybrid-VTOL Mission Simulator](../../docs/simulator/) — host-simulation waypoint flight, telemetry and the single fail-closed cargo-release path; no real aircraft control.
+
 ## Current status
 
 | Phase | Scope | Status |
