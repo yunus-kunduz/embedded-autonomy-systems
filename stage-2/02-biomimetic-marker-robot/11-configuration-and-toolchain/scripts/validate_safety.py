@@ -2576,9 +2576,9 @@ def _validate_index_and_manifest(
     rows, summary = _compute_index(params, project_root, errors)
     if len(rows) != 244:
         errors.append(f"artifact index: expected 244 entries, found {len(rows)}")
-    if summary["total_bytes"] != 3997764:
+    if summary["total_bytes"] != 4012247:
         errors.append(
-            f"artifact index: expected total bytes 3997764, found {summary['total_bytes']}"
+            f"artifact index: expected total bytes 4012247, found {summary['total_bytes']}"
         )
     if [entry["phase"] for entry in summary["phase_digests"]] != [
         str(item) for item in params["artifact_index"]["phases"]

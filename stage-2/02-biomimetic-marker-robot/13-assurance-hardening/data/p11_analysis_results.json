@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-19",
+  "overall": "PASS_HOST_REFERENCE",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED",
+  "disposition": "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "scope": {
+    "project": "stage-2/02-biomimetic-marker-robot",
+    "phase": "P11",
+    "title": "Assurance hardening: traceability audit, SBOM, update verifier, host C SIL bridge and boundary audit",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_placement_gate_sole_release_path": true,
+    "soc_advisory_only": true,
+    "host_reference_only": true,
+    "target_build": "BLOCKED_NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false
+  },
+  "safety_flags": {
+    "single_placement_gate_sole_release_path": true,
+    "no_direct_release_authority": true,
+    "soc_advisory_only": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "no_destructive_anti_tamper": true,
+    "visible_recoverable_payload": true,
+    "host_only_not_bench_hil_emc_field": true,
+    "physical_cards_not_executed": true,
+    "no_crypto_validation_claim": true,
+    "no_certification_or_compliance_claim": true,
+    "no_operational_release_authorization": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "traceability_zero_unexplained_gaps": true,
+    "sbom_reference_inventory_only": true,
+    "update_verifier_reference_standin_not_validated": true,
+    "sil_bridge_host_only_not_target_build": true,
+    "no_target_build_or_hil": true
+  },
+  "input_hashes": {
+    "13-assurance-hardening/data/p11_parameters.json": "99cc9faee076cbe848ea0623a06b0effd2e806a6f7287afc811a8d8a2b32116b",
+    "13-assurance-hardening/bridge/p11_bridge.c": "a122f28ac940d0894f2ae53dba2d105f4720660c474f7d545fe3accddc396f02",
+    "13-assurance-hardening/bridge/p11_bridge.h": "93fea4e9074223b88d72f033298b6007c79532ce9ffe1933c32b51511fba8379",
+    "13-assurance-hardening/analysis/run_p11_analysis.py": "9aa9300b2fff0d245600d56045cbead6ad770f29096afa2ad3805c8d5d1f9b67",
+    "00-program-management/traceability/traceability_matrix.csv": "b3a74c312be859f88f99e191bdfcfac9765b7c496fd3a050bfef2f0e815d5279",
+    "01-requirements/system-requirements/system_requirements.md": "4f35b17d5c5d52ea9b7f010dbc130715a0147fcb8af1a56e49c011a064a06273",
+    "01-requirements/software-requirements/software_requirements.md": "ac2b496d32325f27d5c53e50e68d6b3e4dbfd8469f245594606ed891075a731e",
+    "01-requirements/safety-requirements/safety_requirements.md": "3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d",
+    "02-architecture/traceability/component_traceability.csv": "2646107e39007d2f4a4d69e3639e279dc404b0e0a7b857a140ed6cde7800fee2",
+    "05-embedded-control-and-avionics/firmware/src/hal_sim.c": "356d97f578a3bec9f65d659ed091b61f76a3b6a74e3f256e64c573efcbb8616c",
+    "05-embedded-control-and-avionics/firmware/src/log.c": "fe18b70ab0af88f862ff3b8ce0d4a2d3e60ca4bcdce9184ea046d4754349d173",
+    "05-embedded-control-and-avionics/firmware/src/crc.c": "643127d3f9cc5a9804a97561e7a3b1be6eb0c41e81c27c00702d217dfb2a7e6b",
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c": "496c9f3c0bbf9260004da6402d97a5081c136ce7ed825e729e6ba3cc1c6017b0",
+    "05-embedded-control-and-avionics/firmware/include/mkr_payload_gate.h": "dec685d7470e840325c410a860114f82508f2b6b79ba018a726f724ca7c3067f",
+    "05-embedded-control-and-avionics/firmware/include/mkr_hal.h": "b7906ebdde90843229482c58a09ed64ef156960cf7afb2ec814993cdac9a9165",
+    "05-embedded-control-and-avionics/firmware/include/mkr_log.h": "ef581f2759b97c71b65b109c93061f48848cd7960729d0d93f4e7ef0122d6e5f",
+    "05-embedded-control-and-avionics/firmware/include/mkr_types.h": "9d3e83d8d32a401454ecabff6bb5301656cd93bd404382aa1267b9acc19b5e1e",
+    "05-embedded-control-and-avionics/firmware/include/mkr_config.h": "bc41f1efa5adb978efdf41694a7b6378248199b85bbcbb730615135758e1bb2d",
+    "06-perception-and-autonomy/data/p6_analysis_results.json": "9431a480eed08ef6e3a3b05e34c4b05a6915d1ebbb1056068b2ae071e09b5d9a",
+    "07-mission-comms-and-hmi/data/p7_analysis_results.json": "6457d4358b1679c6334c772002fdacd0a67ff5da68fdc866bd75b6f6f4aeec93",
+    "08-payload-and-cyber-security/data/p8_analysis_results.json": "76fd2409e1d17f670478dc975904bbeb70c1a674d7267fce6a76b616827bb205",
+    "08-payload-and-cyber-security/data/p8_boundary_audit.json": "49360dbc3e5009bfc989bfa5b8e382c78935560f9972ff75587a277f0e87d166",
+    "09-verification-and-validation/data/p9_analysis_results.json": "2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba",
+    "09-verification-and-validation/data/p9_requirement_coverage.csv": "22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518",
+    "09-verification-and-validation/data/p9_test_cards.csv": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746",
+    "09-verification-and-validation/data/p9_boundary_scan.json": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a",
+    "10-safety-security-and-compliance/data/p10_parameters.json": "7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa",
+    "10-safety-security-and-compliance/data/p10_analysis_results.json": "6da7a4db75cc787ced01b08651a85debdd4beb0600839527fa0601f9fd4e3335",
+    "10-safety-security-and-compliance/data/p10_boundary_scan.json": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c",
+    "10-safety-security-and-compliance/release/p10_release_manifest.json": "e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3"
+  },
+  "summary": {
+    "overall": "PASS_HOST_REFERENCE",
+    "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED",
+    "disposition": "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS",
+    "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false,
+    "target_build_executed": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "crypto_validation": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "traceability_requirements": 92,
+    "traceability_sys": 36,
+    "traceability_swr": 33,
+    "traceability_saf": 23,
+    "traceability_p1_links_swr": 79,
+    "traceability_p1_links_saf": 55,
+    "traceability_p2_links_sys": 128,
+    "traceability_p2_links_swr": 37,
+    "traceability_p2_links_saf": 72,
+    "traceability_p2_requirements_linked": 92,
+    "traceability_host_mapped": 85,
+    "traceability_physical_only_gaps": 7,
+    "traceability_unexplained_gaps": 0,
+    "sbom_components": 39,
+    "sbom_hashed_components": 29,
+    "update_scenarios": 12,
+    "update_verification_rows": 17,
+    "update_accepted_rows": 5,
+    "update_rejected_rows": 12,
+    "update_passed_rows": 17,
+    "bridge_scenarios": 8,
+    "bridge_scenarios_passed": 8,
+    "bridge_total_steps": 44,
+    "physical_cards_not_executed": 28,
+    "host_cards": 28,
+    "artifact_index_entries": 272,
+    "artifact_index_total_bytes": 4895721,
+    "boundary_checks": 12,
+    "boundary_checks_passed": 12,
+    "boundary_pass": true,
+    "forbidden_identifier_hits": 0
+  },
+  "traceability": {
+    "requirements_total": 92,
+    "sys_total": 36,
+    "swr_total": 33,
+    "saf_total": 23,
+    "p1_links_swr": 79,
+    "p1_links_saf": 55,
+    "p2_links_sys": 128,
+    "p2_links_swr": 37,
+    "p2_links_saf": 72,
+    "p2_requirements_linked": 92,
+    "p1_trace_parent_ok": 92,
+    "p9_coverage_present": 92,
+    "p9_text_matches_p1": 92,
+    "p9_verification_methods_match": 92,
+    "host_card_mapped": 85,
+    "physical_only_gaps": 7,
+    "physical_only_requirement_ids": [
+      "SAF-022",
+      "SWR-AVN-001",
+      "SYS-AVN-002",
+      "SYS-ENV-001",
+      "SYS-ENV-002",
+      "SYS-ENV-003",
+      "SYS-MEC-002"
+    ],
+    "unexplained_gaps": 0,
+    "zero_unexplained_gaps": true,
+    "expected_physical_only_match": true,
+    "audit_status_counts": {
+      "JUSTIFIED_PHYSICAL_ONLY_NO_HOST_CARD": 7,
+      "TRACED_HOST_REFERENCE_PHYSICAL_OPEN": 85
+    },
+    "host_card_links": 183,
+    "physical_card_links": 215,
+    "test_cards_total": 56,
+    "host_cards": 28,
+    "physical_cards_not_executed": 28,
+    "all_test_cards_used": true,
+    "unused_test_cards": [],
+    "physical_categories": [
+      "BENCH",
+      "DROP",
+      "EMC",
+      "ENVIRONMENTAL",
+      "FIELD",
+      "HIL"
+    ],
+    "actual_physical_categories": [
+      "BENCH",
+      "DROP",
+      "EMC",
+      "ENVIRONMENTAL",
+      "FIELD",
+      "HIL"
+    ],
+    "verification_closure_open": 92,
+    "physical_status_not_executed": 92,
+    "host_evidence_status": "EXECUTED_HOST_REFERENCE",
+    "physical_status": "NOT_EXECUTED",
+    "closure_status": "OPEN",
+    "gap_dispositions": {
+      "host_reference_executed_physical_open": 85,
+      "justified_physical_only_no_host_card": 7,
+      "unexplained_gaps": 0
+    }
+  },
+  "sbom": {
+    "component_count": 39,
+    "by_category": {
+      "bridge_source": 2,
+      "dev_tool": 4,
+      "firmware_source": 26,
+      "generator": 1,
+      "hardware": 5,
+      "runtime": 1
+    },
+    "by_status": {
+      "dev_only": 3,
+      "host_only": 5,
+      "host_reference_source": 26,
+      "planned": 5
+    },
+    "hashed_components": 29,
+    "firmware_source_components": 26,
+    "bridge_source_components": 2,
+    "extra_components": 10,
+    "supplier_qualified": false,
+    "production_bom": false,
+    "vulnerability_scan_executed": false,
+    "license_audit_executed": false,
+    "crypto_validation": false,
+    "hardware_qualification_claimed": false
+  },
+  "update_verification": {
+    "scenario_count": 12,
+    "scenario_ids": [
+      "UP-01_valid_update_accepted",
+      "UP-02_valid_recovery_accepted",
+      "UP-03_valid_current_version_staging_accepted",
+      "UP-04_key_rotation_accepted",
+      "UP-05_post_rotation_update_accepted",
+      "UP-06_tampered_payload_rejected",
+      "UP-07_unsigned_and_bad_signature_rejected",
+      "UP-08_rollback_and_debug_rejected",
+      "UP-09_revoked_and_wrong_key_rejected",
+      "UP-10_rotation_rejected",
+      "UP-11_malformed_rejected",
+      "UP-12_post_rotation_replay_rejected"
+    ],
+    "verification_rows": 17,
+    "accepted_rows": 5,
+    "rejected_rows": 12,
+    "passed_rows": 17,
+    "failed_rows": 0,
+    "all_passed": true,
+    "reason_counts": {
+      "ACCEPTED": 4,
+      "DEBUG_PATH_REJECTED": 1,
+      "HASH_MISMATCH": 2,
+      "INVALID_SIGNATURE": 1,
+      "KEY_ROTATION_ACCEPTED": 1,
+      "MALFORMED_ENVELOPE_REJECTED": 1,
+      "REVOKED_KEY_REJECTED": 2,
+      "ROLLBACK_REJECTED": 1,
+      "ROTATION_OLD_KEY_REJECTED": 1,
+      "ROTATION_SIGNATURE_REJECTED": 1,
+      "UNSIGNED_ENVELOPE_REJECTED": 1,
+      "WRONG_KEY_REJECTED": 1
+    },
+    "envelope_count": 17,
+    "active_slot_initial": "A",
+    "staging_slot": "B",
+    "active_key_initial": "update-key-1",
+    "rotation_new_key": "update-key-2",
+    "revoked_keys_initial": [
+      "update-key-0"
+    ],
+    "revoked_keys_after_rotation": [
+      "update-key-0",
+      "update-key-1"
+    ],
+    "rollback_floor_version": 2,
+    "current_version": 3,
+    "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "secure_boot_claim": false,
+    "host_reference_only": true
+  },
+  "sil_bridge": {
+    "scenario_count": 8,
+    "passed": 8,
+    "failed": 0,
+    "all_passed": true,
+    "total_steps": 44,
+    "bridge_status": "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD",
+    "host_only": true,
+    "target_build_executed": false,
+    "target_toolchain_used": false,
+    "hardware_sil_executed": false,
+    "hil_executed": false,
+    "bench_or_field_evidence": "NONE",
+    "physical_execution": "NOT_EXECUTED",
+    "crypto_validation": false,
+    "bridge_sources": [
+      {
+        "path": "13-assurance-hardening/bridge/p11_bridge.c",
+        "sha256": "a122f28ac940d0894f2ae53dba2d105f4720660c474f7d545fe3accddc396f02"
+      },
+      {
+        "path": "13-assurance-hardening/bridge/p11_bridge.h",
+        "sha256": "93fea4e9074223b88d72f033298b6007c79532ce9ffe1933c32b51511fba8379"
+      }
+    ],
+    "firmware_sources": [
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/hal_sim.c",
+        "sha256": "356d97f578a3bec9f65d659ed091b61f76a3b6a74e3f256e64c573efcbb8616c"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/log.c",
+        "sha256": "fe18b70ab0af88f862ff3b8ce0d4a2d3e60ca4bcdce9184ea046d4754349d173"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/crc.c",
+        "sha256": "643127d3f9cc5a9804a97561e7a3b1be6eb0c41e81c27c00702d217dfb2a7e6b"
+      },
+      {
+        "path": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+        "sha256": "496c9f3c0bbf9260004da6402d97a5081c136ce7ed825e729e6ba3cc1c6017b0"
+      }
+    ],
+    "gcc_flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Wshadow",
+      "-Wstrict-prototypes",
+      "-Wmissing-prototypes",
+      "-Wdouble-promotion",
+      "-Wundef",
+      "-Wformat=2",
+      "-Wcast-qual",
+      "-Wswitch-enum"
+    ],
+    "start_time_us": 1000000,
+    "step_us": 100000,
+    "nominal_target_cell": 2,
+    "nominal_expected_states": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      5,
+      0
+    ],
+    "nominal_expected_release_count": 1,
+    "nominal_expected_latched_mask": 4,
+    "ctypes_loaded": true,
+    "compiler_version_embedded": false,
+    "stack_usage_embedded": false
+  },
+  "artifact_index": {
+    "entries": 272,
+    "total_bytes": 4895721,
+    "by_phase": {
+      "00-program-management": 7,
+      "01-requirements": 7,
+      "02-architecture": 18,
+      "03-mechanical-design-and-manufacturing": 49,
+      "04-power-and-energy": 18,
+      "05-embedded-control-and-avionics": 56,
+      "06-perception-and-autonomy": 20,
+      "07-mission-comms-and-hmi": 20,
+      "08-payload-and-cyber-security": 27,
+      "09-verification-and-validation": 22,
+      "10-safety-security-and-compliance": 28
+    },
+    "by_extension": {
+      ".c": 23,
+      ".csv": 65,
+      ".h": 17,
+      ".json": 29,
+      ".md": 85,
+      ".py": 11,
+      ".stl": 18,
+      ".svg": 24
+    },
+    "phase_digests": [
+      {
+        "phase": "00-program-management",
+        "entries": 7,
+        "total_bytes": 151858,
+        "digest_sha256": "2f10cb42198eaad52ab51bd849cea1bd7256bb425bc2c992b987b9ce08e6ca4c"
+      },
+      {
+        "phase": "01-requirements",
+        "entries": 7,
+        "total_bytes": 116560,
+        "digest_sha256": "ab91dec7350ca0a8cdf005a4a3f3a6cee9bb1e06a8a4562877432e4381d53f8c"
+      },
+      {
+        "phase": "02-architecture",
+        "entries": 18,
+        "total_bytes": 258230,
+        "digest_sha256": "a9456219c1055b77141feb2bbd3cb9e3695930f63088e6554db95e32f960b52d"
+      },
+      {
+        "phase": "03-mechanical-design-and-manufacturing",
+        "entries": 49,
+        "total_bytes": 666178,
+        "digest_sha256": "7918e94ba4d65dc4ab10827346d805759f4b6f5f7de83bc45a5774852549084c"
+      },
+      {
+        "phase": "04-power-and-energy",
+        "entries": 18,
+        "total_bytes": 166779,
+        "digest_sha256": "2e88b57082561e589a5c8d9975e69c29367d35b2f479d64afc17e7a9f6305ae2"
+      },
+      {
+        "phase": "05-embedded-control-and-avionics",
+        "entries": 56,
+        "total_bytes": 460623,
+        "digest_sha256": "92bf02b3665d242e6e21f0ba09d526ae5bf2607ef8c946e5d104d27a8fa0a968"
+      },
+      {
+        "phase": "06-perception-and-autonomy",
+        "entries": 20,
+        "total_bytes": 220579,
+        "digest_sha256": "966bc33e45f29b9e9faebd4e749ebbd17282eb7a78f10c57decb8e3a4f1a7f52"
+      },
+      {
+        "phase": "07-mission-comms-and-hmi",
+        "entries": 20,
+        "total_bytes": 255392,
+        "digest_sha256": "52a732540c2989ea272d23d5f2cdfe5d60e4a8cc91e713c2544c4e5d0f050f8a"
+      },
+      {
+        "phase": "08-payload-and-cyber-security",
+        "entries": 27,
+        "total_bytes": 728499,
+        "digest_sha256": "15257c16949b88945850d0852be1fb4c4578a0813626d2312cbac60a0107de9c"
+      },
+      {
+        "phase": "09-verification-and-validation",
+        "entries": 22,
+        "total_bytes": 987549,
+        "digest_sha256": "d45b452dab05df9bfb568a3bb0fa3a77b7e33482749055f439508737fcfd60c7"
+      },
+      {
+        "phase": "10-safety-security-and-compliance",
+        "entries": 28,
+        "total_bytes": 883474,
+        "digest_sha256": "d7a903a76183a0263bf219b09c87c2c07aac1e61adbb85f08989fe962506f28f"
+      }
+    ],
+    "index_digest_sha256": "59bc32f864518194e0ddf505c9ddb042c11d92fb0321c2cf748519c699ee08a9",
+    "hash_algorithm": "SHA-256",
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-design-and-manufacturing",
+      "04-power-and-energy",
+      "05-embedded-control-and-avionics",
+      "06-perception-and-autonomy",
+      "07-mission-comms-and-hmi",
+      "08-payload-and-cyber-security",
+      "09-verification-and-validation",
+      "10-safety-security-and-compliance"
+    ],
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ],
+    "scope_note": "P0-P10 phase artifacts only; top-level programme docs, P11 package, toolchain scripts and evidence summaries are outside the P0-P10 artifact index."
+  },
+  "release_manifest": {
+    "path": "13-assurance-hardening/release/p11_release_manifest.json",
+    "sha256": "8910f3da10d5009015405c8d1a360b40ada41d5d5d03dae00e0bbc32dfb8ce49",
+    "entry_count": 272,
+    "total_bytes": 4895721,
+    "overall": "PASS_HOST_REFERENCE",
+    "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE"
+  },
+  "boundary_scan": {
+    "path": "data/p11_boundary_scan.json",
+    "passes": true,
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+    "single_placement_gate_callers": [
+      "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+    ],
+    "firmware_call_site_count": 9,
+    "bridge_direct_energy_calls": 0,
+    "forbidden_identifier_hits": 0,
+    "firmware_files_scanned": 40,
+    "scanned_file_count": 22,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "physical_cards_not_executed": 28,
+    "host_executed_cards": 28,
+    "bench_or_field_evidence": "NONE"
+  },
+  "flags": {
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false,
+    "target_build_executed": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "crypto_validation": false,
+    "external_evidence": "NONE",
+    "physical_execution": "NOT_EXECUTED",
+    "bench_or_field_evidence": "NONE"
+  }
+}

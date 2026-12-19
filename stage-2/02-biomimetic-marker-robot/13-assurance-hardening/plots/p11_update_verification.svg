@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" role="img" aria-label="P11 reference update-envelope verifier">
+<rect x="0" y="0" width="1000" height="480" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P11 reference update-envelope verifier</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">HMAC-SHA256 stand-in only, NOT validated cryptography; no hardware secure boot or boot-time measurement</text>
+<text x="20.0" y="89.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">ACCEPTED</text>
+<rect x="360.0" y="72.0" width="560.00" height="20.0" rx="2" fill="#16a34a" opacity="1"/>
+<text x="928.0" y="87.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">4</text>
+<text x="20.0" y="117.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">HASH_MISMATCH</text>
+<rect x="360.0" y="100.0" width="280.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="648.0" y="115.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">2</text>
+<text x="20.0" y="145.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">REVOKED_KEY_REJECTED</text>
+<rect x="360.0" y="128.0" width="280.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="648.0" y="143.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">2</text>
+<text x="20.0" y="173.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">DEBUG_PATH_REJECTED</text>
+<rect x="360.0" y="156.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="171.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="201.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">INVALID_SIGNATURE</text>
+<rect x="360.0" y="184.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="199.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="229.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">KEY_ROTATION_ACCEPTED</text>
+<rect x="360.0" y="212.0" width="140.00" height="20.0" rx="2" fill="#16a34a" opacity="1"/>
+<text x="508.0" y="227.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="257.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">MALFORMED_ENVELOPE_REJECTED</text>
+<rect x="360.0" y="240.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="255.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="285.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">ROLLBACK_REJECTED</text>
+<rect x="360.0" y="268.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="283.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="313.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">ROTATION_OLD_KEY_REJECTED</text>
+<rect x="360.0" y="296.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="311.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="341.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">ROTATION_SIGNATURE_REJECTED</text>
+<rect x="360.0" y="324.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="339.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="369.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">UNSIGNED_ENVELOPE_REJECTED</text>
+<rect x="360.0" y="352.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="367.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="397.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">WRONG_KEY_REJECTED</text>
+<rect x="360.0" y="380.0" width="140.00" height="20.0" rx="2" fill="#dc2626" opacity="1"/>
+<text x="508.0" y="395.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1</text>
+<text x="20.0" y="466.0" font-family="sans-serif" font-size="11" font-weight="400" fill="#334155">scenarios=12 rows=17 accepted=5 rejected=12 passed=17/17 crypto_validation=false</text>
+</svg>

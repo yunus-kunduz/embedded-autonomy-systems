@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-19",
+  "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+  "status": "REFERENCE_UPDATE_ENVELOPES_STANDIN_NOT_VALIDATED",
+  "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED",
+  "crypto_validation": false,
+  "hardware_secure_boot_verified": false,
+  "boot_time_measured": false,
+  "envelope_count": 17,
+  "envelopes": {
+    "valid_update_v4_b": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "337bb281245ba012da0b6db4256cc09ba8c8c602c216ffa16450b1dcda7a3bfe",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "valid_update_v3_b": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 3,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "72a5ee672f435e0d39497b45ea73e09e17e25faa02a9dc55fa4134cd1d553b23",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7633",
+      "signature": "cc3a14544acce3362a7eea4b76c11c73f4eacc98de8b400611f58e35e518d8ee",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "valid_recovery_v3_b": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "recovery",
+        "version": 3,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "7629930e96a272dc5ba20d27aa84fc16e4d9c878d29bb8c67a05c539b026c833",
+        "payload_len": 24,
+        "recovery": true,
+        "debug": false
+      },
+      "payload_hex": "7369676e65642d7265636f766572792d696d6167653a7633",
+      "signature": "efc1a03eda8e0ae53134a4eaa379395913cb302ea670cc5890864071ce39c029",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "valid_rotation_key1_to_key2": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "key_rotation",
+        "version": 4,
+        "valid_from_version": 4,
+        "slot": "A",
+        "key_id": "update-key-1",
+        "old_key_id": "update-key-1",
+        "new_key_id": "update-key-2",
+        "new_key_sha256": "40cf130f3d9c893685e35f98543544387fef1dad510b2a349277b0485498d150"
+      },
+      "payload_hex": "",
+      "signature": "218409a8a83884533b765c89f59afea35cec1ae61d9d08ddf2f6de03686f560c",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "valid_post_rotation_update_v4_b_key2": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-2",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "5f7a289bd7265060197e69e448ec2dba318bf318206067107e3fbfbe2d3e72e5",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "corrupt_payload_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7635",
+      "signature": "337bb281245ba012da0b6db4256cc09ba8c8c602c216ffa16450b1dcda7a3bfe",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "truncated_payload_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d66",
+      "signature": "337bb281245ba012da0b6db4256cc09ba8c8c602c216ffa16450b1dcda7a3bfe",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "unsigned_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "bad_signature_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "337bb281245ba012da0b6db4256cc09ba8c8c602c216ffa16450b1dcda7a3bf0",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "debug_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": true
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "801925a6ce1a93ebb930eac3d62d2e74cfaf6fc888b383e43af015a2228f4b5b",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "rollback_v1_b": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 1,
+        "slot": "B",
+        "key_id": "update-key-1",
+        "payload_sha256": "bcae5f4655a65ff620f4dae35d5e4b2692d425503d3ab2452fc726c034c2464a",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7631",
+      "signature": "15d6e233258dd4ff89ad6a8b99a2bd37829ecbe6796c965337ed377bdf0893e0",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "revoked_old_key_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-0",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "c96fef7b80dfed6bd98fdb406826af3450b7f3ba0f305f4c491fb641a0c89e0d",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "wrong_key_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4,
+        "slot": "B",
+        "key_id": "update-key-9",
+        "payload_sha256": "bc411d027c724fb7e06a93bdea56c60c6b9d876bc69f17c9d555de9a70d7d68d",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7634",
+      "signature": "b1e58e844c757278a086bef12657062f6cb047db2860f665c37e898b2fd1507c",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "replay_old_key_update": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 3,
+        "slot": "B",
+        "key_id": "update-key-0",
+        "payload_sha256": "72a5ee672f435e0d39497b45ea73e09e17e25faa02a9dc55fa4134cd1d553b23",
+        "payload_len": 26,
+        "recovery": false,
+        "debug": false
+      },
+      "payload_hex": "6d61726b65722d6e6f64652d6669726d776172652d76333a7633",
+      "signature": "b5d2454040fccdc562a4597c12cc14d8cfb5b9db0ba26797577c8414c1f2bdf7",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "rotation_wrong_old_key": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "key_rotation",
+        "version": 4,
+        "valid_from_version": 4,
+        "slot": "A",
+        "key_id": "update-key-9",
+        "old_key_id": "update-key-9",
+        "new_key_id": "update-key-2",
+        "new_key_sha256": "40cf130f3d9c893685e35f98543544387fef1dad510b2a349277b0485498d150"
+      },
+      "payload_hex": "",
+      "signature": "0d8fa1e727df890633a7bd62c150cd0cae08d9dd2d06007dd81b673bc42047dd",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "rotation_bad_signature": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "key_rotation",
+        "version": 4,
+        "valid_from_version": 4,
+        "slot": "A",
+        "key_id": "update-key-1",
+        "old_key_id": "update-key-1",
+        "new_key_id": "update-key-2",
+        "new_key_sha256": "40cf130f3d9c893685e35f98543544387fef1dad510b2a349277b0485498d150"
+      },
+      "payload_hex": "",
+      "signature": "218409a8a83884533b765c89f59afea35cec1ae61d9d08ddf2f6de03686f5600",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    },
+    "malformed_envelope": {
+      "format": "PROJECT02-P11-UPDATE-ENVELOPE-REFERENCE-1.0",
+      "header": {
+        "envelope_type": "firmware",
+        "version": 4
+      },
+      "payload_hex": "zz",
+      "signature": "",
+      "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED"
+    }
+  },
+  "notes": [
+    "Envelope signatures are HMAC-SHA256 reference stand-ins derived from public test material; they are not deployed secrets and not validated cryptography.",
+    "No target bootloader, hardware secure boot, boot-time measurement or secure update execution is claimed."
+  ]
+}
