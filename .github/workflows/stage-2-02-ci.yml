@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P7 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P8 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
       - name: Type check
         run: make typecheck
 
-      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception and mission checks
+      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission and payload/cyber checks
         run: make validate
 
       - name: Regenerate P3 outputs and verify determinism
@@ -86,10 +86,15 @@ jobs:
           python3 07-mission-comms-and-hmi/analysis/run_p7_analysis.py
           git diff --exit-code -- 07-mission-comms-and-hmi/data 07-mission-comms-and-hmi/plots
 
+      - name: Regenerate P8 payload/cyber-security outputs and verify determinism
+        run: |
+          python3 08-payload-and-cyber-security/analysis/run_p8_analysis.py
+          git diff --exit-code -- 08-payload-and-cyber-security/data 08-payload-and-cyber-security/plots
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P7 tests
+      - name: P0-P8 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -112,7 +117,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception and mission validators
+      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission and payload/cyber validators
         run: |
           python3 11-configuration-and-toolchain/scripts/validate_baseline.py
           python3 11-configuration-and-toolchain/scripts/validate_traceability.py
@@ -122,6 +127,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_embedded.py
           python3 11-configuration-and-toolchain/scripts/validate_perception.py
           python3 11-configuration-and-toolchain/scripts/validate_mission.py
+          python3 11-configuration-and-toolchain/scripts/validate_payload.py
 
       - name: Confirm excluded-scope statements remain present
         run: |
@@ -155,3 +161,12 @@ jobs:
           grep -qi "no direct release authority" 07-mission-comms-and-hmi/operator/authority_and_hmi.md
           grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 07-mission-comms-and-hmi/data/p7_analysis_results.json
           grep -q "REFERENCE_AEAD_STANDIN_NOT_AES_GCM" 07-mission-comms-and-hmi/data/p7_analysis_results.json
+          grep -qi "host-reference" 08-payload-and-cyber-security/README.md
+          grep -qi "no bench" 08-payload-and-cyber-security/README.md
+          grep -qi "not aes-256-gcm" 08-payload-and-cyber-security/README.md
+          grep -qi "fail-closed" 08-payload-and-cyber-security/payload/cassette_and_release_gate.md
+          grep -qi "non-destructive" 08-payload-and-cyber-security/security/anti_tamper_zeroization_safe_lock.md
+          grep -qi "single placement gate" 08-payload-and-cyber-security/verification/p8_verification_report.md
+          grep -q "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED" 08-payload-and-cyber-security/data/p8_analysis_results.json
+          grep -q "REFERENCE_KEYED_TAG_STANDIN_NOT_AES_GCM" 08-payload-and-cyber-security/data/p8_analysis_results.json
+          grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 08-payload-and-cyber-security/data/p8_analysis_results.json

@@ -1,0 +1,14 @@
+scenario,subcase,phase,state_before,state_after,trigger,keys_zeroized,safe_lock_latency_s,zeroization_latency_s,rail_powered,active_cell_mask,release_count,latched_out_mask,passes
+TM1_seal_break_safe_locked,seal_break_in_safe_locked,SAFE_LOCKED -> FAULT_LOCKED,SAFE_LOCKED,FAULT_LOCKED,TAMPER,True,0.1,0.2,False,0,0,0,True
+TM1_seal_break_safe_locked,service_reset_after_tamper,FAULT_LOCKED -> SAFE_LOCKED,FAULT_LOCKED,SAFE_LOCKED,SERVICE_RESET_WITH_ARM_SWITCH_SAFE,True,0.0,0.0,False,0,0,0,True
+TM1_seal_break_safe_locked,arm_denied_after_zeroization,SAFE_LOCKED -> DENIED,SAFE_LOCKED,DENIED,SERVICE_REPROVISION_REQUIRED,True,0.0,0.0,False,0,0,0,True
+TM2_tamper_armed_and_approval,arm_requested,ARM_REQUESTED -> FAULT_LOCKED,ARM_REQUESTED,FAULT_LOCKED,TAMPER,True,0.1,0.2,False,0,0,0,True
+TM2_tamper_armed_and_approval,armed,ARMED -> FAULT_LOCKED,ARMED,FAULT_LOCKED,TAMPER,True,0.1,0.2,False,0,0,0,True
+TM2_tamper_armed_and_approval,approval_pending,APPROVAL_PENDING -> FAULT_LOCKED,APPROVAL_PENDING,FAULT_LOCKED,TAMPER,True,0.1,0.2,False,0,0,0,True
+TM3_tamper_during_active_pulse,tamper_during_pulse,RELEASE_READY(active pulse) -> FAULT_LOCKED,RELEASE_READY,FAULT_LOCKED,TAMPER,True,0.1,0.2,False,0,0,0,True
+TM4_tamper_persistence_service_reset,initial_tamper_zeroize_and_safe_lock,SAFE_LOCKED -> FAULT_LOCKED,SAFE_LOCKED,FAULT_LOCKED,TAMPER_DETECTED,True,0.1,0.2,False,0,0,0,True
+TM4_tamper_persistence_service_reset,service_reset_with_tamper_still_present,FAULT_LOCKED -> FAULT_LOCKED,FAULT_LOCKED,FAULT_LOCKED,TAMPER_STILL_PRESENT,True,0.0,0.0,False,0,0,0,True
+TM4_tamper_persistence_service_reset,tamper_clear_without_service_reset,FAULT_LOCKED -> FAULT_LOCKED,FAULT_LOCKED,FAULT_LOCKED,SERVICE_RESET_REQUIRED,True,0.0,0.0,False,0,0,0,True
+TM4_tamper_persistence_service_reset,service_reset_with_arm_switch_armed,FAULT_LOCKED -> FAULT_LOCKED,FAULT_LOCKED,FAULT_LOCKED,ARM_SWITCH_NOT_SAFE,True,0.0,0.0,False,0,0,0,True
+TM4_tamper_persistence_service_reset,service_reset_with_arm_switch_safe,FAULT_LOCKED -> SAFE_LOCKED,FAULT_LOCKED,SAFE_LOCKED,SERVICE_RESET_ACCEPTED_KEYS_STILL_ZEROIZED,True,0.0,0.0,False,0,0,0,True
+TM4_tamper_persistence_service_reset,arm_still_denied_after_service_reset,SAFE_LOCKED -> DENIED,SAFE_LOCKED,DENIED,REPROVISION_REQUIRED,True,0.0,0.0,False,0,0,0,True

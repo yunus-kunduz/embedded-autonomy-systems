@@ -1,0 +1,14 @@
+scenario,step,image,version,slot,hash_ok,signature_ok,version_ok,key_active,decision,reason,boot_slot,recovery_mode,passes
+SB1_valid_image_boot,verify_valid_v3_staging,valid_v3_slot_B,3,B,True,True,True,True,BOOT_IMAGE,ACCEPTED,B,NORMAL,True
+SB2_corrupt_image_hash,corrupt_payload_after_signing,corrupt_payload_slot_B,3,B,False,True,True,True,REJECTED,HASH_MISMATCH,A,PREVIOUS_KNOWN_GOOD,True
+SB3_invalid_signature,tampered_signature_bytes,bad_signature_slot_B,3,B,True,False,True,True,REJECTED,INVALID_SIGNATURE,A,PREVIOUS_KNOWN_GOOD,True
+SB4_rollback_version,older_version_below_floor,rollback_v2_slot_B,2,B,True,True,False,True,REJECTED,ROLLBACK_REJECTED,A,PREVIOUS_KNOWN_GOOD,True
+SB5_revoked_signing_key,image_signed_by_revoked_key,revoked_key_update-key-0_slot_B,3,B,True,True,True,False,REJECTED,REVOKED_KEY_REJECTED,A,PREVIOUS_KNOWN_GOOD,True
+SB6_interrupted_update_ab_fallback,interrupted_staging_write,partial_slot_B,3,B,False,True,True,True,REJECTED,HASH_MISMATCH,A,PREVIOUS_KNOWN_GOOD,True
+SB6_interrupted_update_ab_fallback,fallback_previous_slot_a,intact_slot_A,3,A,True,True,True,True,BOOT_IMAGE,ACCEPTED,A,NORMAL,True
+SB7_signed_key_rotation_envelope,verify_rotation_envelope,rotation_envelope_old_to_new,3,B,True,True,True,True,ROTATION_ACCEPTED,ACCEPTED,A,NORMAL,True
+SB7_signed_key_rotation_envelope,verify_new_key_image,valid_v3_new_key_slot_B,3,B,True,True,True,True,BOOT_IMAGE,ACCEPTED,B,NORMAL,True
+SB7_signed_key_rotation_envelope,verify_old_key_after_revocation,old_key_after_rotation_slot_B,3,B,True,True,True,False,REJECTED,REVOKED_KEY_REJECTED,A,PREVIOUS_KNOWN_GOOD,True
+SB8_unsigned_recovery_path,unsigned_recovery_image,unsigned_recovery_image,3,B,True,False,True,True,REJECTED,UNSIGNED_IMAGE_REJECTED,A,SAFE_LOCKED_RECOVERY,True
+SB8_unsigned_recovery_path,debug_recovery_image,debug_recovery_image,3,B,True,True,True,True,REJECTED,DEBUG_PATH_REJECTED,A,SAFE_LOCKED_RECOVERY,True
+SB8_unsigned_recovery_path,signed_recovery_image,signed_recovery_image,3,B,True,True,True,True,RECOVERY_IMAGE_ACCEPTED,ACCEPTED,B,SAFE_LOCKED_RECOVERY,True

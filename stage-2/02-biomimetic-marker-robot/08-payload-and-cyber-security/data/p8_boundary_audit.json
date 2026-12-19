@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "phase": "P8",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_ONLY_NOT_HARDWARE_VERIFIED",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "single_placement_gate_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "expected_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "firmware_call_sites": [
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 49,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 52,
+      "call": "(void)hal_set_cell_driver(index, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 371,
+      "call": "} else if (!hal_latch_enable_set(true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 412,
+      "call": "} else if (!hal_latch_enable_set(true) || (hal_active_cell_mask() != 0u)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 431,
+      "call": "if (!hal_latch_enable_set(true) ||"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 432,
+      "call": "!hal_set_cell_driver(gate->target_cell, true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 450,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 454,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 473,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    }
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "scanned_file_count": 26,
+  "scanned_files": [
+    "README.md",
+    "analysis/run_p8_analysis.py",
+    "data/p8_analysis_results.json",
+    "data/p8_gate_transitions.csv",
+    "data/p8_key_lifecycle.csv",
+    "data/p8_negative_case_matrix.csv",
+    "data/p8_parameters.json",
+    "data/p8_recovery_cases.csv",
+    "data/p8_retention_release.csv",
+    "data/p8_sbom.csv",
+    "data/p8_sbom.json",
+    "data/p8_scenario_matrix.csv",
+    "data/p8_secure_boot_update.csv",
+    "data/p8_tamper_tests.csv",
+    "data/p8_traceability.csv",
+    "payload/cassette_and_release_gate.md",
+    "payload/retention_and_inverted_release.md",
+    "plots/cyber_controls_and_zeroization.svg",
+    "plots/gate_states_and_negative_cases.svg",
+    "plots/retention_and_exit_margins.svg",
+    "procedures/payload_recovery_and_return_to_service.md",
+    "security/anti_tamper_zeroization_safe_lock.md",
+    "security/sbom.md",
+    "security/secure_boot_update_and_key_management.md",
+    "simulation/p8_simulation_report.md",
+    "verification/p8_verification_report.md"
+  ],
+  "firmware_files_scanned": 40,
+  "p7_release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "p6_site_fail_closed": true,
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "safety flags all true",
+      "passes": true,
+      "detail": "11/11 safety flags true"
+    },
+    {
+      "check_id": "BA-02",
+      "name": "release authority remains advisory only",
+      "passes": true,
+      "detail": "release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; single gate flag true; SoC advisory only"
+    },
+    {
+      "check_id": "BA-03",
+      "name": "single placement gate is the sole firmware caller of latch/cell energy",
+      "passes": true,
+      "detail": "firmware callers=['05-embedded-control-and-avionics/firmware/src/payload_gate.c']; expected=['05-embedded-control-and-avionics/firmware/src/payload_gate.c']; call_sites=9"
+    },
+    {
+      "check_id": "BA-04",
+      "name": "forbidden identifier scan clean in P8 reference files and firmware sources",
+      "passes": true,
+      "detail": "scanned_p8_files=26; firmware_files=40; hits=0"
+    },
+    {
+      "check_id": "BA-05",
+      "name": "P7 authority remains advisory to the P5 single placement gate",
+      "passes": true,
+      "detail": "p7_release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE; single_gate_flag=True"
+    },
+    {
+      "check_id": "BA-06",
+      "name": "P6 fail-closed site verification reference preserved",
+      "passes": true,
+      "detail": "p6_site_fail_closed=True; p6_release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE"
+    },
+    {
+      "check_id": "BA-07",
+      "name": "anti-tamper response is non-destructive key zeroization plus safe lock",
+      "passes": true,
+      "detail": "response=NON_DESTRUCTIVE_KEYS_ZEROIZED_SAFE_LOCKED; non_destructive_flags=true"
+    },
+    {
+      "check_id": "BA-08",
+      "name": "no cryptographic or secure-boot hardware validation claim",
+      "passes": true,
+      "detail": "crypto_validation=false; hardware_secure_boot_verified=false; boot_time_measured=false"
+    }
+  ],
+  "passes": true
+}
