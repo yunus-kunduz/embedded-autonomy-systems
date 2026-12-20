@@ -1,6 +1,6 @@
 # Toolchain Verification Report
 
-- **Generated (UTC):** 2026-12-18T08:25:47+00:00
+- **Generated (UTC):** not recorded (deterministic run)
 - **Host:** Linux-6.12.30-android16-5-g6e872b4863d6-ab13847919-4k-aarch64-with-glibc2.39
 - **Python:** `/usr/bin/python3` (3.12.3)
 - **Required tool probe:** PASS

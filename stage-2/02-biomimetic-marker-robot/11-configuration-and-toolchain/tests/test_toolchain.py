@@ -92,3 +92,31 @@ def test_toolchain_probe_marks_missing_optional_tools_honestly(tmp_path: Path) -
             assert item["status"] in {"MISSING", "PROBE_FAILED"}
     if "matlab" in report["optional_missing"]:
         assert "simulink" in report["optional_missing"]
+
+
+def test_toolchain_probe_no_timestamp_is_deterministic(tmp_path: Path) -> None:
+    first_json = tmp_path / "first.json"
+    second_json = tmp_path / "second.json"
+    first_md = tmp_path / "first.md"
+    second_md = tmp_path / "second.md"
+    for json_path, md_path in ((first_json, first_md), (second_json, second_md)):
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "--no-timestamp",
+                "--output",
+                str(md_path),
+                "--json-output",
+                str(json_path),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert completed.returncode == 0, completed.stderr
+    assert first_json.read_bytes() == second_json.read_bytes()
+    assert first_md.read_bytes() == second_md.read_bytes()
+    report = json.loads(first_json.read_text(encoding="utf-8"))
+    assert report["generated_utc"] is None
+    assert "not recorded (deterministic run)" in first_md.read_text(encoding="utf-8")

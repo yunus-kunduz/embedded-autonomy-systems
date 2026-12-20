@@ -20,7 +20,7 @@ EXTERNAL_DIR := 14-external-validation-readiness
 .PHONY: check-toolchain validate lint typecheck test check p12-evidence p12-check
 
 check-toolchain:
-	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/check_toolchain.py \
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/check_toolchain.py --no-timestamp \
 		--output $(TOOLCHAIN_DIR)/toolchain-verification/toolchain_report.md \
 		--json-output $(TOOLCHAIN_DIR)/toolchain-verification/toolchain_report.json
 

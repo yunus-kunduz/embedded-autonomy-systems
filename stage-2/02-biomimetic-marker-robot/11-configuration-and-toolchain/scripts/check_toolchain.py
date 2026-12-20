@@ -419,7 +419,7 @@ def _probe_python_package(name: str, purpose: str) -> ProbeResult:
     )
 
 
-def collect_probe_results() -> dict[str, Any]:
+def collect_probe_results(no_timestamp: bool = False) -> dict[str, Any]:
     commands = [_probe_command(spec) for spec in TOOL_SPECS]
     packages = [_probe_python_package(name, purpose) for name, purpose in PYTHON_PACKAGES]
 
@@ -433,7 +433,9 @@ def collect_probe_results() -> dict[str, Any]:
     ]
 
     return {
-        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_utc": (
+            None if no_timestamp else datetime.now(timezone.utc).isoformat(timespec="seconds")
+        ),
         "host": platform.platform(),
         "python_executable": sys.executable,
         "python_version": platform.python_version(),
@@ -457,7 +459,7 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines: list[str] = [
         "# Toolchain Verification Report",
         "",
-        f"- **Generated (UTC):** {report['generated_utc']}",
+        f"- **Generated (UTC):** {report['generated_utc'] or 'not recorded (deterministic run)'}",
         f"- **Host:** {report['host']}",
         f"- **Python:** `{report['python_executable']}` ({report['python_version']})",
         f"- **Required tool probe:** {'PASS' if report['required_probe_passed'] else 'FAIL'}",
@@ -590,12 +592,17 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         default=None,
         help="Write the raw probe result as JSON to this path.",
     )
+    parser.add_argument(
+        "--no-timestamp",
+        action="store_true",
+        help="Omit the wall-clock timestamp so repeated probe runs are byte-identical.",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
-    report = collect_probe_results()
+    report = collect_probe_results(no_timestamp=args.no_timestamp)
     write_reports(report, args.output, args.json_output)
 
     if args.output is None and args.json_output is None:
