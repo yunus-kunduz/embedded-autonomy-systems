@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "phase": "P5",
+  "revision": "P5-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 54,
+  "scanned_files": [
+    "05-sensors-and-embedded-software/README.md",
+    "05-sensors-and-embedded-software/analysis/run_p5_analysis.py",
+    "05-sensors-and-embedded-software/architecture/dual_processor_partition_and_ipc.md",
+    "05-sensors-and-embedded-software/architecture/firmware_architecture.md",
+    "05-sensors-and-embedded-software/architecture/sensor_suite_and_models.md",
+    "05-sensors-and-embedded-software/cdr_input/p5_cdr_checklist.md",
+    "05-sensors-and-embedded-software/data/p5_analysis_results.json",
+    "05-sensors-and-embedded-software/data/p5_boundary_scan.json",
+    "05-sensors-and-embedded-software/data/p5_ipc_contract.csv",
+    "05-sensors-and-embedded-software/data/p5_memory_map.csv",
+    "05-sensors-and-embedded-software/data/p5_parameters.json",
+    "05-sensors-and-embedded-software/data/p5_provenance.json",
+    "05-sensors-and-embedded-software/data/p5_sensor_suite.csv",
+    "05-sensors-and-embedded-software/data/p5_task_timing.csv",
+    "05-sensors-and-embedded-software/data/p5_traceability.csv",
+    "05-sensors-and-embedded-software/electronics/pcb_design_intent.md",
+    "05-sensors-and-embedded-software/firmware/include/csa_air_data.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_app.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_config.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_crc.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_fbw.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_hal.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_ipc.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_log.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_payload_gate.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_scheduler.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_types.h",
+    "05-sensors-and-embedded-software/firmware/include/csa_watchdog.h",
+    "05-sensors-and-embedded-software/firmware/reports/host_verification.json",
+    "05-sensors-and-embedded-software/firmware/reports/host_verification.md",
+    "05-sensors-and-embedded-software/firmware/scripts/run_host_checks.py",
+    "05-sensors-and-embedded-software/firmware/src/air_data.c",
+    "05-sensors-and-embedded-software/firmware/src/app.c",
+    "05-sensors-and-embedded-software/firmware/src/crc.c",
+    "05-sensors-and-embedded-software/firmware/src/fbw.c",
+    "05-sensors-and-embedded-software/firmware/src/hal_sim.c",
+    "05-sensors-and-embedded-software/firmware/src/ipc.c",
+    "05-sensors-and-embedded-software/firmware/src/log.c",
+    "05-sensors-and-embedded-software/firmware/src/payload_gate.c",
+    "05-sensors-and-embedded-software/firmware/src/scheduler.c",
+    "05-sensors-and-embedded-software/firmware/src/watchdog.c",
+    "05-sensors-and-embedded-software/firmware/target/hal_target_stm32h7.c",
+    "05-sensors-and-embedded-software/firmware/target/target_pinmap.h",
+    "05-sensors-and-embedded-software/firmware/tests/test_air_data.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_app.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_fbw.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_hal.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_ipc.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_log.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_main.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_payload_gate.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_runner.h",
+    "05-sensors-and-embedded-software/firmware/tests/test_scheduler.c",
+    "05-sensors-and-embedded-software/firmware/tests/test_suite.h"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "target_build_result": "BLOCKED_NOT_EXECUTED",
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "host build and tests pass",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "static analyzer passes",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "UBSan passes",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "line coverage >= 90 %",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "branch-taken coverage >= 70 %",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "rule scan passes with zero forbidden identifiers",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "payload gate is the sole energy caller",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "target build is blocked and not claimed",
+      "passes": true
+    },
+    {
+      "check_id": "BA-09",
+      "name": "exactly one payload-gate state machine",
+      "passes": true
+    },
+    {
+      "check_id": "BA-10",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "passes": true
+}

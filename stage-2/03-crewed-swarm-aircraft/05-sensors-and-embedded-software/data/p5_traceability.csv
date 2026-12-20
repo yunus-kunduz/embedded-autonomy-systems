@@ -1,0 +1,13 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P5-01,firmware_architecture,05-sensors-and-embedded-software/architecture/firmware_architecture.md,SYS-GNC-004,SWR-ARC-002; SWR-AVN-001,SAF-007
+TR-P5-02,scheduler,05-sensors-and-embedded-software/firmware/src/scheduler.c,SYS-GNC-004,SWR-ARC-002,SAF-007
+TR-P5-03,fbw,05-sensors-and-embedded-software/firmware/src/fbw.c,SYS-GNC-001; SYS-GNC-002,SWR-GNC-001; SWR-GNC-002,SAF-006; SAF-009
+TR-P5-04,air_data,05-sensors-and-embedded-software/firmware/src/air_data.c,SYS-NAV-001; SYS-NAV-003,SWR-AVN-003; SWR-EST-002,SAF-013
+TR-P5-05,payload_gate,05-sensors-and-embedded-software/firmware/src/payload_gate.c,SYS-PLT-005; SYS-PLT-008,SWR-PAY-001; SWR-PAY-002; SWR-PAY-004,SAF-001; SAF-002; SAF-003; SAF-004
+TR-P5-06,watchdog,05-sensors-and-embedded-software/firmware/src/watchdog.c,SYS-AUT-002,SWR-AVN-004,SAF-007
+TR-P5-07,ipc,05-sensors-and-embedded-software/firmware/src/ipc.c,SYS-NAV-002,SWR-AVN-002,SAF-013
+TR-P5-08,sensor_suite,05-sensors-and-embedded-software/architecture/sensor_suite_and_models.md,SYS-NAV-001; SYS-NAV-004; SYS-NAV-005,SWR-EST-001; SWR-HMI-001,SAF-010; SAF-013
+TR-P5-09,dual_processor,05-sensors-and-embedded-software/architecture/dual_processor_partition_and_ipc.md,SYS-GNC-004; SYS-SEC-001,SWR-AVN-001; SWR-AVN-002,SAF-007
+TR-P5-10,pcb_intent,05-sensors-and-embedded-software/electronics/pcb_design_intent.md,SYS-PRP-002; SYS-COM-001,SWR-PRP-001; SWR-COM-001,SAF-012; SAF-014
+TR-P5-11,host_verification,05-sensors-and-embedded-software/firmware/reports/host_verification.md,SYS-OPS-002,SWR-ARC-001; SWR-ARC-002,SAF-008
+TR-P5-12,boundary_scan,05-sensors-and-embedded-software/data/p5_boundary_scan.json,SYS-SEC-001,SWR-PAY-004; SWR-COM-003,SAF-001

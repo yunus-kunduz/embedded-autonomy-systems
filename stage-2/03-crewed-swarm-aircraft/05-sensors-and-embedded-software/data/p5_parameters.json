@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "phase": "P5",
+  "revision": "P5-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_FIRMWARE_ONLY_NOT_TARGET_BUILD",
+  "disposition": "P5_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P5",
+    "title": "Sensors, avionics, embedded software, dual-processor partition and CDR",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "target_build": "BLOCKED_NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "target_build_not_executed": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "non_energetic_payload_path": true,
+    "no_destructive_anti_tamper": true,
+    "payload_gate_sole_energy_caller": true
+  },
+  "dal_allocation": [
+    {
+      "partition": "PART-FC-01",
+      "function": "Flight-control laws and envelope protection",
+      "dal": "A"
+    },
+    {
+      "partition": "PART-FC-02",
+      "function": "Actuator command/monitor and ACE interface",
+      "dal": "A"
+    },
+    {
+      "partition": "PART-FC-03",
+      "function": "Air-data voting and redundancy management",
+      "dal": "A"
+    },
+    {
+      "partition": "PART-ENG-01",
+      "function": "Engine/energy monitoring and limits",
+      "dal": "A"
+    },
+    {
+      "partition": "PART-PG-01",
+      "function": "Payload gate state machine and interlocks",
+      "dal": "B"
+    },
+    {
+      "partition": "PART-DAA-01",
+      "function": "Traffic/obstacle avoidance guidance",
+      "dal": "B"
+    },
+    {
+      "partition": "PART-HMI-01",
+      "function": "Crew displays, alerts and audio",
+      "dal": "B"
+    },
+    {
+      "partition": "PART-MSN-01",
+      "function": "Mission management and swarm advisory",
+      "dal": "C"
+    },
+    {
+      "partition": "PART-SWM-01",
+      "function": "Formation management and datalink",
+      "dal": "C"
+    },
+    {
+      "partition": "PART-EST-01",
+      "function": "Sensor fusion and confidence index",
+      "dal": "B"
+    },
+    {
+      "partition": "PART-HLT-01",
+      "function": "Health monitoring, BIT and logging",
+      "dal": "C"
+    },
+    {
+      "partition": "PART-SEC-01",
+      "function": "Secure boot/update, key handling, tamper response",
+      "dal": "B"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "fbw",
+      "rate_hz": 200,
+      "budget_us": 900,
+      "wcet_us": 620
+    },
+    {
+      "task": "air_data",
+      "rate_hz": 200,
+      "budget_us": 400,
+      "wcet_us": 210
+    },
+    {
+      "task": "payload_gate",
+      "rate_hz": 50,
+      "budget_us": 600,
+      "wcet_us": 240
+    },
+    {
+      "task": "supervisor",
+      "rate_hz": 50,
+      "budget_us": 300,
+      "wcet_us": 120
+    },
+    {
+      "task": "health",
+      "rate_hz": 10,
+      "budget_us": 200,
+      "wcet_us": 80
+    },
+    {
+      "task": "link",
+      "rate_hz": 20,
+      "budget_us": 250,
+      "wcet_us": 110
+    },
+    {
+      "task": "display",
+      "rate_hz": 20,
+      "budget_us": 300,
+      "wcet_us": 140
+    },
+    {
+      "task": "watchdog",
+      "rate_hz": 200,
+      "budget_us": 100,
+      "wcet_us": 40
+    }
+  ],
+  "ipc_messages": [
+    {
+      "message": "ADVISORY_STATE",
+      "id": "0x101",
+      "direction": "FCC -> SoC",
+      "bytes": 36,
+      "rate_hz": 50,
+      "timeout_ms": 100
+    },
+    {
+      "message": "TELEMETRY",
+      "id": "0x102",
+      "direction": "FCC -> SoC",
+      "bytes": 44,
+      "rate_hz": 50,
+      "timeout_ms": 100
+    },
+    {
+      "message": "CREW_COMMAND",
+      "id": "0x201",
+      "direction": "SoC -> FCC",
+      "bytes": 16,
+      "rate_hz": 20,
+      "timeout_ms": 100
+    },
+    {
+      "message": "SWARM_STATE",
+      "id": "0x301",
+      "direction": "SoC -> FCC",
+      "bytes": 32,
+      "rate_hz": 20,
+      "timeout_ms": 200
+    },
+    {
+      "message": "PAYLOAD_STATUS",
+      "id": "0x401",
+      "direction": "PAY-CTRL -> FCC",
+      "bytes": 12,
+      "rate_hz": 50,
+      "timeout_ms": 50
+    },
+    {
+      "message": "PAYLOAD_APPROVAL",
+      "id": "0x402",
+      "direction": "FCC -> PAY-CTRL",
+      "bytes": 8,
+      "rate_hz": 0,
+      "timeout_ms": 100
+    }
+  ],
+  "memory_map": [
+    {
+      "region": "ITCM",
+      "type": "instruction",
+      "capacity_kib": 64,
+      "used_kib": 22
+    },
+    {
+      "region": "DTCM",
+      "type": "data",
+      "capacity_kib": 128,
+      "used_kib": 18
+    },
+    {
+      "region": "AXI_SRAM",
+      "type": "data",
+      "capacity_kib": 512,
+      "used_kib": 96
+    },
+    {
+      "region": "IPC_SHARED",
+      "type": "shared",
+      "capacity_kib": 32,
+      "used_kib": 4
+    },
+    {
+      "region": "STACK",
+      "type": "stack",
+      "capacity_kib": 32,
+      "used_kib": 6
+    },
+    {
+      "region": "HEAP",
+      "type": "heap",
+      "capacity_kib": 0,
+      "used_kib": 0
+    }
+  ],
+  "sensors": [
+    {
+      "sensor": "IMU",
+      "channels": "3-axis accel/gyro",
+      "rate_hz": 200,
+      "range": "±16 g, ±2000 dps",
+      "failure_mode": "stuck, stale, bias",
+      "fusion_role": "attitude and rate"
+    },
+    {
+      "sensor": "GNSS/RTK",
+      "channels": "position/velocity",
+      "rate_hz": 10,
+      "range": "global",
+      "failure_mode": "spoof, jam, multipath",
+      "fusion_role": "position"
+    },
+    {
+      "sensor": "Air data",
+      "channels": "pitot/static/AoA",
+      "rate_hz": 50,
+      "range": "0-1200 kt",
+      "failure_mode": "blockage, ice",
+      "fusion_role": "altitude and airspeed"
+    },
+    {
+      "sensor": "Baro altimeter",
+      "channels": "static pressure",
+      "rate_hz": 50,
+      "range": "-1000..60000 ft",
+      "failure_mode": "offset, stale",
+      "fusion_role": "altitude"
+    },
+    {
+      "sensor": "Radar altimeter",
+      "channels": "range",
+      "rate_hz": 20,
+      "range": "0-5000 ft",
+      "failure_mode": "loss, false lock",
+      "fusion_role": "low-altitude altitude"
+    },
+    {
+      "sensor": "Magnetometer",
+      "channels": "3-axis field",
+      "rate_hz": 50,
+      "range": "±1000 mG",
+      "failure_mode": "disturbance",
+      "fusion_role": "heading"
+    },
+    {
+      "sensor": "LiDAR",
+      "channels": "range/point cloud",
+      "rate_hz": 20,
+      "range": "0.1-300 m",
+      "failure_mode": "blind, misalign",
+      "fusion_role": "obstacle and terrain"
+    },
+    {
+      "sensor": "Camera EO/IR",
+      "channels": "imagery",
+      "rate_hz": 30,
+      "range": "scene",
+      "failure_mode": "occlusion, glare",
+      "fusion_role": "visual cue and DAA"
+    },
+    {
+      "sensor": "X-band AESA",
+      "channels": "tracks/weather",
+      "rate_hz": 10,
+      "range": "civil modes",
+      "failure_mode": "degraded, blind",
+      "fusion_role": "weather, obstacle and traffic"
+    },
+    {
+      "sensor": "ADS-B/TCAS",
+      "channels": "traffic",
+      "rate_hz": 1,
+      "range": "cooperative",
+      "failure_mode": "loss",
+      "fusion_role": "traffic awareness"
+    },
+    {
+      "sensor": "Swarm datalink",
+      "channels": "member state/intent",
+      "rate_hz": 20,
+      "range": "line of sight",
+      "failure_mode": "jam, auth fail",
+      "fusion_role": "swarm state"
+    },
+    {
+      "sensor": "Payload sensors",
+      "channels": "lock/mass/confirm",
+      "rate_hz": 50,
+      "range": "per cell",
+      "failure_mode": "stuck, mismatch",
+      "fusion_role": "payload state"
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P5-01",
+      "artifact": "firmware_architecture",
+      "source_path": "05-sensors-and-embedded-software/architecture/firmware_architecture.md",
+      "sys_ids": "SYS-GNC-004",
+      "swr_ids": "SWR-ARC-002; SWR-AVN-001",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P5-02",
+      "artifact": "scheduler",
+      "source_path": "05-sensors-and-embedded-software/firmware/src/scheduler.c",
+      "sys_ids": "SYS-GNC-004",
+      "swr_ids": "SWR-ARC-002",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P5-03",
+      "artifact": "fbw",
+      "source_path": "05-sensors-and-embedded-software/firmware/src/fbw.c",
+      "sys_ids": "SYS-GNC-001; SYS-GNC-002",
+      "swr_ids": "SWR-GNC-001; SWR-GNC-002",
+      "saf_ids": "SAF-006; SAF-009"
+    },
+    {
+      "trace_id": "TR-P5-04",
+      "artifact": "air_data",
+      "source_path": "05-sensors-and-embedded-software/firmware/src/air_data.c",
+      "sys_ids": "SYS-NAV-001; SYS-NAV-003",
+      "swr_ids": "SWR-AVN-003; SWR-EST-002",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P5-05",
+      "artifact": "payload_gate",
+      "source_path": "05-sensors-and-embedded-software/firmware/src/payload_gate.c",
+      "sys_ids": "SYS-PLT-005; SYS-PLT-008",
+      "swr_ids": "SWR-PAY-001; SWR-PAY-002; SWR-PAY-004",
+      "saf_ids": "SAF-001; SAF-002; SAF-003; SAF-004"
+    },
+    {
+      "trace_id": "TR-P5-06",
+      "artifact": "watchdog",
+      "source_path": "05-sensors-and-embedded-software/firmware/src/watchdog.c",
+      "sys_ids": "SYS-AUT-002",
+      "swr_ids": "SWR-AVN-004",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P5-07",
+      "artifact": "ipc",
+      "source_path": "05-sensors-and-embedded-software/firmware/src/ipc.c",
+      "sys_ids": "SYS-NAV-002",
+      "swr_ids": "SWR-AVN-002",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P5-08",
+      "artifact": "sensor_suite",
+      "source_path": "05-sensors-and-embedded-software/architecture/sensor_suite_and_models.md",
+      "sys_ids": "SYS-NAV-001; SYS-NAV-004; SYS-NAV-005",
+      "swr_ids": "SWR-EST-001; SWR-HMI-001",
+      "saf_ids": "SAF-010; SAF-013"
+    },
+    {
+      "trace_id": "TR-P5-09",
+      "artifact": "dual_processor",
+      "source_path": "05-sensors-and-embedded-software/architecture/dual_processor_partition_and_ipc.md",
+      "sys_ids": "SYS-GNC-004; SYS-SEC-001",
+      "swr_ids": "SWR-AVN-001; SWR-AVN-002",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P5-10",
+      "artifact": "pcb_intent",
+      "source_path": "05-sensors-and-embedded-software/electronics/pcb_design_intent.md",
+      "sys_ids": "SYS-PRP-002; SYS-COM-001",
+      "swr_ids": "SWR-PRP-001; SWR-COM-001",
+      "saf_ids": "SAF-012; SAF-014"
+    },
+    {
+      "trace_id": "TR-P5-11",
+      "artifact": "host_verification",
+      "source_path": "05-sensors-and-embedded-software/firmware/reports/host_verification.md",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001; SWR-ARC-002",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P5-12",
+      "artifact": "boundary_scan",
+      "source_path": "05-sensors-and-embedded-software/data/p5_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004; SWR-COM-003",
+      "saf_ids": "SAF-001"
+    }
+  ],
+  "expected_counts": {
+    "tasks": 8,
+    "ipc_messages": 6,
+    "memory_regions": 6,
+    "sensors": 12,
+    "traceability": 12
+  }
+}

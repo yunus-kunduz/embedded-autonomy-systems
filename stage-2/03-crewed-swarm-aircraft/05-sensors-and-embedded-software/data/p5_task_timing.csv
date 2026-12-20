@@ -1,0 +1,9 @@
+task,rate_hz,period_ms,budget_us,wcet_us,wcet_utilisation,budget_utilisation,headroom_us
+fbw,200,5.0,900,620,0.124,0.18,280
+air_data,200,5.0,400,210,0.042,0.08,190
+payload_gate,50,20.0,600,240,0.012,0.03,360
+supervisor,50,20.0,300,120,0.006,0.015,180
+health,10,100.0,200,80,0.0008,0.002,120
+link,20,50.0,250,110,0.0022,0.005,140
+display,20,50.0,300,140,0.0028,0.006,160
+watchdog,200,5.0,100,40,0.008,0.02,60

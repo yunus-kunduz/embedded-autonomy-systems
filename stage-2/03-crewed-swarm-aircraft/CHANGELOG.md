@@ -2,6 +2,17 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P5] — 2026-12-20
+
+### Added — P5 sensors, avionics, embedded software and CDR input (host-reference firmware)
+
+- [P5 package](05-sensors-and-embedded-software/README.md), [firmware architecture](05-sensors-and-embedded-software/architecture/firmware_architecture.md), [sensor suite and models](05-sensors-and-embedded-software/architecture/sensor_suite_and_models.md), [dual-processor partition and IPC](05-sensors-and-embedded-software/architecture/dual_processor_partition_and_ipc.md), [PCB design intent](05-sensors-and-embedded-software/electronics/pcb_design_intent.md), [host verification report](05-sensors-and-embedded-software/firmware/reports/host_verification.md) and [CDR checklist](05-sensors-and-embedded-software/cdr_input/p5_cdr_checklist.md).
+- **Firmware baseline:** C11 sources `air_data.c`, `app.c`, `crc.c`, `fbw.c`, `hal_sim.c`, `ipc.c`, `log.c`, `payload_gate.c`, `scheduler.c`, `watchdog.c`; 12 headers; 9 test sources. The payload gate is the sole latch/cell-energy caller (9 gate interlocks, one-hot cells, latch-out, service reset). Target HAL mapping for STM32H7 is design intent only.
+- **Host verification:** strict C11 build PASS, 404 checks / 0 failures, GCC `-fanalyzer` PASS, UBSan PASS, gcov **91.04 % lines / 78.7 % branch-taken**, stack max **64 B**, rule scan PASS with 0 forbidden identifiers and no unauthorised energy callers. Target build **`BLOCKED_NOT_EXECUTED`** (no ARM toolchain/STM32CubeH7).
+- **Architecture tables:** 8 tasks at 19.78 % WCET / 32 % budget / 68 % headroom; 6 IPC messages (44.48 kbit/s) with timeouts; 6 memory regions (146/768 KiB, zero heap); 12 sensors with operating states; 12 partitions with proposed DAL A 4 / B 5 / C 3.
+- **Verification:** `validate_embedded.py` PASS; 10 new tests (**54 total**); boundary 10/10, 0 forbidden identifier hits, one payload-gate state machine, no excluded interface or second release path.
+- **Honesty boundary:** no target build, target timing, HIL, bench, environmental chamber, EMC laboratory or flight test was executed; DAL assignments are proposals and no certification or airworthiness claim is made.
+
 ## [P4] — 2026-12-20
 
 ### Added — P4 propulsion, power, thermal and environment baseline (host-reference analysis)

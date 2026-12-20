@@ -1,0 +1,7 @@
+region,type,capacity_kib,used_kib,utilisation,fits
+ITCM,instruction,64,22,0.3438,True
+DTCM,data,128,18,0.1406,True
+AXI_SRAM,data,512,96,0.1875,True
+IPC_SHARED,shared,32,4,0.125,True
+STACK,stack,32,6,0.1875,True
+HEAP,heap,0,0,0.0,True
