@@ -1,0 +1,4 @@
+encounter_id,name,initial_range_m,t_cpa_s,cpa_m,alert_level,resolution_azimuth_deg,below_min_separation
+DAA-01,head-on,800.56,4.0,30.0,WARNING,90.0,True
+DAA-02,crossing,587.28,4.15,21.21,WARNING,135.0,True
+DAA-03,overtaking,200.56,10.0,15.0,WARNING,90.0,True

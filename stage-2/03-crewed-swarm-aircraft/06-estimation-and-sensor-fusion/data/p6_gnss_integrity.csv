@@ -1,0 +1,7 @@
+scenario_id,name,spoof_m,dropout_s,accepted,rejected,gnss_excluded,excluded_at_s,max_position_error_m,max_protection_level_m,alert_triggered,final_confidence,status
+GN-01,nominal,0.0,0.0,1197,3,False,,1.683,5.154,False,0.9307,PASS_HOST_REFERENCE
+GN-02,spoof step 5 m,5.0,0.0,1195,5,False,,6.925,5.154,False,0.9307,OPEN_ACTION
+GN-03,spoof ramp 20 m,20.0,0.0,1197,3,False,,21.683,5.154,False,0.9307,OPEN_ACTION
+GN-04,60 s dropout,0.0,60.0,399,201,True,40.2,29.432,573.086,True,0.0497,PASS_HOST_REFERENCE
+GN-05,multipath bias 3 m,3.0,0.0,1197,3,False,,4.683,5.154,False,0.9307,PASS_HOST_REFERENCE
+GN-06,jam loss,0.0,120.0,399,1,True,40.2,29.518,573.086,True,0.0497,PASS_HOST_REFERENCE

@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "phase": "P6",
+  "revision": "P6-RevA",
+  "baseline_date": "2026-12-20",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "06-estimation-and-sensor-fusion/data/p6_parameters.json",
+      "sha256": "91c947e9e51fc7bee1390da273809b65bfa61bde2cd45a65f808498353eb3d7c"
+    },
+    "analysis_script": {
+      "path": "06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py",
+      "sha256": "bd3fccd6709193100d2a0ac8b6614750c19af1b87e7502ef08ddf314d43dbe1d"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md",
+        "sha256": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+      },
+      {
+        "path": "02-architecture/state-machines/state_machines.json",
+        "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py",
+        "sha256": "bd3fccd6709193100d2a0ac8b6614750c19af1b87e7502ef08ddf314d43dbe1d"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_parameters.json",
+        "sha256": "91c947e9e51fc7bee1390da273809b65bfa61bde2cd45a65f808498353eb3d7c"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_filter_comparison.csv",
+        "sha256": "1c866cd2dc1301d7df6e3594eb4be7f55ef7b7a8b2ebc641bb39e5dfcd76e94d"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv",
+        "sha256": "422e15c358a3419acc8297cd5982a44f622880f4149788eb5d55effc8b117a64"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_hysteresis.csv",
+        "sha256": "ce96ec8cd85cdaa1d011dc3d7256b3a880d72d7871344cccca1b9656bc88ad00"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_daa_encounters.csv",
+        "sha256": "4d74de764c76027100a7993c6fa41d2be884594c265d6ec1d556ae7de580155c"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_terrain_profile.csv",
+        "sha256": "8febe417317761351bcc8d94eb9fec27ed8d1e73a5eec62c2a4f9049baf2a71e"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_aesa_modes.csv",
+        "sha256": "52cecf625799efadeac95496c29e1c535475cea47eb1347623ef7cd38e58fd32"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_traceability.csv",
+        "sha256": "aedc3083cb83fb5dcdbfab873b624899dbd80822021ffc08b99d5217012cb673"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/estimation/kalman_filter_report.md",
+        "sha256": "a0fd03f985d686a9b731b254b9a44de50bd690d46fdbe7e53bb71e23d08cad91"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/estimation/sensor_fusion_report.md",
+        "sha256": "f8ed022abb7ce67526296218800856baaef8ff5dc4b614a7ac185146d77e9408"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md",
+        "sha256": "a279b5deda10602c161b9c222becc0a97457834a8d57b54647d546cf27c42072"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md",
+        "sha256": "ce94a520d805283c796d449c9ac3e099bb2401322c0905ab40d630459cf0b09f"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/autonomy/aesa_civil_modes.md",
+        "sha256": "e60b88b52281ecd6a690b860a58c59251048e43676c8a8f7f37b2d081b1ede0c"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/verification/p6_exit_checklist.md",
+        "sha256": "e306a94ce26ea125702af85c41cccabf97ad5764bfceb40115ce49ef9c7cff06"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/README.md",
+        "sha256": "986525652536be6724cce418929e0f64abd65be573a4d2317f2c151bd5083544"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_analysis_results.json",
+        "sha256": "01b707b85ad87e7b98f198ced14dc88ce9d3a6271329783dfa8cb02b3c51b8ba"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_boundary_scan.json",
+        "sha256": "9e6c847bd35e12f7790c647167279b3b817f4ae90dd085d3626990b48e388c1c"
+      }
+    ]
+  },
+  "algorithms": {
+    "kalman": "2-D constant-velocity linear Kalman predict/update with IMU control input.",
+    "integrity": "Innovation gate, consecutive-reject exclusion, covariance-based protection level and alert limit.",
+    "hysteresis": "Consecutive bad/good sample counters with trip at 3 and reset at 5.",
+    "daa": "Closest point of approach from relative constant-velocity motion and alert level by CPA distance.",
+    "terrain": "Clearance = own altitude - terrain elevation with warning/caution bands.",
+    "limitations": "No real sensor data, physics engine, HIL, bench, chamber, EMC or flight test."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

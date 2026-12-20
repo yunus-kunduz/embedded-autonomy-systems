@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.0",
+  "phase": "P6",
+  "revision": "P6-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+  "disposition": "P6_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P6",
+    "title": "Estimation, sensor fusion, navigation integrity, terrain awareness and DAA",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "no_aesa_electronic_attack": true,
+    "fail_closed_on_invalid_data": true,
+    "gnss_integrity_monitored": true,
+    "daa_advisory_to_crew": true
+  },
+  "simulation": {
+    "seed": 6201,
+    "duration_s": 120,
+    "dt_s": 0.01,
+    "imu_rate_hz": 200,
+    "gnss_rate_hz": 10,
+    "baro_rate_hz": 50,
+    "mag_rate_hz": 50,
+    "trajectory": {
+      "initial_position_m": [
+        0.0,
+        0.0
+      ],
+      "initial_velocity_m_s": [
+        80.0,
+        0.0
+      ],
+      "accel_m_s2": [
+        0.2,
+        0.05
+      ],
+      "turn_rate_deg_s": 3.0
+    },
+    "noise": {
+      "imu_accel_sigma": 0.05,
+      "imu_gyro_sigma": 0.002,
+      "gnss_pos_sigma": 1.5,
+      "baro_sigma": 2.0,
+      "mag_sigma_deg": 1.0
+    }
+  },
+  "kalman": {
+    "q_pos": 0.01,
+    "q_vel": 0.1,
+    "r_pos": 2.25,
+    "r_vel": 0.5,
+    "initial_p": 4.0,
+    "complementary_alpha": 0.98
+  },
+  "gnss_integrity": {
+    "innovation_gate_m": 5.0,
+    "consecutive_rejects_for_exclusion": 3,
+    "protection_level_multiplier": 3.0,
+    "alert_limit_m": 10.0,
+    "scenarios": [
+      {
+        "id": "GN-01",
+        "name": "nominal",
+        "spoof_m": 0.0,
+        "dropout_s": 0.0
+      },
+      {
+        "id": "GN-02",
+        "name": "spoof step 5 m",
+        "spoof_m": 5.0,
+        "dropout_s": 0.0
+      },
+      {
+        "id": "GN-03",
+        "name": "spoof ramp 20 m",
+        "spoof_m": 20.0,
+        "dropout_s": 0.0
+      },
+      {
+        "id": "GN-04",
+        "name": "60 s dropout",
+        "spoof_m": 0.0,
+        "dropout_s": 60.0
+      },
+      {
+        "id": "GN-05",
+        "name": "multipath bias 3 m",
+        "spoof_m": 3.0,
+        "dropout_s": 0.0
+      },
+      {
+        "id": "GN-06",
+        "name": "jam loss",
+        "spoof_m": 0.0,
+        "dropout_s": 120.0
+      }
+    ]
+  },
+  "hysteresis": {
+    "trip_threshold": 3,
+    "reset_threshold": 5,
+    "bad_samples": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "description": "Consecutive bad-sample counter trips the fault latch at 3 and resets after 5 consecutive good samples"
+  },
+  "daa": {
+    "min_separation_m": 50.0,
+    "alert_levels": [
+      {
+        "name": "ADVISORY",
+        "range_m": 500.0
+      },
+      {
+        "name": "CAUTION",
+        "range_m": 250.0
+      },
+      {
+        "name": "WARNING",
+        "range_m": 100.0
+      }
+    ],
+    "encounters": [
+      {
+        "id": "DAA-01",
+        "name": "head-on",
+        "own_pos": [
+          0.0,
+          0.0
+        ],
+        "own_vel": [
+          100.0,
+          0.0
+        ],
+        "intruder_pos": [
+          800.0,
+          30.0
+        ],
+        "intruder_vel": [
+          -100.0,
+          0.0
+        ]
+      },
+      {
+        "id": "DAA-02",
+        "name": "crossing",
+        "own_pos": [
+          0.0,
+          0.0
+        ],
+        "own_vel": [
+          100.0,
+          0.0
+        ],
+        "intruder_pos": [
+          400.0,
+          430.0
+        ],
+        "intruder_vel": [
+          0.0,
+          -100.0
+        ]
+      },
+      {
+        "id": "DAA-03",
+        "name": "overtaking",
+        "own_pos": [
+          0.0,
+          0.0
+        ],
+        "own_vel": [
+          100.0,
+          0.0
+        ],
+        "intruder_pos": [
+          200.0,
+          15.0
+        ],
+        "intruder_vel": [
+          80.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "terrain": {
+    "own_altitude_m": 500.0,
+    "clearance_min_m": 100.0,
+    "lookahead_m": 5000.0,
+    "profile": [
+      {
+        "x_m": 0,
+        "elev_m": 0
+      },
+      {
+        "x_m": 1000,
+        "elev_m": 50
+      },
+      {
+        "x_m": 2000,
+        "elev_m": 120
+      },
+      {
+        "x_m": 3000,
+        "elev_m": 350
+      },
+      {
+        "x_m": 4000,
+        "elev_m": 420
+      },
+      {
+        "x_m": 5000,
+        "elev_m": 460
+      }
+    ]
+  },
+  "aesa_modes": [
+    {
+      "mode": "WEATHER",
+      "status": "HOST_REFERENCE"
+    },
+    {
+      "mode": "WIND_SHEAR",
+      "status": "HOST_REFERENCE"
+    },
+    {
+      "mode": "TURBULENCE",
+      "status": "HOST_REFERENCE"
+    },
+    {
+      "mode": "GROUND_MAPPING",
+      "status": "HOST_REFERENCE"
+    },
+    {
+      "mode": "TRAFFIC",
+      "status": "HOST_REFERENCE"
+    },
+    {
+      "mode": "ECM",
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P6-01",
+      "artifact": "kalman_filter",
+      "source_path": "06-estimation-and-sensor-fusion/estimation/kalman_filter_report.md",
+      "sys_ids": "SYS-NAV-002",
+      "swr_ids": "SWR-EST-001",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P6-02",
+      "artifact": "sensor_fusion",
+      "source_path": "06-estimation-and-sensor-fusion/estimation/sensor_fusion_report.md",
+      "sys_ids": "SYS-NAV-001; SYS-NAV-002",
+      "swr_ids": "SWR-EST-001; SWR-AVN-003",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P6-03",
+      "artifact": "fault_isolation",
+      "source_path": "06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md",
+      "sys_ids": "SYS-NAV-003",
+      "swr_ids": "SWR-EST-002",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P6-04",
+      "artifact": "confidence_index",
+      "source_path": "06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md",
+      "sys_ids": "SYS-AUT-003",
+      "swr_ids": "SWR-EST-003",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P6-05",
+      "artifact": "protection_level",
+      "source_path": "06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv",
+      "sys_ids": "SYS-NAV-003",
+      "swr_ids": "SWR-EST-002",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P6-06",
+      "artifact": "terrain_awareness",
+      "source_path": "06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md",
+      "sys_ids": "SYS-NAV-004",
+      "swr_ids": "SWR-HMI-001",
+      "saf_ids": "SAF-021"
+    },
+    {
+      "trace_id": "TR-P6-07",
+      "artifact": "daa",
+      "source_path": "06-estimation-and-sensor-fusion/data/p6_daa_encounters.csv",
+      "sys_ids": "SYS-NAV-004; SYS-NAV-005",
+      "swr_ids": "SWR-HMI-001",
+      "saf_ids": "SAF-010"
+    },
+    {
+      "trace_id": "TR-P6-08",
+      "artifact": "aesa_civil_modes",
+      "source_path": "06-estimation-and-sensor-fusion/autonomy/aesa_civil_modes.md",
+      "sys_ids": "SYS-NAV-001; SYS-NAV-004",
+      "swr_ids": "SWR-EST-001",
+      "saf_ids": "SAF-010; SAF-021"
+    },
+    {
+      "trace_id": "TR-P6-09",
+      "artifact": "hysteresis",
+      "source_path": "06-estimation-and-sensor-fusion/data/p6_hysteresis.csv",
+      "sys_ids": "SYS-NAV-003",
+      "swr_ids": "SWR-EST-002",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P6-10",
+      "artifact": "filter_comparison",
+      "source_path": "06-estimation-and-sensor-fusion/data/p6_filter_comparison.csv",
+      "sys_ids": "SYS-NAV-002",
+      "swr_ids": "SWR-EST-001",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P6-11",
+      "artifact": "exit_checklist",
+      "source_path": "06-estimation-and-sensor-fusion/verification/p6_exit_checklist.md",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P6-12",
+      "artifact": "boundary_scan",
+      "source_path": "06-estimation-and-sensor-fusion/data/p6_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    }
+  ],
+  "expected_counts": {
+    "filter_rows": 6,
+    "gnss_scenarios": 6,
+    "hysteresis_samples": 15,
+    "daa_encounters": 3,
+    "terrain_points": 6,
+    "aesa_modes": 6,
+    "traceability": 12,
+    "boundary_checks": 10
+  }
+}

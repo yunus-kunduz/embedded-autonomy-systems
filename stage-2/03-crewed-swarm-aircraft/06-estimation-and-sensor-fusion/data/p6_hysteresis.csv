@@ -1,0 +1,16 @@
+sample,bad,bad_run,good_run,latched,event
+1,True,1,0,False,NONE
+2,True,2,0,False,NONE
+3,True,3,0,True,TRIP
+4,False,0,1,True,NONE
+5,True,1,0,True,NONE
+6,True,2,0,True,NONE
+7,True,3,0,True,NONE
+8,False,0,1,True,NONE
+9,False,0,2,True,NONE
+10,False,0,3,True,NONE
+11,False,0,4,True,NONE
+12,False,0,5,False,RESET
+13,False,0,6,False,NONE
+14,False,0,7,False,NONE
+15,False,0,8,False,NONE
