@@ -1,0 +1,6 @@
+seed,sites_planned,sites_visited,releases,release_mask,energy_used_wh,energy_remaining_wh,min_separation_m,policy_compliant,mission_complete,status
+901,8,8,8,0xff,2.0,41.29,72.81,True,True,PASS_HOST_REFERENCE
+902,8,2,1,0x01,0.4,42.89,76.02,True,False,PASS_HOST_REFERENCE
+903,8,6,5,0x1f,1.4,41.89,61.69,True,False,PASS_HOST_REFERENCE
+904,8,4,3,0x07,0.9,42.39,71.35,True,False,PASS_HOST_REFERENCE
+905,8,4,3,0x07,0.9,42.39,65.45,True,False,PASS_HOST_REFERENCE

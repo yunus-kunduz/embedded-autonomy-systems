@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "phase": "P9",
+  "revision": "P9-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_ONLY_NOT_BENCH_VERIFIED",
+  "disposition": "P9_HOST_REFERENCE_BASELINE_COMPLETE_WITH_PHYSICAL_OPEN",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P9",
+    "title": "Integration, verification and validation, test cards and TRR evidence",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true
+  },
+  "mil_sources": [
+    {
+      "phase": "P3",
+      "path": "03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv",
+      "id_column": "case_id"
+    },
+    {
+      "phase": "P6",
+      "path": "06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv",
+      "id_column": "scenario_id"
+    },
+    {
+      "phase": "P7",
+      "path": "07-guidance-navigation-control/data/p7_stability_margins.csv",
+      "id_column": "condition_id"
+    },
+    {
+      "phase": "P8",
+      "path": "08-mission-autonomy-and-crew-station/data/p8_swarm_scenarios.csv",
+      "id_column": "scenario_id"
+    },
+    {
+      "phase": "P8",
+      "path": "08-mission-autonomy-and-crew-station/data/p8_payload_gate.csv",
+      "id_column": "case_id"
+    }
+  ],
+  "sil_source": "05-sensors-and-embedded-software/firmware/reports/host_verification.json",
+  "digital_twin": {
+    "seeds": [
+      901,
+      902,
+      903,
+      904,
+      905
+    ],
+    "sites": 8,
+    "energy_wh": 43.29,
+    "release_energy_wh": 0.1,
+    "travel_wh_per_m": 0.03,
+    "site_travel_m": 5.0,
+    "min_separation_m": 50.0
+  },
+  "monte_carlo": {
+    "trials": 1000,
+    "base_seed": 91000,
+    "categories": [
+      "nominal",
+      "separation",
+      "payload_denied",
+      "link_loss",
+      "energy"
+    ],
+    "per_category": 200,
+    "min_separation_m": 50.0,
+    "reserve_wh": 13.32
+  },
+  "physical_categories": [
+    "HIL",
+    "BENCH",
+    "ENVIRONMENTAL",
+    "EMC",
+    "DROP",
+    "FIELD",
+    "FLIGHT",
+    "IRON_BIRD"
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P9-01",
+      "artifact": "mil_wrappers",
+      "source_path": "09-verification-and-validation/data/p9_mil_results.csv",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P9-02",
+      "artifact": "sil_results",
+      "source_path": "09-verification-and-validation/data/p9_sil_results.csv",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-002",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P9-03",
+      "artifact": "digital_twin",
+      "source_path": "09-verification-and-validation/data/p9_digital_twin_results.csv",
+      "sys_ids": "SYS-AUT-001",
+      "swr_ids": "SWR-MSN-001",
+      "saf_ids": "SAF-005"
+    },
+    {
+      "trace_id": "TR-P9-04",
+      "artifact": "monte_carlo",
+      "source_path": "09-verification-and-validation/data/p9_monte_carlo_summary.csv",
+      "sys_ids": "SYS-SWM-001",
+      "swr_ids": "SWR-MSN-003",
+      "saf_ids": "SAF-010"
+    },
+    {
+      "trace_id": "TR-P9-05",
+      "artifact": "requirement_coverage",
+      "source_path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P9-06",
+      "artifact": "test_cards",
+      "source_path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sys_ids": "SYS-OPS-001",
+      "swr_ids": "SWR-ARC-002",
+      "saf_ids": "SAF-009"
+    },
+    {
+      "trace_id": "TR-P9-07",
+      "artifact": "physical_procedures",
+      "source_path": "09-verification-and-validation/procedures/p9_physical_test_procedures.md",
+      "sys_ids": "SYS-OPS-001",
+      "swr_ids": "SWR-ARC-002",
+      "saf_ids": "SAF-009"
+    },
+    {
+      "trace_id": "TR-P9-08",
+      "artifact": "scenario_matrix",
+      "source_path": "09-verification-and-validation/data/p9_scenario_matrix.csv",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P9-09",
+      "artifact": "boundary_scan",
+      "source_path": "09-verification-and-validation/data/p9_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P9-10",
+      "artifact": "payload_release_coverage",
+      "source_path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+      "sys_ids": "SYS-PLT-008",
+      "swr_ids": "SWR-PAY-002",
+      "saf_ids": "SAF-002"
+    },
+    {
+      "trace_id": "TR-P9-11",
+      "artifact": "crew_authority_coverage",
+      "source_path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+      "sys_ids": "SYS-AUT-001",
+      "swr_ids": "SWR-MSN-001",
+      "saf_ids": "SAF-005"
+    },
+    {
+      "trace_id": "TR-P9-12",
+      "artifact": "environmental_coverage",
+      "source_path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sys_ids": "SYS-ENV-001",
+      "swr_ids": "SWR-HLT-002",
+      "saf_ids": "SAF-018"
+    },
+    {
+      "trace_id": "TR-P9-13",
+      "artifact": "emc_coverage",
+      "source_path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sys_ids": "SYS-ENV-001",
+      "swr_ids": "SWR-HLT-002",
+      "saf_ids": "SAF-022"
+    },
+    {
+      "trace_id": "TR-P9-14",
+      "artifact": "structures_coverage",
+      "source_path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sys_ids": "SYS-PLT-003",
+      "swr_ids": "SWR-HLT-001",
+      "saf_ids": "SAF-019"
+    },
+    {
+      "trace_id": "TR-P9-15",
+      "artifact": "navigation_coverage",
+      "source_path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sys_ids": "SYS-NAV-003",
+      "swr_ids": "SWR-EST-002",
+      "saf_ids": "SAF-013"
+    },
+    {
+      "trace_id": "TR-P9-16",
+      "artifact": "provenance",
+      "source_path": "09-verification-and-validation/data/p9_provenance.json",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    }
+  ],
+  "expected_counts": {
+    "mil_rows": 48,
+    "sil_checks": 8,
+    "dt_seeds": 5,
+    "mc_trials": 1000,
+    "requirement_rows": 92,
+    "traceability": 16,
+    "boundary_checks": 8
+  },
+  "physical_only_requirements": [
+    "SYS-PLT-003",
+    "SYS-PLT-004",
+    "SYS-PLT-006",
+    "SYS-PRP-001",
+    "SYS-PRP-002",
+    "SYS-NAV-001",
+    "SYS-GNC-004",
+    "SYS-COM-002",
+    "SYS-HMI-003",
+    "SYS-ENV-001",
+    "SWR-PRP-001",
+    "SWR-PAY-003",
+    "SWR-GNC-004",
+    "SWR-HLT-002",
+    "SWR-COM-003",
+    "SAF-004",
+    "SAF-012",
+    "SAF-015",
+    "SAF-017",
+    "SAF-018",
+    "SAF-019",
+    "SAF-022"
+  ],
+  "physical_only_justification": "These requirements depend on hardware, environment, structures, propulsion, EMC, human factors or the payload mechanism and require physical test even where host evidence exists."
+}

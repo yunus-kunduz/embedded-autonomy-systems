@@ -1,0 +1,9 @@
+sil_id,check,value,passes,status
+SIL-01,strict C11 host build,PASS,True,PASS
+SIL-02,host unit/integration tests,PASS,True,PASS
+SIL-03,GCC static analyzer,PASS,True,PASS
+SIL-04,UBSan,PASS,True,PASS
+SIL-05,rule/boundary scan,PASS,True,PASS
+SIL-06,line coverage >= 90 %,91.04 %,True,PASS
+SIL-07,branch-taken coverage >= 70 %,78.26 %,True,PASS
+SIL-08,host stack usage,64 B,True,PASS

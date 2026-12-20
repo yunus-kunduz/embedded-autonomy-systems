@@ -2,6 +2,20 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P9] — 2026-12-20
+
+### Added — P9 integration, verification and validation baseline (host-reference, TRR evidence)
+
+- [P9 package](09-verification-and-validation/README.md), [simulation report](09-verification-and-validation/simulation/p9_simulation_report.md), [verification report](09-verification-and-validation/verification/p9_verification_report.md) and [physical test procedures](09-verification-and-validation/procedures/p9_physical_test_procedures.md).
+- **MIL:** 48 read-only wrappers over the committed P3 structural (8), P6 GNSS (6), P7 margins (6) and P8 swarm (6) + payload (22) matrices; every scenario ID and status preserved, no re-simulation.
+- **SIL:** 8/8 checks from the P5 host firmware report (build, tests, analyzer, UBSan, rule scan, 91.04 % lines, 78.7 % branches, 64 B stack).
+- **Digital twin:** 5 seeds (901–905), reduced-order site/release/energy/separation model, 5/5 policy-compliant.
+- **Monte Carlo:** 1,000 seeded trials across 5 categories; 0 unsafe; reduced-order screening, not a reliability or safety proof.
+- **Requirement coverage:** 92/92 (36 SYS, 33 SWR, 23 SAF); 70 host-reference cards + 22 physical `NOT_EXECUTED` cards; all 92 closure `OPEN`; 22 physical cards have blank execution records and complete procedures.
+- **Scenario matrix:** 88 rows (48 MIL + 8 SIL + 5 DT + 5 MC + 22 physical). Traceability 16. Boundary 8/8, 0 forbidden identifier hits, one payload-gate machine, `bench_or_field_evidence=NONE`.
+- **Verification:** `validate_verification.py` PASS; 8 new tests (**89 total**).
+- **Honesty boundary:** no HIL, bench, environmental chamber, EMC laboratory, drop, Iron Bird or flight test was executed; no certification or airworthiness claim is made.
+
 ## [P8] — 2026-12-20
 
 ### Added — P8 mission autonomy, swarm, crew station and payload baseline (host-reference)

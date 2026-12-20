@@ -1,0 +1,17 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P9-01,mil_wrappers,09-verification-and-validation/data/p9_mil_results.csv,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P9-02,sil_results,09-verification-and-validation/data/p9_sil_results.csv,SYS-OPS-002,SWR-ARC-002,SAF-007
+TR-P9-03,digital_twin,09-verification-and-validation/data/p9_digital_twin_results.csv,SYS-AUT-001,SWR-MSN-001,SAF-005
+TR-P9-04,monte_carlo,09-verification-and-validation/data/p9_monte_carlo_summary.csv,SYS-SWM-001,SWR-MSN-003,SAF-010
+TR-P9-05,requirement_coverage,09-verification-and-validation/data/p9_requirement_coverage.csv,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P9-06,test_cards,09-verification-and-validation/data/p9_test_cards.csv,SYS-OPS-001,SWR-ARC-002,SAF-009
+TR-P9-07,physical_procedures,09-verification-and-validation/procedures/p9_physical_test_procedures.md,SYS-OPS-001,SWR-ARC-002,SAF-009
+TR-P9-08,scenario_matrix,09-verification-and-validation/data/p9_scenario_matrix.csv,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P9-09,boundary_scan,09-verification-and-validation/data/p9_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001
+TR-P9-10,payload_release_coverage,09-verification-and-validation/data/p9_requirement_coverage.csv,SYS-PLT-008,SWR-PAY-002,SAF-002
+TR-P9-11,crew_authority_coverage,09-verification-and-validation/data/p9_requirement_coverage.csv,SYS-AUT-001,SWR-MSN-001,SAF-005
+TR-P9-12,environmental_coverage,09-verification-and-validation/data/p9_test_cards.csv,SYS-ENV-001,SWR-HLT-002,SAF-018
+TR-P9-13,emc_coverage,09-verification-and-validation/data/p9_test_cards.csv,SYS-ENV-001,SWR-HLT-002,SAF-022
+TR-P9-14,structures_coverage,09-verification-and-validation/data/p9_test_cards.csv,SYS-PLT-003,SWR-HLT-001,SAF-019
+TR-P9-15,navigation_coverage,09-verification-and-validation/data/p9_test_cards.csv,SYS-NAV-003,SWR-EST-002,SAF-013
+TR-P9-16,provenance,09-verification-and-validation/data/p9_provenance.json,SYS-OPS-002,SWR-ARC-001,SAF-008

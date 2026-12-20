@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P8 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P9 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -89,10 +89,15 @@ jobs:
           python3 08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py
           git diff --exit-code -- 08-mission-autonomy-and-crew-station
 
+      - name: Regenerate P9 verification outputs and verify determinism
+        run: |
+          python3 09-verification-and-validation/analysis/run_p9_analysis.py
+          git diff --exit-code -- 09-verification-and-validation
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P8 tests
+      - name: P0-P9 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -126,6 +131,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_perception.py
           python3 11-configuration-and-toolchain/scripts/validate_gnc.py
           python3 11-configuration-and-toolchain/scripts/validate_mission.py
+          python3 11-configuration-and-toolchain/scripts/validate_verification.py
 
       - name: Confirm scope and safety statements remain present
         run: |
@@ -190,3 +196,9 @@ jobs:
           grep -q "REFERENCE_AEAD_STANDIN_NOT_AES_GCM" 08-mission-autonomy-and-crew-station/data/p8_analysis_results.json
           grep -q "NOT_EXECUTED" 08-mission-autonomy-and-crew-station/README.md
           grep -q "no release authority" 08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md
+          grep -q "PASS_HOST_REFERENCE" 09-verification-and-validation/data/p9_analysis_results.json
+          grep -qi "no certification" 09-verification-and-validation/README.md
+          grep -qi "no airworthiness" 09-verification-and-validation/README.md
+          grep -q "NOT_EXECUTED" 09-verification-and-validation/procedures/p9_physical_test_procedures.md
+          grep -q "reduced-order" 09-verification-and-validation/simulation/p9_simulation_report.md
+          grep -q "bench_or_field_evidence=NONE" 09-verification-and-validation/README.md

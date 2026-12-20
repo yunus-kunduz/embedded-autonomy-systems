@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "phase": "P9",
+  "revision": "P9-RevA",
+  "baseline_date": "2026-12-20",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "09-verification-and-validation/data/p9_parameters.json",
+      "sha256": "33bc76f570da9f102e0f2cb5ac61bbd07cf0a5adeefe4ba3d73d1d145ce8b5f0"
+    },
+    "analysis_script": {
+      "path": "09-verification-and-validation/analysis/run_p9_analysis.py",
+      "sha256": "74765cdcb04ff460b34b6a34cf47dd1da64d28f272fe3c4aa70e57108168ead7"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md",
+        "sha256": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+      },
+      {
+        "path": "01-requirements/safety-requirements/safety_requirements.md",
+        "sha256": "41b33b57573fb0c7fd6d9238ad85dc249ae01fd6e47aac731f667d9db9097f23"
+      },
+      {
+        "path": "01-requirements/software-requirements/software_requirements.md",
+        "sha256": "2f5f1a0afa555725f05d499446e9f8aaac58444453b089185c10266bc83d82d5"
+      },
+      {
+        "path": "01-requirements/system-requirements/system_requirements.md",
+        "sha256": "563048ae8146d911c3873da5f9b752e1d7cab0e6ac07435f9b0108f9ca4359b9"
+      },
+      {
+        "path": "02-architecture/state-machines/state_machines.json",
+        "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv",
+        "sha256": "2c47302c3f6092f778008bc3ad7461d91b231c7a8d8e00b6b09aadaa67e502aa"
+      },
+      {
+        "path": "05-sensors-and-embedded-software/firmware/reports/host_verification.json",
+        "sha256": "ad416db2ce790cffdec6e0e66ed07642f3f8a3592e6436adc0aa659dcea1784a"
+      },
+      {
+        "path": "06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv",
+        "sha256": "422e15c358a3419acc8297cd5982a44f622880f4149788eb5d55effc8b117a64"
+      },
+      {
+        "path": "07-guidance-navigation-control/data/p7_stability_margins.csv",
+        "sha256": "5ae16c3d84b6d6e0768f5bfb89651a489ff0da030fe53264a9edb20e1d8a49ea"
+      },
+      {
+        "path": "08-mission-autonomy-and-crew-station/data/p8_payload_gate.csv",
+        "sha256": "5fb06d1b95dd0fc786bd5a8b6f819189885c805ac1d3f599cc57de2f743ee623"
+      },
+      {
+        "path": "08-mission-autonomy-and-crew-station/data/p8_swarm_scenarios.csv",
+        "sha256": "e6a58ecca40c5195a4ff3acf905155c5a2d2759c2514c1359935149f6157ef0d"
+      },
+      {
+        "path": "09-verification-and-validation/analysis/run_p9_analysis.py",
+        "sha256": "74765cdcb04ff460b34b6a34cf47dd1da64d28f272fe3c4aa70e57108168ead7"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_parameters.json",
+        "sha256": "33bc76f570da9f102e0f2cb5ac61bbd07cf0a5adeefe4ba3d73d1d145ce8b5f0"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "09-verification-and-validation/data/p9_mil_results.csv",
+        "sha256": "e6b257e13a670a590ca70d9178a7e9d39ee38f9ef2c9970e258351272b639260"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_sil_results.csv",
+        "sha256": "cdabc3dc55b9350c313f072a90a32f234a432f41b2c10caafbf4f77f618adbc2"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_digital_twin_results.csv",
+        "sha256": "cf48fa9e88fd823a66877c3280946cc4c9c6bc6fb899c77ca13205d629c9a0a9"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_monte_carlo_summary.csv",
+        "sha256": "c06adee312ae0b9208a6ea17bc0e4c8497864192be3f621d8ef54d09e902664f"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_monte_carlo_trials.csv",
+        "sha256": "314fdac581630ce5d361d9ba5041db45758be62b4b84bf099cc6a3ed1b4fbfe9"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+        "sha256": "1203d69e15fcf8dff18b2205aa6989c2c38640cc32217d289e761fb90c3ed18b"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_test_cards.csv",
+        "sha256": "31a7abb5faabd1a421f0b0c5eb7344fe22dc70d663ff1d68977c8f9b97019afd"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_scenario_matrix.csv",
+        "sha256": "b2f284a233e9dd6b70e007caedecfb5bded2006e2baab2cb9b4e3f135fa75b20"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_traceability.csv",
+        "sha256": "442f74e1a3fe3db24b97488a897d103d11ccc37dee8eab2cb0e1e1ab3f5205a8"
+      },
+      {
+        "path": "09-verification-and-validation/simulation/p9_simulation_report.md",
+        "sha256": "0405753cde931182cc7dbc3929244094d323be7308e9dd66a2315656fde54805"
+      },
+      {
+        "path": "09-verification-and-validation/verification/p9_verification_report.md",
+        "sha256": "996940b7b90e746e229a7c6fc23da75fb2fbd896de4549bf52b590f67b933b17"
+      },
+      {
+        "path": "09-verification-and-validation/procedures/p9_physical_test_procedures.md",
+        "sha256": "08da5a4788a856d5eb4ad7872e6b49d871d97fe5be47ad6a566e4a95ec0e2a67"
+      },
+      {
+        "path": "09-verification-and-validation/README.md",
+        "sha256": "10026a7979c1a4bab5b7451377ef82656aee22bbea8bb683c5d5622a9b7b9c58"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_analysis_results.json",
+        "sha256": "61ea22b0f54f622d1758ebea4f66fd812c83784b8bfa40fe73e6ddf14660af78"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_boundary_scan.json",
+        "sha256": "354da8a8e66c58e07e7457695ad7169f36a603b64d4d23cd6f49027c5d83f2d0"
+      }
+    ]
+  },
+  "algorithms": {
+    "mil": "Read-only wrappers over committed P3/P6/P7/P8 matrices; IDs, seeds and statuses preserved.",
+    "sil": "Read-only consumption of the P5 host firmware report (build, tests, analyzer, UBSan, rule scan, coverage, stack).",
+    "digital_twin": "Reduced-order site/release/energy/separation model with a seeded link-loss draw.",
+    "monte_carlo": "Seeded category-stratified screening of separation, payload, link and energy outcomes; not a reliability proof.",
+    "coverage": "Every P1 SYS/SWR/SAF gets one card: host-reference if any committed P3-P8 traceability links it, otherwise a physical card.",
+    "limitations": "No HIL, bench, chamber, EMC, Iron Bird or flight execution."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

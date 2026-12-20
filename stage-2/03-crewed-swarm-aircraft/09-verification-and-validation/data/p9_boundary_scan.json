@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "phase": "P9",
+  "revision": "P9-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 18,
+  "scanned_files": [
+    "09-verification-and-validation/README.md",
+    "09-verification-and-validation/analysis/run_p9_analysis.py",
+    "09-verification-and-validation/data/p9_analysis_results.json",
+    "09-verification-and-validation/data/p9_boundary_scan.json",
+    "09-verification-and-validation/data/p9_digital_twin_results.csv",
+    "09-verification-and-validation/data/p9_mil_results.csv",
+    "09-verification-and-validation/data/p9_monte_carlo_summary.csv",
+    "09-verification-and-validation/data/p9_monte_carlo_trials.csv",
+    "09-verification-and-validation/data/p9_parameters.json",
+    "09-verification-and-validation/data/p9_provenance.json",
+    "09-verification-and-validation/data/p9_requirement_coverage.csv",
+    "09-verification-and-validation/data/p9_scenario_matrix.csv",
+    "09-verification-and-validation/data/p9_sil_results.csv",
+    "09-verification-and-validation/data/p9_test_cards.csv",
+    "09-verification-and-validation/data/p9_traceability.csv",
+    "09-verification-and-validation/procedures/p9_physical_test_procedures.md",
+    "09-verification-and-validation/simulation/p9_simulation_report.md",
+    "09-verification-and-validation/verification/p9_verification_report.md"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "one payload-gate state machine",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "ADR-0002 single release gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "ADR-0002 physical safe/arm",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "ADR-0002 no second path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "zero forbidden identifiers in P9 artefacts",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "release authority advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "physical cards remain NOT_EXECUTED with no bench/field evidence",
+      "passes": true
+    }
+  ],
+  "checks_passed": 8,
+  "checks_total": 8,
+  "passes": true
+}
