@@ -224,6 +224,23 @@
   .systems-svg .co:focus { outline: none; }
   .systems-svg .co:focus text { fill: var(--accent); }
 
+  /* ---------- industrial additions ---------- */
+  .check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .check-list label { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: var(--text); cursor: pointer; }
+  .check-list input { margin-top: 2px; accent-color: var(--accent); }
+  .check-list li.done label { color: var(--muted); }
+  .manifest-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-family: var(--mono); font-size: 10px; }
+  .manifest-list li { display: flex; justify-content: space-between; gap: 4px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: #08121b; }
+  .manifest-list li.placed { border-color: rgba(79,194,107,.35); color: var(--success); }
+  .case-box { display: flex; flex-direction: column; gap: 8px; }
+  .case-box select { width: 100%; }
+  .case-result { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 8px; background: #08121b; min-height: 54px; }
+  .case-result.accept { border-color: rgba(79,194,107,.45); }
+  .case-result.deny { border-color: rgba(226,87,76,.45); }
+  .case-result .verdict { font-size: 13px; font-weight: 700; }
+  .case-result .verdict.ok { color: var(--success); }
+  .case-result .verdict.no { color: var(--danger); }
+
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
     .instruments { grid-template-columns: 220px 150px minmax(0,1fr); }
@@ -282,10 +299,24 @@
           Queue sites in visit order; the robot walks and holds at each one.
         </p>
         <ul class="site-list" id="siteList"></ul>
+        <ol class="wp-list" id="queueList" aria-label="Queued route" style="margin-top:8px"></ol>
         <div class="btn-row" style="margin-top:10px">
           <button class="btn primary" id="startBtn" type="button">START MISSION</button>
           <button class="btn" id="resetBtn" type="button">RESET</button>
         </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Pre-flight checklist</strong><span id="checklistCount">0/4</span></div>
+      <div class="card-body">
+        <ul class="check-list" id="checkList">
+          <li><label><input type="checkbox" data-check="geofence"> Geofence and no-go zones loaded</label></li>
+          <li><label><input type="checkbox" data-check="sites"> Versioned site list verified</label></li>
+          <li><label><input type="checkbox" data-check="payload"> Magazine secured · single placement gate armed</label></li>
+          <li><label><input type="checkbox" data-check="battery"> Battery ≥ 30 % · terrain within slope limit</label></li>
+        </ul>
+        <p class="hint" style="margin:8px 0 0">The mission cannot be started until every item is confirmed.</p>
       </div>
     </section>
 
@@ -549,6 +580,8 @@
             <tr><td>Heading</td><td id="telHdg">000°</td></tr>
             <tr><td>Mass</td><td id="telMass">1.98 kg</td></tr>
             <tr><td>Battery</td><td id="telBatt">66.6 Wh · 100 %</td></tr>
+            <tr><td>Pack</td><td id="telPack">25.2 V · 12 W</td></tr>
+            <tr><td>Pack temp</td><td id="telTemp">26.0 °C</td></tr>
             <tr><td>Cells remaining</td><td id="telCells">8</td></tr>
             <tr><td>Stance legs</td><td id="telStance">3</td></tr>
           </tbody>
@@ -577,6 +610,24 @@
           Fail-closed site gate: every interlock must pass and the operator approval is
           valid for 60 s. Each placement consumes one cell.
         </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Payload manifest</strong><span id="manifestCount">8 cells</span></div>
+      <div class="card-body">
+        <ul class="manifest-list" id="manifestList"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>P6 site gate cases</strong><span id="caseSummary">–</span></div>
+      <div class="card-body">
+        <div class="case-box">
+          <select id="caseSelect" aria-label="Site verification case"></select>
+          <button class="btn" id="runCaseBtn" type="button">RUN CASE</button>
+          <div class="case-result" id="caseResult">Replays the 15 P6 site-verification cases against the same fail-closed rules used by the live gate.</div>
+        </div>
       </div>
     </section>
 
@@ -673,8 +724,15 @@
     batteryWh: BATTERY.wh, minBattery: 100,
     events: [], distance: 0, placed: 0,
     fault: null, faultUntil: 0, locConf: 0.95, poseAgeMs: 120,
-    trail: [], lastTrail: -10, summary: null
+    trail: [], lastTrail: -10, summary: null,
+    temperature: 26, powerW: 12, holdStart: 0, manifest: []
   };
+  function buildManifest() {
+    var cells = [];
+    for (var m = 1; m <= 4; m++) cells.push({ id: 'M' + m, type: 'marker', mass: CELLS.markerMass, placedAt: null });
+    for (var s = 1; s <= 4; s++) cells.push({ id: 'S' + s, type: 'sensor node', mass: CELLS.sensorMass, placedAt: null });
+    return cells;
+  }
 
   // ------------------------------------------------------------------
   // Helpers
@@ -800,10 +858,11 @@
     S.time += dt;
     var rb = S.rb;
 
-    // battery drain: walking ~45 W, idle ~15 W
-    var powerW = S.phase === 'WALKING' ? 45 : 15;
-    if (S.fault === 'VIO_DROPOUT') powerW += 5;
-    var whUsed = powerW / 3600 * dt;
+    // battery drain: walking ~45 W, hold ~18 W, idle ~12 W
+    S.powerW = S.phase === 'WALKING' ? 45 : S.phase === 'SITE_HOLD' ? 18 : 12;
+    if (S.fault === 'VIO_DROPOUT') S.powerW += 5;
+    S.temperature += ((26 + S.powerW * 0.16) - S.temperature) * dt / 150;
+    var whUsed = S.powerW / 3600 * dt;
     S.batteryWh = Math.max(0, S.batteryWh - whUsed);
     S.minBattery = Math.min(S.minBattery, batteryPercent());
 
@@ -837,6 +896,7 @@
           continueMission();
         } else {
           setPhase('SITE_HOLD');
+          S.holdStart = S.time;
           S.approvalUntil = 0; S.operatorConfirmed = false;
           log('INFO', 'Arrived at ' + (S.target.id || 'manual coordinate') + ' · placement gate active');
         }
@@ -878,6 +938,7 @@
 
   function startMission() {
     if (S.phase !== 'DOCKED') return;
+    if (!checklistComplete()) { log('WARN', 'Pre-flight checklist incomplete'); return; }
     if (!S.queue.length) { log('WARN', 'No sites queued: queue a surveyed site first'); return; }
     S.running = true;
     S.target = S.queue.shift();
@@ -936,17 +997,18 @@
     S.approvalUntil = 0; S.operatorConfirmed = false; S.batteryWh = BATTERY.wh;
     S.events = []; S.distance = 0; S.placed = 0; S.fault = null; S.faultUntil = 0;
     S.locConf = 0.95; S.poseAgeMs = 120; S.trail = []; S.lastTrail = -10; S.summary = null;
-    S.stride = GAIT.flatStride;
+    S.stride = GAIT.flatStride; S.temperature = 26; S.powerW = 12; S.holdStart = 0;
+    S.manifest = buildManifest();
     el('phaseBadge').textContent = 'DOCKED';
     el('simStateBadge').textContent = 'READY';
     el('simStateBadge').className = 'chip run';
     el('startBtn').textContent = 'START MISSION';
-    el('startBtn').disabled = false;
+    el('startBtn').disabled = !checklistComplete();
     el('summaryCard').hidden = true;
     el('missionProgress').style.width = '0%';
     el('progressText').textContent = '0%';
     el('clearFaultBtn').disabled = true;
-    renderSites(); drawPlan(); renderSlow(); renderLog();
+    renderSites(); renderQueue(); renderManifest(); drawPlan(); renderSlow(); renderLog();
     log('MODE', 'Simulation reset');
   }
 
@@ -1059,7 +1121,13 @@
     el('placeBtn').disabled = !(gate.all && S.phase === 'SITE_HOLD');
     el('skipSiteBtn').disabled = S.phase !== 'SITE_HOLD';
     el('placeBtn').title = gate.all ? 'All site interlocks satisfied' : 'Placement inhibited: interlock(s) not satisfied';
-    el('approvalTimer').textContent = S.approvalUntil > S.time ? 'Approval valid for ' + Math.ceil(S.approvalUntil - S.time) + ' s' : '';
+    if (S.approvalUntil > S.time) {
+      el('approvalTimer').textContent = 'Approval valid for ' + Math.ceil(S.approvalUntil - S.time) + ' s · holding ' + fmt(S.time - S.holdStart, 0) + ' s';
+    } else if (S.phase === 'SITE_HOLD') {
+      el('approvalTimer').textContent = 'Holding ' + fmt(S.time - S.holdStart, 0) + ' s · awaiting gate + approval, or skip';
+    } else {
+      el('approvalTimer').textContent = '';
+    }
     el('payloadMass').textContent = S.cellsLeft + ' cells · ' + fmt(S.cellsLeft * (CELLS.markerMass + CELLS.sensorMass) * 500, 0) + ' g';
   }
 
@@ -1076,8 +1144,11 @@
     S.cellsLeft -= 1;
     S.placed += 1;
     S.placedSites[near.site.id] = { north: near.site.north, east: near.site.east };
+    var cell = S.manifest.find(function (m) { return !m.placedAt; });
+    if (cell) cell.placedAt = near.site.id;
     S.approvalUntil = 0; S.operatorConfirmed = false;
     log('PLACE', 'Marker stake placed at ' + near.site.id + ' · ' + S.cellsLeft + ' cells remaining');
+    renderManifest();
     renderSites();
     drawPlan();
     continueMission();
@@ -1251,6 +1322,10 @@
     el('telMass').textContent = fmt(1.9816 - (CELLS.count - S.cellsLeft) * (CELLS.markerMass + CELLS.sensorMass), 3) + ' kg';
     var battPct = batteryPercent();
     el('telBatt').textContent = fmt(S.batteryWh, 1) + ' Wh · ' + fmt(battPct, 0) + ' %';
+    var volts = BATTERY.empty + (BATTERY.full - BATTERY.empty) * (S.batteryWh / BATTERY.wh);
+    el('telPack').textContent = fmt(volts, 1) + ' V · ' + fmt(S.powerW, 0) + ' W';
+    el('telTemp').textContent = fmt(S.temperature, 1) + ' °C';
+    el('telTemp').style.color = S.temperature > 45 ? 'var(--danger)' : '';
     el('battBar').style.width = battPct.toFixed(1) + '%';
     el('battBar').style.background = battPct > 40 ? 'var(--success)' : battPct > 20 ? 'var(--amber)' : 'var(--danger)';
     el('telCells').textContent = String(S.cellsLeft);
@@ -1404,6 +1479,408 @@
   }
 
   // ------------------------------------------------------------------
+  // Checklist, route queue, payload manifest, power and P6 case replay
+  // ------------------------------------------------------------------
+  function checklistComplete() {
+    var boxes = document.querySelectorAll('#checkList input');
+    for (var i = 0; i < boxes.length; i++) if (!boxes[i].checked) return false;
+    return boxes.length > 0;
+  }
+  function renderChecklist() {
+    var boxes = document.querySelectorAll('#checkList input');
+    var done = 0;
+    boxes.forEach(function (box) {
+      var on = box.checked;
+      box.closest('li').classList.toggle('done', on);
+      if (on) done++;
+    });
+    el('checklistCount').textContent = done + '/' + boxes.length;
+    if (S.phase === 'DOCKED') el('startBtn').disabled = done !== boxes.length;
+  }
+
+  function renderQueue() {
+    var list = el('queueList');
+    list.innerHTML = '';
+    var entries = [];
+    if (S.target) entries.push({ item: S.target, active: true, index: -1 });
+    S.queue.forEach(function (q, i) { entries.push({ item: q, active: false, index: i }); });
+    entries.forEach(function (entry, pos) {
+      var li = document.createElement('li');
+      li.className = 'wp-item' + (entry.active ? ' drop' : '');
+      var idx = document.createElement('span'); idx.className = 'wp-index';
+      idx.textContent = entry.active ? '▶' : String(pos + 1);
+      var coord = document.createElement('span'); coord.className = 'wp-coord';
+      coord.textContent = entry.item.id || ('N ' + fmt(entry.item.north, 0) + ' / E ' + fmt(entry.item.east, 0));
+      var meta = document.createElement('span'); meta.className = 'wp-meta';
+      meta.textContent = entry.active ? 'active' : '';
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'wp-del'; del.textContent = '✕';
+      del.disabled = S.running;
+      del.setAttribute('aria-label', 'Remove route entry');
+      del.addEventListener('click', function () { removeQueued(entry.index, entry.active); });
+      li.appendChild(idx); li.appendChild(coord); li.appendChild(meta); li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+  function removeQueued(index, active) {
+    if (S.running) { log('WARN', 'Stop the simulation before editing the route'); return; }
+    if (active) {
+      S.target = null;
+      log('MODE', 'Active target removed');
+      continueMission();
+    } else {
+      S.queue.splice(index, 1);
+      log('MODE', 'Route entry removed');
+    }
+    renderQueue();
+    drawRoute();
+  }
+
+  function renderManifest() {
+    var list = el('manifestList');
+    list.innerHTML = '';
+    S.manifest.forEach(function (cell) {
+      var li = document.createElement('li');
+      if (cell.placedAt) li.className = 'placed';
+      var id = document.createElement('span'); id.textContent = cell.id;
+      var st = document.createElement('span');
+      st.textContent = cell.placedAt || (cell.type === 'marker' ? 'marker' : 'node');
+      li.appendChild(id); li.appendChild(st);
+      list.appendChild(li);
+    });
+    el('manifestCount').textContent = S.cellsLeft + ' / ' + CELLS.count + ' cells';
+  }
+
+  var SITE_CASES = [
+ {
+  "case_id": "SV-01",
+  "description": "nominal surveyed site with visual and operator confirmation",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": true
+ },
+ {
+  "case_id": "SV-02",
+  "description": "boundary case inside every gate",
+  "planned_site_id": "SITE-002",
+  "reported_site_id": "SITE-002",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.14,
+  "slope_deg": 14.9,
+  "clearance_m": 0.21,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 450,
+  "localization_confidence": 0.8,
+  "visual_confidence": 0.85,
+  "operator_confirmed": false,
+  "expected_accept": true
+ },
+ {
+  "case_id": "SV-03",
+  "description": "operator confirmation substitutes for weak visual confidence",
+  "planned_site_id": "SITE-003",
+  "reported_site_id": "SITE-003",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.1,
+  "slope_deg": 10.0,
+  "clearance_m": 0.5,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 200,
+  "localization_confidence": 0.9,
+  "visual_confidence": 0.3,
+  "operator_confirmed": true,
+  "expected_accept": true
+ },
+ {
+  "case_id": "SV-N01",
+  "description": "unknown site ID",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-999",
+  "known_site": false,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N02",
+  "description": "planned and reported site mismatch",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-002",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N03",
+  "description": "position outside geofence",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": false,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N04",
+  "description": "position error exceeds 0.15 m",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.16,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N05",
+  "description": "terrain slope exceeds 15 degrees",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 16.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N06",
+  "description": "clearance zone below 0.20 m",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.15,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N07",
+  "description": "clearance zone unknown",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": false,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N08",
+  "description": "stale pose older than 500 ms",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 600,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N09",
+  "description": "localization confidence below 0.70",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.55,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N10",
+  "description": "pose marked invalid",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": false,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.95,
+  "visual_confidence": 0.95,
+  "operator_confirmed": true,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N11",
+  "description": "neither visual nor operator confirmation",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.9,
+  "visual_confidence": 0.4,
+  "operator_confirmed": false,
+  "expected_accept": false
+ },
+ {
+  "case_id": "SV-N12",
+  "description": "visual confidence too low to meet site confidence",
+  "planned_site_id": "SITE-001",
+  "reported_site_id": "SITE-001",
+  "known_site": true,
+  "geofence_match": true,
+  "position_error_m": 0.04,
+  "slope_deg": 3.0,
+  "clearance_m": 0.8,
+  "clearance_known": true,
+  "pose_valid": true,
+  "pose_age_ms": 120,
+  "localization_confidence": 0.8,
+  "visual_confidence": 0.65,
+  "operator_confirmed": false,
+  "expected_accept": false
+ }
+];
+
+  function verifySiteCase(c) {
+    var codes = [];
+    if (!c.known_site) codes.push('SITE_UNKNOWN');
+    if (c.reported_site_id !== c.planned_site_id) codes.push('SITE_MISMATCH');
+    if (!c.geofence_match) codes.push('GEOFENCE_MISMATCH');
+    if (!c.pose_valid) codes.push('POSE_INVALID');
+    if (c.pose_age_ms > SITE_GATE.poseAgeMax) codes.push('POSE_STALE');
+    if (c.localization_confidence < SITE_GATE.minLocConf) codes.push('LOCALIZATION_CONFIDENCE_LOW');
+    if (c.position_error_m > SITE_GATE.positionTolerance) codes.push('POSITION_TOLERANCE');
+    if (c.slope_deg > SITE_GATE.slopeLimit) codes.push('SLOPE_LIMIT');
+    if (!c.clearance_known) codes.push('CLEARANCE_UNKNOWN');
+    else if (c.clearance_m < SITE_GATE.clearanceMin) codes.push('CLEARANCE_LOW');
+    var visualOrOperator = c.operator_confirmed
+      ? Math.max(c.visual_confidence, SITE_GATE.operatorFloor)
+      : c.visual_confidence;
+    if (!c.operator_confirmed && c.visual_confidence < SITE_GATE.minVisual) codes.push('VISUAL_OR_OPERATOR_MISSING');
+    var confidence = SITE_GATE.wLoc * c.localization_confidence + SITE_GATE.wVis * visualOrOperator;
+    if (confidence < SITE_GATE.minSiteConf) codes.push('SITE_CONFIDENCE_LOW');
+    return { accept: codes.length === 0, codes: codes, confidence: confidence };
+  }
+
+  function renderCaseList() {
+    var select = el('caseSelect');
+    SITE_CASES.forEach(function (c, i) {
+      var opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = c.case_id + ' · ' + c.description.slice(0, 46);
+      select.appendChild(opt);
+    });
+    var pass = SITE_CASES.filter(function (c) {
+      return verifySiteCase(c).accept === c.expected_accept;
+    }).length;
+    el('caseSummary').textContent = pass + '/' + SITE_CASES.length + ' pass';
+  }
+
+  function runSelectedCase() {
+    var c = SITE_CASES[Number(el('caseSelect').value) || 0];
+    var r = verifySiteCase(c);
+    var ok = r.accept === c.expected_accept;
+    var box = el('caseResult');
+    box.className = 'case-result ' + (r.accept ? 'accept' : 'deny');
+    box.innerHTML = '';
+    var verdict = document.createElement('div');
+    verdict.className = 'verdict ' + (ok ? 'ok' : 'no');
+    verdict.textContent = (r.accept ? 'ACCEPT' : 'DENY') + ' · expected ' +
+      (c.expected_accept ? 'ACCEPT' : 'DENY') + (ok ? ' ✓' : ' ✗');
+    var codes = document.createElement('div');
+    codes.textContent = 'Reason codes: ' + (r.codes.length ? r.codes.join(', ') : 'NONE');
+    var conf = document.createElement('div');
+    conf.textContent = 'Site confidence: ' + r.confidence.toFixed(3) + ' (min ' + SITE_GATE.minSiteConf.toFixed(3) + ')';
+    var desc = document.createElement('div');
+    desc.style.color = 'var(--muted)';
+    desc.textContent = c.case_id + ' · ' + c.description;
+    box.appendChild(verdict); box.appendChild(codes); box.appendChild(conf); box.appendChild(desc);
+  }
+
+  // ------------------------------------------------------------------
   // Wiring
   // ------------------------------------------------------------------
   function defaultQueue() {
@@ -1415,7 +1892,16 @@
 
   function init() {
     S.queue = defaultQueue();
+    S.manifest = buildManifest();
     renderSites();
+    renderQueue();
+    renderManifest();
+    renderCaseList();
+    document.querySelectorAll('#checkList input').forEach(function (box) {
+      box.addEventListener('change', renderChecklist);
+    });
+    el('runCaseBtn').addEventListener('click', runSelectedCase);
+    renderChecklist();
     drawPlan();
     renderSlow();
     log('MODE', 'Simulation ready · 8 cells, ' + SITE_LIST.length + ' surveyed sites');

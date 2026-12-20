@@ -126,7 +126,7 @@
 
   .wp-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow: auto; }
   .wp-item {
-    display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 8px;
+    display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto auto auto; align-items: center; gap: 5px;
     border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px;
     background: #091520; font-family: var(--mono); font-size: 11px;
   }
@@ -253,6 +253,23 @@
   .systems-svg .co:focus { outline: none; }
   .systems-svg .co:focus text { fill: var(--accent); }
 
+  /* ---------- industrial additions ---------- */
+  .check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .check-list label { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: var(--text); cursor: pointer; }
+  .check-list input { margin-top: 2px; accent-color: var(--accent); }
+  .check-list li.done label { color: var(--muted); }
+  .feasibility { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px dashed var(--line-2); border-radius: 6px; padding: 6px 8px; }
+  .feasibility.warn { color: var(--amber); border-color: rgba(245,179,80,.5); }
+  .feasibility.fail { color: var(--danger); border-color: rgba(226,87,76,.5); }
+  .next-wp { margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+  .fault-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fault-buttons .btn { flex: 1; padding: 6px 8px; font-size: 11px; }
+  #profile { display: block; width: 100%; height: auto; background: #050c13; }
+  .hold-banner {
+    margin-top: 8px; padding: 6px 8px; border-radius: 6px; font-family: var(--mono); font-size: 10.5px;
+    color: var(--amber); background: rgba(245,179,80,.07); border: 1px solid rgba(245,179,80,.4);
+  }
+
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
     .instruments { grid-template-columns: 210px 150px minmax(0,1fr); }
@@ -341,10 +358,24 @@
           <button class="btn" type="button" id="importMission">Import JSON</button>
           <input id="missionFile" type="file" accept="application/json,.json" hidden>
         </div>
+        <div class="feasibility" id="feasibility">–</div>
         <p class="hint" style="margin:8px 0 0">
           Coordinates are WGS-84 decimal degrees on a local tangent plane around
           39.9250 N, 32.8369 E (the reference GNSS site used by the project).
         </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Pre-flight checklist</strong><span id="checklistCount">0/4</span></div>
+      <div class="card-body">
+        <ul class="check-list" id="checkList">
+          <li><label><input type="checkbox" data-check="geofence"> Geofence and altitude corridor loaded</label></li>
+          <li><label><input type="checkbox" data-check="dropzone"> Drop zone surveyed · friendly marker verified</label></li>
+          <li><label><input type="checkbox" data-check="payload"> Payload secured · single release path armed</label></li>
+          <li><label><input type="checkbox" data-check="battery"> Battery ≥ 30 % · wind within limits</label></li>
+        </ul>
+        <p class="hint" style="margin:8px 0 0">The mission cannot be started until every item is confirmed.</p>
       </div>
     </section>
   </aside>
@@ -564,6 +595,7 @@
           <div class="readout"><div class="k">Heading</div><div class="v"><span id="bigHdg">000</span> <small>deg</small></div></div>
           <div class="readout"><div class="k">Vertical speed</div><div class="v"><span id="bigVs">+0.0</span> <small>m/s</small></div></div>
         </div>
+        <div class="next-wp"><span id="nextWpText">NEXT · –</span><span id="nextWpEta"></span></div>
       </div>
     </div>
 
@@ -578,6 +610,12 @@
       </div>
       <div class="progress-wrap" title="Mission progress"><div id="missionProgress"></div></div>
       <span class="chip" id="progressText">0%</span>
+      <button class="btn" id="exportTelemetry" type="button" title="Download the recorded telemetry as CSV">CSV</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><strong>Vertical profile</strong><span>altitude vs route distance</span></div>
+      <svg id="profile" viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="Altitude profile along the route"></svg>
     </div>
   </section>
 
@@ -619,6 +657,21 @@
         <p class="hint" style="margin:8px 0 0">
           Fail-closed gate: release requires every interlock to pass. After release the
           path is spent and cannot be re-armed in this mission.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><strong>Fault injection</strong><span>host reference</span></div>
+      <div class="card-body">
+        <div class="fault-buttons">
+          <button class="btn" id="spoofBtn" type="button">GNSS spoof</button>
+          <button class="btn" id="fanBtn" type="button">Lift fan failure</button>
+          <button class="btn" id="imuBtn" type="button">IMU dropout</button>
+        </div>
+        <p class="hint" style="margin:8px 0 0" id="faultText">
+          Spoofed fixes are rejected and force a return; a fan failure forces a safe landing;
+          an IMU dropout degrades heading for a few seconds.
         </p>
       </div>
     </section>
@@ -695,7 +748,14 @@
     minBatt: 100,
     summary: null,
     lowBattWarned: false,
-    visited: 0
+    visited: 0,
+    telemetry: [],
+    lastTelemetry: -1,
+    fault: null,
+    faultUntil: 0,
+    spoofUntil: 0,
+    emergency: false,
+    holdStart: 0
   };
 
   // ------------------------------------------------------------------
@@ -810,23 +870,174 @@
         if (S.running) { log('WARN', 'Cannot edit the plan while the mission is running'); return; }
         S.wps.splice(index, 1);
         renderWaypoints();
-        drawPlan();
       });
-      li.appendChild(idx); li.appendChild(coord); li.appendChild(meta); li.appendChild(del);
+      var up = document.createElement('button');
+      up.type = 'button'; up.className = 'wp-del'; up.textContent = '▲';
+      up.setAttribute('aria-label', 'Move waypoint ' + (index + 1) + ' up');
+      up.addEventListener('click', function () { moveWaypoint(index, -1); });
+      var down = document.createElement('button');
+      down.type = 'button'; down.className = 'wp-del'; down.textContent = '▼';
+      down.setAttribute('aria-label', 'Move waypoint ' + (index + 1) + ' down');
+      down.addEventListener('click', function () { moveWaypoint(index, 1); });
+      li.appendChild(idx); li.appendChild(coord); li.appendChild(meta);
+      li.appendChild(up); li.appendChild(down); li.appendChild(del);
       list.appendChild(li);
     });
     el('wpCount').textContent = S.wps.length + (S.wps.length === 1 ? ' waypoint' : ' waypoints');
     drawPlan();
+    updateFeasibility();
   }
 
-  function exportJson(name, payload) {
-    var blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' });
+  function moveWaypoint(index, delta) {
+    if (S.running) { log('WARN', 'Cannot edit the plan while the mission is running'); return; }
+    var to = index + delta;
+    if (to < 0 || to >= S.wps.length) return;
+    var tmp = S.wps[index];
+    S.wps[index] = S.wps[to];
+    S.wps[to] = tmp;
+    renderWaypoints();
+  }
+
+  function exportText(name, text, type) {
+    var blob = new Blob([text], { type: type });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  function exportJson(name, payload) {
+    exportText(name, JSON.stringify(payload, null, 2) + '\n', 'application/json');
+  }
+
+  // ------------------------------------------------------------------
+  // Pre-flight checklist, feasibility, telemetry, profile and faults
+  // ------------------------------------------------------------------
+  function checklistComplete() {
+    var boxes = document.querySelectorAll('#checkList input');
+    for (var i = 0; i < boxes.length; i++) if (!boxes[i].checked) return false;
+    return boxes.length > 0;
+  }
+  function renderChecklist() {
+    var boxes = document.querySelectorAll('#checkList input');
+    var done = 0;
+    boxes.forEach(function (box) {
+      var on = box.checked;
+      box.closest('li').classList.toggle('done', on);
+      if (on) done++;
+    });
+    el('checklistCount').textContent = done + '/' + boxes.length;
+    if (S.phase === 'GROUND') el('startBtn').disabled = done !== boxes.length;
+  }
+
+  function updateFeasibility() {
+    var length = missionLengthEstimate();
+    var time = length / AC.cruise + 90;
+    var use = time * 0.141;
+    var available = Math.max(0, S.ac.batt - 20);
+    var node = el('feasibility');
+    var cls = use > available ? 'fail' : use > available * 0.8 ? 'warn' : '';
+    node.className = 'feasibility ' + cls;
+    node.textContent = 'Route ' + fmt(length / 1000, 2) + ' km · est. ' + clockText(time) +
+      ' · est. ' + fmt(use, 0) + ' % battery (available ' + fmt(available, 0) + ' %)';
+  }
+
+  function recordTelemetry() {
+    if (S.time - S.lastTelemetry < 0.5) return;
+    S.lastTelemetry = S.time;
+    S.telemetry.push({
+      t: S.time, phase: S.phase,
+      north: S.ac.north, east: S.ac.east, alt: S.ac.alt,
+      hdg: ((S.ac.hdg / DEG) % 360 + 360) % 360,
+      gs: S.ac.gs, vs: S.ac.vs, batt: S.ac.batt,
+      mass: totalMass(), distance: S.distance,
+      payload: S.drop.released ? 'RELEASED' : 'SECURED'
+    });
+    if (S.telemetry.length > 20000) S.telemetry.shift();
+    drawProfile();
+  }
+
+  function exportTelemetryCsv() {
+    if (!S.telemetry.length) { log('WARN', 'No telemetry recorded yet'); return; }
+    var head = 'time_s,phase,north_m,east_m,alt_m,heading_deg,ground_speed_mps,vertical_speed_mps,battery_percent,mass_kg,distance_m,payload';
+    var rows = S.telemetry.map(function (r) {
+      return [fmt(r.t, 2), r.phase, fmt(r.north, 2), fmt(r.east, 2), fmt(r.alt, 2), fmt(r.hdg, 1),
+        fmt(r.gs, 2), fmt(r.vs, 2), fmt(r.batt, 2), fmt(r.mass, 1), fmt(r.distance, 1), r.payload].join(',');
+    });
+    exportText('mission-telemetry.csv', head + '\n' + rows.join('\n') + '\n', 'text/csv');
+    log('INFO', 'Telemetry CSV exported (' + S.telemetry.length + ' samples)');
+  }
+
+  function drawProfile() {
+    var svg = el('profile');
+    clear(svg);
+    var W = 1000, H = 150, L = 46, R = 14, T = 12, B = 22;
+    var plan = [];
+    var dist = 0, prev = { north: 0, east: 0 };
+    plan.push({ d: 0, alt: 0 });
+    S.wps.forEach(function (w) {
+      dist += Math.hypot(w.north - prev.north, w.east - prev.east);
+      plan.push({ d: dist, alt: w.alt, kind: w.kind });
+      prev = w;
+    });
+    dist += Math.hypot(prev.north, prev.east);
+    plan.push({ d: dist, alt: 0 });
+    var total = Math.max(dist, 1);
+    var maxAlt = 120;
+    function X(d) { return L + (d / total) * (W - L - R); }
+    function Y(a) { return H - B - (a / maxAlt) * (H - T - B); }
+    [0, 40, 80, 120].forEach(function (a) {
+      svgEl('line', { x1: L, y1: Y(a), x2: W - R, y2: Y(a), stroke: '#102534' }, svg);
+      svgEl('text', { x: L - 6, y: Y(a) + 3, fill: '#4d6b7d', 'font-size': 9, 'text-anchor': 'end', 'font-family': 'ui-monospace, monospace' }, svg).textContent = a + ' m';
+    });
+    svgEl('polyline', {
+      points: plan.map(function (p) { return X(p.d).toFixed(1) + ',' + Y(p.alt).toFixed(1); }).join(' '),
+      fill: 'none', stroke: '#5aa9e6', 'stroke-width': 1.4, 'stroke-dasharray': '5 5', opacity: 0.8
+    }, svg);
+    plan.forEach(function (p) {
+      if (p.kind !== 'DROP') return;
+      svgEl('line', { x1: X(p.d), y1: Y(0), x2: X(p.d), y2: Y(120), stroke: '#f5b350', 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.6 }, svg);
+      svgEl('text', { x: X(p.d) + 4, y: Y(120) + 10, fill: '#f5b350', 'font-size': 9, 'font-family': 'ui-monospace, monospace' }, svg).textContent = 'DROP';
+    });
+    if (S.telemetry.length > 1) {
+      svgEl('polyline', {
+        points: S.telemetry.map(function (r) { return X(r.distance).toFixed(1) + ',' + Y(r.alt).toFixed(1); }).join(' '),
+        fill: 'none', stroke: '#37d0c4', 'stroke-width': 1.8
+      }, svg);
+      var last = S.telemetry[S.telemetry.length - 1];
+      svgEl('circle', { cx: X(last.distance), cy: Y(last.alt), r: 4, fill: '#f5b350' }, svg);
+    }
+    svgEl('text', { x: W - R, y: H - 6, fill: '#4d6b7d', 'font-size': 9, 'text-anchor': 'end', 'font-family': 'ui-monospace, monospace' }, svg).textContent = 'route ' + fmt(total, 0) + ' m · planned (dashed) / flown (solid)';
+  }
+
+  function requireRunningFault() {
+    if (!S.running) { log('WARN', 'Start the mission before injecting faults'); return false; }
+    return true;
+  }
+  function injectSpoof() {
+    if (!requireRunningFault()) return;
+    log('WARN', 'GNSS spoof detected: innovation 5.4 m > 0.5 m gate · fix rejected');
+    S.spoofUntil = S.time + 6;
+    if (S.phase === 'WING_CRUISE' || S.phase === 'DROP_HOLD' || S.phase === 'TRANSITION_TO_WING') {
+      S.nextWp = S.wps.length;
+      setPhase('RTB');
+    }
+  }
+  function injectFanFailure() {
+    if (!requireRunningFault()) return;
+    if (S.phase === 'LANDED' || S.phase === 'EMERGENCY_LAND') return;
+    S.emergency = true;
+    log('SAFE', 'Lift fan 2 failure: hover thrust lost · emergency landing');
+    setPhase('EMERGENCY_LAND');
+  }
+  function injectImuDropout() {
+    if (!requireRunningFault()) return;
+    if (S.fault) { log('WARN', 'Clear the active fault first'); return; }
+    S.fault = 'IMU_DROPOUT';
+    S.faultUntil = S.time + 5;
+    log('WARN', 'IMU dropout: heading degraded for 5 s');
   }
 
   // ------------------------------------------------------------------
@@ -861,6 +1072,18 @@
       }
     }
 
+    if (S.fault === 'IMU_DROPOUT') {
+      ac.hdg = wrapPi(ac.hdg + (Math.random() - 0.5) * 0.6 * dt);
+      if (S.time > S.faultUntil) {
+        S.fault = null;
+        log('INFO', 'IMU restored: heading estimate recovered');
+      }
+    }
+    if (S.spoofUntil > 0 && S.time > S.spoofUntil) {
+      S.spoofUntil = 0;
+      log('INFO', 'GNSS source quarantined · navigation continues on SLAM/INS');
+    }
+
     var targetAlt = ac.alt;
     var targetGs = ac.gs;
     var desired = ac.hdg;
@@ -887,6 +1110,7 @@
         if (dist < 160) targetGs = AC.hoverSpeed;
         if (dist <= ENVELOPE.zoneRadius) {
           setPhase('DROP_HOLD');
+          S.holdStart = S.time;
           log('MODE', 'Over drop zone: holding, release interlocks active');
         }
       } else if (t1.kind === 'HOME') {
@@ -927,6 +1151,14 @@
       targetAlt = 20;
       targetGs = 0;
       if (ac.alt <= 20.5 && ac.gs < 0.6) setPhase('LANDING');
+    } else if (S.phase === 'EMERGENCY_LAND') {
+      targetAlt = 0;
+      targetGs = 0;
+      if (ac.alt <= 0.05) {
+        ac.alt = 0;
+        setPhase('LANDED');
+        finishMission();
+      }
     } else if (S.phase === 'LANDING') {
       targetAlt = 0;
       targetGs = 0;
@@ -974,6 +1206,7 @@
       S.drop.approvalUntil = 0;
       log('WARN', 'Operator approval window expired');
     }
+    recordTelemetry();
   }
 
   function finishMission() {
@@ -983,7 +1216,9 @@
     el('simStateBadge').textContent = 'COMPLETE';
     el('simStateBadge').className = 'chip done';
     S.summary = {
-      status: S.drop.released ? 'COMPLETE · PAYLOAD DELIVERED' : 'COMPLETE · PAYLOAD RETAINED',
+      status: (S.emergency ? 'EMERGENCY LANDING' : 'COMPLETE') + ' · ' + (S.drop.released ? 'PAYLOAD DELIVERED' : 'PAYLOAD RETAINED'),
+      emergency_landing: S.emergency,
+      telemetry_samples: S.telemetry.length,
       duration_s: Number(fmt(S.time, 1)),
       distance_m: Number(fmt(S.distance, 1)),
       max_speed_mps: Number(fmt(S.maxSpeed, 2)),
@@ -1048,7 +1283,9 @@
     el('skipDropBtn').disabled = S.phase !== 'DROP_HOLD' || S.drop.released;
 
     if (S.drop.approvalUntil > S.time) {
-      el('approvalTimer').textContent = 'Approval valid for ' + Math.ceil(S.drop.approvalUntil - S.time) + ' s';
+      el('approvalTimer').textContent = 'Approval valid for ' + Math.ceil(S.drop.approvalUntil - S.time) + ' s · holding ' + fmt(S.time - S.holdStart, 0) + ' s';
+    } else if (S.phase === 'DROP_HOLD') {
+      el('approvalTimer').textContent = 'Holding ' + fmt(S.time - S.holdStart, 0) + ' s · awaiting approval + release, or skip';
     } else {
       el('approvalTimer').textContent = '';
     }
@@ -1268,6 +1505,17 @@
     var progress = S.phase === 'LANDED' ? 100 : Math.min(99, Math.round(100 * S.distance / Math.max(1, missionLengthEstimate())));
     el('missionProgress').style.width = progress + '%';
     el('progressText').textContent = progress + '%';
+    updateFeasibility();
+    var next = S.phase === 'DROP_HOLD' ? dropWaypoint() : S.wps[S.nextWp];
+    if (next) {
+      var d = Math.hypot(next.north - S.ac.north, next.east - S.ac.east);
+      el('nextWpText').textContent = 'NEXT · ' + (next.kind === 'DROP' ? 'DROP ZONE' : 'WP ' + (S.nextWp + 1)) + ' · ' + fmt(d, 0) + ' m';
+      el('nextWpEta').textContent = S.ac.gs > 1 ? 'ETA ' + fmt(d / S.ac.gs, 0) + ' s' : '';
+    } else {
+      el('nextWpText').textContent = 'NEXT · HOME';
+      var dh = Math.hypot(S.ac.north, S.ac.east);
+      el('nextWpEta').textContent = S.ac.gs > 1 ? 'ETA ' + fmt(dh / S.ac.gs, 0) + ' s' : '';
+    }
   }
   function missionLengthEstimate() {
     var total = 0, prev = { north: 0, east: 0 };
@@ -1376,6 +1624,7 @@
   // ------------------------------------------------------------------
   function startMission() {
     if (S.phase !== 'GROUND') return;
+    if (!checklistComplete()) { log('WARN', 'Pre-flight checklist incomplete'); return; }
     if (!S.wps.length) { log('WARN', 'No waypoints: the aircraft will return to base'); }
     S.running = true;
     setPhase('VTOL_TAKEOFF');
@@ -1399,16 +1648,19 @@
     S.minBatt = 100; S.summary = null; S.lowBattWarned = false; S.visited = 0; S.turnRate = 0;
     S.drop = { released: false, approvalUntil: 0, anim: null, releasedAt: 0 };
     S.events = [];
+    S.telemetry = []; S.lastTelemetry = -1; S.fault = null; S.faultUntil = 0;
+    S.spoofUntil = 0; S.emergency = false; S.holdStart = 0;
     el('phaseBadge').textContent = 'GROUND';
     el('simStateBadge').textContent = 'READY';
     el('simStateBadge').className = 'chip run';
     el('startBtn').textContent = 'START MISSION';
-    el('startBtn').disabled = false;
+    el('startBtn').disabled = !checklistComplete();
     el('summaryCard').hidden = true;
     el('missionProgress').style.width = '0%';
     el('progressText').textContent = '0%';
     renderLog();
     drawPlan();
+    drawProfile();
     renderSlow();
     log('MODE', 'Simulation reset');
   }
@@ -1516,6 +1768,15 @@
 
     el('tabMap').addEventListener('click', function () { switchView('map'); });
     el('tabSystems').addEventListener('click', function () { switchView('systems'); });
+    document.querySelectorAll('#checkList input').forEach(function (box) {
+      box.addEventListener('change', renderChecklist);
+    });
+    el('exportTelemetry').addEventListener('click', exportTelemetryCsv);
+    el('spoofBtn').addEventListener('click', injectSpoof);
+    el('fanBtn').addEventListener('click', injectFanFailure);
+    el('imuBtn').addEventListener('click', injectImuDropout);
+    renderChecklist();
+    drawProfile();
     var sysSvg = el('systemsSvg');
     function pickCallout(ev) {
       var co = ev.target.closest ? ev.target.closest('.co') : null;
