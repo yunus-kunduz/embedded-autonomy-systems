@@ -1,0 +1,19 @@
+threat_id,stride_category,title,initial_likelihood,initial_impact,initial_score,initial_band,residual_likelihood,residual_impact,residual_score,residual_band,risk_reduction,external_validation_required
+TH-01,Spoofing,Forged or replayed operator placement command,4,5,20,CRITICAL,3,4,12,HIGH,8,True
+TH-02,Spoofing,Spoofed localization or sensor input,4,4,16,HIGH,3,3,9,MEDIUM,7,True
+TH-03,Spoofing,Rogue operator station or device impersonation,3,5,15,HIGH,2,4,8,MEDIUM,7,True
+TH-04,Tampering,Enclosure intrusion or anti-tamper bypass,3,4,12,HIGH,2,3,6,MEDIUM,6,True
+TH-05,Tampering,Malicious firmware or rollback update,4,5,20,CRITICAL,3,4,12,HIGH,8,True
+TH-06,Tampering,Post-placement marker or sensor-node tampering,3,3,9,MEDIUM,2,3,6,MEDIUM,3,True
+TH-07,Repudiation,Safety and approval event not attributable,3,3,9,MEDIUM,2,2,4,LOW,5,True
+TH-08,Repudiation,Operator denies HITL approval or audit trail is incomplete,2,3,6,MEDIUM,1,2,2,LOW,4,True
+TH-09,Repudiation,Unrecorded configuration or key change,3,4,12,HIGH,2,3,6,MEDIUM,6,True
+TH-10,Information disclosure,"Camera, sensor or site data interception",4,5,20,CRITICAL,3,4,12,HIGH,8,True
+TH-11,Information disclosure,Key extraction from device or backup domain,4,5,20,CRITICAL,3,4,12,HIGH,8,True
+TH-12,Information disclosure,Log or telemetry exposure of operational pattern,3,4,12,HIGH,2,3,6,MEDIUM,6,True
+TH-13,Denial of service,RF jamming or sustained link loss,4,4,16,HIGH,3,3,9,MEDIUM,7,True
+TH-14,Denial of service,Power exhaustion or battery fault during mission,3,4,12,HIGH,2,3,6,MEDIUM,6,True
+TH-15,Denial of service,MCU or SoC resource exhaustion or watchdog storm,3,3,9,MEDIUM,2,2,4,LOW,5,True
+TH-16,Elevation of privilege,SoC compromise escalates to actuator or payload authority,3,4,12,HIGH,2,2,4,LOW,8,True
+TH-17,Elevation of privilege,Debug or service interface exposes protected functions,2,4,8,MEDIUM,1,3,3,LOW,5,True
+TH-18,Elevation of privilege,Supply-chain or build-tool compromise,4,5,20,CRITICAL,3,4,12,HIGH,8,True

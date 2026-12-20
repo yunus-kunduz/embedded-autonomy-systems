@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED",
+  "disposition": "REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P10",
+    "title": "Safety, security, compliance and release baseline",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "residual_risks_escalated_not_closed": true,
+    "external_gaps_not_claimed_as_closed": true
+  },
+  "risk_bands": {
+    "CRITICAL": 200,
+    "HIGH": 120,
+    "MEDIUM": 60,
+    "LOW": 0
+  },
+  "fta_allocations_per_hour": {
+    "B01": 1.2e-06,
+    "B02": 8e-07,
+    "B03": 1.5e-06,
+    "B04": 5e-07,
+    "B05": 1e-06,
+    "B06": 2e-06,
+    "B07": 7e-07,
+    "B08": 9e-07,
+    "B09": 2.5e-06,
+    "B10": 1.8e-06,
+    "B11": 1.1e-06,
+    "B12": 2.2e-06,
+    "B13": 6e-07
+  },
+  "fta_trees": {
+    "TOP_UNINTENDED_RELEASE": [
+      [
+        "B01",
+        "B02"
+      ],
+      [
+        "B01",
+        "B05"
+      ],
+      [
+        "B03",
+        "B04"
+      ],
+      [
+        "B06",
+        "B07"
+      ],
+      [
+        "B02",
+        "B08"
+      ]
+    ],
+    "TOP_LOSS_OF_SAFE_STOP": [
+      [
+        "B09",
+        "B10"
+      ],
+      [
+        "B11",
+        "B12"
+      ],
+      [
+        "B09",
+        "B13"
+      ],
+      [
+        "B02",
+        "B12"
+      ]
+    ]
+  },
+  "expected_counts": {
+    "fmea_modes": 23,
+    "fta_trees": 2,
+    "fta_basic_events": 13,
+    "fta_cut_sets": 9,
+    "stride_threats": 18,
+    "stride_categories": 6,
+    "threats_per_category": 3,
+    "compliance_items": 20,
+    "external_gaps": 20,
+    "release_checklist": 12,
+    "traceability": 10,
+    "boundary_checks": 8
+  },
+  "traceability": [
+    {
+      "trace_id": "TR-P10-01",
+      "artifact": "fmea",
+      "source_path": "10-safety-and-security/data/p10_fmea.csv",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P10-02",
+      "artifact": "fta",
+      "source_path": "10-safety-and-security/data/p10_fta_summary.csv",
+      "sys_ids": "SYS-PLT-008",
+      "swr_ids": "SWR-PAY-001",
+      "saf_ids": "SAF-002"
+    },
+    {
+      "trace_id": "TR-P10-03",
+      "artifact": "threat_model",
+      "source_path": "10-safety-and-security/data/p10_threat_model.csv",
+      "sys_ids": "SYS-COM-001",
+      "swr_ids": "SWR-COM-001",
+      "saf_ids": "SAF-014"
+    },
+    {
+      "trace_id": "TR-P10-04",
+      "artifact": "safety_case",
+      "source_path": "10-safety-and-security/safety/p10_safety_and_security_case.md",
+      "sys_ids": "SYS-OPS-001",
+      "swr_ids": "SWR-ARC-002",
+      "saf_ids": "SAF-009"
+    },
+    {
+      "trace_id": "TR-P10-05",
+      "artifact": "compliance_roadmap",
+      "source_path": "10-safety-and-security/data/p10_compliance_roadmap.csv",
+      "sys_ids": "SYS-ENV-001",
+      "swr_ids": "SWR-HLT-002",
+      "saf_ids": "SAF-018"
+    },
+    {
+      "trace_id": "TR-P10-06",
+      "artifact": "release_checklist",
+      "source_path": "10-safety-and-security/data/p10_release_checklist.csv",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P10-07",
+      "artifact": "risk_escalation",
+      "source_path": "10-safety-and-security/data/p10_risk_escalation.csv",
+      "sys_ids": "SYS-AUT-001",
+      "swr_ids": "SWR-MSN-001",
+      "saf_ids": "SAF-005"
+    },
+    {
+      "trace_id": "TR-P10-08",
+      "artifact": "payload_gate_boundary",
+      "source_path": "10-safety-and-security/data/p10_boundary_scan.json",
+      "sys_ids": "SYS-PLT-005",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P10-09",
+      "artifact": "emc_compliance",
+      "source_path": "10-safety-and-security/data/p10_compliance_roadmap.csv",
+      "sys_ids": "SYS-ENV-001",
+      "swr_ids": "SWR-HLT-002",
+      "saf_ids": "SAF-022"
+    },
+    {
+      "trace_id": "TR-P10-10",
+      "artifact": "provenance",
+      "source_path": "10-safety-and-security/data/p10_provenance.json",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    }
+  ]
+}

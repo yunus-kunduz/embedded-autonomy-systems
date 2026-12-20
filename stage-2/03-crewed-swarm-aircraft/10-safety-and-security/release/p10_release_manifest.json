@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED",
+  "disposition": "REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS",
+  "overall": "PASS_HOST_REFERENCE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "flags": {
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "compliance_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  },
+  "summary": {
+    "fmea_modes": 23,
+    "fta_trees": 2,
+    "fta_cut_sets": 9,
+    "stride_threats": 18,
+    "stride_residual_high": 5,
+    "compliance_items": 20,
+    "release_checklist_items": 12,
+    "release_blocking_items": 7,
+    "escalations": 9,
+    "boundary_checks": 8
+  },
+  "notes": [
+    "Reference assurance baseline only; no certification or operational release is claimed."
+  ]
+}
