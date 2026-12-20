@@ -269,6 +269,9 @@
     margin-top: 8px; padding: 6px 8px; border-radius: 6px; font-family: var(--mono); font-size: 10.5px;
     color: var(--amber); background: rgba(245,179,80,.07); border: 1px solid rgba(245,179,80,.4);
   }
+  .replay-bar { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; }
+  .replay-bar input[type=range] { flex: 1; accent-color: var(--accent); min-width: 80px; }
+  .replay-bar .chip.replay { color: var(--info); border-color: rgba(90,169,230,.5); }
 
   /* ---------- operator alerts, modal ---------- */
   .alert-strip { display: flex; gap: 8px; flex-wrap: wrap; min-height: 28px; align-items: center; }
@@ -636,6 +639,13 @@
       <div class="progress-wrap" title="Mission progress"><div id="missionProgress"></div></div>
       <span class="chip" id="progressText">0%</span>
       <button class="btn" id="exportTelemetry" type="button" title="Download the recorded telemetry as CSV">CSV</button>
+      <div class="replay-bar" id="replayBar">
+        <span class="chip" id="replayMode">LIVE</span>
+        <button class="btn" id="replayPlay" type="button" disabled title="Replay recorded telemetry">▶</button>
+        <input type="range" id="replaySlider" min="0" max="0" value="0" disabled aria-label="Replay position">
+        <span class="chip" id="replayInfo">0 samples</span>
+        <button class="btn" id="replayExit" type="button" disabled>EXIT</button>
+      </div>
     </div>
 
     <div class="card">
@@ -693,10 +703,12 @@
           <button class="btn" id="spoofBtn" type="button">GNSS spoof</button>
           <button class="btn" id="fanBtn" type="button">Lift fan failure</button>
           <button class="btn" id="imuBtn" type="button">IMU dropout</button>
+          <button class="btn" id="pusherBtn" type="button">Pusher loss</button>
+          <button class="btn" id="gnssLossBtn" type="button">GNSS loss</button>
         </div>
         <p class="hint" style="margin:8px 0 0" id="faultText">
-          Spoofed fixes are rejected and force a return; a fan failure forces a safe landing;
-          an IMU dropout degrades heading for a few seconds.
+          Spoofed fixes are rejected and force a return; loss of lift or forward thrust forces
+          a landing; GNSS loss continues on SLAM/INS with a caution; an IMU dropout degrades heading.
         </p>
       </div>
     </section>
@@ -753,6 +765,7 @@
       <ul>
         <li>Over the drop zone the aircraft holds (circling) until you approve and release the payload, or skip it. This is deliberate: the release gate is fail-closed and operator-in-the-loop.</li>
         <li>The SYSTEMS tab shows an annotated general arrangement; click a callout to inspect a subsystem.</li>
+        <li>The replay bar under the transport controls replays the recorded telemetry; EXIT returns to the live state.</li>
         <li>Fault injection is a host reference: spoofed GNSS is rejected, a fan failure forces a landing, an IMU dropout degrades heading.</li>
       </ul>
       <h4>Scope</h4>
@@ -812,7 +825,11 @@
     spoofUntil: 0,
     emergency: false,
     holdStart: 0,
-    geoBreach: false
+    geoBreach: false,
+    gnssLostUntil: 0,
+    replay: null,
+    liveSnapshot: null,
+    lastReplayTick: 0
   };
 
   // ------------------------------------------------------------------
@@ -1024,6 +1041,7 @@
       payload: S.drop.released ? 'RELEASED' : 'SECURED'
     });
     if (S.telemetry.length > 20000) S.telemetry.shift();
+    updateReplayControls();
     drawProfile();
   }
 
@@ -1107,6 +1125,84 @@
     S.faultUntil = S.time + 5;
     log('WARN', 'IMU dropout: heading degraded for 5 s');
   }
+  function injectPusherLoss() {
+    if (!requireRunningFault()) return;
+    if (S.phase === 'LANDED' || S.phase === 'EMERGENCY_LAND') return;
+    S.emergency = true;
+    log('SAFE', 'Pusher propulsor loss: forward thrust lost · emergency landing');
+    setPhase('EMERGENCY_LAND');
+  }
+  function injectGnssLoss() {
+    if (!requireRunningFault()) return;
+    S.gnssLostUntil = S.time + 8;
+    log('WARN', 'GNSS denied: navigation continues on SLAM/INS · confidence decay');
+  }
+
+  function updateReplayControls() {
+    var count = S.telemetry.length;
+    el('replaySlider').max = String(Math.max(count - 1, 0));
+    el('replaySlider').disabled = count < 2;
+    el('replayPlay').disabled = count < 2;
+    if (!S.replay) el('replayInfo').textContent = count + ' samples';
+  }
+
+  function enterReplay() {
+    if (S.replay || S.telemetry.length < 2) return;
+    S.running = false;
+    S.liveSnapshot = {
+      ac: { north: S.ac.north, east: S.ac.east, alt: S.ac.alt, hdg: S.ac.hdg, gs: S.ac.gs, vs: S.ac.vs, batt: S.ac.batt },
+      phase: S.phase
+    };
+    S.replay = { index: 0, playing: false };
+    el('replayMode').textContent = 'REPLAY';
+    el('replayMode').className = 'chip replay';
+    el('replayExit').disabled = false;
+    el('simStateBadge').textContent = 'REPLAY';
+    el('simStateBadge').className = 'chip pause';
+    el('startBtn').disabled = true;
+    applyReplay();
+  }
+
+  function applyReplay() {
+    if (!S.replay) return;
+    var row = S.telemetry[S.replay.index];
+    if (!row) return;
+    S.ac = { north: row.north, east: row.east, alt: row.alt, hdg: row.hdg * DEG, gs: row.gs, vs: row.vs, batt: row.batt };
+    el('phaseBadge').textContent = row.phase;
+    el('replaySlider').value = String(S.replay.index);
+    el('replayInfo').textContent = (S.replay.index + 1) + ' / ' + S.telemetry.length + ' · ' + clockText(row.t);
+    renderAircraftOnMap();
+    renderSlow();
+  }
+
+  function exitReplay() {
+    if (!S.replay) return;
+    S.ac = S.liveSnapshot.ac;
+    el('phaseBadge').textContent = S.liveSnapshot.phase;
+    S.replay = null;
+    S.liveSnapshot = null;
+    el('replayMode').textContent = 'LIVE';
+    el('replayMode').className = 'chip';
+    el('replayExit').disabled = true;
+    el('replayPlay').textContent = '▶';
+    el('simStateBadge').textContent = 'PAUSED';
+    el('simStateBadge').className = 'chip pause';
+    el('startBtn').disabled = false;
+    renderAircraftOnMap();
+    renderSlow();
+  }
+
+  function toggleReplay() {
+    if (!S.replay) {
+      enterReplay();
+      if (!S.replay) return;
+      S.replay.playing = true;
+      el('replayPlay').textContent = '⏸';
+      return;
+    }
+    S.replay.playing = !S.replay.playing;
+    el('replayPlay').textContent = S.replay.playing ? '⏸' : '▶';
+  }
 
   // ------------------------------------------------------------------
   // Mission state machine
@@ -1150,6 +1246,10 @@
     if (S.spoofUntil > 0 && S.time > S.spoofUntil) {
       S.spoofUntil = 0;
       log('INFO', 'GNSS source quarantined · navigation continues on SLAM/INS');
+    }
+    if (S.gnssLostUntil > 0 && S.time > S.gnssLostUntil) {
+      S.gnssLostUntil = 0;
+      log('INFO', 'GNSS signal restored · fix revalidated');
     }
 
     var targetAlt = ac.alt;
@@ -1594,6 +1694,7 @@
     if (S.emergency || S.phase === 'EMERGENCY_LAND') list.push(['warning', 'FAN FAILURE', 'EMERGENCY LANDING']);
     if (S.geoBreach) list.push(['warning', 'GEOFENCE', 'CONTAINMENT ACTIVE']);
     if (S.spoofUntil > 0) list.push(['warning', 'GNSS', 'SPOOF REJECTED']);
+    if (S.gnssLostUntil > S.time) list.push(['caution', 'GNSS', 'DENIED · SLAM/INS']);
     if (S.fault === 'IMU_DROPOUT') list.push(['caution', 'IMU', 'DROPOUT · HEADING DEGRADED']);
     if (ac.batt < 20) list.push(['caution', 'BATT', fmt(ac.batt, 0) + ' %']);
     if (S.phase === 'DROP_HOLD') list.push(['advisory', 'PAYLOAD', 'HOLD · AWAITING RELEASE']);
@@ -1750,6 +1851,7 @@
     el('simStateBadge').className = 'chip run';
   }
   function toggleRun() {
+    if (S.replay) { toggleReplay(); return; }
     if (S.phase === 'GROUND') { startMission(); return; }
     if (S.phase === 'LANDED') return;
     S.running = !S.running;
@@ -1766,6 +1868,12 @@
     S.events = [];
     S.telemetry = []; S.lastTelemetry = -1; S.fault = null; S.faultUntil = 0;
     S.spoofUntil = 0; S.emergency = false; S.holdStart = 0; S.geoBreach = false;
+    S.gnssLostUntil = 0; S.replay = null; S.liveSnapshot = null;
+    el('replayMode').textContent = 'LIVE';
+    el('replayMode').className = 'chip';
+    el('replayExit').disabled = true;
+    el('replayPlay').textContent = '▶';
+    updateReplayControls();
     el('phaseBadge').textContent = 'GROUND';
     el('simStateBadge').textContent = 'READY';
     el('simStateBadge').className = 'chip run';
@@ -1891,6 +1999,18 @@
     el('spoofBtn').addEventListener('click', injectSpoof);
     el('fanBtn').addEventListener('click', injectFanFailure);
     el('imuBtn').addEventListener('click', injectImuDropout);
+    el('pusherBtn').addEventListener('click', injectPusherLoss);
+    el('gnssLossBtn').addEventListener('click', injectGnssLoss);
+    el('replayPlay').addEventListener('click', toggleReplay);
+    el('replayExit').addEventListener('click', exitReplay);
+    el('replaySlider').addEventListener('input', function () {
+      if (!S.replay) enterReplay();
+      if (!S.replay) return;
+      S.replay.playing = false;
+      el('replayPlay').textContent = '▶';
+      S.replay.index = Number(el('replaySlider').value);
+      applyReplay();
+    });
     el('helpBtn').addEventListener('click', function () { el('helpModal').hidden = false; });
     el('helpClose').addEventListener('click', function () { el('helpModal').hidden = true; });
     el('helpModal').addEventListener('click', function (ev) { if (ev.target === el('helpModal')) el('helpModal').hidden = true; });
@@ -1913,6 +2033,16 @@
     function frame(now) {
       var realDt = Math.min(0.25, (now - last) / 1000);
       last = now;
+      if (S.replay && S.replay.playing && now - S.lastReplayTick > 250) {
+        S.lastReplayTick = now;
+        if (S.replay.index >= S.telemetry.length - 1) {
+          S.replay.playing = false;
+          el('replayPlay').textContent = '▶';
+        } else {
+          S.replay.index += 1;
+          applyReplay();
+        }
+      }
       if (S.running) {
         var acc = realDt * S.speed;
         var guard = 0;

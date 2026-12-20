@@ -12,6 +12,7 @@ capabilities, `PATCH` for fixes and documentation.
 - Interactive simulators under `docs/simulator/`: the Hybrid-VTOL mission simulator and the hexapod placement simulator (terrain-adaptive gait, static margin, surveyed-site gate, fault injection), each with an annotated systems view of the platform.
 - Simulator operator features: pre-flight checklists, energy-feasibility estimate, waypoint reordering, vertical-profile plotting, telemetry CSV export and fault injection (GNSS spoof, lift-fan failure, IMU dropout) for the aircraft; route-queue management, payload manifest, pack power/thermal telemetry and a replay of the 15 P6 site-gate cases for the hexapod.
 - Simulator safety and planning additions: operator alert strip, geofence containment with wind drift, no-go-zone route validation and an in-app help dialog for both simulators.
+- Simulator replay and failure scenarios: recorded-telemetry replay with a scrub slider for both simulators, plus pusher-propulsor loss, GNSS loss and LiDAR-perception loss injected faults.
 - Braking-aware O3 person e-stop clearance, a signed motor-PWM contract, per-joint motor limits, and regression tests across the Python and C suites.
 
 ### Changed

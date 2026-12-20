@@ -266,6 +266,9 @@
   .feasibility { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px dashed var(--line-2); border-radius: 6px; padding: 6px 8px; }
   .feasibility.warn { color: var(--amber); border-color: rgba(245,179,80,.5); }
   .feasibility.fail { color: var(--danger); border-color: rgba(226,87,76,.5); }
+  .replay-bar { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; }
+  .replay-bar input[type=range] { flex: 1; accent-color: var(--accent); min-width: 80px; }
+  .replay-bar .chip.replay { color: var(--info); border-color: rgba(90,169,230,.5); }
 
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
@@ -595,6 +598,13 @@
       </div>
       <div class="progress-wrap" title="Mission progress"><div id="missionProgress"></div></div>
       <span class="chip" id="progressText">0%</span>
+      <div class="replay-bar" id="replayBar">
+        <span class="chip" id="replayMode">LIVE</span>
+        <button class="btn" id="replayPlay" type="button" disabled title="Replay recorded telemetry">▶</button>
+        <input type="range" id="replaySlider" min="0" max="0" value="0" disabled aria-label="Replay position">
+        <span class="chip" id="replayInfo">0 samples</span>
+        <button class="btn" id="replayExit" type="button" disabled>EXIT</button>
+      </div>
     </div>
   </section>
 
@@ -667,6 +677,7 @@
           <button class="btn" id="slipBtn" type="button">Foot slip</button>
           <button class="btn" id="stuckBtn" type="button">Stuck leg</button>
           <button class="btn" id="vioBtn" type="button">VIO dropout</button>
+          <button class="btn" id="lidarBtn" type="button">LiDAR loss</button>
           <button class="btn" id="clearFaultBtn" type="button" disabled>CLEAR FAULT</button>
         </div>
         <p class="hint" style="margin:8px 0 0" id="faultText">
@@ -723,6 +734,7 @@
       <ul>
         <li>At a site the robot holds until the placement gate passes and you approve and place, or you skip the site. This is deliberate: the gate is fail-closed and operator-in-the-loop.</li>
         <li>No-go zones are planning constraints: a coordinate inside or across one is rejected.</li>
+        <li>The replay bar under the transport controls replays the recorded telemetry; EXIT returns to the live state.</li>
         <li>The P6 case card replays the 15 documented site-verification cases against the same rules as the live gate.</li>
       </ul>
       <h4>Scope</h4>
@@ -787,7 +799,8 @@
     events: [], distance: 0, placed: 0,
     fault: null, faultUntil: 0, locConf: 0.95, poseAgeMs: 120,
     trail: [], lastTrail: -10, summary: null,
-    temperature: 26, powerW: 12, holdStart: 0, manifest: []
+    temperature: 26, powerW: 12, holdStart: 0, manifest: [],
+    telemetry: [], lastTelemetry: -1, replay: null, liveSnapshot: null, lastReplayTick: 0
   };
   function buildManifest() {
     var cells = [];
@@ -1005,6 +1018,16 @@
       S.approvalUntil = 0; S.operatorConfirmed = false;
       log('WARN', 'Operator approval window expired');
     }
+    if (S.time - S.lastTelemetry >= 0.5) {
+      S.lastTelemetry = S.time;
+      S.telemetry.push({
+        t: S.time, phase: S.phase,
+        north: S.rb.north, east: S.rb.east, hdg: S.rb.hdg, gs: S.rb.gs,
+        gaitPhase: S.gaitPhase, stride: S.stride,
+        batteryWh: S.batteryWh, temperature: S.temperature, powerW: S.powerW
+      });
+      updateReplayControls();
+    }
   }
 
   function batteryPercent() {
@@ -1025,6 +1048,7 @@
     el('simStateBadge').className = 'chip run';
   }
   function toggleRun() {
+    if (S.replay) { toggleReplay(); return; }
     if (S.phase === 'DOCKED') { startMission(); return; }
     S.running = !S.running;
     el('startBtn').textContent = S.running ? 'PAUSE' : 'RESUME';
@@ -1075,6 +1099,12 @@
     S.locConf = 0.95; S.poseAgeMs = 120; S.trail = []; S.lastTrail = -10; S.summary = null;
     S.stride = GAIT.flatStride; S.temperature = 26; S.powerW = 12; S.holdStart = 0;
     S.manifest = buildManifest();
+    S.telemetry = []; S.lastTelemetry = -1; S.replay = null; S.liveSnapshot = null;
+    el('replayMode').textContent = 'LIVE';
+    el('replayMode').className = 'chip';
+    el('replayExit').disabled = true;
+    el('replayPlay').textContent = '▶';
+    updateReplayControls();
     el('phaseBadge').textContent = 'DOCKED';
     el('simStateBadge').textContent = 'READY';
     el('simStateBadge').className = 'chip run';
@@ -1102,6 +1132,9 @@
     } else if (kind === 'STUCK') {
       setPhase('SAFE_STOP');
       log('SAFE', 'Stuck leg: safe stop commanded · payload locked · 5 stance legs');
+    } else if (kind === 'LIDAR_LOSS') {
+      setPhase('SAFE_STOP');
+      log('SAFE', 'LiDAR perception lost: safe stop · payload locked');
     } else if (kind === 'VIO_DROPOUT') {
       S.faultUntil = S.time + 6.0;
       S.locConf = 0.55; S.poseAgeMs = 800;
@@ -1117,7 +1150,7 @@
     el('clearFaultBtn').disabled = true;
     el('faultText').textContent = 'Slip triggers stride reduction; a stuck leg commands a safe stop and locks the payload.';
     log('INFO', message || (was + ' cleared'));
-    if (was === 'STUCK' && S.phase === 'SAFE_STOP') {
+    if ((was === 'STUCK' || was === 'LIDAR_LOSS') && S.phase === 'SAFE_STOP') {
       if (S.target) setPhase('WALKING');
       else if (S.queue.length) { S.target = S.queue.shift(); setPhase('WALKING'); }
       else setPhase('RETURNING');
@@ -1436,6 +1469,7 @@
 
   function activeAlerts() {
     var list = [];
+    if (S.fault === 'LIDAR_LOSS') list.push(['warning', 'LIDAR', 'PERCEPTION LOST · SAFE STOP']);
     if (S.fault === 'STUCK' || S.phase === 'SAFE_STOP') list.push(['warning', 'LEG', 'SAFE STOP · PAYLOAD LOCKED']);
     if (S.fault === 'VIO_DROPOUT') list.push(['caution', 'VIO', 'DROPOUT · POSE DEGRADED']);
     if (S.fault === 'SLIP') list.push(['caution', 'FOOT', 'SLIP · RECOVERY STRIDE']);
@@ -1456,6 +1490,81 @@
       html += '<span class="alert ' + a[0] + '">' + a[1] + ' · ' + a[2] + '</span>';
     });
     el('alertStrip').innerHTML = html;
+  }
+
+  function updateReplayControls() {
+    var count = S.telemetry.length;
+    el('replaySlider').max = String(Math.max(count - 1, 0));
+    el('replaySlider').disabled = count < 2;
+    el('replayPlay').disabled = count < 2;
+    if (!S.replay) el('replayInfo').textContent = count + ' samples';
+  }
+
+  function enterReplay() {
+    if (S.replay || S.telemetry.length < 2) return;
+    S.running = false;
+    S.liveSnapshot = {
+      rb: { north: S.rb.north, east: S.rb.east, hdg: S.rb.hdg, gs: S.rb.gs },
+      phase: S.phase, gaitPhase: S.gaitPhase, stride: S.stride,
+      batteryWh: S.batteryWh, temperature: S.temperature, powerW: S.powerW
+    };
+    S.replay = { index: 0, playing: false };
+    el('replayMode').textContent = 'REPLAY';
+    el('replayMode').className = 'chip replay';
+    el('replayExit').disabled = false;
+    el('simStateBadge').textContent = 'REPLAY';
+    el('simStateBadge').className = 'chip pause';
+    el('startBtn').disabled = true;
+    applyReplay();
+  }
+
+  function applyReplay() {
+    if (!S.replay) return;
+    var row = S.telemetry[S.replay.index];
+    if (!row) return;
+    S.rb = { north: row.north, east: row.east, hdg: row.hdg, gs: row.gs };
+    S.gaitPhase = row.gaitPhase;
+    S.stride = row.stride;
+    S.batteryWh = row.batteryWh;
+    S.temperature = row.temperature;
+    S.powerW = row.powerW;
+    el('phaseBadge').textContent = row.phase;
+    el('replaySlider').value = String(S.replay.index);
+    el('replayInfo').textContent = (S.replay.index + 1) + ' / ' + S.telemetry.length + ' · ' + clockText(row.t);
+    renderRobot();
+    renderSlow();
+  }
+
+  function exitReplay() {
+    if (!S.replay) return;
+    var snap = S.liveSnapshot;
+    S.rb = snap.rb;
+    S.gaitPhase = snap.gaitPhase; S.stride = snap.stride;
+    S.batteryWh = snap.batteryWh; S.temperature = snap.temperature; S.powerW = snap.powerW;
+    el('phaseBadge').textContent = snap.phase;
+    S.replay = null;
+    S.liveSnapshot = null;
+    el('replayMode').textContent = 'LIVE';
+    el('replayMode').className = 'chip';
+    el('replayExit').disabled = true;
+    el('replayPlay').textContent = '▶';
+    el('simStateBadge').textContent = 'PAUSED';
+    el('simStateBadge').className = 'chip pause';
+    el('startBtn').disabled = false;
+    renderRobot();
+    renderSlow();
+  }
+
+  function toggleReplay() {
+    if (!S.replay) {
+      enterReplay();
+      if (!S.replay) return;
+      S.replay.playing = true;
+      el('replayPlay').textContent = '⏸';
+      return;
+    }
+    S.replay.playing = !S.replay.playing;
+    el('replayPlay').textContent = S.replay.playing ? '⏸' : '▶';
   }
 
   var lastSlow = -10;
@@ -2050,6 +2159,7 @@
     el('slipBtn').addEventListener('click', function () { injectFault('SLIP'); });
     el('stuckBtn').addEventListener('click', function () { injectFault('STUCK'); });
     el('vioBtn').addEventListener('click', function () { injectFault('VIO_DROPOUT'); });
+    el('lidarBtn').addEventListener('click', function () { injectFault('LIDAR_LOSS'); });
     el('clearFaultBtn').addEventListener('click', function () { clearFault(); });
     el('exportReport').addEventListener('click', function () {
       if (S.summary) exportJson('hexapod-mission-report.json', S.summary);
@@ -2076,6 +2186,16 @@
         document.querySelectorAll('[data-speed]').forEach(function (b) { b.classList.toggle('active', b === btn); });
       });
     });
+    el('replayPlay').addEventListener('click', toggleReplay);
+    el('replayExit').addEventListener('click', exitReplay);
+    el('replaySlider').addEventListener('input', function () {
+      if (!S.replay) enterReplay();
+      if (!S.replay) return;
+      S.replay.playing = false;
+      el('replayPlay').textContent = '▶';
+      S.replay.index = Number(el('replaySlider').value);
+      applyReplay();
+    });
     document.addEventListener('keydown', function (ev) {
       var tag = (ev.target && ev.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
@@ -2099,6 +2219,16 @@
     function frame(now) {
       var realDt = Math.min(0.25, (now - last) / 1000);
       last = now;
+      if (S.replay && S.replay.playing && now - S.lastReplayTick > 250) {
+        S.lastReplayTick = now;
+        if (S.replay.index >= S.telemetry.length - 1) {
+          S.replay.playing = false;
+          el('replayPlay').textContent = '▶';
+        } else {
+          S.replay.index += 1;
+          applyReplay();
+        }
+      }
       if (S.running) {
         var acc = realDt * S.speed, guard = 0;
         while (acc > 1e-6 && guard < 400) {
