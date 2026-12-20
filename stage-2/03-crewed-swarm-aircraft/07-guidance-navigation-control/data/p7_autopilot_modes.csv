@@ -1,0 +1,10 @@
+mode,altitude_hold,heading_hold,speed_hold,requires_crew,status
+OFF,False,False,False,True,DEFINED_NOT_EXECUTED
+PITCH_HOLD,False,False,False,True,DEFINED_NOT_EXECUTED
+ALT_HOLD,True,False,False,True,DEFINED_NOT_EXECUTED
+HEADING_HOLD,False,True,False,True,DEFINED_NOT_EXECUTED
+SPEED_HOLD,False,False,True,True,DEFINED_NOT_EXECUTED
+APPROACH,True,True,True,True,DEFINED_NOT_EXECUTED
+GO_AROUND,False,True,True,True,DEFINED_NOT_EXECUTED
+RTB,True,True,True,True,DEFINED_NOT_EXECUTED
+HOLD,True,True,False,True,DEFINED_NOT_EXECUTED

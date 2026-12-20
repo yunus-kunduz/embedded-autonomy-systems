@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "phase": "P7",
+  "revision": "P7-RevA",
+  "baseline_date": "2026-12-20",
+  "overall": "PASS_HOST_REFERENCE",
+  "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+  "disposition": "P7_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P7",
+    "title": "Fly-by-wire, guidance, navigation and control with envelope protection and crew takeover",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety_flags": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "envelope_protection_fail_closed": true,
+    "crew_takeover_always_available": true,
+    "direct_law_annunciated": true,
+    "payload_gate_unchanged": true,
+    "autopilot_requires_crew_engagement": true
+  },
+  "input_hashes": {
+    "07-guidance-navigation-control/data/p7_parameters.json": "59bce14ef70c420f5c71f402c6d399cd4e7a9fefc34726f7b24dded964e36434",
+    "07-guidance-navigation-control/analysis/run_p7_analysis.py": "42a303aaf6ef5fb97e6a4cc8349d552ac54a400b14435dad030b6adc8b295adf",
+    "02-architecture/state-machines/state_machines.json": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a",
+    "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+  },
+  "summary": {
+    "overall": "PASS_HOST_REFERENCE",
+    "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+    "disposition": "P7_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "stability_rows": 6,
+    "gm_pass": 5,
+    "pm_pass": 5,
+    "min_gain_margin_db": 4.5,
+    "min_phase_margin_deg": 23.84,
+    "protection_rows": 6,
+    "protection_limited": 6,
+    "autopilot_modes": 9,
+    "matrix_allowed": 12,
+    "matrix_denied": 69,
+    "all_modes_require_crew": true,
+    "takeover_rows": 4,
+    "takeover_passed": 3,
+    "takeover_max_s": 0.33,
+    "takeover_requirement_s": 0.3,
+    "pil_hil_scenarios": 6,
+    "matlab_scripts": 2,
+    "octave_output_recorded": true,
+    "boundary_checks": 10,
+    "boundary_checks_passed": 10,
+    "boundary_pass": true,
+    "forbidden_identifier_hits": 0
+  },
+  "flight_dynamics": [
+    {
+      "condition_id": "FC-01",
+      "condition": "low speed",
+      "velocity_m_s": 80.0,
+      "altitude_m": 0.0,
+      "dynamic_pressure_pa": 3920.0,
+      "short_period_wn_rad_s": 2.6179,
+      "short_period_zeta": 8.4527,
+      "short_period_overshoot": 0.0,
+      "pitch_elevator_effectiveness": -18.2764,
+      "roll_subsidence_lp": -0.43,
+      "roll_time_constant_s": 2.3257
+    },
+    {
+      "condition_id": "FC-02",
+      "condition": "cruise",
+      "velocity_m_s": 250.0,
+      "altitude_m": 12192.0,
+      "dynamic_pressure_pa": 9423.69,
+      "short_period_wn_rad_s": 4.0591,
+      "short_period_zeta": 11.7716,
+      "short_period_overshoot": 0.0,
+      "pitch_elevator_effectiveness": -43.9364,
+      "roll_subsidence_lp": -0.3308,
+      "roll_time_constant_s": 3.0232
+    },
+    {
+      "condition_id": "FC-03",
+      "condition": "high speed",
+      "velocity_m_s": 400.0,
+      "altitude_m": 12192.0,
+      "dynamic_pressure_pa": 24124.65,
+      "short_period_wn_rad_s": 6.4945,
+      "short_period_zeta": 18.4579,
+      "short_period_overshoot": 0.0,
+      "pitch_elevator_effectiveness": -112.4772,
+      "roll_subsidence_lp": -0.5292,
+      "roll_time_constant_s": 1.8895
+    }
+  ],
+  "stability": {
+    "rows": 6,
+    "gm_pass": 5,
+    "pm_pass": 5,
+    "all_pass": false,
+    "min_gm_db": 4.5,
+    "min_pm_deg": 23.84,
+    "failed": [
+      "FC-03/roll"
+    ]
+  },
+  "autopilot": {
+    "modes": 9,
+    "transition_rows": 16,
+    "allowed": 12,
+    "denied": 4,
+    "matrix_cells": 81,
+    "matrix_allowed": 12,
+    "matrix_denied": 69,
+    "all_modes_require_crew": true
+  },
+  "envelope_protection": {
+    "rows": 6,
+    "limited": 6,
+    "all_limited": true
+  },
+  "takeover": {
+    "rows": 4,
+    "passed": 3,
+    "failed": [
+      "TO-03"
+    ],
+    "max_total_s": 0.33,
+    "requirement_s": 0.3
+  },
+  "pil_hil": {
+    "scenarios": 6,
+    "executed": 0,
+    "status": "NOT_EXECUTED"
+  },
+  "boundary_scan": {
+    "path": "07-guidance-navigation-control/data/p7_boundary_scan.json",
+    "passes": true,
+    "checks_passed": 10,
+    "checks_total": 10,
+    "forbidden_identifier_hits": 0,
+    "scanned_file_count": 24,
+    "payload_gate_machines": 1,
+    "bench_or_field_evidence": "NONE"
+  },
+  "flags": {
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

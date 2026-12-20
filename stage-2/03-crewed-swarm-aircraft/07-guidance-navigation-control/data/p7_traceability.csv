@@ -1,0 +1,13 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P7-01,control_laws,07-guidance-navigation-control/control/control_law_report.md,SYS-GNC-001,SWR-GNC-001,SAF-006
+TR-P7-02,stability_margins,07-guidance-navigation-control/data/p7_stability_margins.csv,SYS-GNC-001,SWR-GNC-001,SAF-006
+TR-P7-03,mode_transitions,07-guidance-navigation-control/data/p7_mode_transitions.csv,SYS-GNC-003,SWR-GNC-003,SAF-006
+TR-P7-04,crew_takeover,07-guidance-navigation-control/control/crew_takeover_report.md,SYS-GNC-002,SWR-GNC-002,SAF-009
+TR-P7-05,envelope_protection,07-guidance-navigation-control/data/p7_envelope_protection.csv,SYS-GNC-001,SWR-GNC-001,SAF-006
+TR-P7-06,autopilot_modes,07-guidance-navigation-control/control/autopilot_modes_report.md,SYS-GNC-003,SWR-GNC-003,SAF-006
+TR-P7-07,hil_scenarios,07-guidance-navigation-control/data/p7_pil_hil_scenarios.csv,SYS-OPS-001,SWR-ARC-002,SAF-009
+TR-P7-08,matlab_models,07-guidance-navigation-control/matlab/short_period.m,SYS-GNC-001,SWR-GNC-001,SAF-006
+TR-P7-09,boundary_scan,07-guidance-navigation-control/data/p7_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001
+TR-P7-10,exit_checklist,07-guidance-navigation-control/verification/p7_exit_checklist.md,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P7-11,gain_schedule,07-guidance-navigation-control/data/p7_stability_margins.csv,SYS-GNC-004,SWR-GNC-004,SAF-007
+TR-P7-12,actuator_limits,07-guidance-navigation-control/control/control_law_report.md,SYS-GNC-004,SWR-GNC-004,SAF-007

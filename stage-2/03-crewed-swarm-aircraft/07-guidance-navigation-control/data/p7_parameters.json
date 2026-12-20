@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0",
+  "phase": "P7",
+  "revision": "P7-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+  "disposition": "P7_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P7",
+    "title": "Fly-by-wire, guidance, navigation and control with envelope protection and crew takeover",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "envelope_protection_fail_closed": true,
+    "crew_takeover_always_available": true,
+    "direct_law_annunciated": true,
+    "payload_gate_unchanged": true,
+    "autopilot_requires_crew_engagement": true
+  },
+  "aircraft": {
+    "mass_kg": 26000.0,
+    "wing_area_m2": 78.0,
+    "span_m": 13.5,
+    "mac_m": 5.8,
+    "iyy_kg_m2": 116439.5,
+    "ixx_kg_m2": 30000.0,
+    "izz_kg_m2": 140000.0
+  },
+  "flight_conditions": [
+    {
+      "id": "FC-01",
+      "name": "low speed",
+      "velocity_m_s": 80.0,
+      "altitude_m": 0.0
+    },
+    {
+      "id": "FC-02",
+      "name": "cruise",
+      "velocity_m_s": 250.0,
+      "altitude_m": 12192.0
+    },
+    {
+      "id": "FC-03",
+      "name": "high speed",
+      "velocity_m_s": 400.0,
+      "altitude_m": 12192.0
+    }
+  ],
+  "aero_derivatives": {
+    "cl_alpha_per_rad": 3.2,
+    "cm_alpha_per_rad": -0.45,
+    "cm_q": -12.0,
+    "cm_de": -1.2,
+    "cy_beta_per_rad": -0.8,
+    "cn_beta_per_rad": 0.12,
+    "cl_p": -0.5,
+    "cn_r": -0.2,
+    "cl_da": 0.12,
+    "cn_dr": -0.08
+  },
+  "actuator": {
+    "bandwidth_rad_s": 30.0,
+    "damping": 0.7,
+    "rate_limit_deg_s": 40.0,
+    "position_limit_deg": 25.0
+  },
+  "control_laws": {
+    "pitch": {
+      "kp": 1.2,
+      "ki": 0.4,
+      "q_limit_deg_s": 20.0,
+      "alpha_limit_deg": 15.0,
+      "n_limit_g": 9.0
+    },
+    "roll": {
+      "kp": 0.25,
+      "ki": 0.05,
+      "p_limit_deg_s": 120.0,
+      "phi_limit_deg": 60.0
+    },
+    "yaw": {
+      "kp": 0.8,
+      "ki": 0.1,
+      "r_limit_deg_s": 20.0,
+      "beta_limit_deg": 10.0
+    }
+  },
+  "envelope_protection": [
+    {
+      "id": "EP-01",
+      "parameter": "angle of attack",
+      "unit": "deg",
+      "limit": 15.0,
+      "command": 22.0
+    },
+    {
+      "id": "EP-02",
+      "parameter": "load factor",
+      "unit": "g",
+      "limit": 9.0,
+      "command": 12.0
+    },
+    {
+      "id": "EP-03",
+      "parameter": "roll angle",
+      "unit": "deg",
+      "limit": 60.0,
+      "command": 90.0
+    },
+    {
+      "id": "EP-04",
+      "parameter": "airspeed low",
+      "unit": "m/s",
+      "limit": 70.0,
+      "command": 55.0
+    },
+    {
+      "id": "EP-05",
+      "parameter": "airspeed high",
+      "unit": "m/s",
+      "limit": 420.0,
+      "command": 460.0
+    },
+    {
+      "id": "EP-06",
+      "parameter": "pitch rate",
+      "unit": "deg/s",
+      "limit": 20.0,
+      "command": 35.0
+    }
+  ],
+  "autopilot_modes": [
+    {
+      "mode": "OFF",
+      "altitude_hold": false,
+      "heading_hold": false,
+      "speed_hold": false,
+      "requires_crew": true
+    },
+    {
+      "mode": "PITCH_HOLD",
+      "altitude_hold": false,
+      "heading_hold": false,
+      "speed_hold": false,
+      "requires_crew": true
+    },
+    {
+      "mode": "ALT_HOLD",
+      "altitude_hold": true,
+      "heading_hold": false,
+      "speed_hold": false,
+      "requires_crew": true
+    },
+    {
+      "mode": "HEADING_HOLD",
+      "altitude_hold": false,
+      "heading_hold": true,
+      "speed_hold": false,
+      "requires_crew": true
+    },
+    {
+      "mode": "SPEED_HOLD",
+      "altitude_hold": false,
+      "heading_hold": false,
+      "speed_hold": true,
+      "requires_crew": true
+    },
+    {
+      "mode": "APPROACH",
+      "altitude_hold": true,
+      "heading_hold": true,
+      "speed_hold": true,
+      "requires_crew": true
+    },
+    {
+      "mode": "GO_AROUND",
+      "altitude_hold": false,
+      "heading_hold": true,
+      "speed_hold": true,
+      "requires_crew": true
+    },
+    {
+      "mode": "RTB",
+      "altitude_hold": true,
+      "heading_hold": true,
+      "speed_hold": true,
+      "requires_crew": true
+    },
+    {
+      "mode": "HOLD",
+      "altitude_hold": true,
+      "heading_hold": true,
+      "speed_hold": false,
+      "requires_crew": true
+    }
+  ],
+  "mode_transitions": [
+    {
+      "id": "MT-01",
+      "from_mode": "OFF",
+      "to_mode": "PITCH_HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-02",
+      "from_mode": "PITCH_HOLD",
+      "to_mode": "ALT_HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-03",
+      "from_mode": "ALT_HOLD",
+      "to_mode": "HEADING_HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-04",
+      "from_mode": "HEADING_HOLD",
+      "to_mode": "SPEED_HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-05",
+      "from_mode": "ALT_HOLD",
+      "to_mode": "APPROACH",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-06",
+      "from_mode": "APPROACH",
+      "to_mode": "GO_AROUND",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-07",
+      "from_mode": "GO_AROUND",
+      "to_mode": "HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-08",
+      "from_mode": "HOLD",
+      "to_mode": "RTB",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-09",
+      "from_mode": "RTB",
+      "to_mode": "ALT_HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-10",
+      "from_mode": "PITCH_HOLD",
+      "to_mode": "OFF",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-11",
+      "from_mode": "APPROACH",
+      "to_mode": "ALT_HOLD",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-12",
+      "from_mode": "HOLD",
+      "to_mode": "APPROACH",
+      "status": "ALLOWED"
+    },
+    {
+      "id": "MT-13",
+      "from_mode": "OFF",
+      "to_mode": "APPROACH",
+      "status": "DENIED"
+    },
+    {
+      "id": "MT-14",
+      "from_mode": "ALT_HOLD",
+      "to_mode": "GO_AROUND",
+      "status": "DENIED"
+    },
+    {
+      "id": "MT-15",
+      "from_mode": "SPEED_HOLD",
+      "to_mode": "RTB",
+      "status": "DENIED"
+    },
+    {
+      "id": "MT-16",
+      "from_mode": "GO_AROUND",
+      "to_mode": "OFF",
+      "status": "DENIED"
+    }
+  ],
+  "takeover_scenarios": [
+    {
+      "id": "TO-01",
+      "name": "autonomy to manual",
+      "sensing_s": 0.05,
+      "compute_s": 0.05,
+      "surface_rate_s": 0.1,
+      "requirement_s": 0.3
+    },
+    {
+      "id": "TO-02",
+      "name": "normal to direct law",
+      "sensing_s": 0.02,
+      "compute_s": 0.03,
+      "surface_rate_s": 0.12,
+      "requirement_s": 0.3
+    },
+    {
+      "id": "TO-03",
+      "name": "autopilot to manual",
+      "sensing_s": 0.08,
+      "compute_s": 0.1,
+      "surface_rate_s": 0.15,
+      "requirement_s": 0.3
+    },
+    {
+      "id": "TO-04",
+      "name": "emergency descent",
+      "sensing_s": 0.04,
+      "compute_s": 0.05,
+      "surface_rate_s": 0.18,
+      "requirement_s": 0.3
+    }
+  ],
+  "pil_hil_scenarios": [
+    {
+      "id": "PH-01",
+      "name": "pitch step response",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "PH-02",
+      "name": "roll step response",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "PH-03",
+      "name": "alpha limit protection",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "PH-04",
+      "name": "overspeed protection",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "PH-05",
+      "name": "mode transition approach to go-around",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "PH-06",
+      "name": "crew takeover latency",
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P7-01",
+      "artifact": "control_laws",
+      "source_path": "07-guidance-navigation-control/control/control_law_report.md",
+      "sys_ids": "SYS-GNC-001",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P7-02",
+      "artifact": "stability_margins",
+      "source_path": "07-guidance-navigation-control/data/p7_stability_margins.csv",
+      "sys_ids": "SYS-GNC-001",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P7-03",
+      "artifact": "mode_transitions",
+      "source_path": "07-guidance-navigation-control/data/p7_mode_transitions.csv",
+      "sys_ids": "SYS-GNC-003",
+      "swr_ids": "SWR-GNC-003",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P7-04",
+      "artifact": "crew_takeover",
+      "source_path": "07-guidance-navigation-control/control/crew_takeover_report.md",
+      "sys_ids": "SYS-GNC-002",
+      "swr_ids": "SWR-GNC-002",
+      "saf_ids": "SAF-009"
+    },
+    {
+      "trace_id": "TR-P7-05",
+      "artifact": "envelope_protection",
+      "source_path": "07-guidance-navigation-control/data/p7_envelope_protection.csv",
+      "sys_ids": "SYS-GNC-001",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P7-06",
+      "artifact": "autopilot_modes",
+      "source_path": "07-guidance-navigation-control/control/autopilot_modes_report.md",
+      "sys_ids": "SYS-GNC-003",
+      "swr_ids": "SWR-GNC-003",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P7-07",
+      "artifact": "hil_scenarios",
+      "source_path": "07-guidance-navigation-control/data/p7_pil_hil_scenarios.csv",
+      "sys_ids": "SYS-OPS-001",
+      "swr_ids": "SWR-ARC-002",
+      "saf_ids": "SAF-009"
+    },
+    {
+      "trace_id": "TR-P7-08",
+      "artifact": "matlab_models",
+      "source_path": "07-guidance-navigation-control/matlab/short_period.m",
+      "sys_ids": "SYS-GNC-001",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P7-09",
+      "artifact": "boundary_scan",
+      "source_path": "07-guidance-navigation-control/data/p7_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P7-10",
+      "artifact": "exit_checklist",
+      "source_path": "07-guidance-navigation-control/verification/p7_exit_checklist.md",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P7-11",
+      "artifact": "gain_schedule",
+      "source_path": "07-guidance-navigation-control/data/p7_stability_margins.csv",
+      "sys_ids": "SYS-GNC-004",
+      "swr_ids": "SWR-GNC-004",
+      "saf_ids": "SAF-007"
+    },
+    {
+      "trace_id": "TR-P7-12",
+      "artifact": "actuator_limits",
+      "source_path": "07-guidance-navigation-control/control/control_law_report.md",
+      "sys_ids": "SYS-GNC-004",
+      "swr_ids": "SWR-GNC-004",
+      "saf_ids": "SAF-007"
+    }
+  ],
+  "expected_counts": {
+    "flight_conditions": 3,
+    "stability_rows": 6,
+    "autopilot_modes": 9,
+    "mode_transition_rows": 16,
+    "takeover_rows": 4,
+    "pil_hil_scenarios": 6,
+    "traceability": 12,
+    "boundary_checks": 10
+  }
+}

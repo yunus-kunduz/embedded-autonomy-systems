@@ -2,6 +2,17 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P7] — 2026-12-20
+
+### Added — P7 fly-by-wire and GNC baseline (host-reference linear analysis)
+
+- [P7 package](07-guidance-navigation-control/README.md), [control-law report](07-guidance-navigation-control/control/control_law_report.md), [stability-margins report](07-guidance-navigation-control/control/stability_margins_report.md), [autopilot-modes report](07-guidance-navigation-control/control/autopilot_modes_report.md), [crew-takeover report](07-guidance-navigation-control/control/crew_takeover_report.md) and [P7 exit checklist](07-guidance-navigation-control/verification/p7_exit_checklist.md).
+- **Analysis:** short-period and roll-subsidence modes at 3 flight conditions; 6 closed-loop margin evaluations (pitch/roll) with 5 PASS / 1 FAIL (FC-03/roll 4.5 dB GM, 23.84° PM); envelope protection 6/6 commands limited; 9 autopilot modes with 16 transition rows (12 allowed / 4 denied) and a 9×9 matrix (12 allowed / 69 denied), every mode crew-engaged; crew takeover 3/4 PASS with TO-03 0.33 s > 0.30 s.
+- **MATLAB-compatible models:** `matlab/short_period.m` and `matlab/roll_mode.m` executed with GNU Octave 8.4.0 (native MATLAB not installed); recorded output `matlab/octave_output.txt`.
+- **PIL/HIL:** 6 scenarios, all `NOT_EXECUTED`.
+- **Verification:** `validate_gnc.py` PASS; 9 new tests (**72 total**); boundary 10/10 with 0 forbidden identifier hits and one payload-gate state machine.
+- **Honesty boundary:** no PIL/HIL, Iron Bird, bench, environmental chamber, EMC laboratory or flight test was executed; no certification or airworthiness claim is made.
+
 ## [P6] — 2026-12-20
 
 ### Added — P6 estimation, sensor fusion and navigation integrity (host-reference simulation)
