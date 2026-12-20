@@ -1,0 +1,2 @@
+short_period wn=4.0591 rad/s zeta=11.7716 overshoot=0.0000 peak=0.2918
+roll_mode tau=3.0232 s final=0.9636

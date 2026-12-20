@@ -1,0 +1,5 @@
+id,name,sensing_s,compute_s,surface_rate_s,total_s,requirement_s,margin_s,status
+TO-01,autonomy to manual,0.05,0.05,0.1,0.2,0.3,0.1,PASS
+TO-02,normal to direct law,0.02,0.03,0.12,0.17,0.3,0.13,PASS
+TO-03,autopilot to manual,0.08,0.1,0.15,0.33,0.3,-0.03,FAIL_OPEN_ACTION
+TO-04,emergency descent,0.04,0.05,0.18,0.27,0.3,0.03,PASS

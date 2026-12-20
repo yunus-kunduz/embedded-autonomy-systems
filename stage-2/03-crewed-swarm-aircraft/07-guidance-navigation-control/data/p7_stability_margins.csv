@@ -1,0 +1,7 @@
+condition_id,axis,kp,ki,gain_crossover_rad_s,phase_margin_deg,phase_crossover_rad_s,gain_margin_db,gm_target_db,pm_target_deg,gm_pass,pm_pass,status
+FC-01,pitch,1.2,0.4,0.558,72.49,21.3597,34.5,6.0,45.0,True,True,PASS
+FC-01,roll,0.25,0.05,4.111,82.12,30.1606,20.24,6.0,45.0,True,True,PASS
+FC-02,pitch,1.2,0.4,0.6066,75.12,24.8971,34.96,6.0,45.0,True,True,PASS
+FC-02,roll,0.25,0.05,9.883,63.4,30.0914,12.59,6.0,45.0,True,True,PASS
+FC-03,pitch,1.2,0.4,0.6159,75.74,27.5691,36.1,6.0,45.0,True,True,PASS
+FC-03,roll,0.25,0.05,22.3821,23.84,30.2295,4.5,6.0,45.0,False,False,FAIL_OPEN_ACTION

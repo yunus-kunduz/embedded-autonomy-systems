@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P6 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P7 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -79,10 +79,15 @@ jobs:
           python3 06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py
           git diff --exit-code -- 06-estimation-and-sensor-fusion
 
+      - name: Regenerate P7 FBW/GNC outputs and verify determinism
+        run: |
+          python3 07-guidance-navigation-control/analysis/run_p7_analysis.py
+          git diff --exit-code -- 07-guidance-navigation-control
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P6 tests
+      - name: P0-P7 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -114,6 +119,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_power.py
           python3 11-configuration-and-toolchain/scripts/validate_embedded.py
           python3 11-configuration-and-toolchain/scripts/validate_perception.py
+          python3 11-configuration-and-toolchain/scripts/validate_gnc.py
 
       - name: Confirm scope and safety statements remain present
         run: |
@@ -166,3 +172,9 @@ jobs:
           grep -q "NOT_IMPLEMENTED" 06-estimation-and-sensor-fusion/data/p6_aesa_modes.csv
           grep -q "OPEN_ACTION" 06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv
           grep -qi "advisory" 06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md
+          grep -q "PASS_HOST_REFERENCE" 07-guidance-navigation-control/data/p7_analysis_results.json
+          grep -qi "no certification" 07-guidance-navigation-control/README.md
+          grep -qi "no airworthiness" 07-guidance-navigation-control/README.md
+          grep -q "FAIL_OPEN_ACTION" 07-guidance-navigation-control/data/p7_stability_margins.csv
+          grep -q "FAIL_OPEN_ACTION" 07-guidance-navigation-control/data/p7_takeover_latency.csv
+          grep -q "NOT_EXECUTED" 07-guidance-navigation-control/data/p7_pil_hil_scenarios.csv

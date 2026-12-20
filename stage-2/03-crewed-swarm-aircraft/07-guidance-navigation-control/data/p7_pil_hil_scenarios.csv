@@ -1,0 +1,7 @@
+id,name,status
+PH-01,pitch step response,NOT_EXECUTED
+PH-02,roll step response,NOT_EXECUTED
+PH-03,alpha limit protection,NOT_EXECUTED
+PH-04,overspeed protection,NOT_EXECUTED
+PH-05,mode transition approach to go-around,NOT_EXECUTED
+PH-06,crew takeover latency,NOT_EXECUTED

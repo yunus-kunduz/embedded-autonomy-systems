@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 346" width="1000" height="346" role="img" aria-label="P7 stability margins">
+<rect x="0" y="0" width="1000" height="346" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P7 stability margins</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">Gain margin (dB, target 6) and phase margin (deg, target 45) per condition/axis</text>
+<text x="20.0" y="93.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">FC-01/pitch</text>
+<rect x="180.0" y="76.0" width="207.00" height="10.0" rx="2" fill="#2563eb"/>
+<rect x="180.0" y="88.0" width="217.47" height="10.0" rx="2" fill="#d97706"/>
+<text x="520.0" y="93.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#16a34a">GM 34.5 dB / PM 72.49 deg (PASS)</text>
+<text x="20.0" y="127.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">FC-01/roll</text>
+<rect x="180.0" y="110.0" width="121.44" height="10.0" rx="2" fill="#2563eb"/>
+<rect x="180.0" y="122.0" width="246.36" height="10.0" rx="2" fill="#d97706"/>
+<text x="520.0" y="127.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#16a34a">GM 20.24 dB / PM 82.12 deg (PASS)</text>
+<text x="20.0" y="161.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">FC-02/pitch</text>
+<rect x="180.0" y="144.0" width="209.76" height="10.0" rx="2" fill="#2563eb"/>
+<rect x="180.0" y="156.0" width="225.36" height="10.0" rx="2" fill="#d97706"/>
+<text x="520.0" y="161.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#16a34a">GM 34.96 dB / PM 75.12 deg (PASS)</text>
+<text x="20.0" y="195.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">FC-02/roll</text>
+<rect x="180.0" y="178.0" width="75.54" height="10.0" rx="2" fill="#2563eb"/>
+<rect x="180.0" y="190.0" width="190.20" height="10.0" rx="2" fill="#d97706"/>
+<text x="520.0" y="195.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#16a34a">GM 12.59 dB / PM 63.4 deg (PASS)</text>
+<text x="20.0" y="229.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">FC-03/pitch</text>
+<rect x="180.0" y="212.0" width="216.60" height="10.0" rx="2" fill="#2563eb"/>
+<rect x="180.0" y="224.0" width="227.22" height="10.0" rx="2" fill="#d97706"/>
+<text x="520.0" y="229.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#16a34a">GM 36.1 dB / PM 75.74 deg (PASS)</text>
+<text x="20.0" y="263.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">FC-03/roll</text>
+<rect x="180.0" y="246.0" width="27.00" height="10.0" rx="2" fill="#2563eb"/>
+<rect x="180.0" y="258.0" width="71.52" height="10.0" rx="2" fill="#d97706"/>
+<text x="520.0" y="263.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#dc2626">GM 4.5 dB / PM 23.84 deg (FAIL_OPEN_ACTION)</text>
+</svg>
