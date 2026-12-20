@@ -1,0 +1,60 @@
+# Acceptance Criteria and Phase Gates
+
+- **Baseline:** P1 (2026-12-20)
+- **Purpose:** Define objective evidence required before a phase is marked complete and before any verification claim is made. This is a civil/industrial design and planning baseline; it does not claim a certified, airworthy, or field-qualified product.
+
+## Verification levels
+
+| Code | Level | Meaning |
+| :--- | :--- | :--- |
+| A | Analysis | Mathematical derivation, trade study, mass/energy/coverage analysis, or static review |
+| I | Inspection | Document/architecture/ICD/code/CAD review with traceable checklist |
+| S | Simulation | Executed MIL/SIL/Monte Carlo or reference-model simulation with seeded, reproducible outputs |
+| T | Test | Executed bench, HIL, Iron Bird, environmental, EMC, drop, or flight test under controlled procedures |
+| D | Demonstration | Crew/HMI task demonstration or end-to-end scenario demonstration |
+
+A simulation result is never labelled as a bench, environmental, or flight result. Missing tools are recorded as limitations or waivers rather than substituted claims. Review gates (SRR, PDR, CDR, TRR, PRR) are defined in [V-model gates](../v-model/v_model_gates.md).
+
+## Phase-gate criteria
+
+| Phase | Acceptance criteria | Required evidence | Status |
+| :--- | :--- | :--- | :--- |
+| P0 | Skeleton exists for all phase directories; toolchain probe runs; required tools pass and missing optional tools are explicit; baseline tests pass | `toolchain_report.md/json`, `pytest` result, CI workflow | Complete (2026-12-20) |
+| P1 | CONOPS, SRS/SWR/SAF requirements, ADR-0001/ADR-0002, acceptance criteria, V-model gates, risk register and traceability CSV exist; traceability and boundary validators pass; every SYS is linked to at least one SWR and one SAF | Requirement documents, ADRs, `traceability_matrix.csv`, validator outputs/tests | Complete (2026-12-20; 36 SYS, 33 SWR, 23 SAF; 55 SYS-SWR and 48 SYS-SAF links; every SYS linked; 24 risks; boundary and traceability validators PASS; 14 baseline/toolchain tests) |
+| P2 | System, airframe, electrical/power, avionics, software and crew-station architecture, ICD, state machines, EMC applicability matrix, standards baseline and preliminary DFM/DFA exist; interfaces, modes, failure behaviour and safety boundary traced to P1; PDR checklist passed | Architecture/ICD/state-machine docs, standards baseline, EMC matrix, PDR checklist, validators | Planned |
+| P3 | Aerodynamics, performance, mass, structures, CAD-as-code/STL, manufacturing drawings, tolerance, propulsion concept and material list exist and are reproducible | Aero/performance analysis, structural analysis, CAD/STL, BOM, drawings | Planned |
+| P4 | Propulsion, power, thermal, fuel/energy and environment design reported with margins | Propulsion/power analysis, thermal report, energy budget | Planned |
+| P5 | Sensors, avionics, embedded software, dual-processor partition and IPC design build and pass host tests/static analysis/coverage | Firmware, avionics architecture, host verification report | Planned |
+| P6 | Estimation, sensor fusion, navigation integrity and fault scenarios pass with thresholds | Fusion/navigation report, scenario matrix, plots | Planned |
+| P7 | Fly-by-wire, GNC, envelope protection, autopilot and crew takeover scenarios pass | GNC report, control-law tests, scenarios | Planned |
+| P8 | Swarm coordination, mission autonomy, datalink, crew station, cockpit design and payload gate reference pass; boundary audit clean | Swarm/mission/HMI/payload reports, scenario matrix, boundary audit | Planned |
+| P9 | MIL/SIL/digital-twin scenarios reproducible; HIL/bench/environmental/EMC/drop/flight test cards complete with pass/abort criteria; unexecuted cards `NOT_EXECUTED` | Verification report/summary, test cards, procedures, provenance | Planned |
+| P10 | FMEA/FTA, STRIDE, safety/security case, compliance roadmap and release checklist complete with residual risks | FMEA/FTA/threat CSVs, safety case, compliance roadmap | Planned |
+| P11 | Assurance hardening, SBOM, secure-update verifier, SIL bridge and boundary audit complete | Assurance report, SBOM, boundary audit | Planned |
+| P12 | External campaign dossiers, toolchain/qualification plan, security roadmap, regulatory tracker and readiness gates complete; zero external executions claimed | P12 package and evidence summary | Planned |
+
+## Quantitative thresholds and baseline targets
+
+These are P1 acceptance targets, not demonstrated results. They may be refined only through change control with traceability updated. Platform-class numbers are configuration-controlled and will be fixed with the product owner in P2/P3.
+
+- **Crew:** minimum one PIC on the flight deck; a mission operator station supports a second crew member. The crew can always inhibit payload release and take manual control.
+- **Authority:** HITL two-step payload approval with a default 30 s countdown and default-deny expiry; authority transfer/reclaim explicit and time-bounded; crew override, RTB, release inhibit and emergency descent each ≤ 2 actions and ≤ 3 s in the HMI benchmark.
+- **Payload:** at least six individually serialized non-hazardous payloads; exactly one released per command; release confirmation within a configured timeout (target ≤ 2 s); cell latch-out after use; post-release mass/CG update.
+- **Release interlocks:** 100 % of invalid-release cases denied (site, clearance, envelope, inventory/lock, approval, authority/link, health). Any unknown input is denial. Physical safe/arm independent of software.
+- **Friendly site:** multi-cue (geofence + cooperative ID + visual marker or crew confirmation) with fail-closed classification. A single spoofable cue never marks a site friendly.
+- **Flight envelope and geofence:** envelope protection active in normal and alternate modes; predicted geofence breach warned and contained; containment has priority over mission completion.
+- **Swarm:** authenticated encrypted link; separation monitoring and deconfliction; advisory task allocation only; break-safe on link loss; the crewed aircraft does not depend on the swarm for safety.
+- **Navigation:** fused estimate with covariance and confidence index; sensor fault isolation; GNSS-denied degradation explicit; DAA output ≥ 5 Hz and ≤ 500 ms track-to-display latency.
+- **Failsafe timing:** lost-link policy executes within the configured timeout; watchdog safe state and payload lock within the configured hardware window; tamper key zeroization and safe lock within their budgets; E-stop/emergency controls reachable.
+- **Energy:** reserve floor with early-return trigger; at least 20 % power margin over worst-case mission load; alternate field margin.
+- **Environment:** configured temperature, altitude, humidity, vibration, shock, ingress and EMC limits; no environmental or EMC qualification claimed without external chamber evidence.
+- **Logging:** UTC timestamps, unique IDs, configuration hash, critical-preserving buffer, exportable evidence.
+- **No prohibited functions:** zero excluded identifiers or interfaces; boundary audit at every phase gate; single payload-release gate; no second release path.
+
+## P0/P1 executed verification summary (2026-12-20)
+
+- Toolchain probe executed on the host; required tools present, optional tools recorded as missing.
+- Baseline validator PASS: required P0/P1 documents and 15 phase directories exist; ADR/CONOPS boundary phrases present; roadmap marks P0/P1 complete and P2–P12 planned.
+- Traceability validator PASS: 36 SYS, 33 SWR, 23 SAF; every SYS has at least one SWR and one SAF; parent columns match the matrix; no orphan SWR/SAF.
+- Test suite PASS at P0/P1 (toolchain, baseline and traceability tests).
+- No architecture, aerodynamic, structural, propulsion, firmware, simulation, HIL, bench, environmental, EMC, drop, flight or field evidence exists at P1.
