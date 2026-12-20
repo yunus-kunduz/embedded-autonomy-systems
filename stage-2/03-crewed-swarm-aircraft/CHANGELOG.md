@@ -2,6 +2,18 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P8] — 2026-12-20
+
+### Added — P8 mission autonomy, swarm, crew station and payload baseline (host-reference)
+
+- [P8 package](08-mission-autonomy-and-crew-station/README.md), [swarm coordination and autonomy](08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md), [encrypted datalink and link manager](08-mission-autonomy-and-crew-station/comms/encrypted_datalink_and_link_manager.md), [cockpit layout and reach](08-mission-autonomy-and-crew-station/crew_station/cockpit_layout_and_reach.md), [payload gate reference](08-mission-autonomy-and-crew-station/payload/payload_gate_reference.md), [security and SBOM reference](08-mission-autonomy-and-crew-station/security/security_and_sbom_reference.md) and [P8 exit checklist](08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md).
+- **Swarm and authority:** 6 scenarios, min separation 50 m (limit 50 m), break-safe on conflict, payload delegation UNCREWED when sufficient / CREWED when insufficient, crew approval required in every release proposal, crewed aircraft continues on lost link/auth failure; 4 authority modes with two-step 30 s approval and DENY on expiry.
+- **Payload gate:** 22-case Python mirror of the P5 C gate - nominal release (cell 2, release_count 1, latched 0x04), 11/11 interlock negatives denied with zero energy, unconfirmed release fault, same-cell re-arm denial and 8/8 one-hot cells.
+- **Datalink and cockpit:** 6 messages / 24.256 kbit/s, duty 2.5 % <= 5 %, EIRP 18 <= 20 dBm, reference AEAD stand-in (`crypto_validation=false`); 12 cockpit controls with max reach 650 mm <= 700 mm and all critical controls physical.
+- **SBOM:** 10 reference components, 0 supplier-qualified, no vulnerability scan or licence audit.
+- **Verification:** `validate_mission.py` PASS; 9 new tests (**81 total**); boundary 10/10 with 0 forbidden identifier hits and one payload-gate state machine.
+- **Honesty boundary:** no cockpit mock-up, human-factors trial, HIL, bench, environmental chamber, EMC laboratory or flight test was executed; no certification or airworthiness claim is made.
+
 ## [P7] — 2026-12-20
 
 ### Added — P7 fly-by-wire and GNC baseline (host-reference linear analysis)

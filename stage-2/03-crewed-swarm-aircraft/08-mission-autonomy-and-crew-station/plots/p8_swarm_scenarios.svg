@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 346" width="1000" height="346" role="img" aria-label="P8 swarm scenario minimum separation">
+<rect x="0" y="0" width="1000" height="346" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P8 swarm scenario minimum separation</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">limit 50.0 m; break-safe and lost-link behaviour</text>
+<text x="20.0" y="93.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SW-01</text>
+<rect x="120.0" y="76.0" width="480.00" height="22.0" rx="2" fill="#16a34a"/>
+<text x="610.0" y="92.0" font-family="sans-serif" font-size="10" font-weight="400" fill="#334155">80.0 m formation join</text>
+<text x="20.0" y="127.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SW-02</text>
+<rect x="120.0" y="110.0" width="300.00" height="22.0" rx="2" fill="#16a34a"/>
+<text x="430.0" y="126.0" font-family="sans-serif" font-size="10" font-weight="400" fill="#334155">50.0 m separation conflict</text>
+<text x="20.0" y="161.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SW-03</text>
+<rect x="120.0" y="144.0" width="480.00" height="22.0" rx="2" fill="#16a34a"/>
+<text x="610.0" y="160.0" font-family="sans-serif" font-size="10" font-weight="400" fill="#334155">80.0 m task allocation</text>
+<text x="20.0" y="195.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SW-04</text>
+<rect x="120.0" y="178.0" width="480.00" height="22.0" rx="2" fill="#16a34a"/>
+<text x="610.0" y="194.0" font-family="sans-serif" font-size="10" font-weight="400" fill="#334155">80.0 m payload delegation sufficient</text>
+<text x="20.0" y="229.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SW-05</text>
+<rect x="120.0" y="212.0" width="480.00" height="22.0" rx="2" fill="#16a34a"/>
+<text x="610.0" y="228.0" font-family="sans-serif" font-size="10" font-weight="400" fill="#334155">80.0 m payload delegation insufficient</text>
+<text x="20.0" y="263.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">SW-06</text>
+<rect x="120.0" y="246.0" width="384.00" height="22.0" rx="2" fill="#16a34a"/>
+<text x="514.0" y="262.0" font-family="sans-serif" font-size="10" font-weight="400" fill="#334155">64.0 m lost link and auth failure</text>
+</svg>

@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P7 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P8 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -84,10 +84,15 @@ jobs:
           python3 07-guidance-navigation-control/analysis/run_p7_analysis.py
           git diff --exit-code -- 07-guidance-navigation-control
 
+      - name: Regenerate P8 mission/payload outputs and verify determinism
+        run: |
+          python3 08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py
+          git diff --exit-code -- 08-mission-autonomy-and-crew-station
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P7 tests
+      - name: P0-P8 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -120,6 +125,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_embedded.py
           python3 11-configuration-and-toolchain/scripts/validate_perception.py
           python3 11-configuration-and-toolchain/scripts/validate_gnc.py
+          python3 11-configuration-and-toolchain/scripts/validate_mission.py
 
       - name: Confirm scope and safety statements remain present
         run: |
@@ -178,3 +184,9 @@ jobs:
           grep -q "FAIL_OPEN_ACTION" 07-guidance-navigation-control/data/p7_stability_margins.csv
           grep -q "FAIL_OPEN_ACTION" 07-guidance-navigation-control/data/p7_takeover_latency.csv
           grep -q "NOT_EXECUTED" 07-guidance-navigation-control/data/p7_pil_hil_scenarios.csv
+          grep -q "PASS_HOST_REFERENCE" 08-mission-autonomy-and-crew-station/data/p8_analysis_results.json
+          grep -qi "no certification" 08-mission-autonomy-and-crew-station/README.md
+          grep -qi "no airworthiness" 08-mission-autonomy-and-crew-station/README.md
+          grep -q "REFERENCE_AEAD_STANDIN_NOT_AES_GCM" 08-mission-autonomy-and-crew-station/data/p8_analysis_results.json
+          grep -q "NOT_EXECUTED" 08-mission-autonomy-and-crew-station/README.md
+          grep -q "no release authority" 08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md

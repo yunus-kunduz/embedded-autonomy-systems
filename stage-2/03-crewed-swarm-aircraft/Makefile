@@ -1,5 +1,5 @@
 # Stage 2 / Project 03 — Crewed Swarm Aircraft
-# P0-P7 baseline entry points. Targets are extended as phases P8-P12 are added.
+# P0-P8 baseline entry points. Targets are extended as phases P9-P12 are added.
 
 PYTHON ?= python3
 RUFF ?= ruff
@@ -11,6 +11,7 @@ POWER_DIR := 04-propulsion-power-and-environment
 EMBEDDED_DIR := 05-sensors-and-embedded-software
 PERCEPTION_DIR := 06-estimation-and-sensor-fusion
 GNC_DIR := 07-guidance-navigation-control
+MISSION_DIR := 08-mission-autonomy-and-crew-station
 ARCHITECTURE_DIR := 02-architecture
 
 .PHONY: check-toolchain validate lint typecheck test check
@@ -29,13 +30,14 @@ validate:
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_embedded.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_perception.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_gnc.py
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_mission.py
 
 lint:
-	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR)
-	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR)
+	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR)
+	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR)
 
 typecheck:
-	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR)
+	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR)
 
 test:
 	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests -q

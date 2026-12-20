@@ -1,0 +1,5 @@
+mode,description,default_action,crew_required
+CREWED_DIRECT,PIC flies; autonomy off,hold,True
+HOTL,Autonomy executes; crew may intervene,continue within envelope,True
+HITL,Listed actions require two-step approval,deny on expiry,True
+CONTINGENCY,Autonomous contingency (RTB/descent) with crew override,return to base,True

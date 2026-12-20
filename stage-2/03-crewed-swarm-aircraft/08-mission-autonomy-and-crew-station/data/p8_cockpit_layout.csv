@@ -1,0 +1,13 @@
+control,reach_mm,touchscreen,guarded,critical,within_reach,critical_physical_ok,critical_guarded_ok
+Side stick,420,False,False,True,True,True,True
+Throttle HOTAS,440,False,False,True,True,True,True
+Rudder pedals,650,False,False,True,True,True,True
+Payload safe/arm,520,False,True,True,True,True,True
+Release inhibit,500,False,True,True,True,True,True
+Swarm disable,540,False,True,True,True,True,True
+Emergency descent,510,False,True,True,True,True,True
+Master warning/caution,480,False,False,True,True,True,True
+LAD touchscreen,460,True,False,False,True,True,True
+Fire handle L,560,False,True,True,True,True,True
+Fire handle R,600,False,True,True,True,True,True
+Egress handle,470,False,True,True,True,True,True
