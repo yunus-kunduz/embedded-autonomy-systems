@@ -241,6 +241,32 @@
   .case-result .verdict.ok { color: var(--success); }
   .case-result .verdict.no { color: var(--danger); }
 
+  /* ---------- operator alerts, modal ---------- */
+  .alert-strip { display: flex; gap: 8px; flex-wrap: wrap; min-height: 28px; align-items: center; }
+  .alert {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
+    padding: 3px 9px; border-radius: 4px; border: 1px solid;
+  }
+  .alert.warning { color: #ff9a92; border-color: rgba(226,87,76,.6); background: rgba(226,87,76,.1); }
+  .alert.caution { color: var(--amber); border-color: rgba(245,179,80,.55); background: rgba(245,179,80,.08); }
+  .alert.advisory { color: var(--info); border-color: rgba(90,169,230,.5); background: rgba(90,169,230,.08); }
+  .alert.ok { color: var(--success); border-color: rgba(79,194,107,.4); background: rgba(79,194,107,.06); }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(3,7,11,.72); backdrop-filter: blur(3px);
+    z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal { width: min(580px, 100%); max-height: 80vh; overflow: auto; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 12px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .modal-body { padding: 14px; font-size: 12.5px; color: var(--muted); }
+  .modal-body h4 { margin: 12px 0 4px; color: var(--text); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  .modal-body h4:first-child { margin-top: 0; }
+  .modal-body ul { margin: 4px 0; padding-left: 18px; }
+  .modal-body kbd { font-family: var(--mono); background: #08121b; border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 5px; color: var(--text); font-size: 11px; }
+  .feasibility { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border: 1px dashed var(--line-2); border-radius: 6px; padding: 6px 8px; }
+  .feasibility.warn { color: var(--amber); border-color: rgba(245,179,80,.5); }
+  .feasibility.fail { color: var(--danger); border-color: rgba(226,87,76,.5); }
+
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
     .instruments { grid-template-columns: 220px 150px minmax(0,1fr); }
@@ -283,6 +309,7 @@
     <span class="chip" id="missionClock">T+00:00</span>
     <span class="chip phase" id="phaseBadge">DOCKED</span>
     <span class="chip run" id="simStateBadge">READY</span>
+    <button class="chip" id="helpBtn" type="button" aria-haspopup="dialog" title="Help and shortcuts">?</button>
     <a class="chip" href="../">← Aircraft simulator</a>
   </div>
 </header>
@@ -299,6 +326,7 @@
           Queue sites in visit order; the robot walks and holds at each one.
         </p>
         <ul class="site-list" id="siteList"></ul>
+        <div class="feasibility" id="energyEstimate">–</div>
         <ol class="wp-list" id="queueList" aria-label="Queued route" style="margin-top:8px"></ol>
         <div class="btn-row" style="margin-top:10px">
           <button class="btn primary" id="startBtn" type="button">START MISSION</button>
@@ -347,6 +375,7 @@
 
   <!-- ==================== STAGE ==================== -->
   <section class="stage" aria-label="Robot simulation">
+    <div class="alert-strip" id="alertStrip" role="status" aria-live="polite"></div>
     <div class="card map-card">
       <div class="card-head"><strong>Placement field</strong><span id="mapInfo">60 m × 60 m · grid 10 m</span><div class="view-tabs" role="tablist"><button id="tabMap" class="active" role="tab" aria-selected="true">MAP</button><button id="tabSystems" role="tab" aria-selected="false">SYSTEMS</button></div></div>
       <div class="map-wrap">
@@ -674,6 +703,34 @@
   <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems">repository</a>
 </footer>
 
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head"><strong id="helpTitle">Simulator help</strong><button class="btn" id="helpClose" type="button">Close</button></div>
+    <div class="modal-body">
+      <h4>Keyboard</h4>
+      <ul>
+        <li><kbd>Space</kbd> start / pause / resume the mission</li>
+        <li><kbd>R</kbd> reset the simulation (the route is restored)</li>
+        <li><kbd>Esc</kbd> close this dialog</li>
+      </ul>
+      <h4>Conventions</h4>
+      <ul>
+        <li>Field coordinates are local metres: <strong>N</strong> north and <strong>E</strong> east from the field origin; the dock is at −22 N / −22 E.</li>
+        <li>Heading is a compass angle: 0° north, 90° east, 180° south, 270° west.</li>
+        <li>The tripod gait keeps three feet in stance. The static margin is the minimum distance from the COM projection to the support polygon over the gait cycle and CoM offset directions.</li>
+      </ul>
+      <h4>Mission notes</h4>
+      <ul>
+        <li>At a site the robot holds until the placement gate passes and you approve and place, or you skip the site. This is deliberate: the gate is fail-closed and operator-in-the-loop.</li>
+        <li>No-go zones are planning constraints: a coordinate inside or across one is rejected.</li>
+        <li>The P6 case card replays the 15 documented site-verification cases against the same rules as the live gate.</li>
+      </ul>
+      <h4>Scope</h4>
+      <p style="margin:4px 0">This is a deterministic host simulation for research and education. It is not production robot software and does not command any real robot.</p>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -710,6 +767,11 @@
   var SLOPE_ZONES = [
     { name: 'Gentle ridge', slope: 8, colour: 'rgba(245,179,80,.09)', stroke: 'rgba(245,179,80,.45)', poly: [[-4, -6], [14, -10], [20, 6], [4, 12]] },
     { name: 'Steep ridge', slope: 20, colour: 'rgba(226,87,76,.10)', stroke: 'rgba(226,87,76,.55)', poly: [[16, 8], [30, 4], [32, 20], [18, 24]] }
+  ];
+  // No-go zones (circles in field metres): planning constraints, never enterable.
+  var NO_GO = [
+    { name: 'NO-GO 1', north: 20, east: -8, r: 6 },
+    { name: 'NO-GO 2', north: -12, east: 18, r: 5 }
   ];
 
   // ------------------------------------------------------------------
@@ -760,6 +822,19 @@
       if (pointInPolygon(z.poly, north, east)) slope = Math.max(slope, z.slope);
     });
     return slope;
+  }
+
+  function insideNoGo(north, east) {
+    return NO_GO.some(function (z) { return Math.hypot(north - z.north, east - z.east) <= z.r; });
+  }
+  function segmentHitsNoGo(fromN, fromE, toN, toE) {
+    var dE = toE - fromE, dN = toN - fromN;
+    var len2 = dE * dE + dN * dN;
+    return NO_GO.some(function (z) {
+      var t = len2 < 1e-9 ? 0 : clamp(((z.east - fromE) * dE + (z.north - fromN) * dN) / len2, 0, 1);
+      var px = fromE + t * dE, py = fromN + t * dN;
+      return Math.hypot(px - z.east, py - z.north) <= z.r;
+    });
   }
 
   // ------------------------------------------------------------------
@@ -848,6 +923,7 @@
   function queueSite(site) {
     if (S.running) { log('WARN', 'Stop the simulation before editing the route'); return; }
     if (S.placedSites[site.id]) { log('WARN', site.id + ' already has a placed stake'); return; }
+    if (insideNoGo(site.north, site.east)) { log('WARN', site.id + ' is inside a no-go zone'); return; }
     S.queue.push({ kind: 'SITE', id: site.id, north: site.north, east: site.east });
     log('MODE', site.id + ' queued');
     renderSites();
@@ -1202,6 +1278,10 @@
       var c = z.poly.reduce(function (a, p) { return [a[0] + p[0] / z.poly.length, a[1] + p[1] / z.poly.length]; }, [0, 0]);
       svgEl('text', { x: sx(c[1]), y: sy(c[0]), fill: z.stroke, 'font-size': 11, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, zones).textContent = z.slope + '° · ' + z.name;
     });
+    NO_GO.forEach(function (z) {
+      svgEl('circle', { cx: sx(z.east), cy: sy(z.north), r: (z.r * view.s).toFixed(1), fill: 'rgba(226,87,76,.07)', stroke: '#e2574c', 'stroke-width': 1.4, 'stroke-dasharray': '5 5' }, zones);
+      svgEl('text', { x: sx(z.east), y: sy(z.north) + 4, fill: '#e2574c', 'font-size': 10, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, zones).textContent = z.name;
+    });
 
     var sites = el('mapSites');
     clear(sites);
@@ -1316,8 +1396,7 @@
     renderSupportPolygon();
   }
 
-  function renderTelemetry() {
-    el('telNe').textContent = fmt(S.rb.north, 1) + ' / ' + fmt(S.rb.east, 1) + ' m';
+  function renderTelemetry() {    el('telNe').textContent = fmt(S.rb.north, 1) + ' / ' + fmt(S.rb.east, 1) + ' m';
     el('telHdg').textContent = String(Math.round((S.rb.hdg / DEG + 360) % 360) % 360).padStart(3, '0') + '°';
     el('telMass').textContent = fmt(1.9816 - (CELLS.count - S.cellsLeft) * (CELLS.markerMass + CELLS.sensorMass), 3) + ' kg';
     var battPct = batteryPercent();
@@ -1332,11 +1411,58 @@
     el('telStance').textContent = S.phase === 'SAFE_STOP' ? '5' : '3';
   }
 
+  function energyEstimate() {
+    var len = 0;
+    var prev = { north: S.rb.north, east: S.rb.east };
+    if (S.target) { len += dist(prev, S.target); prev = S.target; }
+    S.queue.forEach(function (q) { len += dist(prev, q); prev = q; });
+    len += dist(prev, HOME);
+    var speed = 0.333;
+    return {
+      len: len,
+      minutes: len / speed / 60,
+      wh: len / speed * 45 / 3600,
+      available: Math.max(0, S.batteryWh - BATTERY.wh * 0.2)
+    };
+  }
+  function renderEnergy() {
+    var e = energyEstimate();
+    var node = el('energyEstimate');
+    var cls = e.wh > e.available ? 'fail' : e.wh > e.available * 0.8 ? 'warn' : '';
+    node.className = 'feasibility ' + cls;
+    node.textContent = 'Route ' + fmt(e.len, 0) + ' m · est. ' + fmt(e.minutes, 1) + ' min · est. ' +
+      fmt(e.wh, 1) + ' Wh (available ' + fmt(e.available, 1) + ' Wh)';
+  }
+
+  function activeAlerts() {
+    var list = [];
+    if (S.fault === 'STUCK' || S.phase === 'SAFE_STOP') list.push(['warning', 'LEG', 'SAFE STOP · PAYLOAD LOCKED']);
+    if (S.fault === 'VIO_DROPOUT') list.push(['caution', 'VIO', 'DROPOUT · POSE DEGRADED']);
+    if (S.fault === 'SLIP') list.push(['caution', 'FOOT', 'SLIP · RECOVERY STRIDE']);
+    if (S.phase === 'SITE_HOLD') {
+      var gate = gateResults();
+      if (!gate.all) list.push(['caution', 'SITE GATE', 'INHIBITED']);
+      else list.push(['advisory', 'SITE GATE', 'READY · AWAITING APPROVAL']);
+    }
+    var slope = slopeAt(S.rb.north, S.rb.east);
+    if (slope > GAIT.maxSlope) list.push(['caution', 'TERRAIN', 'SLOPE ' + fmt(slope, 0) + '°']);
+    if (batteryPercent() < 20) list.push(['caution', 'BATT', fmt(batteryPercent(), 0) + ' %']);
+    if (!list.length) list.push(['ok', 'STATUS', S.running ? 'ALL SYSTEMS NOMINAL' : 'STANDBY']);
+    return list;
+  }
+  function renderAlerts() {
+    var html = '';
+    activeAlerts().forEach(function (a) {
+      html += '<span class="alert ' + a[0] + '">' + a[1] + ' · ' + a[2] + '</span>';
+    });
+    el('alertStrip').innerHTML = html;
+  }
+
   var lastSlow = -10;
   function renderSlow() {
     if (S.running && S.time - lastSlow < 0.2) return;
     lastSlow = S.time;
-    renderPayload(); renderTelemetry(); renderInstruments();
+    renderPayload(); renderTelemetry(); renderInstruments(); renderEnergy(); renderAlerts();
     el('missionClock').textContent = clockText(S.time);
     var progress = S.phase === 'DOCKED' && S.summary ? 100 : clamp(Math.round(100 * S.distance / Math.max(1, estimateLength())), 0, 99);
     el('missionProgress').style.width = progress + '%';
@@ -1901,6 +2027,12 @@
       box.addEventListener('change', renderChecklist);
     });
     el('runCaseBtn').addEventListener('click', runSelectedCase);
+    el('helpBtn').addEventListener('click', function () { el('helpModal').hidden = false; });
+    el('helpClose').addEventListener('click', function () { el('helpModal').hidden = true; });
+    el('helpModal').addEventListener('click', function (ev) { if (ev.target === el('helpModal')) el('helpModal').hidden = true; });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') el('helpModal').hidden = true;
+    });
     renderChecklist();
     drawPlan();
     renderSlow();
@@ -1928,6 +2060,8 @@
       var err = '';
       if (!isFinite(n) || !isFinite(e)) err = 'Enter numeric north/east coordinates.';
       else if (Math.abs(n) > FIELD.half || Math.abs(e) > FIELD.half) err = 'Coordinate is outside the 60 m × 60 m field.';
+      else if (insideNoGo(n, e)) err = 'Coordinate is inside a no-go zone.';
+      else if (segmentHitsNoGo(S.rb.north, S.rb.east, n, e)) err = 'Straight route crosses a no-go zone; choose another point.';
       if (S.running) err = 'Stop the simulation before editing the route.';
       el('coordError').textContent = err;
       if (err) return;
