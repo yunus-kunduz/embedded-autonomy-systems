@@ -17,7 +17,7 @@
 | Reference update verifier | 12 scenarios, 17 rows, 5 accepted, 12 rejected, 17 passed, crypto_validation=false |
 | Host C SIL bridge | 8 scenarios, 8 passed, 44 steps, host-only GCC C11 + ctypes |
 | Boundary audit | 12/12 checks passed, 0 forbidden hits |
-| P0-P10 artifact index | 272 entries, 4895721 bytes, index digest 59bc32f864518194e0ddf505c9ddb042c11d92fb0321c2cf748519c699ee08a9 |
+| P0-P10 artifact index | 272 entries, 4905970 bytes, index digest b0c35012841111ad6069c90aa60a1e0402582e60f2c6497b2b071d07d3b1b82b |
 
 ## Output index
 

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "single_placement_gate_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "expected_callers": [
+    "05-embedded-control-and-avionics/firmware/src/payload_gate.c"
+  ],
+  "firmware_call_sites": [
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 49,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 52,
+      "call": "(void)hal_set_cell_driver(index, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 371,
+      "call": "} else if (!hal_latch_enable_set(true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 412,
+      "call": "} else if (!hal_latch_enable_set(true) || (hal_active_cell_mask() != 0u)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 431,
+      "call": "if (!hal_latch_enable_set(true) ||"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 432,
+      "call": "!hal_set_cell_driver(gate->target_cell, true)) {"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 450,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 454,
+      "call": "(void)hal_latch_enable_set(false);"
+    },
+    {
+      "file": "05-embedded-control-and-avionics/firmware/src/payload_gate.c",
+      "line": 473,
+      "call": "(void)hal_set_cell_driver(gate->target_cell, false);"
+    }
+  ],
+  "firmware_call_site_count": 9,
+  "p12_direct_energy_calls": 0,
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "scanned_file_count": 23,
+  "scanned_files": [
+    "11-configuration-and-toolchain/scripts/validate_external_validation.py",
+    "11-configuration-and-toolchain/tests/test_external_validation.py",
+    "14-external-validation-readiness/README.md",
+    "14-external-validation-readiness/analysis/run_p12_analysis.py",
+    "14-external-validation-readiness/data/p12_action_catalog.json",
+    "14-external-validation-readiness/data/p12_analysis_results.json",
+    "14-external-validation-readiness/data/p12_artifact_index.csv",
+    "14-external-validation-readiness/data/p12_boundary_scan.json",
+    "14-external-validation-readiness/data/p12_campaign_plan.csv",
+    "14-external-validation-readiness/data/p12_campaign_readiness.json",
+    "14-external-validation-readiness/data/p12_parameters.json",
+    "14-external-validation-readiness/data/p12_provenance.json",
+    "14-external-validation-readiness/data/p12_readiness_evaluation.json",
+    "14-external-validation-readiness/data/p12_readiness_gates.csv",
+    "14-external-validation-readiness/data/p12_regulatory_actions.csv",
+    "14-external-validation-readiness/data/p12_security_roadmap.csv",
+    "14-external-validation-readiness/data/p12_toolchain_plan.csv",
+    "14-external-validation-readiness/plots/p12_campaign_coverage.svg",
+    "14-external-validation-readiness/plots/p12_external_action_status.svg",
+    "14-external-validation-readiness/plots/p12_readiness_gates.svg",
+    "14-external-validation-readiness/readiness/p12_readiness_report.md",
+    "14-external-validation-readiness/release/p12_release_manifest.json",
+    "14-external-validation-readiness/verification/p12_external_validation_report.md"
+  ],
+  "firmware_files_scanned": 40,
+  "firmware_forbidden_identifier_hits": 0,
+  "p10_boundary_pass": true,
+  "p11_boundary_pass": true,
+  "host_executed_cards": 28,
+  "physical_cards_not_executed": 28,
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "all 18 P12 safety flags are true",
+      "passes": true,
+      "detail": "18/18 true"
+    },
+    {
+      "check_id": "BA-02",
+      "name": "release authority is advisory only to the P5 placement gate",
+      "passes": true,
+      "detail": "release_authority=NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE"
+    },
+    {
+      "check_id": "BA-03",
+      "name": "no operational release, certification or compliance claim",
+      "passes": true,
+      "detail": "all claim flags false"
+    },
+    {
+      "check_id": "BA-04",
+      "name": "single placement gate sole caller is payload_gate.c",
+      "passes": true,
+      "detail": "callers=['05-embedded-control-and-avionics/firmware/src/payload_gate.c']"
+    },
+    {
+      "check_id": "BA-05",
+      "name": "firmware latch/cell call sites unchanged at 9",
+      "passes": true,
+      "detail": "call_sites=9"
+    },
+    {
+      "check_id": "BA-06",
+      "name": "no direct energy call in P12 sources",
+      "passes": true,
+      "detail": "direct_energy_calls=0"
+    },
+    {
+      "check_id": "BA-07",
+      "name": "zero forbidden identifier hits in P12 scanned files",
+      "passes": true,
+      "detail": "files=23 hits=0"
+    },
+    {
+      "check_id": "BA-08",
+      "name": "zero forbidden identifier hits in firmware sources",
+      "passes": true,
+      "detail": "files=40 hits=0"
+    },
+    {
+      "check_id": "BA-09",
+      "name": "P10 boundary snapshot passes",
+      "passes": true,
+      "detail": "passes=True"
+    },
+    {
+      "check_id": "BA-10",
+      "name": "P11 boundary snapshot passes",
+      "passes": true,
+      "detail": "passes=True"
+    },
+    {
+      "check_id": "BA-11",
+      "name": "28 physical cards remain NOT_EXECUTED and 28 host cards are executed",
+      "passes": true,
+      "detail": "physical=28 host=28"
+    },
+    {
+      "check_id": "BA-12",
+      "name": "zero execution claims across all P12 trackers",
+      "passes": true,
+      "detail": "execution_claims=0"
+    },
+    {
+      "check_id": "BA-13",
+      "name": "all 33 external gaps covered and none executed",
+      "passes": true,
+      "detail": "covered=33"
+    },
+    {
+      "check_id": "BA-14",
+      "name": "all 18 P10 threats are externally validated and in the security roadmap",
+      "passes": true,
+      "detail": "covered=18 external=18"
+    }
+  ],
+  "passes": true
+}

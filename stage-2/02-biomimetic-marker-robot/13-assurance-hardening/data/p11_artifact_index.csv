@@ -3,10 +3,10 @@ phase,path,extension,size_bytes,sha256
 00-program-management,00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md,.md,5137,bdd8e4b121d4495ef8a5d09e7acc7a3f7746148fd029090cc7ac51f8b250c2b6
 00-program-management,00-program-management/decisions/ADR-0003-architecture-baseline-and-safety-partition.md,.md,5447,d5acf2ed92b5107c0885d138d2c88e954e6ce48ea9482f8e652c4b99b1a0b0e1
 00-program-management,00-program-management/manufacturing/industrial_manufacturing_strategy.md,.md,20649,4e0b53e03961f28b371db4e4a80338ad3857fd58ecec2d14660167c433dfbcc4
-00-program-management,00-program-management/risk-register/risk_register.md,.md,54076,85a5062cfc60ede41ae07ae4173e5e6ebbd935cd4adbb1bafba090fe9aa015ee
-00-program-management,00-program-management/roadmap/roadmap.md,.md,52371,e3f9090eb80f64b2ce3131e383f107780f312bed447b6d6b33db92e92f9abb7f
+00-program-management,00-program-management/risk-register/risk_register.md,.md,56485,f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f
+00-program-management,00-program-management/roadmap/roadmap.md,.md,59641,7aea9d3e1e090ffeed30182a9177c18491da2ecea5b86fba46887d44a5ee9682
 00-program-management,00-program-management/traceability/traceability_matrix.csv,.csv,8641,b3a74c312be859f88f99e191bdfcfac9765b7c496fd3a050bfef2f0e815d5279
-01-requirements,01-requirements/acceptance-criteria/acceptance_criteria.md,.md,54144,cec9a657d4ebd9105b6edd20d183931fea7b7f874867b307a30236099e207561
+01-requirements,01-requirements/acceptance-criteria/acceptance_criteria.md,.md,54714,0efc5874dc2a71bdb8190d167832df229c7a58ccf561477fd0bc2efd6e454789
 01-requirements,01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md,.md,5196,809c022daa665ea9d06fb95eddce140c081530e05d49207287289cb24cccb6ca
 01-requirements,01-requirements/conops/conops.md,.md,17033,572eb864b016700ffed9c42808e1efcd2a70f766c9115f45ba8e966b6c46103b
 01-requirements,01-requirements/safety-requirements/safety_requirements.md,.md,7298,3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d
@@ -246,8 +246,8 @@ phase,path,extension,size_bytes,sha256
 10-safety-security-and-compliance,10-safety-security-and-compliance/README.md,.md,22175,d395ae92d7b1360bd4f89db8af611b66757186cb25a976b7947a14d911889f9a
 10-safety-security-and-compliance,10-safety-security-and-compliance/analysis/run_p10_analysis.py,.py,182488,051a18663aceb0aeabe4bbc173f77d9e95fd9e68c0cec5dc0de9abe00081ae96
 10-safety-security-and-compliance,10-safety-security-and-compliance/compliance/p10_compliance_roadmap.md,.md,17810,239bfb2b63bfc0a7f99cdedbd06f30b22d6450e2a5dfcb3e7905e705c4e1e486
-10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_analysis_results.json,.json,300512,6da7a4db75cc787ced01b08651a85debdd4beb0600839527fa0601f9fd4e3335
-10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_artifact_index.csv,.csv,40421,45eceec1d54cddf8ccea454098e74a690542a3c03ec76d4bd47ca97efd878ef2
+10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_analysis_results.json,.json,300512,fd676a685768c478377b18c10326191b5b8561e53e37ddfb001ebd384d9beef0
+10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_artifact_index.csv,.csv,40421,b69f6bf8b58e9ce11fd843894c34470d5db64b164debc3a5125337c68eac4b1b
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_assessment_catalog.json,.json,90122,60d15a9ecb2eecacefd27a00f744668a0fd77775616093d301fc33930db502cb
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_boundary_scan.json,.json,6694,3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_compliance_roadmap.csv,.csv,24684,e729fa61d7f2f5218fe13a0532648ad956ba41397fb14278bed5603d2094d729
@@ -257,8 +257,8 @@ phase,path,extension,size_bytes,sha256
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_fta_importance.csv,.csv,2814,ebac4a8fe5794808d59cc058b2b07c7ccaece41c2303e97e0b83e0e0f2b93724
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_fta_tree_summary.csv,.csv,1084,846916136d7e401d493913443d41924a3eed4f5a0c54f2916d4b3a53be8fe90d
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_parameters.json,.json,5319,7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa
-10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_provenance.json,.json,10418,f193502b9cb1a773244bf7427adbbaa32e1eae62e27387519502a2cddcd188e1
-10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_release_checklist.csv,.csv,9835,df804e9a1bec365fad10364b586c64cd8ae33580db0f47da797ae7c08d0194c8
+10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_provenance.json,.json,10418,1b3394a926b3ea86b767a5246f81bb9aa9e42c75869520ddb614a72752ca43b3
+10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_release_checklist.csv,.csv,9835,b1bd2382571d70bfdb9e1b0ea83bc9f0755c4a8b0b64cb64d975dbd7b4ded5f3
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_risk_escalation.csv,.csv,5117,b92b1182316b41f896f8aa5ce3f4a46cb13ed0d13ea41c0b678c79a7db39b634
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_safety_requirements.csv,.csv,13242,0f505bcaa06ed7de2334b2d7060d3bb9e645b97492f875314bcccaaa8b62d322
 10-safety-security-and-compliance,10-safety-security-and-compliance/data/p10_threat_model.csv,.csv,13991,279d9781acf9ab0b84507443356ecac345e7882bee5a8bc1adbf9a67aa9bac33
@@ -267,7 +267,7 @@ phase,path,extension,size_bytes,sha256
 10-safety-security-and-compliance,10-safety-security-and-compliance/plots/p10_fmea_rpn.svg,.svg,12503,d99e1e0b65666d1f3acc69c705d5aeb2f2558fe44ea586428f48492b266f2e52
 10-safety-security-and-compliance,10-safety-security-and-compliance/plots/p10_fta_importance.svg,.svg,6425,40935f56148f4e1da3079833672313f5536ffe74ff518f3eddbd74123b110ff1
 10-safety-security-and-compliance,10-safety-security-and-compliance/plots/p10_stride_risk.svg,.svg,10000,598c083dea0bf931da6da8e039c090a55cf01806fac2ca5d100ecbac53574983
-10-safety-security-and-compliance,10-safety-security-and-compliance/release/p10_release_checklist.md,.md,16574,000c1988ea26e2469c92e845ca44ae731011ca82c81e56dcbc45ba13794720d9
-10-safety-security-and-compliance,10-safety-security-and-compliance/release/p10_release_manifest.json,.json,5850,e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3
+10-safety-security-and-compliance,10-safety-security-and-compliance/release/p10_release_checklist.md,.md,16574,334f99435e8273b57a2bbba76a8a3eec7fad049f32a9f62e04ddc4719f3748eb
+10-safety-security-and-compliance,10-safety-security-and-compliance/release/p10_release_manifest.json,.json,5850,d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5
 10-safety-security-and-compliance,10-safety-security-and-compliance/safety/p10_safety_security_case.md,.md,30314,c9b11e1c900127b6936f983f9d2e5371ad0399e4e5d153fdb1ded5025df04c62
-10-safety-security-and-compliance,10-safety-security-and-compliance/verification/p10_assurance_report.md,.md,8061,2849894935c6bc0e4dd4ddfdc3e193d4a211ab82f1ec59b3d5f546539e22e4fb
+10-safety-security-and-compliance,10-safety-security-and-compliance/verification/p10_assurance_report.md,.md,8061,70fee8d5142e7be6c1c514683d1f2c1ef109ebed0a2ceae5cbb5bf84ecbd7c56

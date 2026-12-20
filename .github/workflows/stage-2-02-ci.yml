@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P11 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P12 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,7 +50,7 @@ jobs:
       - name: Type check
         run: make typecheck
 
-      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation, safety/security/compliance and assurance-hardening checks
+      - name: Traceability, baseline/boundary, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation, safety/security/compliance, assurance-hardening and external-validation readiness checks
         run: make validate
 
       - name: Regenerate P3 outputs and verify determinism
@@ -112,10 +112,15 @@ jobs:
           python3 13-assurance-hardening/analysis/run_p11_analysis.py
           git diff --exit-code -- 13-assurance-hardening 12-results-and-evidence/p11
 
+      - name: Regenerate P12 external-validation readiness outputs and verify determinism
+        run: |
+          python3 14-external-validation-readiness/analysis/run_p12_analysis.py
+          git diff --exit-code -- 14-external-validation-readiness 12-results-and-evidence/p12
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P11 tests
+      - name: P0-P12 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -138,7 +143,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation, safety/security/compliance and assurance-hardening validators
+      - name: Run boundary, traceability, architecture, mechanical, power, embedded, perception, mission, payload/cyber, verification/validation, safety/security/compliance, assurance-hardening and external-validation readiness validators
         run: |
           python3 11-configuration-and-toolchain/scripts/validate_baseline.py
           python3 11-configuration-and-toolchain/scripts/validate_traceability.py
@@ -152,6 +157,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_verification.py
           python3 11-configuration-and-toolchain/scripts/validate_safety.py
           python3 11-configuration-and-toolchain/scripts/validate_assurance.py
+          python3 11-configuration-and-toolchain/scripts/validate_external_validation.py
 
       - name: Confirm excluded-scope statements remain present
         run: |
@@ -227,3 +233,14 @@ jobs:
           grep -q "HOST_C_SIL_BRIDGE_FEASIBLE_NOT_TARGET_BUILD" 13-assurance-hardening/data/p11_sil_bridge_results.json
           grep -q "NOT_EXECUTED" 13-assurance-hardening/data/p11_boundary_scan.json
           grep -q '"overall": "PASS_HOST_REFERENCE"' 13-assurance-hardening/data/p11_analysis_results.json
+          grep -qi "planning" 14-external-validation-readiness/README.md
+          grep -qi "no bench" 14-external-validation-readiness/README.md
+          grep -q "bench_or_field_evidence=NONE" 14-external-validation-readiness/README.md
+          grep -q "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED" 14-external-validation-readiness/data/p12_parameters.json
+          grep -q "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED" 14-external-validation-readiness/data/p12_analysis_results.json
+          grep -q "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM" 14-external-validation-readiness/data/p12_analysis_results.json
+          grep -q "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE" 14-external-validation-readiness/data/p12_analysis_results.json
+          grep -q "NOT_EXECUTED" 14-external-validation-readiness/data/p12_boundary_scan.json
+          grep -q "PLANNED_EXTERNAL_NOT_IMPLEMENTED" 14-external-validation-readiness/data/p12_security_roadmap.csv
+          grep -q "BLOCKED_EXTERNAL" 14-external-validation-readiness/data/p12_readiness_gates.csv
+          grep -q '"overall": "PASS_HOST_REFERENCE"' 14-external-validation-readiness/data/p12_analysis_results.json

@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "scope": {
+    "project": "stage-2/02-biomimetic-marker-robot",
+    "phase": "P12",
+    "title": "External validation readiness: campaign dossiers, target toolchain plan, security remediation roadmap, regulatory action tracker and readiness gates",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_placement_gate_sole_release_path": true,
+    "soc_advisory_only": true,
+    "planning_only": true,
+    "external_execution": "NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false
+  },
+  "safety": {
+    "single_placement_gate_sole_release_path": true,
+    "no_direct_release_authority": true,
+    "soc_advisory_only": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "no_destructive_anti_tamper": true,
+    "visible_recoverable_payload": true,
+    "planning_only_no_external_execution": true,
+    "physical_cards_not_executed": true,
+    "no_certification_or_compliance_claim": true,
+    "no_operational_release_authorization": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "campaigns_traceable_to_p9_cards": true,
+    "security_roadmap_covers_all_threats": true,
+    "regulatory_tracker_covers_all_external_gaps": true,
+    "readiness_gates_fail_closed": true,
+    "external_execution_blocked": true,
+    "no_target_build_or_hil_claim": true
+  },
+  "expected_counts": {
+    "campaigns": 28,
+    "campaign_hil": 5,
+    "campaign_bench": 8,
+    "campaign_environmental": 4,
+    "campaign_emc": 3,
+    "campaign_drop": 2,
+    "campaign_field": 6,
+    "campaigns_executed": 0,
+    "toolchain_items": 12,
+    "security_actions": 11,
+    "threats_total": 18,
+    "threats_residual_high": 5,
+    "regulatory_actions": 16,
+    "regulatory_gap_actions": 10,
+    "regulatory_programme_actions": 6,
+    "external_gaps": 33,
+    "external_gaps_covered": 33,
+    "readiness_gates": 10,
+    "physical_cards_not_executed": 28,
+    "boundary_checks": 14,
+    "artifact_index_entries": 297,
+    "artifact_index_total_bytes": 5402957
+  },
+  "campaign_policy": {
+    "status": "PLANNED_NOT_EXECUTED",
+    "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+    "execution_claim": false,
+    "category_order": [
+      "HIL",
+      "BENCH",
+      "ENVIRONMENTAL",
+      "EMC",
+      "DROP",
+      "FIELD"
+    ],
+    "expected_by_category": {
+      "HIL": 5,
+      "BENCH": 8,
+      "ENVIRONMENTAL": 4,
+      "EMC": 3,
+      "DROP": 2,
+      "FIELD": 6
+    },
+    "category_gap_categories": {
+      "HIL": [
+        "BATTERY",
+        "FUNCTIONAL_SAFETY_LIFECYCLE",
+        "MACHINERY_ROBOT_SAFETY",
+        "PRODUCT_SECURITY"
+      ],
+      "BENCH": [
+        "BATTERY",
+        "FUNCTIONAL_SAFETY_LIFECYCLE",
+        "INGRESS_IP67",
+        "MACHINERY_ROBOT_SAFETY",
+        "PRODUCT_SECURITY"
+      ],
+      "ENVIRONMENTAL": [
+        "ENVIRONMENTAL_MIL_STD_810H",
+        "INGRESS_IP67"
+      ],
+      "EMC": [
+        "EMC_MIL_STD_461_STYLE",
+        "RADIO_SPECTRUM"
+      ],
+      "DROP": [
+        "ENVIRONMENTAL_MIL_STD_810H",
+        "INGRESS_IP67"
+      ],
+      "FIELD": [
+        "BATTERY",
+        "MACHINERY_ROBOT_SAFETY",
+        "MATERIALS_SUPPLY_CHAIN",
+        "PRIVACY",
+        "RADIO_SPECTRUM"
+      ]
+    },
+    "category_default_risk_ids": {
+      "HIL": [
+        "RISK-010",
+        "RISK-018",
+        "RISK-019",
+        "RISK-024"
+      ],
+      "BENCH": [
+        "RISK-001",
+        "RISK-004",
+        "RISK-007",
+        "RISK-019"
+      ],
+      "ENVIRONMENTAL": [
+        "RISK-015",
+        "RISK-019",
+        "RISK-025",
+        "RISK-031"
+      ],
+      "EMC": [
+        "RISK-008",
+        "RISK-019",
+        "RISK-020"
+      ],
+      "DROP": [
+        "RISK-004",
+        "RISK-015",
+        "RISK-019",
+        "RISK-030"
+      ],
+      "FIELD": [
+        "RISK-011",
+        "RISK-012",
+        "RISK-013",
+        "RISK-019",
+        "RISK-021"
+      ]
+    },
+    "field_order": [
+      "campaign_id",
+      "card_id",
+      "category",
+      "title",
+      "requirement_ids",
+      "status",
+      "readiness",
+      "objective",
+      "local_evidence",
+      "facility",
+      "article",
+      "instrumentation",
+      "personnel",
+      "approvals",
+      "data_package",
+      "entry_criteria",
+      "exit_criteria",
+      "abort_criteria",
+      "dependencies",
+      "risk_ids",
+      "linked_gap_ids",
+      "linked_toolchain_ids",
+      "execution_claim"
+    ]
+  },
+  "toolchain_policy": {
+    "status": "PLANNED_EXTERNAL_NOT_EXECUTED",
+    "execution_claim": false,
+    "field_order": [
+      "item_id",
+      "area",
+      "current_state",
+      "target_requirement",
+      "acceptance_evidence",
+      "dependencies",
+      "linked_gap_ids",
+      "linked_risk_ids",
+      "status",
+      "execution_claim"
+    ]
+  },
+  "security_policy": {
+    "status": "PLANNED_EXTERNAL_NOT_IMPLEMENTED",
+    "execution_claim": false,
+    "residual_high_threat_ids": [
+      "TH-01",
+      "TH-05",
+      "TH-10",
+      "TH-11",
+      "TH-18"
+    ],
+    "field_order": [
+      "action_id",
+      "threat_ids",
+      "area",
+      "current_control",
+      "required_action",
+      "acceptance_evidence",
+      "priority",
+      "dependencies",
+      "linked_risk_ids",
+      "status",
+      "execution_claim"
+    ]
+  },
+  "regulatory_policy": {
+    "status": "PLANNED_EXTERNAL_ACTION",
+    "execution_claim": false,
+    "field_order": [
+      "action_id",
+      "action_type",
+      "category",
+      "area",
+      "action",
+      "owner",
+      "prerequisites",
+      "acceptance_evidence",
+      "source_gap_ids",
+      "linked_campaign_ids",
+      "linked_toolchain_ids",
+      "linked_risk_ids",
+      "status",
+      "execution_claim"
+    ]
+  },
+  "readiness_policy": {
+    "pass_reference": "PASS_REFERENCE",
+    "planning_blocked": "PLANNING_COMPLETE_EXECUTION_BLOCKED",
+    "external_blocked": "BLOCKED_EXTERNAL",
+    "local_blocked": "BLOCKED_LOCAL",
+    "expected_gates": 10,
+    "field_order": [
+      "gate_id",
+      "gate",
+      "required",
+      "current",
+      "status",
+      "evidence",
+      "blocking_reason"
+    ]
+  },
+  "artifact_index": {
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-design-and-manufacturing",
+      "04-power-and-energy",
+      "05-embedded-control-and-avionics",
+      "06-perception-and-autonomy",
+      "07-mission-comms-and-hmi",
+      "08-payload-and-cyber-security",
+      "09-verification-and-validation",
+      "10-safety-security-and-compliance",
+      "13-assurance-hardening"
+    ],
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ],
+    "scope_note": "P0-P11 phase artifacts only; top-level programme documents, the P12 package, toolchain scripts/tests and evidence summaries are outside the index."
+  },
+  "summary_line": "P12 analysis: campaigns=28 executed=0 toolchain=12 security=11 threats_covered=18 regulatory=16 gaps=33 gates=10 boundary_checks=14/14 hits=0 overall=PASS_HOST_REFERENCE"
+}

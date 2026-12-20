@@ -1,0 +1,1225 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "campaign_status": "PLANNED_NOT_EXECUTED",
+  "execution_readiness": "EXECUTION_BLOCKED_EXTERNAL",
+  "summary": {
+    "total": 28,
+    "by_category": {
+      "HIL": 5,
+      "BENCH": 8,
+      "ENVIRONMENTAL": 4,
+      "EMC": 3,
+      "DROP": 2,
+      "FIELD": 6
+    },
+    "by_status": {
+      "PLANNED_NOT_EXECUTED": 28
+    },
+    "by_readiness": {
+      "EXECUTION_BLOCKED_EXTERNAL": 28
+    },
+    "executed": 0,
+    "execution_claim_count": 0,
+    "approvals_present": 28,
+    "pass_criteria_present": 28,
+    "abort_criteria_present": 28,
+    "requirement_ids": [
+      "SAF-001",
+      "SAF-002",
+      "SAF-003",
+      "SAF-004",
+      "SAF-005",
+      "SAF-006",
+      "SAF-007",
+      "SAF-008",
+      "SAF-009",
+      "SAF-010",
+      "SAF-011",
+      "SAF-012",
+      "SAF-013",
+      "SAF-014",
+      "SAF-015",
+      "SAF-016",
+      "SAF-017",
+      "SAF-018",
+      "SAF-019",
+      "SAF-020",
+      "SAF-021",
+      "SAF-022",
+      "SAF-023",
+      "SWR-ARC-001",
+      "SWR-ARC-002",
+      "SWR-ARC-003",
+      "SWR-ARC-004",
+      "SWR-AUT-001",
+      "SWR-AUT-002",
+      "SWR-AUT-003",
+      "SWR-AUT-004",
+      "SWR-AVN-001",
+      "SWR-COM-001",
+      "SWR-COM-002",
+      "SWR-COM-003",
+      "SWR-COM-004",
+      "SWR-CTL-001",
+      "SWR-CTL-002",
+      "SWR-CTL-003",
+      "SWR-CTL-004",
+      "SWR-ENV-001",
+      "SWR-EST-001",
+      "SWR-EST-002",
+      "SWR-EST-003",
+      "SWR-OPS-001",
+      "SWR-OPS-002",
+      "SWR-OPS-003",
+      "SWR-OPS-004",
+      "SWR-PAY-001",
+      "SWR-PAY-002",
+      "SWR-PAY-003",
+      "SWR-PAY-004",
+      "SWR-PWR-001",
+      "SWR-PWR-002",
+      "SWR-PWR-003",
+      "SWR-STR-001",
+      "SYS-AUT-001",
+      "SYS-AUT-002",
+      "SYS-AUT-003",
+      "SYS-AUT-004",
+      "SYS-AUT-005",
+      "SYS-AUT-006",
+      "SYS-AVN-001",
+      "SYS-AVN-002",
+      "SYS-AVN-003",
+      "SYS-COM-001",
+      "SYS-COM-002",
+      "SYS-COM-003",
+      "SYS-COM-004",
+      "SYS-ENV-001",
+      "SYS-ENV-002",
+      "SYS-ENV-003",
+      "SYS-MEC-001",
+      "SYS-MEC-002",
+      "SYS-MEC-003",
+      "SYS-MEC-004",
+      "SYS-MEC-005",
+      "SYS-MEC-006",
+      "SYS-OPS-001",
+      "SYS-OPS-002",
+      "SYS-OPS-003",
+      "SYS-OPS-004",
+      "SYS-OPS-005",
+      "SYS-OPS-006",
+      "SYS-PAY-001",
+      "SYS-PAY-002",
+      "SYS-PAY-003",
+      "SYS-PAY-004",
+      "SYS-PWR-001",
+      "SYS-PWR-002",
+      "SYS-PWR-003",
+      "SYS-PWR-004"
+    ],
+    "risk_ids": [
+      "RISK-001",
+      "RISK-002",
+      "RISK-003",
+      "RISK-004",
+      "RISK-005",
+      "RISK-006",
+      "RISK-007",
+      "RISK-008",
+      "RISK-009",
+      "RISK-010",
+      "RISK-011",
+      "RISK-012",
+      "RISK-013",
+      "RISK-014",
+      "RISK-015",
+      "RISK-016",
+      "RISK-018",
+      "RISK-019",
+      "RISK-020",
+      "RISK-021",
+      "RISK-022",
+      "RISK-025",
+      "RISK-026",
+      "RISK-027",
+      "RISK-028",
+      "RISK-029",
+      "RISK-030",
+      "RISK-031",
+      "RISK-032",
+      "RISK-033"
+    ],
+    "gap_ids": [
+      "GAP-01",
+      "GAP-02",
+      "GAP-03",
+      "GAP-04",
+      "GAP-05",
+      "GAP-06",
+      "GAP-07",
+      "GAP-08",
+      "GAP-09",
+      "GAP-10",
+      "GAP-11",
+      "GAP-12",
+      "GAP-13",
+      "GAP-14",
+      "GAP-15",
+      "GAP-16",
+      "GAP-17",
+      "GAP-18",
+      "GAP-19",
+      "GAP-20",
+      "GAP-21",
+      "GAP-22",
+      "GAP-23",
+      "GAP-24",
+      "GAP-25",
+      "GAP-26",
+      "GAP-27",
+      "GAP-28",
+      "GAP-29",
+      "GAP-30",
+      "GAP-31",
+      "GAP-32",
+      "GAP-33"
+    ],
+    "toolchain_ids": [
+      "TC-01",
+      "TC-02",
+      "TC-04",
+      "TC-05",
+      "TC-06",
+      "TC-07",
+      "TC-08",
+      "TC-09",
+      "TC-10",
+      "TC-11",
+      "TC-12"
+    ],
+    "card_ids": [
+      "HIL-01",
+      "HIL-02",
+      "HIL-03",
+      "HIL-04",
+      "HIL-05",
+      "BENCH-01",
+      "BENCH-02",
+      "BENCH-03",
+      "BENCH-04",
+      "BENCH-05",
+      "BENCH-06",
+      "BENCH-07",
+      "BENCH-08",
+      "ENV-01",
+      "ENV-02",
+      "ENV-03",
+      "ENV-04",
+      "EMC-01",
+      "EMC-02",
+      "EMC-03",
+      "DROP-01",
+      "DROP-02",
+      "FIELD-01",
+      "FIELD-02",
+      "FIELD-03",
+      "FIELD-04",
+      "FIELD-05",
+      "FIELD-06"
+    ]
+  },
+  "categories": [
+    {
+      "category": "HIL",
+      "planned": 5,
+      "executed": 0,
+      "card_ids": [
+        "HIL-01",
+        "HIL-02",
+        "HIL-03",
+        "HIL-04",
+        "HIL-05"
+      ]
+    },
+    {
+      "category": "BENCH",
+      "planned": 8,
+      "executed": 0,
+      "card_ids": [
+        "BENCH-01",
+        "BENCH-02",
+        "BENCH-03",
+        "BENCH-04",
+        "BENCH-05",
+        "BENCH-06",
+        "BENCH-07",
+        "BENCH-08"
+      ]
+    },
+    {
+      "category": "ENVIRONMENTAL",
+      "planned": 4,
+      "executed": 0,
+      "card_ids": [
+        "ENV-01",
+        "ENV-02",
+        "ENV-03",
+        "ENV-04"
+      ]
+    },
+    {
+      "category": "EMC",
+      "planned": 3,
+      "executed": 0,
+      "card_ids": [
+        "EMC-01",
+        "EMC-02",
+        "EMC-03"
+      ]
+    },
+    {
+      "category": "DROP",
+      "planned": 2,
+      "executed": 0,
+      "card_ids": [
+        "DROP-01",
+        "DROP-02"
+      ]
+    },
+    {
+      "category": "FIELD",
+      "planned": 6,
+      "executed": 0,
+      "card_ids": [
+        "FIELD-01",
+        "FIELD-02",
+        "FIELD-03",
+        "FIELD-04",
+        "FIELD-05",
+        "FIELD-06"
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "P12-HIL-01",
+      "card_id": "HIL-01",
+      "category": "HIL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-010",
+        "RISK-014",
+        "RISK-018",
+        "RISK-020",
+        "RISK-022",
+        "RISK-028"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-04",
+        "TC-05",
+        "TC-06"
+      ]
+    },
+    {
+      "campaign_id": "P12-HIL-02",
+      "card_id": "HIL-02",
+      "category": "HIL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-004",
+        "RISK-005",
+        "RISK-019"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-04",
+        "TC-05",
+        "TC-06",
+        "TC-11"
+      ]
+    },
+    {
+      "campaign_id": "P12-HIL-03",
+      "card_id": "HIL-03",
+      "category": "HIL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-009",
+        "RISK-028"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-04",
+        "TC-06"
+      ]
+    },
+    {
+      "campaign_id": "P12-HIL-04",
+      "card_id": "HIL-04",
+      "category": "HIL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-004",
+        "RISK-006",
+        "RISK-007",
+        "RISK-013",
+        "RISK-014",
+        "RISK-019",
+        "RISK-021"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-04",
+        "TC-06",
+        "TC-11"
+      ]
+    },
+    {
+      "campaign_id": "P12-HIL-05",
+      "card_id": "HIL-05",
+      "category": "HIL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-004",
+        "RISK-010",
+        "RISK-014",
+        "RISK-019",
+        "RISK-020",
+        "RISK-021"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-04",
+        "TC-06",
+        "TC-11"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-01",
+      "card_id": "BENCH-01",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-001",
+        "RISK-003",
+        "RISK-027",
+        "RISK-029"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-01",
+        "TC-02",
+        "TC-06"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-02",
+      "card_id": "BENCH-02",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-002",
+        "RISK-004",
+        "RISK-016",
+        "RISK-026",
+        "RISK-030"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-06",
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-03",
+      "card_id": "BENCH-03",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-001",
+        "RISK-027",
+        "RISK-029"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-06",
+        "TC-07"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-04",
+      "card_id": "BENCH-04",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-002",
+        "RISK-004",
+        "RISK-005",
+        "RISK-016",
+        "RISK-019",
+        "RISK-030"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-05",
+      "card_id": "BENCH-05",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-002",
+        "RISK-004",
+        "RISK-005",
+        "RISK-016",
+        "RISK-019",
+        "RISK-030"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-06",
+      "card_id": "BENCH-06",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-007",
+        "RISK-025",
+        "RISK-031",
+        "RISK-032"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09",
+        "TC-10"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-07",
+      "card_id": "BENCH-07",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-011",
+        "RISK-013",
+        "RISK-027"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-06",
+        "TC-07"
+      ]
+    },
+    {
+      "campaign_id": "P12-BENCH-08",
+      "card_id": "BENCH-08",
+      "category": "BENCH",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-010",
+        "RISK-012",
+        "RISK-014",
+        "RISK-018",
+        "RISK-019",
+        "RISK-021",
+        "RISK-028"
+      ],
+      "linked_gap_ids": [
+        "GAP-22",
+        "GAP-23",
+        "GAP-24",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-30",
+        "GAP-32"
+      ],
+      "linked_toolchain_ids": [
+        "TC-04",
+        "TC-06",
+        "TC-11"
+      ]
+    },
+    {
+      "campaign_id": "P12-ENV-01",
+      "card_id": "ENV-01",
+      "category": "ENVIRONMENTAL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-007",
+        "RISK-015",
+        "RISK-025",
+        "RISK-031",
+        "RISK-032",
+        "RISK-033"
+      ],
+      "linked_gap_ids": [
+        "GAP-13",
+        "GAP-14",
+        "GAP-15",
+        "GAP-16",
+        "GAP-17",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-21",
+        "GAP-22"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09",
+        "TC-10"
+      ]
+    },
+    {
+      "campaign_id": "P12-ENV-02",
+      "card_id": "ENV-02",
+      "category": "ENVIRONMENTAL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-007",
+        "RISK-015",
+        "RISK-025",
+        "RISK-033"
+      ],
+      "linked_gap_ids": [
+        "GAP-13",
+        "GAP-14",
+        "GAP-15",
+        "GAP-16",
+        "GAP-17",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-21",
+        "GAP-22"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-ENV-03",
+      "card_id": "ENV-03",
+      "category": "ENVIRONMENTAL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-007",
+        "RISK-008",
+        "RISK-015",
+        "RISK-018",
+        "RISK-020",
+        "RISK-025",
+        "RISK-033"
+      ],
+      "linked_gap_ids": [
+        "GAP-13",
+        "GAP-14",
+        "GAP-15",
+        "GAP-16",
+        "GAP-17",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-21",
+        "GAP-22"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-ENV-04",
+      "card_id": "ENV-04",
+      "category": "ENVIRONMENTAL",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-007",
+        "RISK-015",
+        "RISK-025",
+        "RISK-033"
+      ],
+      "linked_gap_ids": [
+        "GAP-13",
+        "GAP-14",
+        "GAP-15",
+        "GAP-16",
+        "GAP-17",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-21",
+        "GAP-22"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-EMC-01",
+      "card_id": "EMC-01",
+      "category": "EMC",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-008",
+        "RISK-018",
+        "RISK-020"
+      ],
+      "linked_gap_ids": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04",
+        "GAP-05",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-25",
+        "GAP-26"
+      ],
+      "linked_toolchain_ids": [
+        "TC-08"
+      ]
+    },
+    {
+      "campaign_id": "P12-EMC-02",
+      "card_id": "EMC-02",
+      "category": "EMC",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-008",
+        "RISK-018",
+        "RISK-020"
+      ],
+      "linked_gap_ids": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04",
+        "GAP-05",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-25",
+        "GAP-26"
+      ],
+      "linked_toolchain_ids": [
+        "TC-08",
+        "TC-06"
+      ]
+    },
+    {
+      "campaign_id": "P12-EMC-03",
+      "card_id": "EMC-03",
+      "category": "EMC",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-008",
+        "RISK-014",
+        "RISK-018",
+        "RISK-020"
+      ],
+      "linked_gap_ids": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04",
+        "GAP-05",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-25",
+        "GAP-26"
+      ],
+      "linked_toolchain_ids": [
+        "TC-08",
+        "TC-06"
+      ]
+    },
+    {
+      "campaign_id": "P12-DROP-01",
+      "card_id": "DROP-01",
+      "category": "DROP",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-002",
+        "RISK-004",
+        "RISK-016",
+        "RISK-030"
+      ],
+      "linked_gap_ids": [
+        "GAP-13",
+        "GAP-14",
+        "GAP-15",
+        "GAP-16",
+        "GAP-17",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-21",
+        "GAP-22"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-DROP-02",
+      "card_id": "DROP-02",
+      "category": "DROP",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-002",
+        "RISK-004",
+        "RISK-016",
+        "RISK-030"
+      ],
+      "linked_gap_ids": [
+        "GAP-13",
+        "GAP-14",
+        "GAP-15",
+        "GAP-16",
+        "GAP-17",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-21",
+        "GAP-22"
+      ],
+      "linked_toolchain_ids": [
+        "TC-02",
+        "TC-09"
+      ]
+    },
+    {
+      "campaign_id": "P12-FIELD-01",
+      "card_id": "FIELD-01",
+      "category": "FIELD",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-011",
+        "RISK-013"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-31",
+        "GAP-33"
+      ],
+      "linked_toolchain_ids": [
+        "TC-05",
+        "TC-07"
+      ]
+    },
+    {
+      "campaign_id": "P12-FIELD-02",
+      "card_id": "FIELD-02",
+      "category": "FIELD",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-001",
+        "RISK-012",
+        "RISK-019",
+        "RISK-027",
+        "RISK-029"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-31",
+        "GAP-33"
+      ],
+      "linked_toolchain_ids": [
+        "TC-07",
+        "TC-12"
+      ]
+    },
+    {
+      "campaign_id": "P12-FIELD-03",
+      "card_id": "FIELD-03",
+      "category": "FIELD",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-004",
+        "RISK-011",
+        "RISK-013",
+        "RISK-019",
+        "RISK-021"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-31",
+        "GAP-33"
+      ],
+      "linked_toolchain_ids": [
+        "TC-06",
+        "TC-07",
+        "TC-12"
+      ]
+    },
+    {
+      "campaign_id": "P12-FIELD-04",
+      "card_id": "FIELD-04",
+      "category": "FIELD",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-005",
+        "RISK-014",
+        "RISK-020",
+        "RISK-022"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-31",
+        "GAP-33"
+      ],
+      "linked_toolchain_ids": [
+        "TC-08",
+        "TC-11"
+      ]
+    },
+    {
+      "campaign_id": "P12-FIELD-05",
+      "card_id": "FIELD-05",
+      "category": "FIELD",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-004",
+        "RISK-005",
+        "RISK-007",
+        "RISK-015",
+        "RISK-025",
+        "RISK-033"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-31",
+        "GAP-33"
+      ],
+      "linked_toolchain_ids": [
+        "TC-07",
+        "TC-12"
+      ]
+    },
+    {
+      "campaign_id": "P12-FIELD-06",
+      "card_id": "FIELD-06",
+      "category": "FIELD",
+      "status": "PLANNED_NOT_EXECUTED",
+      "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+      "execution_claim": false,
+      "approvals_present": true,
+      "exit_criteria_present": true,
+      "abort_criteria_present": true,
+      "risk_ids": [
+        "RISK-005",
+        "RISK-014",
+        "RISK-020",
+        "RISK-021"
+      ],
+      "linked_gap_ids": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-27",
+        "GAP-28",
+        "GAP-29",
+        "GAP-31",
+        "GAP-33"
+      ],
+      "linked_toolchain_ids": [
+        "TC-09",
+        "TC-10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-19",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "14-external-validation-readiness/data/p12_parameters.json",
+      "sha256": "27ff59a3d9f2019f3b57e83dd0f9392bbc8ba4809d6085b3927b5c10dc056ffd"
+    },
+    "catalog": {
+      "path": "14-external-validation-readiness/data/p12_action_catalog.json",
+      "sha256": "cc337e0c2dd9b9199dd865fd99acbf3a242ba3e365520aea69e863ae5d080edf"
+    },
+    "analysis_script": {
+      "path": "14-external-validation-readiness/analysis/run_p12_analysis.py",
+      "sha256": "0f2489446ff10893354fac37e72e02c2fc4531a26dbd543c316c16add3e01090"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/risk-register/risk_register.md",
+        "sha256": "f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_analysis_results.json",
+        "sha256": "2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+        "sha256": "22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_test_cards.csv",
+        "sha256": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
+        "sha256": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_compliance_roadmap.csv",
+        "sha256": "e729fa61d7f2f5218fe13a0532648ad956ba41397fb14278bed5603d2094d729"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_external_gaps.csv",
+        "sha256": "7a0287f192cbdb48e52c97ea5ef79c8c1711712898e150bdc48d44f0da8f09e0"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
+        "sha256": "b1bd2382571d70bfdb9e1b0ea83bc9f0755c4a8b0b64cb64d975dbd7b4ded5f3"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_risk_escalation.csv",
+        "sha256": "b92b1182316b41f896f8aa5ce3f4a46cb13ed0d13ea41c0b678c79a7db39b634"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_safety_requirements.csv",
+        "sha256": "0f505bcaa06ed7de2334b2d7060d3bb9e645b97492f875314bcccaaa8b62d322"
+      },
+      {
+        "path": "10-safety-security-and-compliance/data/p10_threat_model.csv",
+        "sha256": "279d9781acf9ab0b84507443356ecac345e7882bee5a8bc1adbf9a67aa9bac33"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_analysis_results.json",
+        "sha256": "961fd00c2f7144d710c2eb7a2e378e78578150f953d35c052032a13fa2ef40da"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_boundary_scan.json",
+        "sha256": "89274f02e47d78b5e2569ddf99917cd06a25d89f8b1550d25eb17283fd18074a"
+      },
+      {
+        "path": "13-assurance-hardening/release/p11_release_manifest.json",
+        "sha256": "89652a15e67a3fbdcaba4fd2450a40a12c8ae7082fc70bf3c19ee027bd5a6177"
+      },
+      {
+        "path": "14-external-validation-readiness/analysis/run_p12_analysis.py",
+        "sha256": "0f2489446ff10893354fac37e72e02c2fc4531a26dbd543c316c16add3e01090"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_action_catalog.json",
+        "sha256": "cc337e0c2dd9b9199dd865fd99acbf3a242ba3e365520aea69e863ae5d080edf"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_parameters.json",
+        "sha256": "27ff59a3d9f2019f3b57e83dd0f9392bbc8ba4809d6085b3927b5c10dc056ffd"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "14-external-validation-readiness/data/p12_campaign_plan.csv",
+        "sha256": "0fa8eb2a2a89699c925ca035fb6dceff523097cd77b4faa80282e883bb4a8326"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_campaign_readiness.json",
+        "sha256": "8e2744957a1dfa89b345b0fb62fd1e9c8e091b19cff9b34667fa958fa8b0609e"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_toolchain_plan.csv",
+        "sha256": "0cb66727cd075d312b5d022e97828bed4db7a36eb6f5ff29a9c071c61de8e43b"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_security_roadmap.csv",
+        "sha256": "75247d18cd222eacc403c7e9be06fc8eeae4d5d0f7e582bf256fabe21f012af4"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_regulatory_actions.csv",
+        "sha256": "eea69788f91683b1b65adb776ba62fc34626b1f7170ea7fe3dbeb1cd68f807ec"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_readiness_gates.csv",
+        "sha256": "1f334c586da225bd8f0c617631a59cd58fa260113e8f2759dfe797c5dc527b37"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_readiness_evaluation.json",
+        "sha256": "3ea68a97799d69d4bd433b24506cddb99891810f5727edf51925ce3bf28a5e3b"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_boundary_scan.json",
+        "sha256": "6a624867b6d56d09763cdb01b6f28fa2e1df94d4aa37c4c9cb500e7f48b7d98b"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_artifact_index.csv",
+        "sha256": "39699ea2fc92c3d5500cc2554856a5895c6342940f854375324e915c05e78926"
+      },
+      {
+        "path": "14-external-validation-readiness/release/p12_release_manifest.json",
+        "sha256": "5013d525b4eb92a54bf6e709f64c389f0d253c3fb84f864188e8b58d62943ec7"
+      },
+      {
+        "path": "14-external-validation-readiness/verification/p12_external_validation_report.md",
+        "sha256": "e25abc7013bfe39d6c15b94b0cd3801aaf15d7a39e58266b3189593efbe89b42"
+      },
+      {
+        "path": "14-external-validation-readiness/readiness/p12_readiness_report.md",
+        "sha256": "51b22c50786141df03e370bb908dfec6b6ba3f40c8cd4266bfa29b72c28a4b66"
+      },
+      {
+        "path": "14-external-validation-readiness/plots/p12_campaign_coverage.svg",
+        "sha256": "d4d67f22cd6869561a645bce9cdeafe5b6387d4f685310f7cc535d3fc84a1bef"
+      },
+      {
+        "path": "14-external-validation-readiness/plots/p12_external_action_status.svg",
+        "sha256": "3f0db43ce109f57eb29fc913a12c15bc9dfa2d45414ed508b68ac2bd8557e77e"
+      },
+      {
+        "path": "14-external-validation-readiness/plots/p12_readiness_gates.svg",
+        "sha256": "e97105b9460dfb1e33c18c28ce15f55c0b2183ca1dc81d7994fa5ef44c980480"
+      },
+      {
+        "path": "12-results-and-evidence/p12/p12_external_validation_summary.md",
+        "sha256": "a8293396cf868d78aa7407d77f233d7adb9c324367acfbfb4f9c920a754e4dce"
+      },
+      {
+        "path": "14-external-validation-readiness/data/p12_analysis_results.json",
+        "sha256": "3376e91d50acb064b6a0bbb0c81390fe0953abd3825120484bf6409e32d5f3aa"
+      }
+    ]
+  },
+  "algorithms": {
+    "campaign_planning": "Selects the 28 P9 NOT_EXECUTED cards, joins the hand-authored P12 campaign metadata, derives risk IDs from P10 safety-requirement links, allocates external gap categories by test domain and preserves the P9 preconditions/pass/abort criteria.",
+    "toolchain_planning": "Enumerates the 12 missing target, laboratory, simulation and qualification capabilities with current state, acceptance evidence, dependencies, gaps and risks.",
+    "security_roadmap": "Maps 11 planned security actions to all 18 P10 STRIDE threats, including the residual HIGH set, and verifies that every threat requiring external validation is covered.",
+    "regulatory_tracking": "Groups the 33 P10 external gaps into 10 domain actions and adds 6 programme actions; each gap is covered exactly once and every action stays planned.",
+    "readiness_evaluation": "Builds 10 fail-closed gates and 22 planning checks; external gates are BLOCKED_EXTERNAL and reference-only gates pass only when the generated evidence, boundary and no-claim conditions hold.",
+    "artifact_index_manifest": "Walks the P0-P11 phase directories with whitelist extensions and exclusions, computes SHA-256 and size per file, per-phase digests and an index digest, and records an all-false release manifest.",
+    "boundary_scan": "14 checks: 18 safety flags, advisory authority, no claim flags, single placement gate sole caller with 9 call sites, zero direct energy calls, forbidden-token scan of P12 and firmware sources, consumed P10/P11 snapshots, 28 NOT_EXECUTED cards and zero execution claims.",
+    "limitations": "No target build, HIL, bench, environmental, EMC, drop, field, battery abuse, cryptographic validation, penetration test, human factors, independent safety review, certification or compliance evidence exists."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "external_validation_executed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

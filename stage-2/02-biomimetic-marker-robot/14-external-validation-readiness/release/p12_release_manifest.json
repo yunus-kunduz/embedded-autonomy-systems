@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "overall": "PASS_HOST_REFERENCE",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "flags": {
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "compliance_claimed": false,
+    "external_validation_executed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  },
+  "artifact_index": {
+    "path": "14-external-validation-readiness/data/p12_artifact_index.csv",
+    "sha256": "39699ea2fc92c3d5500cc2554856a5895c6342940f854375324e915c05e78926",
+    "entry_count": 297,
+    "total_bytes": 5402957,
+    "hash_algorithm": "SHA-256",
+    "index_digest_sha256": "59095a8b62ea853593a6f161ce88323d3ab6ea7a676c7a97aaab72b068211c3d",
+    "allowed_extensions": [
+      ".c",
+      ".csv",
+      ".h",
+      ".json",
+      ".md",
+      ".py",
+      ".stl",
+      ".svg"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ],
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-design-and-manufacturing",
+      "04-power-and-energy",
+      "05-embedded-control-and-avionics",
+      "06-perception-and-autonomy",
+      "07-mission-comms-and-hmi",
+      "08-payload-and-cyber-security",
+      "09-verification-and-validation",
+      "10-safety-security-and-compliance",
+      "13-assurance-hardening"
+    ],
+    "phase_digests": [
+      {
+        "phase": "00-program-management",
+        "entries": 7,
+        "total_bytes": 161537,
+        "digest_sha256": "5f2d152e99623807e5ea34e2e93ee2cd403a204cede942355f967138afc3411b"
+      },
+      {
+        "phase": "01-requirements",
+        "entries": 7,
+        "total_bytes": 117130,
+        "digest_sha256": "a9ec0d9e640218390aa3d7a518af503168abf338db665486cea4b873fd94cd8b"
+      },
+      {
+        "phase": "02-architecture",
+        "entries": 18,
+        "total_bytes": 258230,
+        "digest_sha256": "328db9ac28e7f00145b9b6b2039da39dfede4b173e96ed1e34513a3ee1e6eab6"
+      },
+      {
+        "phase": "03-mechanical-design-and-manufacturing",
+        "entries": 49,
+        "total_bytes": 666178,
+        "digest_sha256": "e4f42b73d71554bd890c24859cf6ac606f9059ca2c4958f9f9cfa00898dae6e9"
+      },
+      {
+        "phase": "04-power-and-energy",
+        "entries": 18,
+        "total_bytes": 166779,
+        "digest_sha256": "64ccc598f6f779d957121a0ac3a9bb0e911224a8e7964d2c4b632deb73ae54e2"
+      },
+      {
+        "phase": "05-embedded-control-and-avionics",
+        "entries": 56,
+        "total_bytes": 460623,
+        "digest_sha256": "1e111151d71d9f48380f4914a95b38bfcbd6d1acc2cbf2beeb67be87b9462924"
+      },
+      {
+        "phase": "06-perception-and-autonomy",
+        "entries": 20,
+        "total_bytes": 220579,
+        "digest_sha256": "c0944a17cab653298be65e06216ed6f282b85007bbc0bdc4948bcef9908fb5cf"
+      },
+      {
+        "phase": "07-mission-comms-and-hmi",
+        "entries": 20,
+        "total_bytes": 255392,
+        "digest_sha256": "0d149680f40a99c2ce957fe5ae5fec18e4012e185f831ab07c0c9f09d7566f83"
+      },
+      {
+        "phase": "08-payload-and-cyber-security",
+        "entries": 27,
+        "total_bytes": 728499,
+        "digest_sha256": "85c8e683d6f13654768fcbbcb5fda1b4da1427d49598e5e399c7eaf1d40fca69"
+      },
+      {
+        "phase": "09-verification-and-validation",
+        "entries": 22,
+        "total_bytes": 987549,
+        "digest_sha256": "801525a003ab360a53877c5f87117f249d9d9278830509b38ab31a1e32c62424"
+      },
+      {
+        "phase": "10-safety-security-and-compliance",
+        "entries": 28,
+        "total_bytes": 883474,
+        "digest_sha256": "4e4691a50f01ac0ca5c33c8b972c51ded146288826dd58daffe862c9c0b7b103"
+      },
+      {
+        "phase": "13-assurance-hardening",
+        "entries": 25,
+        "total_bytes": 496987,
+        "digest_sha256": "4c87b896416e870f99f041a6589b1deaddd5a13b5274347f5596c94b27958970"
+      }
+    ],
+    "scope_note": "P0-P11 phase artifacts only; top-level programme documents, the P12 package, toolchain scripts/tests and evidence summaries are outside the index."
+  },
+  "referenced_baselines": [
+    {
+      "path": "00-program-management/risk-register/risk_register.md",
+      "sha256": "f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_analysis_results.json",
+      "sha256": "2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+      "sha256": "22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518"
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sha256": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
+      "sha256": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_compliance_roadmap.csv",
+      "sha256": "e729fa61d7f2f5218fe13a0532648ad956ba41397fb14278bed5603d2094d729"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_external_gaps.csv",
+      "sha256": "7a0287f192cbdb48e52c97ea5ef79c8c1711712898e150bdc48d44f0da8f09e0"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
+      "sha256": "b1bd2382571d70bfdb9e1b0ea83bc9f0755c4a8b0b64cb64d975dbd7b4ded5f3"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_risk_escalation.csv",
+      "sha256": "b92b1182316b41f896f8aa5ce3f4a46cb13ed0d13ea41c0b678c79a7db39b634"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_safety_requirements.csv",
+      "sha256": "0f505bcaa06ed7de2334b2d7060d3bb9e645b97492f875314bcccaaa8b62d322"
+    },
+    {
+      "path": "10-safety-security-and-compliance/data/p10_threat_model.csv",
+      "sha256": "279d9781acf9ab0b84507443356ecac345e7882bee5a8bc1adbf9a67aa9bac33"
+    },
+    {
+      "path": "13-assurance-hardening/data/p11_analysis_results.json",
+      "sha256": "961fd00c2f7144d710c2eb7a2e378e78578150f953d35c052032a13fa2ef40da"
+    },
+    {
+      "path": "13-assurance-hardening/data/p11_boundary_scan.json",
+      "sha256": "89274f02e47d78b5e2569ddf99917cd06a25d89f8b1550d25eb17283fd18074a"
+    },
+    {
+      "path": "13-assurance-hardening/release/p11_release_manifest.json",
+      "sha256": "89652a15e67a3fbdcaba4fd2450a40a12c8ae7082fc70bf3c19ee027bd5a6177"
+    },
+    {
+      "path": "14-external-validation-readiness/analysis/run_p12_analysis.py",
+      "sha256": "0f2489446ff10893354fac37e72e02c2fc4531a26dbd543c316c16add3e01090"
+    },
+    {
+      "path": "14-external-validation-readiness/data/p12_action_catalog.json",
+      "sha256": "cc337e0c2dd9b9199dd865fd99acbf3a242ba3e365520aea69e863ae5d080edf"
+    },
+    {
+      "path": "14-external-validation-readiness/data/p12_parameters.json",
+      "sha256": "27ff59a3d9f2019f3b57e83dd0f9392bbc8ba4809d6085b3927b5c10dc056ffd"
+    }
+  ],
+  "summary": {
+    "campaigns": 28,
+    "campaigns_executed": 0,
+    "toolchain_items": 12,
+    "security_actions": 11,
+    "regulatory_actions": 16,
+    "external_gaps_covered": 33,
+    "readiness_gates": 10,
+    "artifact_index_entries": 297
+  },
+  "notes": [
+    "Planning-only package: no external action is executed and every campaign remains NOT_EXECUTED.",
+    "The artifact index covers P0-P11 phase artifacts only and excludes this P12 package.",
+    "All release, claim and external-execution flags are false.",
+    "The P5 single placement gate remains the only release path."
+  ]
+}

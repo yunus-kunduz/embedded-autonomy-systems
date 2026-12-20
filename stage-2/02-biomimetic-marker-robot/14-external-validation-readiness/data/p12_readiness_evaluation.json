@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-19",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "overall": "PASS_HOST_REFERENCE",
+  "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "gate_counts": {
+    "BLOCKED_EXTERNAL": 2,
+    "PASS_REFERENCE": 3,
+    "PLANNING_COMPLETE_EXECUTION_BLOCKED": 5
+  },
+  "checks": [
+    {
+      "check_id": "P12-C01",
+      "name": "campaign_count_28",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C02",
+      "name": "campaign_categories_5_8_4_3_2_6",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C03",
+      "name": "campaign_no_execution_claim",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C04",
+      "name": "campaign_approvals_present",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C05",
+      "name": "toolchain_count_12",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C06",
+      "name": "toolchain_no_execution_claim",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C07",
+      "name": "security_count_11",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C08",
+      "name": "security_all_18_threats_covered",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C09",
+      "name": "security_residual_high_covered",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C10",
+      "name": "security_external_validation_threats_covered",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C11",
+      "name": "security_no_execution_claim",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C12",
+      "name": "regulatory_action_count_16",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C13",
+      "name": "regulatory_gap_domain_10",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C14",
+      "name": "regulatory_programme_6",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C15",
+      "name": "regulatory_all_33_gaps_covered_once",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C16",
+      "name": "regulatory_no_execution_claim",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C17",
+      "name": "independent_review_present",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C18",
+      "name": "readiness_gate_count_10",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C19",
+      "name": "boundary_passed",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C20",
+      "name": "no_operational_release_certification_or_compliance_claim",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C21",
+      "name": "external_validation_not_executed",
+      "passes": true,
+      "detail": "pass"
+    },
+    {
+      "check_id": "P12-C22",
+      "name": "readiness_gate_statuses_expected",
+      "passes": true,
+      "detail": "pass"
+    }
+  ],
+  "checks_total": 22,
+  "checks_passed": 22,
+  "all_passed": true,
+  "external_validation_executed": false,
+  "operational_release_authorized": false,
+  "certification_claimed": false,
+  "compliance_claimed": false,
+  "bench_or_field_evidence": "NONE"
+}
