@@ -86,7 +86,7 @@
     overflow: hidden;
   }
   .card-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     padding: 9px 12px; border-bottom: 1px solid var(--line);
     font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
   }
@@ -225,6 +225,34 @@
   }
   .footer .sep { opacity: .4; }
 
+  /* ---------- systems view ---------- */
+  .view-tabs { display: inline-flex; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+  .view-tabs button {
+    background: #0a141d; border: none; padding: 4px 10px; cursor: pointer;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted);
+  }
+  .view-tabs button.active { background: var(--accent); color: #04120f; font-weight: 700; }
+  .systems-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+  .systems-svg { display: block; width: 100%; height: auto; }
+  .part-detail { border-left: 1px solid var(--line); padding: 14px; }
+  .part-detail h3 { font-size: 14px; margin-bottom: 2px; }
+  .part-detail .term { color: var(--accent); font-family: var(--mono); font-size: 11px; margin-bottom: 8px; }
+  .part-detail p { color: var(--muted); font-size: 12px; margin: 8px 0; }
+  .part-detail .spec {
+    font-family: var(--mono); font-size: 10px; color: var(--text);
+    background: #08121b; border: 1px solid var(--line); border-radius: 5px; padding: 6px;
+  }
+  .systems-svg .co { cursor: pointer; }
+  .systems-svg .co text { transition: fill .15s; }
+  .systems-svg.has-selection .co:not(.active) { opacity: .3; }
+  .systems-svg.has-selection .part:not(.active) { opacity: .4; }
+  .systems-svg .co.active text { fill: var(--amber); }
+  .systems-svg .co.active polyline, .systems-svg .co.active circle { stroke: var(--amber); fill: var(--amber); }
+  .systems-svg .part { transition: opacity .15s; }
+  .systems-svg .part.active { filter: drop-shadow(0 0 5px rgba(245,179,80,.8)); }
+  .systems-svg .co:focus { outline: none; }
+  .systems-svg .co:focus text { fill: var(--accent); }
+
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
     .instruments { grid-template-columns: 210px 150px minmax(0,1fr); }
@@ -237,6 +265,8 @@
     .workspace { grid-template-columns: 1fr; padding: 10px; }
     .instruments { grid-template-columns: 1fr 1fr; }
     .instruments .readout-panel { grid-column: 1 / -1; }
+    .systems-layout { grid-template-columns: 1fr; }
+    .part-detail { border-left: none; border-top: 1px solid var(--line); }
     .topbar { padding: 8px 10px; }
     .brand h1 { font-size: 13px; }
   }
@@ -322,8 +352,9 @@
   <!-- ==================== STAGE ==================== -->
   <section class="stage" aria-label="Flight simulation">
     <div class="card map-card">
-      <div class="card-head"><strong>Mission map</strong><span id="mapInfo">local NED · 1 px = <span id="scaleText">–</span></span></div>
+      <div class="card-head"><strong>Mission map</strong><span id="mapInfo">local NED · 1 px = <span id="scaleText">–</span></span><div class="view-tabs" role="tablist"><button id="tabMap" class="active" role="tab" aria-selected="true">MAP</button><button id="tabSystems" role="tab" aria-selected="false">SYSTEMS</button></div></div>
       <div class="map-wrap">
+        <div id="mapPane">
         <svg id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down mission map with aircraft, waypoints and drop zone">
           <defs>
             <g id="aircraftShape">
@@ -356,6 +387,121 @@
           <span><span class="legend-dot" style="background:#5aa9e6"></span>route</span>
           <span><span class="legend-dot" style="background:#f5b350"></span>drop zone</span>
           <span><span class="legend-dot" style="background:#4fc26b"></span>home</span>
+        </div>
+        </div>
+        <div id="systemsPane" hidden>
+          <div class="systems-layout">
+            <svg id="systemsSvg" class="systems-svg" viewBox="0 0 1000 620" role="img" aria-label="Annotated aircraft systems view">
+              <rect width="1000" height="620" fill="#071018"/>
+
+  <!-- ================= aircraft top view ================= -->
+  <g id="aircraft" stroke-linejoin="round">
+    <!-- wings -->
+    <g class="part" data-part="wing">
+      <path d="M518 300 L640 368 L714 430 L692 452 L512 448 Z" fill="#16283a" stroke="#8fd3e8" stroke-width="1.6"/>
+      <path d="M482 300 L360 368 L286 430 L308 452 L488 448 Z" fill="#16283a" stroke="#8fd3e8" stroke-width="1.6"/>
+      <path d="M520 330 L520 445 M480 330 L480 445" stroke="#22475c" stroke-width="1"/>
+      <path d="M548 388 L700 442 M452 388 L300 442" stroke="#22475c" stroke-width="1" stroke-dasharray="3 4"/>
+    </g>
+    <!-- elevons -->
+    <g class="part" data-part="elevon">
+      <path d="M632 436 L690 450 L682 456 L626 444 Z" fill="#315064" stroke="#37d0c4" stroke-width="1.2"/>
+      <path d="M368 436 L310 450 L318 456 L374 444 Z" fill="#315064" stroke="#37d0c4" stroke-width="1.2"/>
+    </g>
+    <!-- canards -->
+    <g class="part" data-part="canard">
+      <path d="M514 186 L414 226 L432 242 L512 216 Z" fill="#16283a" stroke="#8fd3e8" stroke-width="1.4"/>
+      <path d="M486 186 L586 226 L568 242 L488 216 Z" fill="#16283a" stroke="#8fd3e8" stroke-width="1.4"/>
+    </g>
+    <!-- lift fans -->
+    <g class="part" data-part="fan">
+      <g fill="none" stroke="#37d0c4" stroke-width="1.4">
+        <circle cx="386" cy="404" r="18" fill="#0a141d"/><circle cx="614" cy="404" r="18" fill="#0a141d"/>
+        <circle cx="622" cy="372" r="18" fill="#0a141d"/><circle cx="378" cy="372" r="18" fill="#0a141d"/>
+        <g stroke-width="1">
+          <path d="M386 390 L386 418 M372 404 L400 404"/>
+          <path d="M614 390 L614 418 M600 404 L628 404"/>
+          <path d="M622 358 L622 386 M608 372 L636 372"/>
+          <path d="M378 358 L378 386 M364 372 L392 372"/>
+        </g>
+      </g>
+    </g>
+    <!-- fin -->
+    <g class="part" data-part="fin">
+      <path d="M500 342 L507 470 L493 470 Z" fill="#315064" stroke="#8fd3e8" stroke-width="1.2"/>
+      <path d="M500 400 L504 468" stroke="#37d0c4" stroke-width="1" stroke-dasharray="2 3"/>
+    </g>
+    <!-- pusher propeller -->
+    <g class="part" data-part="prop">
+      <circle cx="500" cy="505" r="60" fill="none" stroke="#37d0c4" stroke-width="1" stroke-dasharray="4 6" opacity="0.7"/>
+      <ellipse cx="500" cy="505" rx="7" ry="52" fill="rgba(143,211,232,.18)" stroke="#8fd3e8" stroke-width="1.4" transform="rotate(18 500 505)"/>
+      <ellipse cx="500" cy="505" rx="7" ry="52" fill="rgba(143,211,232,.18)" stroke="#8fd3e8" stroke-width="1.4" transform="rotate(108 500 505)"/>
+      <ellipse cx="500" cy="505" rx="7" ry="52" fill="rgba(143,211,232,.18)" stroke="#8fd3e8" stroke-width="1.4" transform="rotate(198 500 505)"/>
+      <circle cx="500" cy="505" r="11" fill="#16283a" stroke="#f5b350" stroke-width="2"/>
+    </g>
+    <!-- fuselage -->
+    <g class="part" data-part="fuselage">
+      <path d="M500 115 C506 132 512 152 515 182 C521 232 523 302 521 362 C519 422 512 462 504 496 L496 496 C488 462 481 422 479 362 C477 302 479 232 485 182 C488 152 494 132 500 115 Z" fill="#16283a" stroke="#8fd3e8" stroke-width="1.6"/>
+      <path d="M500 170 L500 470" stroke="#22475c" stroke-width="1"/>
+    </g>
+    <!-- cockpit / sensor turret -->
+    <g class="part" data-part="eo">
+      <circle cx="500" cy="163" r="12" fill="#0a141d" stroke="#37d0c4" stroke-width="1.5"/>
+      <circle cx="500" cy="163" r="5" fill="#8fd3e8"/>
+    </g>
+    <!-- pitot boom -->
+    <g class="part" data-part="pitot">
+      <line x1="500" y1="115" x2="500" y2="88" stroke="#8fd3e8" stroke-width="2"/>
+      <circle cx="500" cy="86" r="2.5" fill="#f5b350"/>
+    </g>
+    <!-- gnss antennas -->
+    <g class="part" data-part="gnss">
+      <circle cx="512" cy="228" r="5" fill="none" stroke="#f5b350" stroke-width="1.4"/>
+      <circle cx="488" cy="228" r="5" fill="none" stroke="#f5b350" stroke-width="1.4"/>
+    </g>
+    <!-- avionics bay -->
+    <g class="part" data-part="fcc">
+      <rect x="490" y="252" width="20" height="26" rx="3" fill="#0a141d" stroke="#37d0c4" stroke-width="1.2"/>
+      <path d="M494 258 L506 258 M494 263 L506 263 M494 268 L506 268" stroke="#37d0c4" stroke-width="0.8"/>
+    </g>
+    <!-- payload bay -->
+    <g class="part" data-part="bay">
+      <rect x="484" y="330" width="32" height="66" rx="5" fill="#0a141d" stroke="#f5b350" stroke-width="1.6"/>
+      <line x1="500" y1="332" x2="500" y2="394" stroke="#f5b350" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="490" y="340" width="20" height="26" rx="3" fill="rgba(245,179,80,.35)" stroke="#f5b350" stroke-width="1"/>
+    </g>
+    <!-- release gate -->
+    <g class="part" data-part="gate">
+      <rect x="492" y="372" width="16" height="10" rx="2" fill="#f5b350"/>
+      <path d="M496 377 L504 377" stroke="#071018" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- ================= callouts ================= -->
+  <g id="callouts" font-family="monospace" font-size="13">
+    <!-- left -->
+    <g class="co" tabindex="0" role="button" data-part="pitot"><polyline points="497,86 320,86" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="497" cy="86" r="3" fill="#5aa9e6"/><text x="310" y="90" text-anchor="end" fill="#9fb8c8">Pitot-static probe (air data)</text></g>
+    <g class="co" tabindex="0" role="button" data-part="eo"><polyline points="487,163 320,150" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="487" cy="163" r="3" fill="#5aa9e6"/><text x="310" y="154" text-anchor="end" fill="#9fb8c8">EO/IR sensor gimbal</text></g>
+    <g class="co" tabindex="0" role="button" data-part="canard"><polyline points="420,232 320,214" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="420" cy="232" r="3" fill="#5aa9e6"/><text x="310" y="218" text-anchor="end" fill="#9fb8c8">Canard foreplane</text></g>
+    <g class="co" tabindex="0" role="button" data-part="fan"><polyline points="368,372 320,300" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="368" cy="372" r="3" fill="#5aa9e6"/><text x="310" y="304" text-anchor="end" fill="#9fb8c8">Ducted lift fan (VTOL)</text></g>
+    <g class="co" tabindex="0" role="button" data-part="wing"><polyline points="352,398 320,392" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="352" cy="398" r="3" fill="#5aa9e6"/><text x="310" y="396" text-anchor="end" fill="#9fb8c8">Blended delta wing</text></g>
+    <g class="co" tabindex="0" role="button" data-part="elevon"><polyline points="328,449 320,478" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="328" cy="449" r="3" fill="#5aa9e6"/><text x="310" y="482" text-anchor="end" fill="#9fb8c8">Elevon (roll + pitch)</text></g>
+    <!-- right -->
+    <g class="co" tabindex="0" role="button" data-part="gnss"><polyline points="517,228 680,228" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="517" cy="228" r="3" fill="#5aa9e6"/><text x="690" y="232" fill="#9fb8c8">GNSS/RTK antenna</text></g>
+    <g class="co" tabindex="0" role="button" data-part="fcc"><polyline points="510,265 680,270" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="510" cy="265" r="3" fill="#5aa9e6"/><text x="690" y="274" fill="#9fb8c8">Flight control computer</text></g>
+    <g class="co" tabindex="0" role="button" data-part="fin"><polyline points="503,420 680,330" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="503" cy="420" r="3" fill="#5aa9e6"/><text x="690" y="334" fill="#9fb8c8">Vertical stabilizer / rudder</text></g>
+    <g class="co" tabindex="0" role="button" data-part="prop"><polyline points="552,490 680,470" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="552" cy="490" r="3" fill="#5aa9e6"/><text x="690" y="474" fill="#9fb8c8">Pusher propulsor (rear propeller)</text></g>
+    <g class="co" tabindex="0" role="button" data-part="bay"><polyline points="516,350 680,540" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="516" cy="350" r="3" fill="#5aa9e6"/><text x="690" y="544" fill="#9fb8c8">Ventral payload bay</text></g>
+    <g class="co" tabindex="0" role="button" data-part="gate"><polyline points="508,377 680,586" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="508" cy="377" r="3" fill="#5aa9e6"/><text x="690" y="590" fill="#9fb8c8">Fail-closed release gate</text></g>
+  </g>
+            </svg>
+            <aside class="part-detail" id="partDetail" aria-live="polite">
+              <h3>Systems view</h3>
+              <div class="term">Select a callout</div>
+              <p>Click any labelled subsystem to inspect its name, function and reference specification.</p>
+              <div class="spec">Host-simulation reference · not certified aircraft data</div>
+            </aside>
+          </div>
         </div>
       </div>
     </div>
@@ -1131,6 +1277,101 @@
   }
 
   // ------------------------------------------------------------------
+  // Systems view (annotated subsystem inspector)
+  // ------------------------------------------------------------------
+  var AIRCRAFT_PARTS = {
+    pitot: {
+      name: 'Pitot-static probe', academic: 'Pitot-static system (air-data probe)',
+      desc: 'Forward-facing probe that senses total and static pressure for airspeed and altitude. It feeds the air-data and estimation model; it is not certified hardware.',
+      spec: 'Air data → estimation fusion · host-reference model'
+    },
+    eo: {
+      name: 'EO/IR sensor gimbal', academic: 'Electro-optical / infrared (EO/IR) turret',
+      desc: 'Stabilised imaging turret for situational awareness and friendly drop-zone marker cues. This project has no targeting or weapon interface.',
+      spec: 'Fiducial marker cues · friendly-zone confidence'
+    },
+    canard: {
+      name: 'Canard foreplane', academic: 'Canard (foreplane)',
+      desc: 'Forward lifting and control surface that trims pitch and stabilises the hover-to-wing transition.',
+      spec: 'Pitch control · transition authority'
+    },
+    fan: {
+      name: 'Ducted lift fan', academic: 'Ducted lift rotor (VTOL propulsor)',
+      desc: 'Four electrically driven lift fans provide vertical thrust for hover, take-off and landing: the hover path of the hybrid VTOL configuration.',
+      spec: 'Max 1,800 N VTOL thrust · 1,029.7 N hover at 105 kg'
+    },
+    wing: {
+      name: 'Blended delta wing', academic: 'Blended delta / hybrid wing planform',
+      desc: 'Carries the aircraft in wing-borne flight and houses the elevons, lift fans and ventral payload bay.',
+      spec: 'Span 7.0 m · area 4.0 m² · chord 0.57 m'
+    },
+    elevon: {
+      name: 'Elevon', academic: 'Elevon (combined elevator + aileron)',
+      desc: 'Trailing-edge surfaces that mix pitch and roll commands in wing-borne flight.',
+      spec: 'Roll + pitch · ±0.35 rad max deflection'
+    },
+    gnss: {
+      name: 'GNSS antenna', academic: 'GNSS / RTK antenna',
+      desc: 'Receives satellite navigation fixes. Invalid or spoofed fixes are rejected by innovation gating and are never fused blindly.',
+      spec: '1 Hz UART · 0.5 m spoof innovation gate'
+    },
+    fcc: {
+      name: 'Flight control computer', academic: 'Flight control computer (FCC)',
+      desc: 'Computes navigation, guidance, control and failsafe commands. The reference firmware is a strict C11 host baseline with no target or certification claim.',
+      spec: 'STM32H7-class MCU · C11 · dual-processor partition'
+    },
+    fin: {
+      name: 'Vertical stabiliser', academic: 'Vertical stabiliser with rudder',
+      desc: 'Provides directional stability and yaw control during transition and wing-borne flight.',
+      spec: 'Rudder authority · transition damping'
+    },
+    prop: {
+      name: 'Pusher propulsor', academic: 'Pusher propeller (propulsor)',
+      desc: 'Rear-mounted propeller that provides forward thrust in wing-borne flight. The lift fans cover hover; this is the main forward propulsor.',
+      spec: 'Max 600 N forward thrust · electric propulsion'
+    },
+    bay: {
+      name: 'Ventral payload bay', academic: 'Ventral cargo bay',
+      desc: 'Carries civil-relief cargo or marker packages. The baseline is limited to non-hazardous relief cargo up to 25 kg.',
+      spec: 'Max 25 kg · civil relief cargo'
+    },
+    gate: {
+      name: 'Release gate', academic: 'Single fail-closed payload release gate',
+      desc: 'The only release path. It requires a verified friendly drop zone, marker quality, operator approval and envelope interlocks, and cannot be re-armed in the same mission.',
+      spec: 'ADR-0002 · no second release path'
+    }
+  };
+
+  function selectPart(key, part) {
+    var svg = el('systemsSvg');
+    svg.classList.add('has-selection');
+    svg.querySelectorAll('.part').forEach(function (node) {
+      node.classList.toggle('active', node.getAttribute('data-part') === part);
+    });
+    svg.querySelectorAll('.co').forEach(function (node) {
+      node.classList.toggle('active', (node.getAttribute('data-key') || node.getAttribute('data-part')) === key);
+    });
+    var info = AIRCRAFT_PARTS[key];
+    if (!info) return;
+    var detail = el('partDetail');
+    detail.innerHTML = '<h3></h3><div class="term"></div><p></p><div class="spec"></div>';
+    detail.querySelector('h3').textContent = info.name;
+    detail.querySelector('.term').textContent = info.academic;
+    detail.querySelector('p').textContent = info.desc;
+    detail.querySelector('.spec').textContent = info.spec;
+  }
+
+  function switchView(view) {
+    var isMap = view === 'map';
+    el('mapPane').hidden = !isMap;
+    el('systemsPane').hidden = isMap;
+    el('tabMap').classList.toggle('active', isMap);
+    el('tabSystems').classList.toggle('active', !isMap);
+    el('tabMap').setAttribute('aria-selected', String(isMap));
+    el('tabSystems').setAttribute('aria-selected', String(!isMap));
+  }
+
+  // ------------------------------------------------------------------
   // Controls
   // ------------------------------------------------------------------
   function startMission() {
@@ -1272,6 +1513,18 @@
     renderLog();
     renderWaypoints();
     renderSlow();
+
+    el('tabMap').addEventListener('click', function () { switchView('map'); });
+    el('tabSystems').addEventListener('click', function () { switchView('systems'); });
+    var sysSvg = el('systemsSvg');
+    function pickCallout(ev) {
+      var co = ev.target.closest ? ev.target.closest('.co') : null;
+      if (co) selectPart(co.getAttribute('data-key') || co.getAttribute('data-part'), co.getAttribute('data-part'));
+    }
+    sysSvg.addEventListener('click', pickCallout);
+    sysSvg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickCallout(ev); }
+    });
 
     var last = performance.now();
     function frame(now) {

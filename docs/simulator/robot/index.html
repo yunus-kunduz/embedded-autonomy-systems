@@ -77,7 +77,7 @@
     border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   }
   .card-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     padding: 9px 12px; border-bottom: 1px solid var(--line);
     font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
   }
@@ -196,6 +196,34 @@
   }
   .footer .sep { opacity: .4; }
 
+  /* ---------- systems view ---------- */
+  .view-tabs { display: inline-flex; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+  .view-tabs button {
+    background: #0a141d; border: none; padding: 4px 10px; cursor: pointer;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted);
+  }
+  .view-tabs button.active { background: var(--accent); color: #04140c; font-weight: 700; }
+  .systems-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+  .systems-svg { display: block; width: 100%; height: auto; }
+  .part-detail { border-left: 1px solid var(--line); padding: 14px; }
+  .part-detail h3 { font-size: 14px; margin-bottom: 2px; }
+  .part-detail .term { color: var(--accent); font-family: var(--mono); font-size: 11px; margin-bottom: 8px; }
+  .part-detail p { color: var(--muted); font-size: 12px; margin: 8px 0; }
+  .part-detail .spec {
+    font-family: var(--mono); font-size: 10px; color: var(--text);
+    background: #08121b; border: 1px solid var(--line); border-radius: 5px; padding: 6px;
+  }
+  .systems-svg .co { cursor: pointer; }
+  .systems-svg .co text { transition: fill .15s; }
+  .systems-svg.has-selection .co:not(.active) { opacity: .3; }
+  .systems-svg.has-selection .part:not(.active) { opacity: .4; }
+  .systems-svg .co.active text { fill: var(--amber); }
+  .systems-svg .co.active polyline, .systems-svg .co.active circle { stroke: var(--amber); fill: var(--amber); }
+  .systems-svg .part { transition: opacity .15s; }
+  .systems-svg .part.active { filter: drop-shadow(0 0 5px rgba(245,179,80,.8)); }
+  .systems-svg .co:focus { outline: none; }
+  .systems-svg .co:focus text { fill: var(--accent); }
+
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
     .instruments { grid-template-columns: 220px 150px minmax(0,1fr); }
@@ -208,6 +236,8 @@
     .workspace { grid-template-columns: 1fr; padding: 10px; }
     .instruments { grid-template-columns: 1fr 1fr; }
     .instruments .readout-panel { grid-column: 1 / -1; }
+    .systems-layout { grid-template-columns: 1fr; }
+    .part-detail { border-left: none; border-top: 1px solid var(--line); }
     .topbar { padding: 8px 10px; }
     .brand h1 { font-size: 13px; }
   }
@@ -287,8 +317,9 @@
   <!-- ==================== STAGE ==================== -->
   <section class="stage" aria-label="Robot simulation">
     <div class="card map-card">
-      <div class="card-head"><strong>Placement field</strong><span id="mapInfo">60 m × 60 m · grid 10 m</span></div>
+      <div class="card-head"><strong>Placement field</strong><span id="mapInfo">60 m × 60 m · grid 10 m</span><div class="view-tabs" role="tablist"><button id="tabMap" class="active" role="tab" aria-selected="true">MAP</button><button id="tabSystems" role="tab" aria-selected="false">SYSTEMS</button></div></div>
       <div class="map-wrap">
+        <div id="mapPane">
         <svg id="map" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top-down field map with hexapod robot, surveyed sites and slope zones">
           <g id="mapGrid"></g>
           <g id="mapZones"></g>
@@ -312,6 +343,148 @@
           <span><span class="legend-dot" style="background:#f5b350"></span>slope zone</span>
           <span><span class="legend-dot" style="background:#e2574c"></span>20° ridge</span>
           <span><span class="legend-dot" style="background:#4fc26b"></span>placed stake</span>
+        </div>
+        </div>
+        <div id="systemsPane" hidden>
+          <div class="systems-layout">
+            <svg id="systemsSvg" class="systems-svg" viewBox="0 0 1000 620" role="img" aria-label="Annotated hexapod systems view">
+              <rect width="1000" height="620" fill="#071018"/>
+  <g id="sysRobot" transform="translate(420 330)" stroke-linejoin="round">
+
+    <!-- support triangle: tripod A feet (FL, RL, MR) -->
+    <g class="part" data-part="support">
+      <path d="M -92 -96 L 126 0 L -92 96 Z" fill="rgba(245,179,80,.05)" stroke="#f5b350" stroke-width="1.4" stroke-dasharray="7 6"/>
+    </g>
+
+    <!-- legs -->
+    <g class="part" data-part="legs" fill="none">
+      <!-- LEFT FRONT -->
+      <g stroke="#55d18f" stroke-width="6" stroke-linecap="round"><path d="M -14 -24 L -40 -44"></path></g>
+      <g stroke="#8fd3e8" stroke-width="4.5" stroke-linecap="round"><path d="M -40 -44 L -64 -72"></path></g>
+      <g stroke="#37d0c4" stroke-width="3" stroke-linecap="round"><path d="M -64 -72 L -92 -96"></path></g>
+      <circle cx="-40" cy="-44" r="6" fill="#0a141d" stroke="#8fd3e8" stroke-width="1.8"/>
+      <circle cx="-64" cy="-72" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="-92" cy="-96" r="4" fill="#f5b350"/>
+
+      <!-- LEFT MIDDLE -->
+      <g stroke="#55d18f" stroke-width="6" stroke-linecap="round"><path d="M -30 0 L -58 0"></path></g>
+      <g stroke="#8fd3e8" stroke-width="4.5" stroke-linecap="round"><path d="M -58 0 L -92 0"></path></g>
+      <g stroke="#37d0c4" stroke-width="3" stroke-linecap="round"><path d="M -92 0 L -126 0"></path></g>
+      <circle cx="-58" cy="0" r="6" fill="#0a141d" stroke="#8fd3e8" stroke-width="1.8"/>
+      <circle cx="-92" cy="0" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="-126" cy="0" r="4" fill="#f5b350"/>
+
+      <!-- LEFT REAR -->
+      <g stroke="#55d18f" stroke-width="6" stroke-linecap="round"><path d="M -14 24 L -40 44"></path></g>
+      <g stroke="#8fd3e8" stroke-width="4.5" stroke-linecap="round"><path d="M -40 44 L -64 72"></path></g>
+      <g stroke="#37d0c4" stroke-width="3" stroke-linecap="round"><path d="M -64 72 L -92 96"></path></g>
+      <circle cx="-40" cy="44" r="6" fill="#0a141d" stroke="#8fd3e8" stroke-width="1.8"/>
+      <circle cx="-64" cy="72" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="-92" cy="96" r="4" fill="#f5b350"/>
+
+      <!-- RIGHT FRONT -->
+      <g stroke="#55d18f" stroke-width="6" stroke-linecap="round"><path d="M 14 -24 L 40 -44"></path></g>
+      <g stroke="#8fd3e8" stroke-width="4.5" stroke-linecap="round"><path d="M 40 -44 L 64 -72"></path></g>
+      <g stroke="#37d0c4" stroke-width="3" stroke-linecap="round"><path d="M 64 -72 L 92 -96"></path></g>
+      <circle cx="40" cy="-44" r="6" fill="#0a141d" stroke="#8fd3e8" stroke-width="1.8"/>
+      <circle cx="64" cy="-72" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="92" cy="-96" r="4" fill="#f5b350"/>
+
+      <!-- RIGHT MIDDLE -->
+      <g stroke="#55d18f" stroke-width="6" stroke-linecap="round"><path d="M 30 0 L 58 0"></path></g>
+      <g stroke="#8fd3e8" stroke-width="4.5" stroke-linecap="round"><path d="M 58 0 L 92 0"></path></g>
+      <g stroke="#37d0c4" stroke-width="3" stroke-linecap="round"><path d="M 92 0 L 126 0"></path></g>
+      <circle cx="58" cy="0" r="6" fill="#0a141d" stroke="#8fd3e8" stroke-width="1.8"/>
+      <circle cx="92" cy="0" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="126" cy="0" r="4" fill="#f5b350"/>
+
+      <!-- RIGHT REAR -->
+      <g stroke="#55d18f" stroke-width="6" stroke-linecap="round"><path d="M 14 24 L 40 44"></path></g>
+      <g stroke="#8fd3e8" stroke-width="4.5" stroke-linecap="round"><path d="M 40 44 L 64 72"></path></g>
+      <g stroke="#37d0c4" stroke-width="3" stroke-linecap="round"><path d="M 64 72 L 92 96"></path></g>
+      <circle cx="40" cy="44" r="6" fill="#0a141d" stroke="#8fd3e8" stroke-width="1.8"/>
+      <circle cx="64" cy="72" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="92" cy="96" r="4" fill="#f5b350"/>
+    </g>
+
+    <!-- chassis -->
+    <g class="part" data-part="chassis">
+      <path d="M -52 -58 L 52 -58 L 64 -20 L 64 26 L 40 52 L -40 52 L -64 26 L -64 -20 Z" fill="#0f2433" stroke="#8fd3e8" stroke-width="2"/>
+      <path d="M -44 -46 L 44 -46 L 52 -16 L 52 20" fill="none" stroke="#22475c" stroke-width="1.2"/>
+      <circle cx="-44" cy="-40" r="3" fill="#22475c"/><circle cx="44" cy="-40" r="3" fill="#22475c"/>
+      <circle cx="-44" cy="38" r="3" fill="#22475c"/><circle cx="44" cy="38" r="3" fill="#22475c"/>
+    </g>
+
+    <!-- sensor head -->
+    <g class="part" data-part="head">
+      <rect x="-26" y="-82" width="52" height="26" rx="8" fill="#0a141d" stroke="#37d0c4" stroke-width="1.8"/>
+      <circle cx="-12" cy="-69" r="6" fill="#8fd3e8"/><circle cx="4" cy="-69" r="6" fill="#8fd3e8"/>
+      <circle cx="18" cy="-69" r="5" fill="#0a141d" stroke="#37d0c4" stroke-width="1.6"/>
+    </g>
+
+    <!-- imu -->
+    <g class="part" data-part="imu">
+      <rect x="-10" y="-44" width="20" height="16" rx="2" fill="#0a141d" stroke="#5aa9e6" stroke-width="1.4"/>
+      <path d="M -5 -40 L 5 -40 M -5 -36 L 5 -36" stroke="#5aa9e6" stroke-width="1"/>
+    </g>
+
+    <!-- payload magazine -->
+    <g class="part" data-part="magazine">
+      <rect x="-24" y="-22" width="48" height="44" rx="5" fill="#0a141d" stroke="#f5b350" stroke-width="1.8"/>
+      <g fill="rgba(245,179,80,.35)" stroke="#f5b350" stroke-width="0.9">
+        <rect x="-19" y="-16" width="9" height="8" rx="1.5"/><rect x="-8" y="-16" width="9" height="8" rx="1.5"/><rect x="3" y="-16" width="9" height="8" rx="1.5"/><rect x="14" y="-16" width="9" height="8" rx="1.5"/>
+        <rect x="-19" y="-5" width="9" height="8" rx="1.5"/><rect x="-8" y="-5" width="9" height="8" rx="1.5"/><rect x="3" y="-5" width="9" height="8" rx="1.5"/><rect x="14" y="-5" width="9" height="8" rx="1.5"/>
+      </g>
+    </g>
+
+    <!-- latch -->
+    <g class="part" data-part="latch">
+      <rect x="-14" y="24" width="28" height="12" rx="3" fill="#f5b350"/>
+      <path d="M -8 30 L 8 30" stroke="#071018" stroke-width="2.5"/>
+      <path d="M -4 24 L 0 16 L 4 24" fill="none" stroke="#f5b350" stroke-width="1.5"/>
+    </g>
+
+    <!-- battery -->
+    <g class="part" data-part="battery">
+      <rect x="-30" y="40" width="60" height="16" rx="3" fill="#0a141d" stroke="#4fc26b" stroke-width="1.6"/>
+      <path d="M -22 44 L -22 52 M -14 44 L -14 52 M -6 44 L -6 52 M 2 44 L 2 52 M 10 44 L 10 52 M 18 44 L 18 52" stroke="#4fc26b" stroke-width="1"/>
+    </g>
+
+    <!-- antenna -->
+    <g class="part" data-part="antenna">
+      <line x1="30" y1="48" x2="42" y2="78" stroke="#8fd3e8" stroke-width="2"/>
+      <circle cx="43" cy="80" r="4" fill="none" stroke="#f5b350" stroke-width="1.6"/>
+    </g>
+    <g class="part" data-part="support"><circle cx="0" cy="0" r="5" fill="#f5b350" stroke="#071018" stroke-width="1.5"/><text x="8" y="-8" font-family="monospace" font-size="10" fill="#f5b350">COM</text></g>
+  </g>
+
+  <!-- ================= callouts ================= -->
+  <g id="callouts" font-family="monospace" font-size="13">
+    <!-- left -->
+    <g class="co" tabindex="0" role="button" data-key="vio" data-part="head"><polyline points="408,261 250,150" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="408" cy="261" r="3" fill="#5aa9e6"/><text x="240" y="154" text-anchor="end" fill="#9fb8c8">VIO stereo camera</text></g>
+    <g class="co" tabindex="0" role="button" data-key="lidar" data-part="head"><polyline points="424,261 250,190" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="424" cy="261" r="3" fill="#5aa9e6"/><text x="240" y="194" text-anchor="end" fill="#9fb8c8">3D LiDAR</text></g>
+    <g class="co" tabindex="0" role="button" data-key="coxa" data-part="legs"><polyline points="380,286 250,250" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="380" cy="286" r="3" fill="#5aa9e6"/><text x="240" y="254" text-anchor="end" fill="#9fb8c8">Coxa (hip yaw)</text></g>
+    <g class="co" tabindex="0" role="button" data-key="femur" data-part="legs"><polyline points="356,258 250,310" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="356" cy="258" r="3" fill="#5aa9e6"/><text x="240" y="314" text-anchor="end" fill="#9fb8c8">Femur (lift joint)</text></g>
+    <g class="co" tabindex="0" role="button" data-key="tibia" data-part="legs"><polyline points="328,234 250,370" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="328" cy="234" r="3" fill="#5aa9e6"/><text x="240" y="374" text-anchor="end" fill="#9fb8c8">Tibia (knee joint)</text></g>
+    <g class="co" tabindex="0" role="button" data-key="tarsus" data-part="legs"><polyline points="294,330 250,430" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="294" cy="330" r="3" fill="#5aa9e6"/><text x="240" y="434" text-anchor="end" fill="#9fb8c8">Tarsus / foot-force sensor</text></g>
+    <g class="co" tabindex="0" role="button" data-key="support" data-part="support"><polyline points="330,368 250,500" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="330" cy="368" r="3" fill="#5aa9e6"/><text x="240" y="504" text-anchor="end" fill="#9fb8c8">Tripod support polygon</text></g>
+    <!-- right -->
+    <g class="co" tabindex="0" role="button" data-key="imu" data-part="imu"><polyline points="426,292 640,180" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="426" cy="292" r="3" fill="#5aa9e6"/><text x="650" y="184" fill="#9fb8c8">IMU (inertial measurement unit)</text></g>
+    <g class="co" tabindex="0" role="button" data-key="chassis" data-part="chassis"><polyline points="474,290 640,230" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="474" cy="290" r="3" fill="#5aa9e6"/><text x="650" y="234" fill="#9fb8c8">CFRP chassis</text></g>
+    <g class="co" tabindex="0" role="button" data-key="magazine" data-part="magazine"><polyline points="444,330 640,290" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="444" cy="330" r="3" fill="#5aa9e6"/><text x="650" y="294" fill="#9fb8c8">8-cell payload magazine</text></g>
+    <g class="co" tabindex="0" role="button" data-key="latch" data-part="latch"><polyline points="434,360 640,370" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="434" cy="360" r="3" fill="#5aa9e6"/><text x="650" y="374" fill="#9fb8c8">Normally-closed release latch</text></g>
+    <g class="co" tabindex="0" role="button" data-key="battery" data-part="battery"><polyline points="450,380 640,450" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="450" cy="380" r="3" fill="#5aa9e6"/><text x="650" y="454" fill="#9fb8c8">6S1P Li-ion pack + BMS</text></g>
+    <g class="co" tabindex="0" role="button" data-key="antenna" data-part="antenna"><polyline points="463,410 640,520" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="463" cy="410" r="3" fill="#5aa9e6"/><text x="650" y="524" fill="#9fb8c8">GNSS/RTK + comms antenna</text></g>
+    <g class="co" tabindex="0" role="button" data-key="dof" data-part="legs"><polyline points="546,350 640,560" fill="none" stroke="#5aa9e6" stroke-width="1"/><circle cx="546" cy="350" r="3" fill="#5aa9e6"/><text x="650" y="564" fill="#9fb8c8">18-DOF leg chain (3 joints per leg)</text></g>
+  </g>
+            </svg>
+            <aside class="part-detail" id="partDetail" aria-live="polite">
+              <h3>Systems view</h3>
+              <div class="term">Select a callout</div>
+              <p>Click any labelled subsystem to inspect its name, function and reference specification.</p>
+              <div class="spec">Host-simulation reference · not production robot data</div>
+            </aside>
+          </div>
         </div>
       </div>
     </div>
@@ -1126,6 +1299,111 @@
   }
 
   // ------------------------------------------------------------------
+  // Systems view (annotated subsystem inspector)
+  // ------------------------------------------------------------------
+  var ROBOT_PARTS = {
+    vio: {
+      name: 'VIO stereo camera', academic: 'Visual-inertial odometry (VIO) camera',
+      desc: 'Stereo camera on the application SoC used for visual-inertial odometry and SLAM when GNSS is denied. The SoC has no actuator or payload authority.',
+      spec: '20 Hz MIPI CSI-2 · confidence decays on loss'
+    },
+    lidar: {
+      name: '3D LiDAR', academic: 'Light detection and ranging (3D LiDAR)',
+      desc: 'Scans the environment for obstacle detection and 3D map building. Obstacle perception invalid stops motion.',
+      spec: '10 Hz Ethernet · obstacle/person detection'
+    },
+    imu: {
+      name: 'IMU', academic: 'Inertial measurement unit',
+      desc: 'Measures angular rate and acceleration for attitude estimation and gait stabilisation.',
+      spec: '200 Hz SPI'
+    },
+    coxa: {
+      name: 'Coxa', academic: 'Coxa (hip yaw joint)',
+      desc: 'First leg joint: swings the whole leg fore/aft around the hip axis.',
+      spec: '±45° · 65 mm coxa-axis radius · 105 mm axis height'
+    },
+    femur: {
+      name: 'Femur', academic: 'Femur (lift joint)',
+      desc: 'Second leg joint: lifts the leg and sets the body height.',
+      spec: '110 mm · −20…100°'
+    },
+    tibia: {
+      name: 'Tibia', academic: 'Tibia (knee joint)',
+      desc: 'Third leg joint: extends the foot to the ground and controls stance reach.',
+      spec: '145 mm · −160…−30°'
+    },
+    tarsus: {
+      name: 'Tarsus', academic: 'Tarsus with foot-force sensor',
+      desc: 'Foot with contact-force sensing. No swing is allowed without valid contact data; loss triggers a safe lower.',
+      spec: '0–50 N foot force · 0.15 N noise'
+    },
+    dof: {
+      name: 'Leg chain', academic: 'Six 3-DOF legs (18 actuated joints)',
+      desc: 'Each of the six legs has coxa, femur and tibia joints driven through CAN-FD leg controllers. The tripod gait keeps three feet in stance.',
+      spec: 'FL/FR/ML/MR/RL/RR · 200 Hz joint state'
+    },
+    support: {
+      name: 'Support polygon', academic: 'Tripod support polygon',
+      desc: 'The convex hull of the stance feet. The COM projection must stay inside it with margin; the app samples the worst margin over the gait cycle and CoM offset directions.',
+      spec: '3-leg stance · ≥ 30 mm static margin required'
+    },
+    chassis: {
+      name: 'Chassis', academic: 'CFRP quasi-isotropic chassis',
+      desc: 'Carbon-fibre chassis plates carrying the leg mounts, avionics stack, battery and payload magazine.',
+      spec: '170 × 140 mm plates · 34 mm stack · 60 mm ground clearance'
+    },
+    magazine: {
+      name: 'Payload magazine', academic: '8-cell marker / sensor-node magazine',
+      desc: 'Individually identified visible markers and sensor nodes, released one at a time through the single placement gate.',
+      spec: '4 markers (52 g) + 4 sensor nodes (60.5 g) · 478 g'
+    },
+    latch: {
+      name: 'Release latch', academic: 'Normally-closed spring-biased latch',
+      desc: 'The single fail-closed placement gate. It is non-pyrotechnic, normally closed, and cannot be bypassed by a second release path.',
+      spec: 'Single gate · ≤ 2.5 J · ≤ 1 s pulse'
+    },
+    battery: {
+      name: 'Battery pack', academic: '6S1P Li-ion pack with BMS',
+      desc: 'Six-series Li-ion pack with a battery management system that monitors the cells and protects the discharge path.',
+      spec: '66.6 Wh · 3.0 Ah · 15 A continuous / 25 A peak'
+    },
+    antenna: {
+      name: 'Antenna', academic: 'GNSS/RTK and communications antenna',
+      desc: 'Receives GNSS/RTK fixes and carries the command/data link. Invalid or spoofed fixes are not fused.',
+      spec: 'GNSS 1 Hz UART · spoof-gated'
+    }
+  };
+
+  function selectPart(key, part) {
+    var svg = el('systemsSvg');
+    svg.classList.add('has-selection');
+    svg.querySelectorAll('.part').forEach(function (node) {
+      node.classList.toggle('active', node.getAttribute('data-part') === part);
+    });
+    svg.querySelectorAll('.co').forEach(function (node) {
+      node.classList.toggle('active', (node.getAttribute('data-key') || node.getAttribute('data-part')) === key);
+    });
+    var info = ROBOT_PARTS[key];
+    if (!info) return;
+    var detail = el('partDetail');
+    detail.innerHTML = '<h3></h3><div class="term"></div><p></p><div class="spec"></div>';
+    detail.querySelector('h3').textContent = info.name;
+    detail.querySelector('.term').textContent = info.academic;
+    detail.querySelector('p').textContent = info.desc;
+    detail.querySelector('.spec').textContent = info.spec;
+  }
+
+  function switchView(view) {
+    var isMap = view === 'map';
+    el('mapPane').hidden = !isMap;
+    el('systemsPane').hidden = isMap;
+    el('tabMap').classList.toggle('active', isMap);
+    el('tabSystems').classList.toggle('active', !isMap);
+    el('tabMap').setAttribute('aria-selected', String(isMap));
+    el('tabSystems').setAttribute('aria-selected', String(!isMap));
+  }
+
+  // ------------------------------------------------------------------
   // Wiring
   // ------------------------------------------------------------------
   function defaultQueue() {
@@ -1183,6 +1461,18 @@
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
       if (ev.code === 'Space') { ev.preventDefault(); toggleRun(); }
       else if (ev.key === 'r' || ev.key === 'R') resetMission();
+    });
+
+    el('tabMap').addEventListener('click', function () { switchView('map'); });
+    el('tabSystems').addEventListener('click', function () { switchView('systems'); });
+    var sysSvg = el('systemsSvg');
+    function pickCallout(ev) {
+      var co = ev.target.closest ? ev.target.closest('.co') : null;
+      if (co) selectPart(co.getAttribute('data-key') || co.getAttribute('data-part'), co.getAttribute('data-part'));
+    }
+    sysSvg.addEventListener('click', pickCallout);
+    sysSvg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickCallout(ev); }
     });
 
     var last = performance.now();
