@@ -49,6 +49,9 @@ cd stage-2/02-biomimetic-marker-robot
 python3 14-external-validation-readiness/analysis/run_p12_analysis.py
 python3 11-configuration-and-toolchain/scripts/validate_external_validation.py
 python3 -m pytest 11-configuration-and-toolchain/tests/test_external_validation.py -q
+
+# Shortcut for the same regeneration, validation and P12 test slice
+make p12-check
 ```
 
 ## Limitations and external actions
