@@ -1,0 +1,9 @@
+node_id,name,heat_load_kw,coolant_flow_kg_s,cp_j_kgk,inlet_temp_c,outlet_temp_c,limit_c,margin_k,status
+TM-01,AESA cold plate,51.0,2.0,3500.0,20.0,27.29,60.0,32.71,PASS
+TM-02,Mission avionics,24.0,1.5,3400.0,25.0,29.71,70.0,40.29,PASS
+TM-03,Display electronics,5.0,0.5,3400.0,25.0,27.94,70.0,42.06,PASS
+TM-04,Generator and rectifier,5.4,1.0,3400.0,30.0,31.59,90.0,58.41,PASS
+TM-05,Actuation drive,2.5,0.8,3400.0,35.0,35.92,90.0,54.08,PASS
+TM-06,Fuel heat sink,105.9,1.0289,2000.0,15.0,66.46,60.0,-6.46,FAIL_OPEN_ACTION
+TM-07,ECS bleed,15.0,0.6,1005.0,30.0,54.88,80.0,25.12,PASS
+TM-08,Payload bay thermal,3.0,0.3,1005.0,30.0,39.95,80.0,40.05,PASS

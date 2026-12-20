@@ -1,0 +1,11 @@
+row_id,kind,name,bus,continuous_kw,peak_kw,priority,shed_order,status
+GEN-01,source,ISG channel 1,270VDC,90.0,90.0,0,0,AVAILABLE_REFERENCE
+GEN-02,source,ISG channel 2,270VDC,90.0,90.0,0,0,AVAILABLE_REFERENCE
+LD-AESA,load,AESA radar,270VDC,60.0,65.0,7,1,REFERENCE_LOAD
+LD-MSN,load,Mission processors,270VDC,25.0,30.0,6,2,REFERENCE_LOAD
+LD-DISP,load,Displays and HMDS,28VDC,5.0,5.0,3,8,REFERENCE_LOAD
+LD-SENS,load,Sensors,270VDC,15.0,18.0,5,3,REFERENCE_LOAD
+LD-ACT,load,Electro-hydrostatic actuation,270VDC,20.0,50.0,2,4,REFERENCE_LOAD
+LD-ECS,load,ECS and anti-ice,270VDC,15.0,25.0,4,5,REFERENCE_LOAD
+LD-PAY,load,Payload gate and bay,28VDC,2.0,5.0,1,6,REFERENCE_LOAD
+LD-LGHT,load,Lighting and misc,28VDC,1.0,1.0,8,9,REFERENCE_LOAD

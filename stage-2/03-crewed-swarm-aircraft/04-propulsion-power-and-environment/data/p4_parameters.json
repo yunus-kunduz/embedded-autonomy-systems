@@ -1,0 +1,536 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "revision": "P4-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED",
+  "disposition": "P4_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P4",
+    "title": "Propulsion, power, thermal and environment design",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "non_energetic_payload_path": true,
+    "no_destructive_anti_tamper": true,
+    "no_afterburner_in_civil_baseline": true,
+    "external_test_required_for_qualification": true
+  },
+  "atmosphere": {
+    "sea_level_pressure_pa": 101325.0,
+    "sea_level_temperature_k": 288.15,
+    "sea_level_density_kg_m3": 1.225,
+    "lapse_rate_k_per_m": 0.0065,
+    "tropopause_altitude_m": 11000.0,
+    "gas_constant_j_kg_k": 287.05287,
+    "gravity_m_s2": 9.80665,
+    "gamma_cold": 1.4,
+    "gamma_hot": 1.333,
+    "cp_cold_j_kgk": 1005.0,
+    "cp_hot_j_kgk": 1148.0
+  },
+  "engine": {
+    "model": "mixed-flow low-bypass turbofan, dry (no afterburner)",
+    "engine_count": 2,
+    "design_mass_flow_kg_s_each": 140.0,
+    "bypass_ratio": 0.5,
+    "fan_pressure_ratio": 4.0,
+    "overall_pressure_ratio": 30.0,
+    "turbine_entry_temperature_k": 1900.0,
+    "fan_efficiency": 0.88,
+    "compressor_efficiency": 0.86,
+    "combustor_efficiency": 0.99,
+    "combustor_pressure_loss": 0.96,
+    "hpt_efficiency": 0.89,
+    "lpt_efficiency": 0.9,
+    "mechanical_efficiency": 0.98,
+    "generator_efficiency": 0.95,
+    "inlet_recovery": 0.98,
+    "bypass_duct_loss": 0.98,
+    "mixer_loss": 0.97,
+    "nozzle_efficiency": 0.97,
+    "fuel_lhv_mj_kg": 43.0,
+    "isg_kw_each": 90.0,
+    "design_points": [
+      {
+        "id": "SLS",
+        "mach": 0.0,
+        "altitude_m": 0.0
+      },
+      {
+        "id": "CRZ",
+        "mach": 0.85,
+        "altitude_m": 12192.0
+      }
+    ]
+  },
+  "cycle_sweep": {
+    "opr_values": [
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40
+    ],
+    "mach": 0.85,
+    "altitude_m": 12192.0
+  },
+  "power": {
+    "generation_kw": 180.0,
+    "isg_count": 2,
+    "isg_kw_each": 90.0,
+    "primary_bus_vdc": 270,
+    "essential_bus_vdc": 28,
+    "emergency_battery_kwh": 6.0,
+    "emergency_battery_usable_fraction": 0.85,
+    "essential_load_kw": 12.0,
+    "loads": [
+      {
+        "load_id": "LD-AESA",
+        "name": "AESA radar",
+        "bus": "270VDC",
+        "continuous_kw": 60.0,
+        "peak_kw": 65.0,
+        "priority": 7,
+        "shed_order": 1
+      },
+      {
+        "load_id": "LD-MSN",
+        "name": "Mission processors",
+        "bus": "270VDC",
+        "continuous_kw": 25.0,
+        "peak_kw": 30.0,
+        "priority": 6,
+        "shed_order": 2
+      },
+      {
+        "load_id": "LD-DISP",
+        "name": "Displays and HMDS",
+        "bus": "28VDC",
+        "continuous_kw": 5.0,
+        "peak_kw": 5.0,
+        "priority": 3,
+        "shed_order": 8
+      },
+      {
+        "load_id": "LD-SENS",
+        "name": "Sensors",
+        "bus": "270VDC",
+        "continuous_kw": 15.0,
+        "peak_kw": 18.0,
+        "priority": 5,
+        "shed_order": 3
+      },
+      {
+        "load_id": "LD-ACT",
+        "name": "Electro-hydrostatic actuation",
+        "bus": "270VDC",
+        "continuous_kw": 20.0,
+        "peak_kw": 50.0,
+        "priority": 2,
+        "shed_order": 4
+      },
+      {
+        "load_id": "LD-ECS",
+        "name": "ECS and anti-ice",
+        "bus": "270VDC",
+        "continuous_kw": 15.0,
+        "peak_kw": 25.0,
+        "priority": 4,
+        "shed_order": 5
+      },
+      {
+        "load_id": "LD-PAY",
+        "name": "Payload gate and bay",
+        "bus": "28VDC",
+        "continuous_kw": 2.0,
+        "peak_kw": 5.0,
+        "priority": 1,
+        "shed_order": 6
+      },
+      {
+        "load_id": "LD-LGHT",
+        "name": "Lighting and misc",
+        "bus": "28VDC",
+        "continuous_kw": 1.0,
+        "peak_kw": 1.0,
+        "priority": 8,
+        "shed_order": 9
+      }
+    ],
+    "converters": [
+      {
+        "converter_id": "CV-01",
+        "name": "Generator rectifier 270 V",
+        "input_kw": 180.0,
+        "efficiency": 0.97
+      },
+      {
+        "converter_id": "CV-02",
+        "name": "270/28 V DC/DC",
+        "input_kw": 8.0,
+        "efficiency": 0.94
+      },
+      {
+        "converter_id": "CV-03",
+        "name": "AESA power supply",
+        "input_kw": 60.0,
+        "efficiency": 0.9
+      },
+      {
+        "converter_id": "CV-04",
+        "name": "Actuation motor drives",
+        "input_kw": 50.0,
+        "efficiency": 0.95
+      }
+    ]
+  },
+  "fuel": {
+    "total_kg": 4900.0,
+    "usable_capacity_kg": 5050.0,
+    "burn_sequence": [
+      "TANK-03",
+      "TANK-01",
+      "TANK-02",
+      "TANK-04"
+    ],
+    "imbalance_limit_kg": 200.0,
+    "tanks": [
+      {
+        "tank_id": "TANK-01",
+        "name": "Left wing tank",
+        "initial_kg": 2000.0,
+        "capacity_kg": 2100.0,
+        "x_m": 11.8
+      },
+      {
+        "tank_id": "TANK-02",
+        "name": "Right wing tank",
+        "initial_kg": 2000.0,
+        "capacity_kg": 2100.0,
+        "x_m": 11.8
+      },
+      {
+        "tank_id": "TANK-03",
+        "name": "Fuselage collector tank",
+        "initial_kg": 700.0,
+        "capacity_kg": 800.0,
+        "x_m": 10.0
+      },
+      {
+        "tank_id": "TANK-04",
+        "name": "Aft trim tank",
+        "initial_kg": 200.0,
+        "capacity_kg": 250.0,
+        "x_m": 13.5
+      }
+    ],
+    "fuel_cp_j_kgk": 2000.0,
+    "fuel_inlet_temp_c": 15.0,
+    "fuel_max_temp_c": 60.0
+  },
+  "thermal": {
+    "coolant_cp_pgw": 3500.0,
+    "nodes": [
+      {
+        "node_id": "TM-01",
+        "name": "AESA cold plate",
+        "heat_load_kw": 51.0,
+        "coolant_flow_kg_s": 2.0,
+        "cp_j_kgk": 3500.0,
+        "inlet_temp_c": 20.0,
+        "limit_c": 60.0
+      },
+      {
+        "node_id": "TM-02",
+        "name": "Mission avionics",
+        "heat_load_kw": 24.0,
+        "coolant_flow_kg_s": 1.5,
+        "cp_j_kgk": 3400.0,
+        "inlet_temp_c": 25.0,
+        "limit_c": 70.0
+      },
+      {
+        "node_id": "TM-03",
+        "name": "Display electronics",
+        "heat_load_kw": 5.0,
+        "coolant_flow_kg_s": 0.5,
+        "cp_j_kgk": 3400.0,
+        "inlet_temp_c": 25.0,
+        "limit_c": 70.0
+      },
+      {
+        "node_id": "TM-04",
+        "name": "Generator and rectifier",
+        "heat_load_kw": 5.4,
+        "coolant_flow_kg_s": 1.0,
+        "cp_j_kgk": 3400.0,
+        "inlet_temp_c": 30.0,
+        "limit_c": 90.0
+      },
+      {
+        "node_id": "TM-05",
+        "name": "Actuation drive",
+        "heat_load_kw": 2.5,
+        "coolant_flow_kg_s": 0.8,
+        "cp_j_kgk": 3400.0,
+        "inlet_temp_c": 35.0,
+        "limit_c": 90.0
+      },
+      {
+        "node_id": "TM-06",
+        "name": "Fuel heat sink",
+        "heat_load_kw": 88.0,
+        "coolant_flow_kg_s": 0.0,
+        "cp_j_kgk": 2000.0,
+        "inlet_temp_c": 15.0,
+        "limit_c": 60.0
+      },
+      {
+        "node_id": "TM-07",
+        "name": "ECS bleed",
+        "heat_load_kw": 15.0,
+        "coolant_flow_kg_s": 0.6,
+        "cp_j_kgk": 1005.0,
+        "inlet_temp_c": 30.0,
+        "limit_c": 80.0
+      },
+      {
+        "node_id": "TM-08",
+        "name": "Payload bay thermal",
+        "heat_load_kw": 3.0,
+        "coolant_flow_kg_s": 0.3,
+        "cp_j_kgk": 1005.0,
+        "inlet_temp_c": 30.0,
+        "limit_c": 80.0
+      }
+    ]
+  },
+  "bus_protection": [
+    {
+      "item_id": "BP-01",
+      "name": "270 V bus overvoltage",
+      "trip": 300.0,
+      "reset": 290.0,
+      "unit": "V"
+    },
+    {
+      "item_id": "BP-02",
+      "name": "270 V bus undervoltage",
+      "trip": 200.0,
+      "reset": 210.0,
+      "unit": "V"
+    },
+    {
+      "item_id": "BP-03",
+      "name": "270 V bus overcurrent",
+      "trip": 600.0,
+      "reset": 500.0,
+      "unit": "A"
+    },
+    {
+      "item_id": "BP-04",
+      "name": "28 V bus overvoltage",
+      "trip": 32.0,
+      "reset": 30.0,
+      "unit": "V"
+    },
+    {
+      "item_id": "BP-05",
+      "name": "28 V bus undervoltage",
+      "trip": 18.0,
+      "reset": 20.0,
+      "unit": "V"
+    },
+    {
+      "item_id": "BP-06",
+      "name": "Emergency battery low-voltage cutoff",
+      "trip": 20.0,
+      "reset": 22.0,
+      "unit": "V"
+    }
+  ],
+  "environment": [
+    {
+      "parameter": "Operating temperature",
+      "requirement": "-54 to +55 C",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Storage temperature",
+      "requirement": "-60 to +71 C",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Operating altitude",
+      "requirement": "-1,000 to 55,000 ft",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Humidity",
+      "requirement": "95 % non-condensing",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Icing",
+      "requirement": "anti-ice capability",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Sand and dust",
+      "requirement": "MIL-STD-810H-style",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Salt fog",
+      "requirement": "MIL-STD-810H-style",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Vibration and shock",
+      "requirement": "MIL-STD-810H-style",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "EMC",
+      "requirement": "MIL-STD-461-style matrix",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    },
+    {
+      "parameter": "Lightning and HIRF",
+      "requirement": "DO-160G route",
+      "analysis_status": "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED"
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P4-01",
+      "artifact": "engine_cycle",
+      "source_path": "04-propulsion-power-and-environment/data/p4_engine_stations.csv",
+      "sys_ids": "SYS-PRP-001",
+      "swr_ids": "SWR-PRP-001",
+      "saf_ids": "SAF-012"
+    },
+    {
+      "trace_id": "TR-P4-02",
+      "artifact": "thrust_sfc",
+      "source_path": "04-propulsion-power-and-environment/data/p4_cycle_sweep.csv",
+      "sys_ids": "SYS-PRP-001",
+      "swr_ids": "SWR-PRP-001",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P4-03",
+      "artifact": "energy_range",
+      "source_path": "04-propulsion-power-and-environment/propulsion/engine_design_and_operation.md",
+      "sys_ids": "SYS-PRP-003",
+      "swr_ids": "SWR-PRP-002",
+      "saf_ids": "SAF-006"
+    },
+    {
+      "trace_id": "TR-P4-04",
+      "artifact": "electrical_generation",
+      "source_path": "04-propulsion-power-and-environment/data/p4_power_budget.csv",
+      "sys_ids": "SYS-PRP-002",
+      "swr_ids": "SWR-PRP-001",
+      "saf_ids": "SAF-012"
+    },
+    {
+      "trace_id": "TR-P4-05",
+      "artifact": "converter_losses",
+      "source_path": "04-propulsion-power-and-environment/data/p4_power_budget.csv",
+      "sys_ids": "SYS-PRP-002",
+      "swr_ids": "SWR-PRP-001",
+      "saf_ids": "SAF-012"
+    },
+    {
+      "trace_id": "TR-P4-06",
+      "artifact": "bus_protection_hysteresis",
+      "source_path": "04-propulsion-power-and-environment/data/p4_bus_protection.csv",
+      "sys_ids": "SYS-PRP-002",
+      "swr_ids": "SWR-PRP-001",
+      "saf_ids": "SAF-012"
+    },
+    {
+      "trace_id": "TR-P4-07",
+      "artifact": "fuel_balance",
+      "source_path": "04-propulsion-power-and-environment/data/p4_fuel_balance.csv",
+      "sys_ids": "SYS-PLT-002",
+      "swr_ids": "SWR-ARC-003",
+      "saf_ids": "SAF-019"
+    },
+    {
+      "trace_id": "TR-P4-08",
+      "artifact": "fuel_cg_shift",
+      "source_path": "04-propulsion-power-and-environment/data/p4_fuel_balance.csv",
+      "sys_ids": "SYS-PLT-002",
+      "swr_ids": "SWR-ARC-003",
+      "saf_ids": "SAF-019"
+    },
+    {
+      "trace_id": "TR-P4-09",
+      "artifact": "thermal_nodes",
+      "source_path": "04-propulsion-power-and-environment/data/p4_thermal_nodes.csv",
+      "sys_ids": "SYS-ENV-001",
+      "swr_ids": "SWR-HLT-002",
+      "saf_ids": "SAF-018"
+    },
+    {
+      "trace_id": "TR-P4-10",
+      "artifact": "environmental_envelope",
+      "source_path": "04-propulsion-power-and-environment/environment/environmental_envelope.md",
+      "sys_ids": "SYS-ENV-001",
+      "swr_ids": "SWR-HLT-002",
+      "saf_ids": "SAF-018; SAF-022"
+    },
+    {
+      "trace_id": "TR-P4-11",
+      "artifact": "fire_and_isolation",
+      "source_path": "04-propulsion-power-and-environment/power/electrical_power_report.md",
+      "sys_ids": "SYS-PRP-001",
+      "swr_ids": "SWR-PRP-001",
+      "saf_ids": "SAF-012"
+    },
+    {
+      "trace_id": "TR-P4-12",
+      "artifact": "boundary_scan",
+      "source_path": "04-propulsion-power-and-environment/data/p4_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    }
+  ],
+  "expected_counts": {
+    "engine_stations": 22,
+    "cycle_sweep": 9,
+    "power_rows": 10,
+    "thermal_nodes": 8,
+    "fuel_tanks": 4,
+    "bus_protection": 6,
+    "traceability": 12,
+    "boundary_checks": 10
+  }
+}

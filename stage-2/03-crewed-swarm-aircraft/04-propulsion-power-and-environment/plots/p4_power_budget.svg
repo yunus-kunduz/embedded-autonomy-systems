@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 398" width="1000" height="398" role="img" aria-label="P4 electrical power budget">
+<rect x="0" y="0" width="1000" height="398" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P4 electrical power budget</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">generation 180 kW; continuous 143 kW; peak 199 kW</text>
+<text x="20.0" y="93.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">AESA radar</text>
+<rect x="300.0" y="76.0" width="560.00" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="868.0" y="92.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">60.0 kW</text>
+<text x="20.0" y="125.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Mission processors</text>
+<rect x="300.0" y="108.0" width="233.33" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="541.3" y="124.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">25.0 kW</text>
+<text x="20.0" y="157.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Displays and HMDS</text>
+<rect x="300.0" y="140.0" width="46.67" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="354.7" y="156.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">5.0 kW</text>
+<text x="20.0" y="189.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Sensors</text>
+<rect x="300.0" y="172.0" width="140.00" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="448.0" y="188.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">15.0 kW</text>
+<text x="20.0" y="221.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Electro-hydrostatic actuation</text>
+<rect x="300.0" y="204.0" width="186.67" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="494.7" y="220.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">20.0 kW</text>
+<text x="20.0" y="253.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">ECS and anti-ice</text>
+<rect x="300.0" y="236.0" width="140.00" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="448.0" y="252.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">15.0 kW</text>
+<text x="20.0" y="285.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Payload gate and bay</text>
+<rect x="300.0" y="268.0" width="18.67" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="326.7" y="284.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">2.0 kW</text>
+<text x="20.0" y="317.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Lighting and misc</text>
+<rect x="300.0" y="300.0" width="9.33" height="22.0" rx="2" fill="#0ea5e9"/>
+<text x="317.3" y="316.0" font-family="sans-serif" font-size="11" font-weight="700" fill="#334155">1.0 kW</text>
+</svg>

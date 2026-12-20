@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P3 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P4 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -59,10 +59,15 @@ jobs:
           python3 03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py
           git diff --exit-code -- 03-flight-dynamics-and-aerodynamics
 
+      - name: Regenerate P4 propulsion/power/thermal outputs and verify determinism
+        run: |
+          python3 04-propulsion-power-and-environment/analysis/run_p4_analysis.py
+          git diff --exit-code -- 04-propulsion-power-and-environment
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P3 tests
+      - name: P0-P4 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -91,6 +96,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_traceability.py
           python3 11-configuration-and-toolchain/scripts/validate_architecture.py
           python3 11-configuration-and-toolchain/scripts/validate_mechanical.py
+          python3 11-configuration-and-toolchain/scripts/validate_power.py
 
       - name: Confirm scope and safety statements remain present
         run: |
@@ -122,3 +128,11 @@ jobs:
           grep -q "NOT_EXECUTED" 03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json
           grep -q "OA-06" 03-flight-dynamics-and-aerodynamics/README.md
           grep -q "OA-08" 03-flight-dynamics-and-aerodynamics/README.md
+          grep -q "PASS_HOST_REFERENCE" 04-propulsion-power-and-environment/data/p4_analysis_results.json
+          grep -qi "no afterburner" 04-propulsion-power-and-environment/propulsion/engine_design_and_operation.md
+          grep -qi "no engine test cell" 04-propulsion-power-and-environment/propulsion/engine_design_and_operation.md
+          grep -qi "no generator" 04-propulsion-power-and-environment/power/electrical_power_report.md
+          grep -qi "no thermal chamber" 04-propulsion-power-and-environment/thermal/thermal_analysis_report.md
+          grep -q "ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED" 04-propulsion-power-and-environment/environment/environmental_envelope.md
+          grep -q "NOT_EXECUTED" 04-propulsion-power-and-environment/data/p4_boundary_scan.json
+          grep -q "OA-11" 04-propulsion-power-and-environment/README.md

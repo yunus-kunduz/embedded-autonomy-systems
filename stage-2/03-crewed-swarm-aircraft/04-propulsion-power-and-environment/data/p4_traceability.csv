@@ -1,0 +1,13 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P4-01,engine_cycle,04-propulsion-power-and-environment/data/p4_engine_stations.csv,SYS-PRP-001,SWR-PRP-001,SAF-012
+TR-P4-02,thrust_sfc,04-propulsion-power-and-environment/data/p4_cycle_sweep.csv,SYS-PRP-001,SWR-PRP-001,SAF-006
+TR-P4-03,energy_range,04-propulsion-power-and-environment/propulsion/engine_design_and_operation.md,SYS-PRP-003,SWR-PRP-002,SAF-006
+TR-P4-04,electrical_generation,04-propulsion-power-and-environment/data/p4_power_budget.csv,SYS-PRP-002,SWR-PRP-001,SAF-012
+TR-P4-05,converter_losses,04-propulsion-power-and-environment/data/p4_power_budget.csv,SYS-PRP-002,SWR-PRP-001,SAF-012
+TR-P4-06,bus_protection_hysteresis,04-propulsion-power-and-environment/data/p4_bus_protection.csv,SYS-PRP-002,SWR-PRP-001,SAF-012
+TR-P4-07,fuel_balance,04-propulsion-power-and-environment/data/p4_fuel_balance.csv,SYS-PLT-002,SWR-ARC-003,SAF-019
+TR-P4-08,fuel_cg_shift,04-propulsion-power-and-environment/data/p4_fuel_balance.csv,SYS-PLT-002,SWR-ARC-003,SAF-019
+TR-P4-09,thermal_nodes,04-propulsion-power-and-environment/data/p4_thermal_nodes.csv,SYS-ENV-001,SWR-HLT-002,SAF-018
+TR-P4-10,environmental_envelope,04-propulsion-power-and-environment/environment/environmental_envelope.md,SYS-ENV-001,SWR-HLT-002,SAF-018; SAF-022
+TR-P4-11,fire_and_isolation,04-propulsion-power-and-environment/power/electrical_power_report.md,SYS-PRP-001,SWR-PRP-001,SAF-012
+TR-P4-12,boundary_scan,04-propulsion-power-and-environment/data/p4_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001

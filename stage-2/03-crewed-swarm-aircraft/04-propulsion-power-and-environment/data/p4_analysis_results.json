@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "revision": "P4-RevA",
+  "baseline_date": "2026-12-20",
+  "overall": "PASS_HOST_REFERENCE",
+  "status": "HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED",
+  "disposition": "P4_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P4",
+    "title": "Propulsion, power, thermal and environment design",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety_flags": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "non_energetic_payload_path": true,
+    "no_destructive_anti_tamper": true,
+    "no_afterburner_in_civil_baseline": true,
+    "external_test_required_for_qualification": true
+  },
+  "input_hashes": {
+    "04-propulsion-power-and-environment/data/p4_parameters.json": "0b4f54d0d794e397769187e75bc8fb730d2fa76ccc1a745fa6440c82f5be89d6",
+    "04-propulsion-power-and-environment/analysis/run_p4_analysis.py": "434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9",
+    "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff",
+    "02-architecture/state-machines/state_machines.json": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a",
+    "03-flight-dynamics-and-aerodynamics/data/p3_mass_cg.csv": "e5320e1adf61b410130291cd3aa9aaf1e18b567059c7d514be58e3baed173a50",
+    "03-flight-dynamics-and-aerodynamics/data/p3_performance.csv": "b676166fbb7a28358eeb75e8503b65de80fbd204e50c517b204d68fe48e75dde"
+  },
+  "summary": {
+    "overall": "PASS_HOST_REFERENCE",
+    "status": "HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED",
+    "disposition": "P4_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "engine_station_rows": 22,
+    "sea_level_static_thrust_kn_total": 232.48,
+    "cruise_thrust_kn_total": 189.43,
+    "cruise_tsfc_kg_kgf_h": 1.0946,
+    "cruise_overall_efficiency": 0.1881,
+    "power_generation_kw": 180.0,
+    "power_continuous_kw": 143.0,
+    "power_peak_kw": 199.0,
+    "power_peak_deficit_kw": 19.0,
+    "power_shed_kw": 65.0,
+    "converter_losses_kw": 14.38,
+    "emergency_endurance_min": 25.5,
+    "thermal_nodes": 8,
+    "thermal_passed": 7,
+    "thermal_failed": 1,
+    "thermal_min_margin_k": -6.46,
+    "fuel_total_kg": 4900.0,
+    "fuel_cg_shift_m": -0.245,
+    "fuel_cg_within_limits": true,
+    "bus_items": 6,
+    "bus_all_hysteresis_positive": true,
+    "boundary_checks": 10,
+    "boundary_checks_passed": 10,
+    "boundary_pass": true,
+    "forbidden_identifier_hits": 0
+  },
+  "engine": {
+    "design_points": 2,
+    "station_rows": 22,
+    "sea_level_static_thrust_kn_total": 232.48,
+    "cruise_thrust_kn_total": 189.43,
+    "cruise_fuel_flow_kg_s_total": 5.8733,
+    "cruise_tsfc_kg_kgf_h": 1.0946,
+    "cruise_thermal_efficiency": 0.1721,
+    "cruise_overall_efficiency": 0.1881,
+    "cruise_lpt_power_limited": false,
+    "nozzle_choked_static": true,
+    "nozzle_choked_cruise": true,
+    "opr": 30.0,
+    "t4_k": 1900.0,
+    "bpr": 0.5,
+    "cruise_drag_from_p3_n": 33184.6,
+    "cruise_throttle_fraction": 0.1752,
+    "cruise_fuel_flow_at_p3_drag_kg_s_total": 1.0289
+  },
+  "power": {
+    "power_rows": 10,
+    "loads": 8,
+    "generation_kw": 180.0,
+    "continuous_load_kw": 143.0,
+    "peak_load_kw": 199.0,
+    "continuous_margin_kw": 37.0,
+    "continuous_margin_fraction": 0.2056,
+    "peak_deficit_kw": 19.0,
+    "shed_plan": [
+      {
+        "load_id": "LD-AESA",
+        "shed_kw": 65.0
+      }
+    ],
+    "peak_after_shed_kw": 134.0,
+    "peak_margin_after_shed_kw": 46.0,
+    "converter_losses_kw": 14.38,
+    "converter_losses": [
+      {
+        "converter_id": "CV-01",
+        "name": "Generator rectifier 270 V",
+        "input_kw": 180.0,
+        "efficiency": 0.97,
+        "loss_kw": 5.4
+      },
+      {
+        "converter_id": "CV-02",
+        "name": "270/28 V DC/DC",
+        "input_kw": 8.0,
+        "efficiency": 0.94,
+        "loss_kw": 0.48
+      },
+      {
+        "converter_id": "CV-03",
+        "name": "AESA power supply",
+        "input_kw": 60.0,
+        "efficiency": 0.9,
+        "loss_kw": 6.0
+      },
+      {
+        "converter_id": "CV-04",
+        "name": "Actuation motor drives",
+        "input_kw": 50.0,
+        "efficiency": 0.95,
+        "loss_kw": 2.5
+      }
+    ],
+    "emergency_battery_kwh": 6.0,
+    "emergency_usable_kwh": 5.1,
+    "emergency_endurance_min": 25.5,
+    "essential_load_kw": 12.0,
+    "primary_bus_vdc": 270,
+    "essential_bus_vdc": 28,
+    "loads_breakdown": [
+      [
+        "AESA radar",
+        60.0
+      ],
+      [
+        "Mission processors",
+        25.0
+      ],
+      [
+        "Displays and HMDS",
+        5.0
+      ],
+      [
+        "Sensors",
+        15.0
+      ],
+      [
+        "Electro-hydrostatic actuation",
+        20.0
+      ],
+      [
+        "ECS and anti-ice",
+        15.0
+      ],
+      [
+        "Payload gate and bay",
+        2.0
+      ],
+      [
+        "Lighting and misc",
+        1.0
+      ]
+    ]
+  },
+  "thermal": {
+    "nodes": 8,
+    "component_heat_kw": 105.9,
+    "passed": 7,
+    "failed": 1,
+    "failed_node_ids": [
+      "TM-06"
+    ],
+    "fuel_heat_sink_kw": 105.9,
+    "fuel_flow_kg_s": 1.0289,
+    "min_margin_k": -6.46
+  },
+  "fuel": {
+    "tanks": 4,
+    "total_fuel_kg": 4900.0,
+    "usable_capacity_kg": 5050.0,
+    "initial_fuel_cg_m": 11.6122,
+    "initial_aircraft_cg_m": 10.5572,
+    "zero_fuel_aircraft_cg_m": 10.3122,
+    "cg_shift_m": -0.245,
+    "cg_forward_limit_m": 9.8,
+    "cg_aft_limit_m": 12.0,
+    "cg_within_limits": true,
+    "wing_imbalance_kg": 0.0,
+    "imbalance_limit_kg": 200.0,
+    "imbalance_within_limit": true,
+    "fuel_flow_at_cruise_kg_s": 1.0289
+  },
+  "bus_protection": {
+    "items": 6,
+    "min_hysteresis": 2.0,
+    "max_hysteresis": 100.0,
+    "all_hysteresis_positive": true
+  },
+  "boundary_scan": {
+    "path": "04-propulsion-power-and-environment/data/p4_boundary_scan.json",
+    "passes": true,
+    "checks_passed": 10,
+    "checks_total": 10,
+    "forbidden_identifier_hits": 0,
+    "scanned_file_count": 22,
+    "payload_gate_machines": 1,
+    "bench_or_field_evidence": "NONE"
+  },
+  "flags": {
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

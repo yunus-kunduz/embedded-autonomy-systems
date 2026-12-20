@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "revision": "P4-RevA",
+  "baseline_date": "2026-12-20",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "04-propulsion-power-and-environment/data/p4_parameters.json",
+      "sha256": "0b4f54d0d794e397769187e75bc8fb730d2fa76ccc1a745fa6440c82f5be89d6"
+    },
+    "analysis_script": {
+      "path": "04-propulsion-power-and-environment/analysis/run_p4_analysis.py",
+      "sha256": "434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md",
+        "sha256": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+      },
+      {
+        "path": "02-architecture/state-machines/state_machines.json",
+        "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_mass_cg.csv",
+        "sha256": "e5320e1adf61b410130291cd3aa9aaf1e18b567059c7d514be58e3baed173a50"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_performance.csv",
+        "sha256": "b676166fbb7a28358eeb75e8503b65de80fbd204e50c517b204d68fe48e75dde"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/analysis/run_p4_analysis.py",
+        "sha256": "434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_parameters.json",
+        "sha256": "0b4f54d0d794e397769187e75bc8fb730d2fa76ccc1a745fa6440c82f5be89d6"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_engine_stations.csv",
+        "sha256": "a0b7bdfa272975296ad6664b30754d90238590da98de24631bd4d52f9a5c219b"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_cycle_sweep.csv",
+        "sha256": "0f383554d25a2b78c9753d73fc4d80d44ba9223cd3a878d3a314d310e77b3e58"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_power_budget.csv",
+        "sha256": "ba3b0d7ccab98580d0dcf9a1415d0ba681572f39e21b0ae73248bda6a7ec40eb"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_fuel_balance.csv",
+        "sha256": "48523d16192c20ae0f8b9916945cf876f84d3ca7b1bd9f6a7d35d4eda3ce525a"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_thermal_nodes.csv",
+        "sha256": "b85ff4acece7142ba3a605f0fc77a779717e4cce160ee2128217f19b09f50c63"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_bus_protection.csv",
+        "sha256": "82e858e516c11a4f9c0b073219222df1b83be71ba94b68331fbb2adae7f98702"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_traceability.csv",
+        "sha256": "aa7c4f78df9b8e783bd53cd5866fa533b8f26aae0126710b96e24e91ffbfe3c8"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/propulsion/engine_design_and_operation.md",
+        "sha256": "d3feb077b3fe15d8823489263763482e7f2d94d9ce292d75e2e16d578227fc3e"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/power/electrical_power_report.md",
+        "sha256": "6505e18cbab031ab236fa69c48ccfe00ce5605ed3da6c32088bc9da06064e837"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/thermal/thermal_analysis_report.md",
+        "sha256": "936cf7bccb99a3515f3d35a480230447d53f539644efb15c84c874a53056a581"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/environment/environmental_envelope.md",
+        "sha256": "ec7c0869b6e12310c4177eb9e73de6237c4c3abb36401d561ecf9e3413697e64"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/cdr_input/p4_cdr_checklist.md",
+        "sha256": "bf847e727f9dcb69c541e9a8df0b315c1e496192730305ed49a812616117c263"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/plots/p4_thrust_sfc.svg",
+        "sha256": "9b5597a81cd85812895a85364eb661c7ff9496faa2621311cc45e3d421832eb6"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/plots/p4_power_budget.svg",
+        "sha256": "3acb6e6f96a896445c930132d660e916cdb5bb0eced3c0add3275fc58677fe45"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/plots/p4_thermal_nodes.svg",
+        "sha256": "fd98a26564f1fecc8436c5ca493b379c49f96bc1640253e6ba60a9be2e901f77"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/plots/p4_bus_hysteresis.svg",
+        "sha256": "b476ddb48b670bccee0c0bc3c92ef808bc51348a0832820d7c53cd8d914f1117"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/README.md",
+        "sha256": "b2119e049647e0d38ddd6b3468dcb199554ef18239456b194aac197ffe309f36"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_analysis_results.json",
+        "sha256": "55e0c80845298c5986f3a12500f4e34c313a9fc7f5cde08e0d7776449b90cd31"
+      },
+      {
+        "path": "04-propulsion-power-and-environment/data/p4_boundary_scan.json",
+        "sha256": "64e9ac082fcbad8eb5a621164aea84f1f6c07ddba24f19903f62b68f95ceb9e1"
+      }
+    ]
+  },
+  "algorithms": {
+    "engine_cycle": "Mixed-flow turbofan: total-pressure/temperature station chain with component efficiencies, shaft power balance including ISG extraction, choked/unchoked convergent nozzle and ideal-gas properties.",
+    "power_budget": "Sum of load continuous/peak demand, generation capacity, priority-ordered load-shed plan, converter loss accounting and emergency-battery endurance.",
+    "fuel_balance": "Tank burn sequence, remaining moment and aircraft CG after each tank, zero-fuel CG and wing imbalance.",
+    "thermal_nodes": "Lumped steady-state Q = m cp dT per node with fuel heat sink driven by computed cruise fuel flow.",
+    "bus_protection": "Trip/reset thresholds and positive hysteresis for the 270 V, 28 V and emergency battery buses.",
+    "boundary_scan": "Forbidden-token scan plus ADR-0002/state-machine checks for the single payload gate, dry civil engine and no-claim flags.",
+    "limitations": "No engine test cell, altitude chamber, fuel rig, thermal vacuum, EMC laboratory or flight test."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

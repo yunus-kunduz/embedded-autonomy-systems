@@ -1,0 +1,5 @@
+tank_id,name,initial_kg,burned_kg,final_kg,x_m,remaining_fuel_moment_kg_m,aircraft_cg_after_burn_m
+TANK-03,Fuselage collector tank,700.0,700.0,0.0,10.0,49900.0,10.5726
+TANK-01,Left wing tank,2000.0,2000.0,0.0,11.8,26300.0,10.4673
+TANK-02,Right wing tank,2000.0,2000.0,0.0,11.8,2700.0,10.3422
+TANK-04,Aft trim tank,200.0,200.0,0.0,13.5,0.0,10.3122

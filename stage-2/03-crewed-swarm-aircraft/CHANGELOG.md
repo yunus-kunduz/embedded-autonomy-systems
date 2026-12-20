@@ -2,6 +2,19 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P4] — 2026-12-20
+
+### Added — P4 propulsion, power, thermal and environment baseline (host-reference analysis)
+
+- [P4 package](04-propulsion-power-and-environment/README.md), [engine design and operation](04-propulsion-power-and-environment/propulsion/engine_design_and_operation.md), [electrical power report](04-propulsion-power-and-environment/power/electrical_power_report.md), [thermal analysis](04-propulsion-power-and-environment/thermal/thermal_analysis_report.md), [environmental envelope](04-propulsion-power-and-environment/environment/environmental_envelope.md) and [CDR input checklist](04-propulsion-power-and-environment/cdr_input/p4_cdr_checklist.md).
+- **Parameters and generator:** `data/p4_parameters.json` (schema 1.0, P4-RevA, `HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED`, 14 safety flags) and stdlib `analysis/run_p4_analysis.py`.
+- **Engine cycle:** mixed-flow low-bypass dry turbofan (no afterburner), 2 engines, 140 kg/s each, BPR 0.5, fan PR 4.0, OPR 30, T4 1,900 K, 2 × 90 kW ISG; 22 station rows at SLS and M0.85/12,192 m; SLS thrust **232.48 kN** total, cruise 189.43 kN, cruise TSFC **1.0946 kg/(kgf h)**, overall efficiency 0.1881; 9-point OPR sweep 24–40.
+- **Electrical power:** 270 V DC primary + 28 V DC essential + emergency battery; 180 kW generation, 143 kW continuous (37 kW margin), 199 kW peak (19 kW deficit; shed AESA 65 kW → 134 kW), 14.38 kW converter losses, 6 kWh emergency battery (25.5 min at 12 kW); 6 bus-protection hysteresis pairs.
+- **Fuel and thermal:** 4 tanks / 4,900 kg with collector→wings→aft burn, aircraft CG −0.245 m shift within limits and 0 kg imbalance; 8 lumped thermal nodes with 7 pass / 1 fail (TM-06 fuel heat sink, OA-11).
+- **Environment:** 10 envelope items, all `ANALYSIS_ONLY_EXTERNAL_TEST_REQUIRED`.
+- **Verification:** `validate_power.py` PASS; 10 new tests (**44 total**); boundary 10/10 with 0 forbidden identifier hits, one payload-gate state machine and a dry civil engine.
+- **Honesty boundary:** no engine test cell, altitude chamber, fuel rig, thermal vacuum, EMC laboratory, hardware converter or flight test was executed; no certification or airworthiness claim is made.
+
 ## [P3] — 2026-12-20
 
 ### Added — P3 flight-dynamics, structures, mass and manufacturing baseline (host-reference analysis and CAD-as-code)

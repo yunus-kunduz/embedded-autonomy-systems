@@ -7,13 +7,11 @@ import argparse
 import csv
 import hashlib
 import json
-import math
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from collections import Counter
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -189,9 +187,7 @@ def _load_json_object(path: Path, label: str, errors: list[str]) -> dict[str, An
     return loaded
 
 
-def _read_csv_rows(
-    path: Path, label: str, errors: list[str]
-) -> list[dict[str, str]] | None:
+def _read_csv_rows(path: Path, label: str, errors: list[str]) -> list[dict[str, str]] | None:
     if not path.is_file():
         errors.append(f"missing {label}")
         return None
@@ -371,11 +367,7 @@ def _validate_performance(project_root: Path, results: dict[str, Any], errors: l
         )
         _expect(
             errors,
-            abs(
-                float(row["lift_to_drag"])
-                - float(row["cl_required"]) / float(row["cd"])
-            )
-            < 0.02,
+            abs(float(row["lift_to_drag"]) - float(row["cl_required"]) / float(row["cd"])) < 0.02,
             "p3_performance.csv: L/D mismatch",
         )
         _expect(
@@ -417,8 +409,7 @@ def _validate_vn(project_root: Path, results: dict[str, Any], errors: list[str])
     _expect(errors, summary.get("points") == 8, "vn: expected 8 points")
     _expect(
         errors,
-        summary.get("n_ultimate_positive") == 13.5
-        and summary.get("n_ultimate_negative") == -4.5,
+        summary.get("n_ultimate_positive") == 13.5 and summary.get("n_ultimate_negative") == -4.5,
         "vn: ultimate load factors are wrong",
     )
     _expect(
@@ -521,8 +512,7 @@ def _validate_tables(project_root: Path, design: dict[str, Any], errors: list[st
         for row in tolerance:
             _expect(
                 errors,
-                float(row["worst_case_mm"]) <= float(row["limit_mm"])
-                and row["status"] == "PASS",
+                float(row["worst_case_mm"]) <= float(row["limit_mm"]) and row["status"] == "PASS",
                 f"{row['stack_id']}: tolerance stack does not pass",
             )
     bom_rows = _read_csv_rows(project_root / DATA / "p3_bom.csv", "p3_bom.csv", errors)
@@ -726,8 +716,7 @@ def _validate_regeneration(project_root: Path, errors: list[str]) -> None:
         if proc.returncode != 0:
             detail = (proc.stderr or proc.stdout).strip().splitlines()
             errors.append(
-                "deterministic regeneration failed: "
-                + (detail[-1] if detail else "no output")
+                "deterministic regeneration failed: " + (detail[-1] if detail else "no output")
             )
             return
         if SUMMARY_LINE not in proc.stdout:
@@ -739,12 +728,8 @@ def _validate_regeneration(project_root: Path, errors: list[str]) -> None:
         for relative in sorted(committed_files & generated_files):
             if relative.suffix in {".pyc"}:
                 continue
-            if (committed_root / relative).read_bytes() != (
-                generated_root / relative
-            ).read_bytes():
-                errors.append(
-                    f"deterministic regeneration mismatch: {P3}/{relative.as_posix()}"
-                )
+            if (committed_root / relative).read_bytes() != (generated_root / relative).read_bytes():
+                errors.append(f"deterministic regeneration mismatch: {P3}/{relative.as_posix()}")
 
 
 # ---------------------------------------------------------------------------
@@ -755,7 +740,9 @@ def _validate_regeneration(project_root: Path, errors: list[str]) -> None:
 def validate(project_root: Path) -> list[str]:
     errors: list[str] = []
     _validate_docs(project_root, errors)
-    params = _load_json_object(project_root / DATA / "p3_parameters.json", "p3_parameters.json", errors)
+    params = _load_json_object(
+        project_root / DATA / "p3_parameters.json", "p3_parameters.json", errors
+    )
     design = _load_json_object(
         project_root / DATA / "design_parameters.json", "design_parameters.json", errors
     )

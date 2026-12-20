@@ -12,12 +12,7 @@ from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = (
-    PROJECT_ROOT
-    / "11-configuration-and-toolchain"
-    / "scripts"
-    / "validate_mechanical.py"
-)
+SCRIPT = PROJECT_ROOT / "11-configuration-and-toolchain" / "scripts" / "validate_mechanical.py"
 P3 = Path("03-flight-dynamics-and-aerodynamics")
 DATA = P3 / "data"
 EXPORTS = P3 / "exports"
@@ -74,9 +69,7 @@ def test_performance_model_is_consistent() -> None:
     for row in rows:
         assert float(row["cl_required"]) > 0
         assert float(row["cd"]) > 0
-        assert abs(
-            float(row["lift_to_drag"]) - float(row["cl_required"]) / float(row["cd"])
-        ) < 0.02
+        assert abs(float(row["lift_to_drag"]) - float(row["cl_required"]) / float(row["cd"])) < 0.02
     assert summary["takeoff_distance_m"] < 1500.0
     assert summary["landing_distance_m"] < 1500.0
     assert summary["supercruise_achieved"] is False
