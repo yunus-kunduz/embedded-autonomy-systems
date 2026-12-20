@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-20",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "10-safety-and-security/data/p10_parameters.json",
+      "sha256": "abd244f9883d65dd385b91d6449c7b0afe4971973b9a2015dd21a83b9af6fa5f"
+    },
+    "analysis_script": {
+      "path": "10-safety-and-security/analysis/run_p10_analysis.py",
+      "sha256": "8f086eb537e94947d229fe53e44f579744fe93d63675f8bd4c9f50eb53d58e56"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md",
+        "sha256": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+      },
+      {
+        "path": "02-architecture/state-machines/state_machines.json",
+        "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+      },
+      {
+        "path": "10-safety-and-security/analysis/run_p10_analysis.py",
+        "sha256": "8f086eb537e94947d229fe53e44f579744fe93d63675f8bd4c9f50eb53d58e56"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_parameters.json",
+        "sha256": "abd244f9883d65dd385b91d6449c7b0afe4971973b9a2015dd21a83b9af6fa5f"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "10-safety-and-security/data/p10_fmea.csv",
+        "sha256": "d6d14f1b366c2859f3e182b1cb9f15d76c07f3a8351b0cf8b9f82767128ff03c"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_fta_summary.csv",
+        "sha256": "88da644569b2812a1c5a99344d7fadd2eae0d276302403760224af1986836c4f"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_threat_model.csv",
+        "sha256": "ab6b840b27012ca671fb09a42943f769618a641b777ea9e18187d27e9b6198b2"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_compliance_roadmap.csv",
+        "sha256": "71a03da4c90c77277ddb40b46517fcf321d46cf790c94ca4c6568f00b80dbf89"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_release_checklist.csv",
+        "sha256": "620bf06792d576be61021a0861f15d6c97ffc3a7d3c3e72295db14a59075ec47"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_risk_escalation.csv",
+        "sha256": "914424cce3579abb7461b6217ae56283a2530a1bd00d41eed3d6949e1ea0b657"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_traceability.csv",
+        "sha256": "f74b9ab97fbe6dcd2de2aa97021cd7746bd0921ab526ac6d3a607710bf1f189b"
+      },
+      {
+        "path": "10-safety-and-security/safety/p10_safety_and_security_case.md",
+        "sha256": "90d412e952aa535362606092a64c97fdd52c2d482040b49311aeb7d0bf478be8"
+      },
+      {
+        "path": "10-safety-and-security/compliance/p10_compliance_roadmap.md",
+        "sha256": "0c509bab39f71c661a6b2a56925994346c5230d09f80a463dff33532479f2cac"
+      },
+      {
+        "path": "10-safety-and-security/release/p10_release_checklist.md",
+        "sha256": "6394516059553e1e06be47cf23cda2d2cb2465b1db9b1018c6dd4a28c3325031"
+      },
+      {
+        "path": "10-safety-and-security/release/p10_release_manifest.json",
+        "sha256": "1d387ba6b9fec8f46b86ee26a1213de0705d72be912edd07abb06ba12a2ba855"
+      },
+      {
+        "path": "10-safety-and-security/verification/p10_assurance_report.md",
+        "sha256": "226ecaa9dc45d598ba6eaeb93ee959b9f2a14b016ff35813c26a1551f4fccbbf"
+      },
+      {
+        "path": "10-safety-and-security/README.md",
+        "sha256": "2acd82427b74bcc43c0e23a55ace372d6382b66384cc1a8e100b8919dc076db9"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_analysis_results.json",
+        "sha256": "21aeeb57682ed1307ec793f6f07111bbd29244bf6c5535c1e7902d33b934a28c"
+      },
+      {
+        "path": "10-safety-and-security/data/p10_boundary_scan.json",
+        "sha256": "0c3a3188454d5d78ead69511addaf0675fb39abe99800766d70cd478ac0120f9"
+      }
+    ]
+  },
+  "algorithms": {
+    "fmea": "Mode per SAF with RPN and residual RPN banding.",
+    "fta": "Exact truth-table probability over 13 independent basic events; cut-set minimality checked.",
+    "stride": "18 threats across 6 categories with residual banding.",
+    "compliance": "20 standards items, all external gaps open, no claim.",
+    "boundary": "Forbidden-token scan plus single payload gate, no-claim and escalation checks.",
+    "limitations": "No certification, penetration test, chamber, HIL or flight."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

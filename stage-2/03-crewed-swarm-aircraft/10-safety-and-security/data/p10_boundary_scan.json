@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "phase": "P10",
+  "revision": "P10-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 18,
+  "scanned_files": [
+    "10-safety-and-security/README.md",
+    "10-safety-and-security/analysis/run_p10_analysis.py",
+    "10-safety-and-security/compliance/p10_compliance_roadmap.md",
+    "10-safety-and-security/data/p10_analysis_results.json",
+    "10-safety-and-security/data/p10_boundary_scan.json",
+    "10-safety-and-security/data/p10_compliance_roadmap.csv",
+    "10-safety-and-security/data/p10_fmea.csv",
+    "10-safety-and-security/data/p10_fta_summary.csv",
+    "10-safety-and-security/data/p10_parameters.json",
+    "10-safety-and-security/data/p10_provenance.json",
+    "10-safety-and-security/data/p10_release_checklist.csv",
+    "10-safety-and-security/data/p10_risk_escalation.csv",
+    "10-safety-and-security/data/p10_threat_model.csv",
+    "10-safety-and-security/data/p10_traceability.csv",
+    "10-safety-and-security/release/p10_release_checklist.md",
+    "10-safety-and-security/release/p10_release_manifest.json",
+    "10-safety-and-security/safety/p10_safety_and_security_case.md",
+    "10-safety-and-security/verification/p10_assurance_report.md"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "one payload-gate state machine",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "ADR-0002 single release gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "ADR-0002 physical safe/arm",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "ADR-0002 no second path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "zero forbidden identifiers in P10 artefacts",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "release authority advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "residual risks escalated, not closed",
+      "passes": true
+    }
+  ],
+  "checks_passed": 8,
+  "checks_total": 8,
+  "passes": true
+}

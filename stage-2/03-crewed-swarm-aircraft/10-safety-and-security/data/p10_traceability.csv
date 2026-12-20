@@ -1,0 +1,11 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P10-01,fmea,10-safety-and-security/data/p10_fmea.csv,SYS-OPS-002,SWR-ARC-001,SAF-001
+TR-P10-02,fta,10-safety-and-security/data/p10_fta_summary.csv,SYS-PLT-008,SWR-PAY-001,SAF-002
+TR-P10-03,threat_model,10-safety-and-security/data/p10_threat_model.csv,SYS-COM-001,SWR-COM-001,SAF-014
+TR-P10-04,safety_case,10-safety-and-security/safety/p10_safety_and_security_case.md,SYS-OPS-001,SWR-ARC-002,SAF-009
+TR-P10-05,compliance_roadmap,10-safety-and-security/data/p10_compliance_roadmap.csv,SYS-ENV-001,SWR-HLT-002,SAF-018
+TR-P10-06,release_checklist,10-safety-and-security/data/p10_release_checklist.csv,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P10-07,risk_escalation,10-safety-and-security/data/p10_risk_escalation.csv,SYS-AUT-001,SWR-MSN-001,SAF-005
+TR-P10-08,payload_gate_boundary,10-safety-and-security/data/p10_boundary_scan.json,SYS-PLT-005,SWR-PAY-004,SAF-001
+TR-P10-09,emc_compliance,10-safety-and-security/data/p10_compliance_roadmap.csv,SYS-ENV-001,SWR-HLT-002,SAF-022
+TR-P10-10,provenance,10-safety-and-security/data/p10_provenance.json,SYS-OPS-002,SWR-ARC-001,SAF-008

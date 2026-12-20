@@ -1,0 +1,10 @@
+escalation_id,source_type,source_id,requirement_or_asset,title,initial_score,residual_score,residual_band,disposition
+ESC-01,FMEA,FM-12,SAF-012,"Propulsion, fuel or battery fault causes fire or loss of control",200,120,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-02,FMEA,FM-18,SAF-018,Environmental or ingress exposure causes failure,192,120,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-03,FMEA,FM-22,SAF-022,EMC upset of a safety function,216,135,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-04,FMEA,FM-23,SAF-023,Friendly site is misidentified or a single cue is trusted,160,120,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-05,STRIDE,TH-01,security,Forged or replayed operator placement command,20,12,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-06,STRIDE,TH-05,security,Malicious firmware or rollback update,20,12,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-07,STRIDE,TH-10,security,"Camera, sensor or site data interception",20,12,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-08,STRIDE,TH-11,security,Key extraction from device or backup domain,20,12,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED
+ESC-09,STRIDE,TH-18,security,Supply-chain or build-tool compromise,20,12,HIGH,ESCALATED_NOT_CLOSED_EXTERNAL_VALIDATION_REQUIRED

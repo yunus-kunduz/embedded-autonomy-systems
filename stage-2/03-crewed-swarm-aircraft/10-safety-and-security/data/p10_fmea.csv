@@ -1,0 +1,24 @@
+fm_id,saf_id,failure_mode,severity,occurrence,detection,rpn,initial_band,residual_occurrence,residual_detection,residual_rpn,residual_band,escalation_required
+FM-01,SAF-001,Excluded functionality or a second release path is introduced,10,4,3,120,HIGH,2,2,40,LOW,False
+FM-02,SAF-002,Release proceeds with an invalid or unknown interlock input,10,3,3,90,MEDIUM,2,2,40,LOW,False
+FM-03,SAF-003,Physical safe/arm interlock is bypassed or fails enabled,10,3,4,120,HIGH,2,3,60,MEDIUM,False
+FM-04,SAF-004,"More than one payload releases, or the cell is not latched out",9,4,3,108,MEDIUM,2,2,36,LOW,False
+FM-05,SAF-005,Release occurs without authenticated crew two-step approval,10,3,3,90,MEDIUM,2,2,40,LOW,False
+FM-06,SAF-006,Envelope or geofence protection fails to limit the command,9,5,4,180,HIGH,3,3,81,MEDIUM,False
+FM-07,SAF-007,Watchdog or independent monitor fails to remove energy,10,4,4,160,HIGH,3,3,90,MEDIUM,False
+FM-08,SAF-008,Authority transfer or reclaim leaves an ambiguous state,9,4,4,144,HIGH,3,3,81,MEDIUM,False
+FM-09,SAF-009,Crew cannot take over or command emergency descent in time,9,5,4,180,HIGH,3,4,108,MEDIUM,False
+FM-10,SAF-010,Obstacle or person detection misses a target,9,6,4,216,CRITICAL,4,3,108,MEDIUM,False
+FM-11,SAF-011,Lost-link policy fails or opens the payload gate,8,5,4,160,HIGH,4,3,96,MEDIUM,False
+FM-12,SAF-012,"Propulsion, fuel or battery fault causes fire or loss of control",10,5,4,200,CRITICAL,4,3,120,HIGH,True
+FM-13,SAF-013,Sensor fault or estimator divergence is not isolated,8,5,4,160,HIGH,4,3,96,MEDIUM,False
+FM-14,SAF-014,"Unauthenticated, replayed or corrupted link message is accepted",9,5,4,180,HIGH,4,3,108,MEDIUM,False
+FM-15,SAF-015,Tamper response is destructive or fails to zeroize/safe-lock,9,4,4,144,HIGH,3,3,81,MEDIUM,False
+FM-16,SAF-016,Crew alert is suppressed or stale data is not annunciated,7,5,4,140,HIGH,4,3,84,MEDIUM,False
+FM-17,SAF-017,Crew egress or emergency controls are unavailable,10,4,3,120,HIGH,3,2,60,MEDIUM,False
+FM-18,SAF-018,Environmental or ingress exposure causes failure,8,6,4,192,HIGH,5,3,120,HIGH,True
+FM-19,SAF-019,Payload retention or release geometry fails under load,9,4,4,144,HIGH,3,3,81,MEDIUM,False
+FM-20,SAF-020,"Payload is hidden, hazardous or unrecoverable",6,4,3,72,MEDIUM,3,2,36,LOW,False
+FM-21,SAF-021,Terrain awareness fails to warn before clearance loss,9,5,4,180,HIGH,4,3,108,MEDIUM,False
+FM-22,SAF-022,EMC upset of a safety function,9,6,4,216,CRITICAL,5,3,135,HIGH,True
+FM-23,SAF-023,Friendly site is misidentified or a single cue is trusted,10,4,4,160,HIGH,4,3,120,HIGH,True
