@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "phase": "P3",
+  "revision": "P3-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 27,
+  "scanned_files": [
+    "03-flight-dynamics-and-aerodynamics/README.md",
+    "03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py",
+    "03-flight-dynamics-and-aerodynamics/cad/generate_stls.py",
+    "03-flight-dynamics-and-aerodynamics/cdr_input/p3_cdr_checklist.md",
+    "03-flight-dynamics-and-aerodynamics/data/design_parameters.json",
+    "03-flight-dynamics-and-aerodynamics/data/p3_analysis_results.json",
+    "03-flight-dynamics-and-aerodynamics/data/p3_atmosphere.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_bom.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json",
+    "03-flight-dynamics-and-aerodynamics/data/p3_load_cases.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_mass_cg.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_parameters.json",
+    "03-flight-dynamics-and-aerodynamics/data/p3_performance.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_provenance.json",
+    "03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_tolerance_stack.csv",
+    "03-flight-dynamics-and-aerodynamics/data/p3_traceability.csv",
+    "03-flight-dynamics-and-aerodynamics/exports/stl_manifest.json",
+    "03-flight-dynamics-and-aerodynamics/manufacturing/dfm_dfa_review.md",
+    "03-flight-dynamics-and-aerodynamics/manufacturing/metal_parts_specification.md",
+    "03-flight-dynamics-and-aerodynamics/manufacturing/print_profiles.csv",
+    "03-flight-dynamics-and-aerodynamics/mass/mass_cg_report.md",
+    "03-flight-dynamics-and-aerodynamics/performance/performance_report.md",
+    "03-flight-dynamics-and-aerodynamics/plots/p3_drag_polar.svg",
+    "03-flight-dynamics-and-aerodynamics/plots/p3_mass_breakdown.svg",
+    "03-flight-dynamics-and-aerodynamics/plots/p3_vn_diagram.svg",
+    "03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "ADR-0002 defines a single release gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "ADR-0002 requires a physical safe/arm interlock",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "ADR-0002 requires crew HITL approval",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "ADR-0002 states no second path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "ICD contains no excluded interface",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "forbidden identifier hits are zero",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "release authority remains advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-09",
+      "name": "exactly one payload-gate state machine exists",
+      "passes": true
+    },
+    {
+      "check_id": "BA-10",
+      "name": "physical execution and external evidence remain none",
+      "passes": true
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "passes": true
+}

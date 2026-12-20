@@ -1,0 +1,17 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids,evidence_status
+TR-P3-01,performance_analysis,03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py,SYS-PLT-003; SYS-GNC-001,SWR-GNC-001,SAF-006,HOST_REFERENCE_ONLY
+TR-P3-02,structural_analysis,03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md,SYS-PLT-003,SWR-HLT-001,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-03,mass_cg,03-flight-dynamics-and-aerodynamics/mass/mass_cg_report.md,SYS-PLT-002,SWR-ARC-003,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-04,payload_bay_and_rail,03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv,SYS-PLT-004; SYS-PLT-006,SWR-PAY-003,SAF-004; SAF-019,HOST_REFERENCE_ONLY
+TR-P3-05,cad_stl,03-flight-dynamics-and-aerodynamics/exports/stl_manifest.json,SYS-PLT-003; SYS-PLT-005,SWR-PAY-001,SAF-001; SAF-003,HOST_REFERENCE_ONLY
+TR-P3-06,manufacturing_specification,03-flight-dynamics-and-aerodynamics/manufacturing/metal_parts_specification.md,SYS-PLT-003; SYS-OPS-003,SWR-ARC-003,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-07,bom,03-flight-dynamics-and-aerodynamics/data/p3_bom.csv,SYS-PLT-002; SYS-PLT-003,SWR-ARC-003,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-08,print_profiles,03-flight-dynamics-and-aerodynamics/manufacturing/print_profiles.csv,SYS-PLT-003,SWR-HLT-001,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-09,tolerance_stack,03-flight-dynamics-and-aerodynamics/data/p3_tolerance_stack.csv,SYS-PLT-003; SYS-PLT-006,SWR-PAY-003,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-10,dfm_dfa,03-flight-dynamics-and-aerodynamics/manufacturing/dfm_dfa_review.md,SYS-PLT-003; SYS-OPS-003,SWR-ARC-003,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-11,boundary_scan,03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001,HOST_REFERENCE_ONLY
+TR-P3-12,mass_properties,03-flight-dynamics-and-aerodynamics/data/p3_mass_cg.csv,SYS-PLT-002; SYS-GNC-001,SWR-GNC-001,SAF-019,HOST_REFERENCE_ONLY
+TR-P3-13,aero_derivatives,03-flight-dynamics-and-aerodynamics/data/p3_performance.csv,SYS-GNC-001; SYS-GNC-003,SWR-GNC-003,SAF-006,HOST_REFERENCE_ONLY
+TR-P3-14,v_n_diagram,03-flight-dynamics-and-aerodynamics/performance/performance_report.md,SYS-PLT-003,SWR-GNC-001,SAF-006,HOST_REFERENCE_ONLY
+TR-P3-15,energy_range,03-flight-dynamics-and-aerodynamics/data/p3_performance.csv,SYS-PRP-003,SWR-PRP-002,SAF-006,HOST_REFERENCE_ONLY
+TR-P3-16,payload_release_envelope,03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv,SYS-PLT-008,SWR-PAY-002,SAF-002,HOST_REFERENCE_ONLY

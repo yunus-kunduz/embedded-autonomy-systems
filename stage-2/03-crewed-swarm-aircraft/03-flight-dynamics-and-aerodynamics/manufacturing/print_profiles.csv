@@ -1,0 +1,9 @@
+part_id,part_name,material,process,printer_class,layer_height_mm,infill_percent,orientation,status
+PRT-03-001,Wing rib reference,CFRP_PRIMARY,CFRP layup and machining,NOT_APPLICABLE_METAL_OR_COMPOSITE,0.0,100.0,per drawing,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-002,Fuselage frame reference,AL7075_T6,CNC milling,NOT_APPLICABLE_METAL_OR_COMPOSITE,0.0,100.0,per drawing,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-003,Payload rack rail,AL7075_T6,CNC milling,NOT_APPLICABLE_METAL_OR_COMPOSITE,0.0,100.0,per drawing,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-004,Payload cell guide,PA_CF,FDM prototype only,industrial FDM,0.2,40.0,flat on build plate,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-005,Landing gear bracket,TITANIUM_6AL4V,5-axis CNC milling,NOT_APPLICABLE_METAL_OR_COMPOSITE,0.0,100.0,per drawing,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-006,Crew seat pan,AL7075_T6,CNC milling and forming,NOT_APPLICABLE_METAL_OR_COMPOSITE,0.0,100.0,per drawing,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-007,Avionics tray,AL7075_T6,CNC milling,NOT_APPLICABLE_METAL_OR_COMPOSITE,0.0,100.0,per drawing,PROTOTYPE_FIT_CHECK_ONLY
+PRT-03-008,Antenna fairing,ASA,FDM prototype only,industrial FDM,0.2,25.0,"vertical, tip up",PROTOTYPE_FIT_CHECK_ONLY

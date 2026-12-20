@@ -2,6 +2,20 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P3] — 2026-12-20
+
+### Added — P3 flight-dynamics, structures, mass and manufacturing baseline (host-reference analysis and CAD-as-code)
+
+- [P3 package](03-flight-dynamics-and-aerodynamics/README.md), [performance report](03-flight-dynamics-and-aerodynamics/performance/performance_report.md), [structural analysis report](03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md), [mass/CG report](03-flight-dynamics-and-aerodynamics/mass/mass_cg_report.md), [metal parts specification](03-flight-dynamics-and-aerodynamics/manufacturing/metal_parts_specification.md), [DFM/DFA review](03-flight-dynamics-and-aerodynamics/manufacturing/dfm_dfa_review.md) and [CDR input checklist](03-flight-dynamics-and-aerodynamics/cdr_input/p3_cdr_checklist.md).
+- **Parameters and generators:** `data/p3_parameters.json` (schema 1.0, P3-RevA, `HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED`, 14 safety flags) and `data/design_parameters.json` (materials, 25 mass items, 8 load cases, 40 BOM rows, 5 tolerance stacks, 16 traceability rows); stdlib `analysis/run_p3_analysis.py` and `cad/generate_stls.py`.
+- **Performance (host analytical):** 8 Mach points at 12,192 m; stall 57.75 m/s clean, take-off 588.6 m, landing 423.1 m (within 1,500 m); service ceiling **46,049 ft** vs the 55,000 ft target (OA-07); max sustained **Mach 0.92 dry** vs the Mach 1.4 supercruise target with a **70.8 kN** thrust deficit (OA-06); V-n +9/−3 g limit, +13.5/−4.5 g ultimate, corner 128.5 m/s.
+- **Structures (closed form, no FEA):** 8 load cases → 6 PASS / 2 FAIL (payload rail LC-05/LC-06, OA-08), min SF **1.04** vs required 1.5; wing root ultimate stress within the CFRP allowable; landing gear, cabin pressure and engine mount pass.
+- **Mass/CG/inertia:** 25 items sum exactly to **26,000 kg**; empty 15,900 kg at 10.534 m; zero-fuel 21,100 kg at 10.312 m; mission CG 10.442 m within 9.8–12.0 m; payload **19.23 %**; **Iyy 116,439.5 kg·m²**; negative static margin at the preliminary aft limit (OA-09).
+- **CAD-as-code:** 8 binary STL reference parts / **70 units**, all watertight, manifold, single-shell, outward-normal and build-volume fit; `exports/stl_manifest.json` with SHA-256. **NOT RELEASED FOR PRODUCTION.**
+- **Manufacturing:** 40-row BOM/material list, 5/5 tolerance stacks, print profiles, metal-parts CNC reference dimensions (NOT RELEASED), DFM/DFA 10 PASS / 6 OPEN.
+- **Verification:** `validate_mechanical.py` PASS; 11 new tests (**34 total**); boundary 10/10, 0 forbidden identifier hits, one payload-gate state machine, no excluded interface or second release path.
+- **Honesty boundary:** no wind tunnel, CFD, FEA solver, slicer execution, CNC machine, material coupon, HIL, bench, environmental chamber, EMC laboratory or flight test was executed. All physical verification is `NOT_EXECUTED`; no certification or airworthiness claim is made.
+
 ## [P2] — 2026-12-20
 
 ### Added — P2 architecture and PDR baseline (host-reference architecture only)
