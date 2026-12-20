@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 14,
+  "scanned_files": [
+    "14-external-validation-readiness/README.md",
+    "14-external-validation-readiness/analysis/run_p12_analysis.py",
+    "14-external-validation-readiness/data/p12_analysis_results.json",
+    "14-external-validation-readiness/data/p12_boundary_scan.json",
+    "14-external-validation-readiness/data/p12_campaign_plan.csv",
+    "14-external-validation-readiness/data/p12_parameters.json",
+    "14-external-validation-readiness/data/p12_provenance.json",
+    "14-external-validation-readiness/data/p12_readiness_evaluation.json",
+    "14-external-validation-readiness/data/p12_readiness_gates.csv",
+    "14-external-validation-readiness/data/p12_regulatory_actions.csv",
+    "14-external-validation-readiness/data/p12_security_roadmap.csv",
+    "14-external-validation-readiness/data/p12_toolchain_plan.csv",
+    "14-external-validation-readiness/readiness/p12_readiness_report.md",
+    "14-external-validation-readiness/verification/p12_external_validation_report.md"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "ADR-0002 single release gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "ADR-0002 physical safe/arm",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "ADR-0002 no second path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "one payload-gate state machine",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "zero forbidden identifiers in P12 artefacts",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "release authority advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "no external execution claimed and physical evidence none",
+      "passes": true
+    }
+  ],
+  "checks_passed": 8,
+  "checks_total": 8,
+  "passes": true
+}

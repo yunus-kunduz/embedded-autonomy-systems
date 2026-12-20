@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-20",
+  "overall": "PASS_HOST_REFERENCE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "gate_counts": {
+    "PLANNING_COMPLETE_EXECUTION_BLOCKED": 5,
+    "PASS_REFERENCE": 1,
+    "BLOCKED_EXTERNAL": 2
+  },
+  "checks": [
+    {
+      "check_id": "P12-C01",
+      "name": "campaign_count_22",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C02",
+      "name": "campaign_no_execution_claim",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C03",
+      "name": "toolchain_count_8",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C04",
+      "name": "security_all_threats_covered",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C05",
+      "name": "security_residual_high_covered",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C06",
+      "name": "regulatory_all_items_covered_once",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C07",
+      "name": "independent_review_present",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C08",
+      "name": "gate_count_8",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C09",
+      "name": "boundary_passed",
+      "passes": true
+    },
+    {
+      "check_id": "P12-C10",
+      "name": "no_external_execution_claimed",
+      "passes": true
+    }
+  ],
+  "checks_total": 10,
+  "checks_passed": 10,
+  "all_passed": true,
+  "external_validation_executed": false,
+  "operational_release_authorized": false,
+  "certification_claimed": false,
+  "airworthiness_claimed": false,
+  "bench_or_field_evidence": "NONE",
+  "gate_rows": [
+    {
+      "gate_id": "P12-G1",
+      "gate": "External campaign dossier",
+      "required": "All 22 P9 physical cards covered once with facility, article, instrumentation, personnel, approvals, data and pass/abort criteria.",
+      "current": "22/22 planned; 0 executed.",
+      "status": "PLANNING_COMPLETE_EXECUTION_BLOCKED",
+      "evidence": "p12_campaign_plan.csv",
+      "blocking_reason": "Hardware, laboratories, trained crew, insurance and approvals are external."
+    },
+    {
+      "gate_id": "P12-G2",
+      "gate": "Toolchain and qualification plan",
+      "required": "CAD/FEA/EDA, ARM target, HIL, wind tunnel, environmental/EMC/battery labs, crypto/pen test and human factors/independent review covered.",
+      "current": "8/8 items planned; 0 executed.",
+      "status": "PLANNING_COMPLETE_EXECUTION_BLOCKED",
+      "evidence": "p12_toolchain_plan.csv",
+      "blocking_reason": "Licensed tools and accredited facilities are external."
+    },
+    {
+      "gate_id": "P12-G3",
+      "gate": "Security remediation",
+      "required": "All 18 threats including the 5 residual HIGH covered by planned actions.",
+      "current": "6 actions; threats 18/18; residual HIGH covered=True; 0 implemented.",
+      "status": "PLANNING_COMPLETE_EXECUTION_BLOCKED",
+      "evidence": "p12_security_roadmap.csv",
+      "blocking_reason": "Target secure boot, HSM/secure element, validated crypto and penetration test are external."
+    },
+    {
+      "gate_id": "P12-G4",
+      "gate": "Regulatory and partner tracker",
+      "required": "All 20 compliance items covered exactly once with owners and acceptance evidence.",
+      "current": "15 actions (10 domain + 5 programme); 20/20 items covered; 0 completed.",
+      "status": "PLANNING_COMPLETE_EXECUTION_BLOCKED",
+      "evidence": "p12_regulatory_actions.csv",
+      "blocking_reason": "Authorities, laboratories, partners, insurance and sites are external."
+    },
+    {
+      "gate_id": "P12-G5",
+      "gate": "Independent review and certification basis",
+      "required": "EXA-11 present and certification basis/DAL agreed.",
+      "current": "EXA-11 present=True; certification basis OPEN (OA-01).",
+      "status": "PLANNING_COMPLETE_EXECUTION_BLOCKED",
+      "evidence": "p12_regulatory_actions.csv",
+      "blocking_reason": "Independent reviewer and authority decision are external."
+    },
+    {
+      "gate_id": "P12-G6",
+      "gate": "Boundary and no-claim audit",
+      "required": "Boundary passes, zero forbidden hits, one payload gate and all claim flags false.",
+      "current": "Boundary passed=True; forbidden hits=0.",
+      "status": "PASS_REFERENCE",
+      "evidence": "p12_boundary_scan.json",
+      "blocking_reason": ""
+    },
+    {
+      "gate_id": "P12-G7",
+      "gate": "External execution readiness",
+      "required": "All external prerequisites satisfied and authorised campaigns executed.",
+      "current": "Blocked: no external execution is available in this environment.",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "p12_campaign_plan.csv; p12_toolchain_plan.csv; p12_security_roadmap.csv; p12_regulatory_actions.csv",
+      "blocking_reason": "Requires hardware, facilities, personnel, approvals, insurance and partners."
+    },
+    {
+      "gate_id": "P12-G8",
+      "gate": "Production/qualification readiness review input",
+      "required": "External results, qualification reports, pilot-production readiness and authority/insurance approvals available for PRR.",
+      "current": "Blocked: PRR input is empty because zero external campaigns are executed.",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "p12_readiness_gates.csv",
+      "blocking_reason": "PRR requires externally executed evidence that does not exist at this baseline."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+action_id,threat_ids,area,priority,status,execution_claim
+SEC-01,TH-05; TH-17,"Secure boot, signed update and anti-rollback",P0,PLANNED_EXTERNAL_NOT_IMPLEMENTED,False
+SEC-02,TH-09; TH-11,"Key management, secure element/HSM and backup domain",P0,PLANNED_EXTERNAL_NOT_IMPLEMENTED,False
+SEC-03,TH-18,"Signed build, SBOM provenance and supplier qualification",P1,PLANNED_EXTERNAL_NOT_IMPLEMENTED,False
+SEC-04,TH-01; TH-03; TH-10; TH-13; TH-15,Independent penetration test and attack-surface assessment,P1,PLANNED_EXTERNAL_NOT_IMPLEMENTED,False
+SEC-05,TH-01; TH-02; TH-13,"Target replay, spoofing and RF-link security validation",P1,PLANNED_EXTERNAL_NOT_IMPLEMENTED,False
+SEC-06,TH-04; TH-06; TH-07; TH-08; TH-12; TH-14; TH-16,"Hardware tamper, logging, incident response and power-path security",P2,PLANNED_EXTERNAL_NOT_IMPLEMENTED,False
