@@ -1,5 +1,5 @@
 # Stage 2 / Project 03 — Crewed Swarm Aircraft
-# P0-P5 baseline entry points. Targets are extended as phases P6-P12 are added.
+# P0-P6 baseline entry points. Targets are extended as phases P7-P12 are added.
 
 PYTHON ?= python3
 RUFF ?= ruff
@@ -9,6 +9,7 @@ TOOLCHAIN_DIR := 11-configuration-and-toolchain
 MECHANICAL_DIR := 03-flight-dynamics-and-aerodynamics
 POWER_DIR := 04-propulsion-power-and-environment
 EMBEDDED_DIR := 05-sensors-and-embedded-software
+PERCEPTION_DIR := 06-estimation-and-sensor-fusion
 ARCHITECTURE_DIR := 02-architecture
 
 .PHONY: check-toolchain validate lint typecheck test check
@@ -25,13 +26,14 @@ validate:
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_mechanical.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_power.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_embedded.py
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_perception.py
 
 lint:
-	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR)
-	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR)
+	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR)
+	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR)
 
 typecheck:
-	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR)
+	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR)
 
 test:
 	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests -q

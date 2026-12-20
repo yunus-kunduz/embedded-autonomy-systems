@@ -1,0 +1,7 @@
+method,metric,value,target,status
+dead_reckoning,position_rmse_m,0.9748,5.0,PASS
+dead_reckoning,velocity_rmse_m_s,0.0276,1.0,PASS
+complementary,position_rmse_m,0.3922,5.0,PASS
+complementary,velocity_rmse_m_s,0.0722,1.0,PASS
+kalman,position_rmse_m,0.6754,5.0,PASS
+kalman,velocity_rmse_m_s,0.3209,1.0,PASS

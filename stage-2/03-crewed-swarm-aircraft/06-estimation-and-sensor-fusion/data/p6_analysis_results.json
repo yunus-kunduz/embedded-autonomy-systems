@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "phase": "P6",
+  "revision": "P6-RevA",
+  "baseline_date": "2026-12-20",
+  "overall": "PASS_HOST_REFERENCE",
+  "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+  "disposition": "P6_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P6",
+    "title": "Estimation, sensor fusion, navigation integrity, terrain awareness and DAA",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety_flags": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "no_aesa_electronic_attack": true,
+    "fail_closed_on_invalid_data": true,
+    "gnss_integrity_monitored": true,
+    "daa_advisory_to_crew": true
+  },
+  "input_hashes": {
+    "06-estimation-and-sensor-fusion/data/p6_parameters.json": "91c947e9e51fc7bee1390da273809b65bfa61bde2cd45a65f808498353eb3d7c",
+    "06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py": "bd3fccd6709193100d2a0ac8b6614750c19af1b87e7502ef08ddf314d43dbe1d",
+    "02-architecture/state-machines/state_machines.json": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a",
+    "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+  },
+  "summary": {
+    "overall": "PASS_HOST_REFERENCE",
+    "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+    "disposition": "P6_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "kalman_position_rmse_m": 0.6754,
+    "kalman_velocity_rmse_m_s": 0.3209,
+    "kalman_meets_position_target": true,
+    "kalman_meets_velocity_target": true,
+    "gnss_scenarios": 6,
+    "gnss_accepted": 5584,
+    "gnss_rejected": 216,
+    "gnss_step_spoof_within_bound": true,
+    "gnss_ramp_spoof_detected": false,
+    "gnss_ramp_spoof_open_action": true,
+    "gnss_dropout_excluded": true,
+    "hysteresis_trips": 1,
+    "hysteresis_resets": 1,
+    "daa_encounters": 3,
+    "daa_min_cpa_m": 15.0,
+    "terrain_warnings": 2,
+    "terrain_min_clearance_m": 40.0,
+    "aesa_modes": 6,
+    "aesa_ecm_status": "NOT_IMPLEMENTED",
+    "aesa_electronic_attack": false,
+    "boundary_checks": 10,
+    "boundary_checks_passed": 10,
+    "boundary_pass": true,
+    "forbidden_identifier_hits": 0
+  },
+  "filters": {
+    "rows": 6,
+    "kalman_position_rmse_m": 0.6754,
+    "kalman_velocity_rmse_m_s": 0.3209,
+    "complementary_position_rmse_m": 0.3922,
+    "dead_reckoning_position_rmse_m": 0.9748,
+    "kalman_better_than_dead_reckoning": true,
+    "kalman_meets_position_target": true,
+    "kalman_meets_velocity_target": true
+  },
+  "gnss_integrity": {
+    "scenarios": 6,
+    "total_accepted": 5584,
+    "total_rejected": 216,
+    "excluded_scenarios": [
+      "GN-04",
+      "GN-06"
+    ],
+    "alerts": [
+      "GN-04",
+      "GN-06"
+    ],
+    "max_position_error_m": 29.518,
+    "nominal_position_error_m": 1.683,
+    "spoof_step_within_bound": true,
+    "ramp_spoof_detected": false,
+    "ramp_spoof_open_action": true,
+    "dropout_excluded": true,
+    "nominal_within_target": true
+  },
+  "hysteresis": {
+    "samples": 15,
+    "trips": 1,
+    "resets": 1,
+    "final_latched": false,
+    "trip_threshold": 3,
+    "reset_threshold": 5
+  },
+  "daa": {
+    "encounters": 3,
+    "min_cpa_m": 15.0,
+    "warning_count": 3,
+    "caution_count": 0,
+    "below_separation_count": 3,
+    "advisory_only": true
+  },
+  "terrain": {
+    "points": 6,
+    "warnings": 2,
+    "cautions": 1,
+    "min_clearance_m": 40.0,
+    "lookahead_m": 5000.0
+  },
+  "aesa": {
+    "modes": 6,
+    "implemented_modes": 5,
+    "ecm_status": "NOT_IMPLEMENTED",
+    "electronic_attack_implemented": false
+  },
+  "boundary_scan": {
+    "path": "06-estimation-and-sensor-fusion/data/p6_boundary_scan.json",
+    "passes": true,
+    "checks_passed": 10,
+    "checks_total": 10,
+    "forbidden_identifier_hits": 0,
+    "scanned_file_count": 23,
+    "payload_gate_machines": 1,
+    "bench_or_field_evidence": "NONE"
+  },
+  "flags": {
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

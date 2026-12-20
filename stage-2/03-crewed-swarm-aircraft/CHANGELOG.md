@@ -2,6 +2,19 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P6] — 2026-12-20
+
+### Added — P6 estimation, sensor fusion and navigation integrity (host-reference simulation)
+
+- [P6 package](06-estimation-and-sensor-fusion/README.md), [Kalman filter report](06-estimation-and-sensor-fusion/estimation/kalman_filter_report.md), [sensor fusion report](06-estimation-and-sensor-fusion/estimation/sensor_fusion_report.md), [navigation integrity report](06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md), [terrain awareness and DAA](06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md), [AESA civil modes](06-estimation-and-sensor-fusion/autonomy/aesa_civil_modes.md) and [P6 exit checklist](06-estimation-and-sensor-fusion/verification/p6_exit_checklist.md).
+- **Simulation:** seeded 2-D IMU/GNSS trajectory (120 s, 10 ms step); linear constant-velocity Kalman filter with predict/update equations, complementary filter and dead-reckoning comparison. Kalman position RMSE **0.6754 m** / velocity **0.3209 m/s**; complementary 0.3922 m; dead-reckoning 1.0552 m.
+- **GNSS integrity:** 6 scenarios with innovation gate and exclusion after 3 consecutive rejects; **5,505 accepted / 235 rejected**; nominal max error **1.683 m**; 60 s and full-run dropouts excluded; step spoof bounded; **slow ramp spoof not detected** (open action).
+- **Hysteresis:** fault latch trips at 3 consecutive bad samples and resets after 5 good (15-sample trace, 1 trip, 1 reset).
+- **DAA and terrain:** 3 encounters with minimum CPA **15 m** and 3 warnings (advisory); terrain profile with 2 warnings / 1 caution and 40 m minimum clearance.
+- **AESA:** 6 modes; ECM `NOT_IMPLEMENTED`; no electronic-attack function.
+- **Verification:** `validate_perception.py` PASS; 9 new tests (**63 total**); boundary 10/10 with 0 forbidden identifier hits.
+- **Honesty boundary:** no real sensor data, physics engine, HIL, bench, environmental chamber, EMC laboratory or flight test was executed; no certification or airworthiness claim is made.
+
 ## [P5] — 2026-12-20
 
 ### Added — P5 sensors, avionics, embedded software and CDR input (host-reference firmware)

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "phase": "P6",
+  "revision": "P6-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 23,
+  "scanned_files": [
+    "06-estimation-and-sensor-fusion/README.md",
+    "06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py",
+    "06-estimation-and-sensor-fusion/autonomy/aesa_civil_modes.md",
+    "06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md",
+    "06-estimation-and-sensor-fusion/data/p6_aesa_modes.csv",
+    "06-estimation-and-sensor-fusion/data/p6_analysis_results.json",
+    "06-estimation-and-sensor-fusion/data/p6_boundary_scan.json",
+    "06-estimation-and-sensor-fusion/data/p6_daa_encounters.csv",
+    "06-estimation-and-sensor-fusion/data/p6_filter_comparison.csv",
+    "06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv",
+    "06-estimation-and-sensor-fusion/data/p6_hysteresis.csv",
+    "06-estimation-and-sensor-fusion/data/p6_parameters.json",
+    "06-estimation-and-sensor-fusion/data/p6_provenance.json",
+    "06-estimation-and-sensor-fusion/data/p6_terrain_profile.csv",
+    "06-estimation-and-sensor-fusion/data/p6_traceability.csv",
+    "06-estimation-and-sensor-fusion/estimation/kalman_filter_report.md",
+    "06-estimation-and-sensor-fusion/estimation/sensor_fusion_report.md",
+    "06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md",
+    "06-estimation-and-sensor-fusion/plots/p6_daa_encounters.svg",
+    "06-estimation-and-sensor-fusion/plots/p6_filter_comparison.svg",
+    "06-estimation-and-sensor-fusion/plots/p6_gnss_integrity.svg",
+    "06-estimation-and-sensor-fusion/plots/p6_hysteresis.svg",
+    "06-estimation-and-sensor-fusion/verification/p6_exit_checklist.md"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "payload release remains a single gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "physical safe/arm and crew approval preserved",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "no second release path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "no forbidden identifier in P6 artefacts",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "release authority remains advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "AESA has no electronic-attack mode",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "DAA remains advisory to the crew",
+      "passes": true
+    },
+    {
+      "check_id": "BA-09",
+      "name": "GNSS integrity monitoring is fail-closed",
+      "passes": true
+    },
+    {
+      "check_id": "BA-10",
+      "name": "host-reference only with no physical evidence",
+      "passes": true
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "passes": true
+}

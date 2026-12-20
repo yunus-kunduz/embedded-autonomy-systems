@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P5 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P6 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -74,10 +74,15 @@ jobs:
           python3 05-sensors-and-embedded-software/analysis/run_p5_analysis.py
           git diff --exit-code -- 05-sensors-and-embedded-software/data 05-sensors-and-embedded-software/architecture 05-sensors-and-embedded-software/electronics 05-sensors-and-embedded-software/cdr_input 05-sensors-and-embedded-software/README.md
 
+      - name: Regenerate P6 estimation outputs and verify determinism
+        run: |
+          python3 06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py
+          git diff --exit-code -- 06-estimation-and-sensor-fusion
+
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P5 tests
+      - name: P0-P6 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -108,6 +113,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_mechanical.py
           python3 11-configuration-and-toolchain/scripts/validate_power.py
           python3 11-configuration-and-toolchain/scripts/validate_embedded.py
+          python3 11-configuration-and-toolchain/scripts/validate_perception.py
 
       - name: Confirm scope and safety statements remain present
         run: |
@@ -154,3 +160,9 @@ jobs:
           grep -q "NOT_RELEASED_FOR_PRODUCTION" 05-sensors-and-embedded-software/electronics/pcb_design_intent.md || grep -qi "not released for production" 05-sensors-and-embedded-software/electronics/pcb_design_intent.md
           grep -q "payload_gate.c" 05-sensors-and-embedded-software/firmware/reports/host_verification.json
           grep -q "BLOCKED_NOT_EXECUTED" 05-sensors-and-embedded-software/data/p5_boundary_scan.json
+          grep -q "PASS_HOST_REFERENCE" 06-estimation-and-sensor-fusion/data/p6_analysis_results.json
+          grep -qi "no certification" 06-estimation-and-sensor-fusion/README.md
+          grep -qi "no airworthiness" 06-estimation-and-sensor-fusion/README.md
+          grep -q "NOT_IMPLEMENTED" 06-estimation-and-sensor-fusion/data/p6_aesa_modes.csv
+          grep -q "OPEN_ACTION" 06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv
+          grep -qi "advisory" 06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md

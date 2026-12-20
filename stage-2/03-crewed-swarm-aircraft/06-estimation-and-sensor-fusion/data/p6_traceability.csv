@@ -1,0 +1,13 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P6-01,kalman_filter,06-estimation-and-sensor-fusion/estimation/kalman_filter_report.md,SYS-NAV-002,SWR-EST-001,SAF-013
+TR-P6-02,sensor_fusion,06-estimation-and-sensor-fusion/estimation/sensor_fusion_report.md,SYS-NAV-001; SYS-NAV-002,SWR-EST-001; SWR-AVN-003,SAF-013
+TR-P6-03,fault_isolation,06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md,SYS-NAV-003,SWR-EST-002,SAF-013
+TR-P6-04,confidence_index,06-estimation-and-sensor-fusion/navigation/navigation_integrity_report.md,SYS-AUT-003,SWR-EST-003,SAF-007
+TR-P6-05,protection_level,06-estimation-and-sensor-fusion/data/p6_gnss_integrity.csv,SYS-NAV-003,SWR-EST-002,SAF-013
+TR-P6-06,terrain_awareness,06-estimation-and-sensor-fusion/autonomy/terrain_awareness_and_daa.md,SYS-NAV-004,SWR-HMI-001,SAF-021
+TR-P6-07,daa,06-estimation-and-sensor-fusion/data/p6_daa_encounters.csv,SYS-NAV-004; SYS-NAV-005,SWR-HMI-001,SAF-010
+TR-P6-08,aesa_civil_modes,06-estimation-and-sensor-fusion/autonomy/aesa_civil_modes.md,SYS-NAV-001; SYS-NAV-004,SWR-EST-001,SAF-010; SAF-021
+TR-P6-09,hysteresis,06-estimation-and-sensor-fusion/data/p6_hysteresis.csv,SYS-NAV-003,SWR-EST-002,SAF-013
+TR-P6-10,filter_comparison,06-estimation-and-sensor-fusion/data/p6_filter_comparison.csv,SYS-NAV-002,SWR-EST-001,SAF-013
+TR-P6-11,exit_checklist,06-estimation-and-sensor-fusion/verification/p6_exit_checklist.md,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P6-12,boundary_scan,06-estimation-and-sensor-fusion/data/p6_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001
