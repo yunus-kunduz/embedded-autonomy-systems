@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 502" width="1000" height="502" role="img" aria-label="P8 cockpit control reach">
+<rect x="0" y="0" width="1000" height="502" fill="#f8fafc"/>
+<text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="700" fill="#0f172a">P8 cockpit control reach</text>
+<text x="20" y="50" font-family="sans-serif" font-size="11" fill="#475569">limit 700 mm; critical controls must be physical</text>
+<text x="20.0" y="87.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Side stick</text>
+<rect x="360.0" y="72.0" width="294.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="664.0" y="86.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">420 mm</text>
+<text x="20.0" y="117.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Throttle HOTAS</text>
+<rect x="360.0" y="102.0" width="308.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="678.0" y="116.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">440 mm</text>
+<text x="20.0" y="147.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Rudder pedals</text>
+<rect x="360.0" y="132.0" width="455.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="825.0" y="146.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">650 mm</text>
+<text x="20.0" y="177.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Payload safe/arm</text>
+<rect x="360.0" y="162.0" width="364.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="734.0" y="176.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">520 mm</text>
+<text x="20.0" y="207.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Release inhibit</text>
+<rect x="360.0" y="192.0" width="350.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="720.0" y="206.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">500 mm</text>
+<text x="20.0" y="237.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Swarm disable</text>
+<rect x="360.0" y="222.0" width="378.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="748.0" y="236.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">540 mm</text>
+<text x="20.0" y="267.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Emergency descent</text>
+<rect x="360.0" y="252.0" width="357.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="727.0" y="266.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">510 mm</text>
+<text x="20.0" y="297.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Master warning/caution</text>
+<rect x="360.0" y="282.0" width="336.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="706.0" y="296.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">480 mm</text>
+<text x="20.0" y="327.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">LAD touchscreen</text>
+<rect x="360.0" y="312.0" width="322.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="692.0" y="326.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">460 mm</text>
+<text x="20.0" y="357.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Fire handle L</text>
+<rect x="360.0" y="342.0" width="392.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="762.0" y="356.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">560 mm</text>
+<text x="20.0" y="387.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Fire handle R</text>
+<rect x="360.0" y="372.0" width="420.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="790.0" y="386.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">600 mm</text>
+<text x="20.0" y="417.0" font-family="sans-serif" font-size="10" font-weight="700" fill="#334155">Egress handle</text>
+<rect x="360.0" y="402.0" width="329.00" height="18.0" rx="2" fill="#16a34a"/>
+<text x="699.0" y="416.0" font-family="sans-serif" font-size="9" font-weight="400" fill="#334155">470 mm</text>
+</svg>

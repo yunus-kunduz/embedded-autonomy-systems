@@ -1,0 +1,13 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P8-01,swarm_manager,08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md,SYS-SWM-001; SYS-SWM-002,SWR-MSN-002; SWR-MSN-003,SAF-005; SAF-014
+TR-P8-02,swarm_lost_link,08-mission-autonomy-and-crew-station/data/p8_swarm_scenarios.csv,SYS-SWM-003,SWR-MSN-004,SAF-011
+TR-P8-03,authority_manager,08-mission-autonomy-and-crew-station/data/p8_authority_modes.csv,SYS-AUT-001,SWR-MSN-001,SAF-005; SAF-008
+TR-P8-04,datalink,08-mission-autonomy-and-crew-station/comms/encrypted_datalink_and_link_manager.md,SYS-COM-001,SWR-COM-001; SWR-COM-002,SAF-014
+TR-P8-05,link_crypto,08-mission-autonomy-and-crew-station/security/security_and_sbom_reference.md,SYS-COM-002,SWR-COM-003,SAF-015
+TR-P8-06,cockpit_layout,08-mission-autonomy-and-crew-station/crew_station/cockpit_layout_and_reach.md,SYS-HMI-003,SWR-HMI-003,SAF-017
+TR-P8-07,cockpit_controls,08-mission-autonomy-and-crew-station/data/p8_cockpit_layout.csv,SYS-HMI-002,SWR-HMI-002,SAF-009
+TR-P8-08,payload_gate,08-mission-autonomy-and-crew-station/payload/payload_gate_reference.md,SYS-PLT-005; SYS-PLT-008,SWR-PAY-001; SWR-PAY-002,SAF-001; SAF-002; SAF-003; SAF-004; SAF-005
+TR-P8-09,payload_latch,08-mission-autonomy-and-crew-station/data/p8_payload_gate.csv,SYS-PLT-006,SWR-PAY-003,SAF-004
+TR-P8-10,sbom,08-mission-autonomy-and-crew-station/data/p8_sbom.csv,SYS-SEC-001,SWR-PAY-004,SAF-001
+TR-P8-11,exit_checklist,08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md,SYS-OPS-002,SWR-ARC-001,SAF-008
+TR-P8-12,boundary_scan,08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001

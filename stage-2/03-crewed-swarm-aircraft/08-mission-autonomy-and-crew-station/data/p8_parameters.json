@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "phase": "P8",
+  "revision": "P8-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+  "disposition": "P8_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P8",
+    "title": "Swarm autonomy, datalink, crew station and payload gate reference",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "payload_gate_fail_closed": true,
+    "crew_approval_required_for_release": true,
+    "datalink_crypto_reference_not_validated": true,
+    "cockpit_critical_controls_physical": true
+  },
+  "swarm": {
+    "member_count": 3,
+    "crewed_members": 1,
+    "uncrewed_members": 2,
+    "min_separation_m": 50.0,
+    "slot_spacing_m": 80.0,
+    "max_closure_speed_m_s": 30.0,
+    "scenarios": [
+      {
+        "id": "SW-01",
+        "name": "formation join",
+        "kind": "join"
+      },
+      {
+        "id": "SW-02",
+        "name": "separation conflict",
+        "kind": "conflict"
+      },
+      {
+        "id": "SW-03",
+        "name": "task allocation",
+        "kind": "task"
+      },
+      {
+        "id": "SW-04",
+        "name": "payload delegation sufficient",
+        "kind": "delegation_sufficient"
+      },
+      {
+        "id": "SW-05",
+        "name": "payload delegation insufficient",
+        "kind": "delegation_insufficient"
+      },
+      {
+        "id": "SW-06",
+        "name": "lost link and auth failure",
+        "kind": "lost_link"
+      }
+    ]
+  },
+  "authority_modes": [
+    {
+      "mode": "CREWED_DIRECT",
+      "description": "PIC flies; autonomy off",
+      "default_action": "hold",
+      "crew_required": true
+    },
+    {
+      "mode": "HOTL",
+      "description": "Autonomy executes; crew may intervene",
+      "default_action": "continue within envelope",
+      "crew_required": true
+    },
+    {
+      "mode": "HITL",
+      "description": "Listed actions require two-step approval",
+      "default_action": "deny on expiry",
+      "crew_required": true
+    },
+    {
+      "mode": "CONTINGENCY",
+      "description": "Autonomous contingency (RTB/descent) with crew override",
+      "default_action": "return to base",
+      "crew_required": true
+    }
+  ],
+  "approval": {
+    "countdown_s": 30,
+    "two_step": true,
+    "default_on_expiry": "DENY"
+  },
+  "datalink": [
+    {
+      "message": "CREW_COMMAND",
+      "direction": "Ground -> Aircraft",
+      "bytes": 48,
+      "rate_hz": 10,
+      "latency_budget_ms": 150
+    },
+    {
+      "message": "TELEMETRY",
+      "direction": "Aircraft -> Ground",
+      "bytes": 96,
+      "rate_hz": 10,
+      "latency_budget_ms": 150
+    },
+    {
+      "message": "SWARM_STATE",
+      "direction": "Aircraft <-> Swarm",
+      "bytes": 64,
+      "rate_hz": 20,
+      "latency_budget_ms": 100
+    },
+    {
+      "message": "SWARM_TASK",
+      "direction": "Aircraft -> Swarm",
+      "bytes": 32,
+      "rate_hz": 5,
+      "latency_budget_ms": 100
+    },
+    {
+      "message": "PAYLOAD_STATUS",
+      "direction": "Aircraft <-> Swarm",
+      "bytes": 24,
+      "rate_hz": 5,
+      "latency_budget_ms": 100
+    },
+    {
+      "message": "REMOTE_ID",
+      "direction": "Aircraft -> Ground",
+      "bytes": 32,
+      "rate_hz": 1,
+      "latency_budget_ms": 500
+    }
+  ],
+  "link": {
+    "duty_cycle_percent": 2.5,
+    "duty_limit_percent": 5.0,
+    "eirp_dbm": 18.0,
+    "eirp_limit_dbm": 20.0,
+    "crypto_status": "REFERENCE_AEAD_STANDIN_NOT_AES_GCM",
+    "crypto_validation": false,
+    "antijam": "reference frequency hopping only",
+    "range_target_m": 5000
+  },
+  "cockpit": [
+    {
+      "control": "Side stick",
+      "reach_mm": 420,
+      "touchscreen": false,
+      "guarded": false,
+      "critical": true
+    },
+    {
+      "control": "Throttle HOTAS",
+      "reach_mm": 440,
+      "touchscreen": false,
+      "guarded": false,
+      "critical": true
+    },
+    {
+      "control": "Rudder pedals",
+      "reach_mm": 650,
+      "touchscreen": false,
+      "guarded": false,
+      "critical": true
+    },
+    {
+      "control": "Payload safe/arm",
+      "reach_mm": 520,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    },
+    {
+      "control": "Release inhibit",
+      "reach_mm": 500,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    },
+    {
+      "control": "Swarm disable",
+      "reach_mm": 540,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    },
+    {
+      "control": "Emergency descent",
+      "reach_mm": 510,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    },
+    {
+      "control": "Master warning/caution",
+      "reach_mm": 480,
+      "touchscreen": false,
+      "guarded": false,
+      "critical": true
+    },
+    {
+      "control": "LAD touchscreen",
+      "reach_mm": 460,
+      "touchscreen": true,
+      "guarded": false,
+      "critical": false
+    },
+    {
+      "control": "Fire handle L",
+      "reach_mm": 560,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    },
+    {
+      "control": "Fire handle R",
+      "reach_mm": 600,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    },
+    {
+      "control": "Egress handle",
+      "reach_mm": 470,
+      "touchscreen": false,
+      "guarded": true,
+      "critical": true
+    }
+  ],
+  "cockpit_limits": {
+    "max_reach_mm": 700,
+    "critical_must_be_physical": true,
+    "critical_must_be_guarded_or_dedicated": true
+  },
+  "payload_gate": {
+    "cells": 8,
+    "interlocks": [
+      "crew_approval",
+      "site_friendly",
+      "envelope",
+      "inventory_lock",
+      "mass_cg",
+      "authority",
+      "link",
+      "health",
+      "bay_door",
+      "area_clear",
+      "countdown"
+    ],
+    "approval_window_s": 30,
+    "pulse_s": 1.0,
+    "confirmation_timeout_s": 2.0,
+    "target_cell": 2
+  },
+  "sbom": [
+    {
+      "component": "csa_firmware",
+      "version": "P5-RevA",
+      "license": "project",
+      "source": "internal",
+      "supplier_qualified": false
+    },
+    {
+      "component": "python_stdlib",
+      "version": "3.10-3.12",
+      "license": "PSF-2.0",
+      "source": "system",
+      "supplier_qualified": false
+    },
+    {
+      "component": "pytest",
+      "version": "CI",
+      "license": "MIT",
+      "source": "CI",
+      "supplier_qualified": false
+    },
+    {
+      "component": "ruff",
+      "version": "CI",
+      "license": "MIT",
+      "source": "CI",
+      "supplier_qualified": false
+    },
+    {
+      "component": "mypy",
+      "version": "CI",
+      "license": "MIT",
+      "source": "CI",
+      "supplier_qualified": false
+    },
+    {
+      "component": "octave",
+      "version": "8.4.0",
+      "license": "GPL-3.0",
+      "source": "host",
+      "supplier_qualified": false
+    },
+    {
+      "component": "stm32h7_mcu",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "jetson_or_imx8_soc",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "aesa_radar",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "secure_element",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P8-01",
+      "artifact": "swarm_manager",
+      "source_path": "08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md",
+      "sys_ids": "SYS-SWM-001; SYS-SWM-002",
+      "swr_ids": "SWR-MSN-002; SWR-MSN-003",
+      "saf_ids": "SAF-005; SAF-014"
+    },
+    {
+      "trace_id": "TR-P8-02",
+      "artifact": "swarm_lost_link",
+      "source_path": "08-mission-autonomy-and-crew-station/data/p8_swarm_scenarios.csv",
+      "sys_ids": "SYS-SWM-003",
+      "swr_ids": "SWR-MSN-004",
+      "saf_ids": "SAF-011"
+    },
+    {
+      "trace_id": "TR-P8-03",
+      "artifact": "authority_manager",
+      "source_path": "08-mission-autonomy-and-crew-station/data/p8_authority_modes.csv",
+      "sys_ids": "SYS-AUT-001",
+      "swr_ids": "SWR-MSN-001",
+      "saf_ids": "SAF-005; SAF-008"
+    },
+    {
+      "trace_id": "TR-P8-04",
+      "artifact": "datalink",
+      "source_path": "08-mission-autonomy-and-crew-station/comms/encrypted_datalink_and_link_manager.md",
+      "sys_ids": "SYS-COM-001",
+      "swr_ids": "SWR-COM-001; SWR-COM-002",
+      "saf_ids": "SAF-014"
+    },
+    {
+      "trace_id": "TR-P8-05",
+      "artifact": "link_crypto",
+      "source_path": "08-mission-autonomy-and-crew-station/security/security_and_sbom_reference.md",
+      "sys_ids": "SYS-COM-002",
+      "swr_ids": "SWR-COM-003",
+      "saf_ids": "SAF-015"
+    },
+    {
+      "trace_id": "TR-P8-06",
+      "artifact": "cockpit_layout",
+      "source_path": "08-mission-autonomy-and-crew-station/crew_station/cockpit_layout_and_reach.md",
+      "sys_ids": "SYS-HMI-003",
+      "swr_ids": "SWR-HMI-003",
+      "saf_ids": "SAF-017"
+    },
+    {
+      "trace_id": "TR-P8-07",
+      "artifact": "cockpit_controls",
+      "source_path": "08-mission-autonomy-and-crew-station/data/p8_cockpit_layout.csv",
+      "sys_ids": "SYS-HMI-002",
+      "swr_ids": "SWR-HMI-002",
+      "saf_ids": "SAF-009"
+    },
+    {
+      "trace_id": "TR-P8-08",
+      "artifact": "payload_gate",
+      "source_path": "08-mission-autonomy-and-crew-station/payload/payload_gate_reference.md",
+      "sys_ids": "SYS-PLT-005; SYS-PLT-008",
+      "swr_ids": "SWR-PAY-001; SWR-PAY-002",
+      "saf_ids": "SAF-001; SAF-002; SAF-003; SAF-004; SAF-005"
+    },
+    {
+      "trace_id": "TR-P8-09",
+      "artifact": "payload_latch",
+      "source_path": "08-mission-autonomy-and-crew-station/data/p8_payload_gate.csv",
+      "sys_ids": "SYS-PLT-006",
+      "swr_ids": "SWR-PAY-003",
+      "saf_ids": "SAF-004"
+    },
+    {
+      "trace_id": "TR-P8-10",
+      "artifact": "sbom",
+      "source_path": "08-mission-autonomy-and-crew-station/data/p8_sbom.csv",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P8-11",
+      "artifact": "exit_checklist",
+      "source_path": "08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md",
+      "sys_ids": "SYS-OPS-002",
+      "swr_ids": "SWR-ARC-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P8-12",
+      "artifact": "boundary_scan",
+      "source_path": "08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    }
+  ],
+  "expected_counts": {
+    "swarm_scenarios": 6,
+    "payload_cases": 22,
+    "authority_modes": 4,
+    "datalink_messages": 6,
+    "cockpit_controls": 12,
+    "sbom_components": 10,
+    "traceability": 12,
+    "boundary_checks": 10
+  }
+}

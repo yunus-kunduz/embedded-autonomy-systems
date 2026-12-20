@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "phase": "P8",
+  "revision": "P8-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "scanned_file_count": 22,
+  "scanned_files": [
+    "08-mission-autonomy-and-crew-station/README.md",
+    "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
+    "08-mission-autonomy-and-crew-station/comms/encrypted_datalink_and_link_manager.md",
+    "08-mission-autonomy-and-crew-station/crew_station/cockpit_layout_and_reach.md",
+    "08-mission-autonomy-and-crew-station/data/p8_analysis_results.json",
+    "08-mission-autonomy-and-crew-station/data/p8_authority_modes.csv",
+    "08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json",
+    "08-mission-autonomy-and-crew-station/data/p8_cockpit_layout.csv",
+    "08-mission-autonomy-and-crew-station/data/p8_datalink_budget.csv",
+    "08-mission-autonomy-and-crew-station/data/p8_parameters.json",
+    "08-mission-autonomy-and-crew-station/data/p8_payload_gate.csv",
+    "08-mission-autonomy-and-crew-station/data/p8_provenance.json",
+    "08-mission-autonomy-and-crew-station/data/p8_sbom.csv",
+    "08-mission-autonomy-and-crew-station/data/p8_swarm_scenarios.csv",
+    "08-mission-autonomy-and-crew-station/data/p8_traceability.csv",
+    "08-mission-autonomy-and-crew-station/payload/payload_gate_reference.md",
+    "08-mission-autonomy-and-crew-station/plots/p8_cockpit_reach.svg",
+    "08-mission-autonomy-and-crew-station/plots/p8_payload_gate.svg",
+    "08-mission-autonomy-and-crew-station/plots/p8_swarm_scenarios.svg",
+    "08-mission-autonomy-and-crew-station/security/security_and_sbom_reference.md",
+    "08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md",
+    "08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md"
+  ],
+  "forbidden_identifier_hits": 0,
+  "forbidden_hits": [],
+  "payload_gate_machines": 1,
+  "physical_execution": "NOT_EXECUTED",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "ADR-0002 defines a single release gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "ADR-0002 requires physical safe/arm",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "ADR-0002 requires crew HITL approval",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "ADR-0002 states no second path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "no forbidden identifier in P8 artefacts",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "release authority remains advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "no certification, airworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "exactly one payload-gate state machine",
+      "passes": true
+    },
+    {
+      "check_id": "BA-09",
+      "name": "payload cases all pass and negatives are denied",
+      "passes": true
+    },
+    {
+      "check_id": "BA-10",
+      "name": "swarm separation and critical cockpit controls are valid",
+      "passes": true
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "passes": true
+}

@@ -1,0 +1,7 @@
+scenario_id,name,kind,member_count,min_separation_m,separation_ok,break_safe,task_assignment,release_proposal,crew_approval_required,lost_link_members,excluded_members,crewed_continues,status
+SW-01,formation join,join,3,80.0,True,False,none,none,True,0,0,True,PASS_HOST_REFERENCE
+SW-02,separation conflict,conflict,3,50.0,True,True,none,none,True,0,0,True,PASS_HOST_REFERENCE
+SW-03,task allocation,task,3,80.0,True,False,drop->crewed; inspect/relay/map->uncrewed,none,True,0,0,True,PASS_HOST_REFERENCE
+SW-04,payload delegation sufficient,delegation_sufficient,3,80.0,True,False,none,UNCREWED,True,0,0,True,PASS_HOST_REFERENCE
+SW-05,payload delegation insufficient,delegation_insufficient,3,80.0,True,False,none,CREWED,True,0,0,True,PASS_HOST_REFERENCE
+SW-06,lost link and auth failure,lost_link,3,64.0,True,False,none,none,True,1,1,True,PASS_HOST_REFERENCE
