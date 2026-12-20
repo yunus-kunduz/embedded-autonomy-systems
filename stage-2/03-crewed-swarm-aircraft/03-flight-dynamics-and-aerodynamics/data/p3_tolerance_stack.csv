@@ -1,0 +1,6 @@
+stack_id,name,contributors,worst_case_mm,limit_mm,margin_mm,status
+TOL-001,Wing spar-to-fuselage attachment,hole clearance 0.10 + shim 0.08 + bearing 0.06 + thermal 0.04,0.28,0.5,0.22,PASS
+TOL-002,Payload cell alignment,rail straightness 0.40 + guide 0.30 + latch 0.25 + install 0.15,1.1,2.0,0.9,PASS
+TOL-003,Landing gear axle track,strut 0.50 + wheel 0.25 + bearing 0.15,0.9,1.5,0.6,PASS
+TOL-004,Control surface hinge line,bracket 0.15 + bearing 0.10 + horn 0.10,0.35,0.6,0.25,PASS
+TOL-005,Cockpit seat rail,rail 0.80 + roller 0.60 + floor 0.40,1.8,2.5,0.7,PASS

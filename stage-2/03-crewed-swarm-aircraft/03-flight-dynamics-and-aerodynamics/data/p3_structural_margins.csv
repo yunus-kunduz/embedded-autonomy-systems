@@ -1,0 +1,9 @@
+case_id,description,category,material,limit_load_n,limit_moment_nm,section_modulus_mm3,stress_limit_mpa,stress_ultimate_mpa,allowable_mpa,sf_ultimate,required_sf,margin,status
+LC-01,"Symmetric pull-up, limit 9 g at MTOW, wing root bending",wing_bending,CFRP_PRIMARY,1147378.1,3097920.7,16000000.0,193.62,290.43,500.0,1.72,1.5,0.15,PASS
+LC-02,Cruise load 3.5 g with full fuel and payload,wing_bending,CFRP_PRIMARY,446202.6,1204747.0,16000000.0,75.3,112.95,500.0,4.43,1.5,1.95,PASS
+LC-03,Gust encounter 4.0 g at design cruise speed,wing_bending,CFRP_PRIMARY,509945.8,1376853.7,16000000.0,86.05,129.08,500.0,3.87,1.5,1.58,PASS
+LC-04,"Hard landing 3.0 m/s sink rate, main gear bracket",landing_gear,TITANIUM_6AL4V,408490.8,61273.6,200000.0,306.37,459.55,830.0,1.81,1.5,0.2,PASS
+LC-05,"Payload rail under 9 g with 5,000 kg payload, 8 cells",payload_rail,AL7075_T6,55162.4,13790.6,60000.0,229.84,344.77,480.0,1.39,1.5,-0.07,FAIL_OPEN_ACTION
+LC-06,"Payload bay downward hard landing 6 g, 4 rails",payload_bay,AL7075_T6,73549.9,18387.5,60000.0,306.46,459.69,480.0,1.04,1.5,-0.3,FAIL_OPEN_ACTION
+LC-07,"Cabin pressurisation 55 kPa, fuselage skin hoop stress",cabin_pressure,AL7075_T6,34.4,0.0,1.0,34.38,34.38,480.0,13.96,1.5,8.31,PASS
+LC-08,Engine mount under 95 kN thrust,engine_mount,TITANIUM_6AL4V,95000.0,0.0,2000.0,47.5,71.25,830.0,11.65,1.5,6.77,PASS

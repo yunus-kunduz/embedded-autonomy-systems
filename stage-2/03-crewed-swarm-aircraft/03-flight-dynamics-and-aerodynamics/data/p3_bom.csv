@@ -1,0 +1,41 @@
+part_id,name,material,process,quantity,unit_mass_kg,total_mass_kg,notes
+BOM-001,Wing upper skin L/R,CFRP_PRIMARY,CFRP layup,2,600.0,1200.0,Reference material list; not a production BOM.
+BOM-002,Wing lower skin L/R,CFRP_PRIMARY,CFRP layup,2,620.0,1240.0,Reference material list; not a production BOM.
+BOM-003,Wing front spar,CFRP_PRIMARY,CFRP layup,2,260.0,520.0,Reference material list; not a production BOM.
+BOM-004,Wing rear spar,CFRP_PRIMARY,CFRP layup,2,240.0,480.0,Reference material list; not a production BOM.
+BOM-005,Wing rib,CFRP_PRIMARY,CFRP layup + machining,24,15.0,360.0,Reference material list; not a production BOM.
+BOM-006,Fuselage frame,AL7075_T6,CNC milling,16,40.0,640.0,Reference material list; not a production BOM.
+BOM-007,Fuselage skin panels,CFRP_PRIMARY,CFRP layup,4,200.0,800.0,Reference material list; not a production BOM.
+BOM-008,Keel beam,TITANIUM_6AL4V,CNC milling,1,350.0,350.0,Reference material list; not a production BOM.
+BOM-009,Payload bay door L/R,CFRP_PRIMARY,CFRP layup,2,90.0,180.0,Reference material list; not a production BOM.
+BOM-010,Payload rack rail,AL7075_T6,CNC milling,8,25.0,200.0,Reference material list; not a production BOM.
+BOM-011,Payload gate housing,AL7075_T6,5-axis CNC,1,12.0,12.0,Reference material list; not a production BOM.
+BOM-012,Payload gate lever,TITANIUM_6AL4V,CNC milling,2,3.0,6.0,Reference material list; not a production BOM.
+BOM-013,Payload cell guide,PA_CF,FDM prototype,8,5.0,40.0,Reference material list; not a production BOM.
+BOM-014,Main gear strut,STEEL_300M,Forging + machining,2,120.0,240.0,Reference material list; not a production BOM.
+BOM-015,Nose gear strut,STEEL_300M,Forging + machining,1,60.0,60.0,Reference material list; not a production BOM.
+BOM-016,Wheel and brake assembly,STEEL_300M,Purchased + machining,6,45.0,270.0,Reference material list; not a production BOM.
+BOM-017,Engine mount,TITANIUM_6AL4V,5-axis CNC,2,55.0,110.0,Reference material list; not a production BOM.
+BOM-018,Canopy frame,TITANIUM_6AL4V,Forming + machining,1,85.0,85.0,Reference material list; not a production BOM.
+BOM-019,Crew seat frame,AL7075_T6,CNC milling,2,35.0,70.0,Reference material list; not a production BOM.
+BOM-020,Avionics tray,AL7075_T6,CNC milling,6,8.0,48.0,Reference material list; not a production BOM.
+BOM-021,Antenna fairing,ASA,FDM prototype,4,6.0,24.0,Reference material list; not a production BOM.
+BOM-022,Cockpit floor panel,AL7075_T6,CNC milling,1,60.0,60.0,Reference material list; not a production BOM.
+BOM-023,Control surface horn,TITANIUM_6AL4V,CNC milling,8,6.0,48.0,Reference material list; not a production BOM.
+BOM-024,Hinge and bearing set,STEEL_300M,Purchased,48,1.5,72.0,Reference material list; not a production BOM.
+BOM-025,Fastener and insert lot,TITANIUM_6AL4V,Purchased,1,120.0,120.0,Reference material list; not a production BOM.
+BOM-026,Seal and gasket lot,SILICONE_TPU,Compression moulding,1,35.0,35.0,Reference material list; not a production BOM.
+BOM-027,Firewall,TITANIUM_6AL4V,Sheet forming,1,45.0,45.0,Reference material list; not a production BOM.
+BOM-028,Exhaust liner,TITANIUM_6AL4V,Forming + welding,2,30.0,60.0,Reference material list; not a production BOM.
+BOM-029,Fuel tank bladder,FUEL_BLADDER,Purchased,2,90.0,180.0,Reference material list; not a production BOM.
+BOM-030,Wiring harness lot,WIRE_HARNESS,Assembly,1,220.0,220.0,Reference material list; not a production BOM.
+BOM-031,Hydraulic line lot,TITANIUM_6AL4V,Tube bending,1,160.0,160.0,Reference material list; not a production BOM.
+BOM-032,Thermal insulation lot,INSULATION,Assembly,1,90.0,90.0,Reference material list; not a production BOM.
+BOM-033,Cockpit glazing,POLYCARBONATE,Forming,1,120.0,120.0,Reference material list; not a production BOM.
+BOM-034,Payload roller,STEEL_300M,Purchased,16,4.0,64.0,Reference material list; not a production BOM.
+BOM-035,Payload tie-down,TITANIUM_6AL4V,Purchased,32,1.2,38.4,Reference material list; not a production BOM.
+BOM-036,Brake line lot,STEEL_300M,Tube bending,1,30.0,30.0,Reference material list; not a production BOM.
+BOM-037,Actuator mount,AL7075_T6,CNC milling,12,8.0,96.0,Reference material list; not a production BOM.
+BOM-038,ECS ducting lot,COMPOSITE_DUCT,Assembly,1,70.0,70.0,Reference material list; not a production BOM.
+BOM-039,Radome,QUARTZ_EPOXY,Layup,1,40.0,40.0,Reference material list; not a production BOM.
+BOM-040,Emergency battery box,AL7075_T6,Sheet forming,1,55.0,55.0,Reference material list; not a production BOM.

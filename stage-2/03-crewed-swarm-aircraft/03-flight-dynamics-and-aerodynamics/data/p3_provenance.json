@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "phase": "P3",
+  "revision": "P3-RevA",
+  "baseline_date": "2026-12-20",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "03-flight-dynamics-and-aerodynamics/data/p3_parameters.json",
+      "sha256": "1b1b239ac8cb946eb7254baa6ff244b00ae5e635590f77ec9903f77095d396bf"
+    },
+    "design_catalog": {
+      "path": "03-flight-dynamics-and-aerodynamics/data/design_parameters.json",
+      "sha256": "dfb2a232d9c8f1b996bbba92d9106b2b3f54ce1078033b1ad23196b381a0f55a"
+    },
+    "analysis_script": {
+      "path": "03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py",
+      "sha256": "d4b617b85f72bbab6c7f9a7d58096675edd64c98b87b3c245caee5a27b2317fd"
+    },
+    "inputs": [
+      {
+        "path": "00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md",
+        "sha256": "3f5f15b9831fe80363524aad5b104551eb1b7abeb3b32fa77058963172f0c7ff"
+      },
+      {
+        "path": "02-architecture/icd/icd.md",
+        "sha256": "cdec023b2e5cb747959df1f0fef39f2b404ffff0e5f7081d2fac2c654765b095"
+      },
+      {
+        "path": "02-architecture/state-machines/state_machines.json",
+        "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py",
+        "sha256": "d4b617b85f72bbab6c7f9a7d58096675edd64c98b87b3c245caee5a27b2317fd"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/design_parameters.json",
+        "sha256": "dfb2a232d9c8f1b996bbba92d9106b2b3f54ce1078033b1ad23196b381a0f55a"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_parameters.json",
+        "sha256": "1b1b239ac8cb946eb7254baa6ff244b00ae5e635590f77ec9903f77095d396bf"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/exports/stl_manifest.json",
+        "sha256": "236ae2835f631f703afb1467c1d3f324b72ce234a3774ed6820980dc686f3c9c"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_atmosphere.csv",
+        "sha256": "9dd13e1446c50a91bc2b25b0f9e8387cebb2d59e5e81279371cf069dd3f50f2f"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_performance.csv",
+        "sha256": "b676166fbb7a28358eeb75e8503b65de80fbd204e50c517b204d68fe48e75dde"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_load_cases.csv",
+        "sha256": "9fa0cd03bb64f6e6007f1e92264d6440e60acc066a9dae899dcc834030dd76ab"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv",
+        "sha256": "2c47302c3f6092f778008bc3ad7461d91b231c7a8d8e00b6b09aadaa67e502aa"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_mass_cg.csv",
+        "sha256": "e5320e1adf61b410130291cd3aa9aaf1e18b567059c7d514be58e3baed173a50"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_bom.csv",
+        "sha256": "e285375dbdead6b520cfe5145fef59913c60e2ba44aa1eec5c9d2a615b9fe940"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_tolerance_stack.csv",
+        "sha256": "858cd09afc0b36b12b571775cde08d2a5e41273207fae1ba7d6a5bd5c50ff7b9"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_traceability.csv",
+        "sha256": "0a57eed778ccc2f404a2594baeb1a03665efc66e423e709d51d2c73b9c92874f"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/manufacturing/print_profiles.csv",
+        "sha256": "b0f03f4a3b742918eda14ea0510757b4620985ba62c1cf73578edc251d001218"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/manufacturing/metal_parts_specification.md",
+        "sha256": "5522f259223a823a837b99d19541df2505b9ce25b692efda98edee0e5d43884b"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/manufacturing/dfm_dfa_review.md",
+        "sha256": "6ca4a26c0e02d3ecd73bf9f8ffccb630e97797fff6a8640a1d6c088e72df88fd"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/performance/performance_report.md",
+        "sha256": "435c43916948819383c8852ca518ee9aa2fce0755b8e26437986db729cc2d13b"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md",
+        "sha256": "23b976af5e7613fe8f9333bc85b72aea4ca3b6e41de4e591913a896a11d6a5c0"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/mass/mass_cg_report.md",
+        "sha256": "fbe2c866ec30cc2ffe1e428818d2cfd06205c4c56879b3e979966415d564b330"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/cdr_input/p3_cdr_checklist.md",
+        "sha256": "fea882e9861c04dcb57fd82176c97e4fe447a8ed001eed98a621bce7deeda724"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/plots/p3_drag_polar.svg",
+        "sha256": "5e69f281e025674f2e15785b50183441404e7df6cac37bf4adc312d73f3b5635"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/plots/p3_vn_diagram.svg",
+        "sha256": "cc0315c4f67a13c6b9c6d18e7c804a11f9a730dbf09999987f148a5ef72cbe1f"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/plots/p3_mass_breakdown.svg",
+        "sha256": "940d2d12b20cdee63fa2f29021a1d581ee9e169c5d3cf2d43b40156f8945e4e1"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/README.md",
+        "sha256": "86e92834721cacc5cb7270b0f58e25339f80bb52f478a491747239ba1bfff0cc"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_analysis_results.json",
+        "sha256": "7ffc4be0af221db121657cb0ce690f10566f784df8eb7732ce82026baabdf48a"
+      },
+      {
+        "path": "03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json",
+        "sha256": "6a7f6dbabfe45d82abde3828d7060ae42c69dd901e30871ff138c7689b650e03"
+      }
+    ]
+  },
+  "algorithms": {
+    "atmosphere": "ISA troposphere/stratosphere temperature and pressure, ideal-gas density and speed of sound.",
+    "aerodynamics": "Analytical lift coefficient from level-flight equilibrium, parabolic drag polar with assumed Oswald efficiency and piecewise-linear transonic wave-drag increment.",
+    "performance": "Mach sweep at cruise altitude; ground-roll integration for take-off and landing; best-climb-rate search with bisection for service ceiling; dry-thrust dash check for supercruise.",
+    "vn_diagram": "Stall, corner speed and limit/ultimate load-factor points from MTOW and CLmax.",
+    "structures": "Closed-form beam/bending stresses from limit load cases with the 1.5 ultimate factor and material allowables; margins against a required SF of 1.5.",
+    "mass_cg": "Item sum, first moment, CG cases and pitch inertia about the mission CG.",
+    "cad_stl": "2.5-D extrusion with ear-clipping triangulation and binary STL export; mesh integrity by edge and normal checks.",
+    "boundary_scan": "Forbidden-token scan of P3 artefacts plus ADR-0002/ICD/state-machine checks for the single payload gate and crew authority.",
+    "limitations": "No wind tunnel, CFD, FEA, coupon test, CNC, HIL, bench, chamber, EMC or flight evidence."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

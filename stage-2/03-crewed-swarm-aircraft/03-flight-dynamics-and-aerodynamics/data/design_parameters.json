@@ -1,0 +1,939 @@
+{
+  "schema_version": "1.0",
+  "phase": "P3",
+  "revision": "P3-RevA",
+  "baseline_date": "2026-12-20",
+  "materials": {
+    "CFRP_PRIMARY": {
+      "density_g_cm3": 1.6,
+      "allowable_mpa": 500.0,
+      "process": "CFRP layup"
+    },
+    "AL7075_T6": {
+      "density_g_cm3": 2.81,
+      "allowable_mpa": 480.0,
+      "process": "CNC milling"
+    },
+    "TITANIUM_6AL4V": {
+      "density_g_cm3": 4.43,
+      "allowable_mpa": 830.0,
+      "process": "5-axis CNC"
+    },
+    "STEEL_300M": {
+      "density_g_cm3": 7.85,
+      "allowable_mpa": 1100.0,
+      "process": "Forging + machining"
+    },
+    "PA_CF": {
+      "density_g_cm3": 1.17,
+      "allowable_mpa": 70.0,
+      "process": "FDM prototype"
+    },
+    "ASA": {
+      "density_g_cm3": 1.05,
+      "allowable_mpa": 40.0,
+      "process": "FDM prototype"
+    },
+    "SILICONE_TPU": {
+      "density_g_cm3": 1.15,
+      "allowable_mpa": 10.0,
+      "process": "Compression moulding"
+    },
+    "FUEL_BLADDER": {
+      "density_g_cm3": 1.1,
+      "allowable_mpa": 15.0,
+      "process": "Purchased"
+    },
+    "WIRE_HARNESS": {
+      "density_g_cm3": 2.0,
+      "allowable_mpa": 0.0,
+      "process": "Assembly"
+    },
+    "INSULATION": {
+      "density_g_cm3": 0.6,
+      "allowable_mpa": 0.0,
+      "process": "Assembly"
+    },
+    "POLYCARBONATE": {
+      "density_g_cm3": 1.2,
+      "allowable_mpa": 60.0,
+      "process": "Forming"
+    },
+    "COMPOSITE_DUCT": {
+      "density_g_cm3": 1.5,
+      "allowable_mpa": 80.0,
+      "process": "Assembly"
+    },
+    "QUARTZ_EPOXY": {
+      "density_g_cm3": 1.8,
+      "allowable_mpa": 100.0,
+      "process": "Layup"
+    }
+  },
+  "printer": {
+    "build_volume_mm": [
+      400,
+      400,
+      450
+    ],
+    "nozzle_mm": 0.4
+  },
+  "mass_items": [
+    {
+      "item_id": 1,
+      "name": "wing_structure",
+      "group": "airframe",
+      "mass_kg": 2600.0,
+      "x_m": 11.6
+    },
+    {
+      "item_id": 2,
+      "name": "fuselage_structure",
+      "group": "airframe",
+      "mass_kg": 2300.0,
+      "x_m": 9.0
+    },
+    {
+      "item_id": 3,
+      "name": "tail_structure",
+      "group": "airframe",
+      "mass_kg": 500.0,
+      "x_m": 17.2
+    },
+    {
+      "item_id": 4,
+      "name": "landing_gear",
+      "group": "airframe",
+      "mass_kg": 900.0,
+      "x_m": 8.5
+    },
+    {
+      "item_id": 5,
+      "name": "payload_bay_structure",
+      "group": "airframe",
+      "mass_kg": 450.0,
+      "x_m": 9.6
+    },
+    {
+      "item_id": 6,
+      "name": "flight_control_surfaces",
+      "group": "airframe",
+      "mass_kg": 450.0,
+      "x_m": 12.8
+    },
+    {
+      "item_id": 7,
+      "name": "cockpit_canopy_egress",
+      "group": "airframe",
+      "mass_kg": 400.0,
+      "x_m": 4.2
+    },
+    {
+      "item_id": 8,
+      "name": "interior_furnishings",
+      "group": "airframe",
+      "mass_kg": 300.0,
+      "x_m": 8.0
+    },
+    {
+      "item_id": 9,
+      "name": "engines",
+      "group": "propulsion",
+      "mass_kg": 2700.0,
+      "x_m": 13.2
+    },
+    {
+      "item_id": 10,
+      "name": "isg_generators",
+      "group": "propulsion",
+      "mass_kg": 250.0,
+      "x_m": 13.0
+    },
+    {
+      "item_id": 11,
+      "name": "fuel_system",
+      "group": "propulsion",
+      "mass_kg": 300.0,
+      "x_m": 10.5
+    },
+    {
+      "item_id": 12,
+      "name": "nacelles_exhaust",
+      "group": "propulsion",
+      "mass_kg": 450.0,
+      "x_m": 13.2
+    },
+    {
+      "item_id": 13,
+      "name": "avionics",
+      "group": "systems",
+      "mass_kg": 900.0,
+      "x_m": 6.0
+    },
+    {
+      "item_id": 14,
+      "name": "electrical_distribution",
+      "group": "systems",
+      "mass_kg": 350.0,
+      "x_m": 8.5
+    },
+    {
+      "item_id": 15,
+      "name": "hydraulics_actuation",
+      "group": "systems",
+      "mass_kg": 500.0,
+      "x_m": 11.0
+    },
+    {
+      "item_id": 16,
+      "name": "ecs_thermal",
+      "group": "systems",
+      "mass_kg": 350.0,
+      "x_m": 9.0
+    },
+    {
+      "item_id": 17,
+      "name": "datalinks_antennas",
+      "group": "systems",
+      "mass_kg": 150.0,
+      "x_m": 7.0
+    },
+    {
+      "item_id": 18,
+      "name": "payload_controller_gate",
+      "group": "systems",
+      "mass_kg": 60.0,
+      "x_m": 9.8
+    },
+    {
+      "item_id": 19,
+      "name": "data_recorder",
+      "group": "systems",
+      "mass_kg": 40.0,
+      "x_m": 5.0
+    },
+    {
+      "item_id": 20,
+      "name": "seats_crew_equipment",
+      "group": "other",
+      "mass_kg": 300.0,
+      "x_m": 6.5
+    },
+    {
+      "item_id": 21,
+      "name": "unusable_fuel_oil",
+      "group": "other",
+      "mass_kg": 200.0,
+      "x_m": 11.0
+    },
+    {
+      "item_id": 22,
+      "name": "contingency",
+      "group": "other",
+      "mass_kg": 1450.0,
+      "x_m": 10.5
+    },
+    {
+      "item_id": 23,
+      "name": "crew",
+      "group": "mission",
+      "mass_kg": 200.0,
+      "x_m": 5.5
+    },
+    {
+      "item_id": 24,
+      "name": "payload",
+      "group": "mission",
+      "mass_kg": 5000.0,
+      "x_m": 9.8
+    },
+    {
+      "item_id": 25,
+      "name": "fuel",
+      "group": "mission",
+      "mass_kg": 4900.0,
+      "x_m": 11.0
+    }
+  ],
+  "load_cases": [
+    {
+      "case_id": "LC-01",
+      "description": "Symmetric pull-up, limit 9 g at MTOW, wing root bending",
+      "category": "wing_bending",
+      "n_z": 9.0,
+      "mass_kg": 26000.0,
+      "altitude_m": 0.0,
+      "mach": 0.6,
+      "section": "wing_box",
+      "material": "CFRP_PRIMARY"
+    },
+    {
+      "case_id": "LC-02",
+      "description": "Cruise load 3.5 g with full fuel and payload",
+      "category": "wing_bending",
+      "n_z": 3.5,
+      "mass_kg": 26000.0,
+      "altitude_m": 12192.0,
+      "mach": 0.85,
+      "section": "wing_box",
+      "material": "CFRP_PRIMARY"
+    },
+    {
+      "case_id": "LC-03",
+      "description": "Gust encounter 4.0 g at design cruise speed",
+      "category": "wing_bending",
+      "n_z": 4.0,
+      "mass_kg": 26000.0,
+      "altitude_m": 12192.0,
+      "mach": 0.78,
+      "section": "wing_box",
+      "material": "CFRP_PRIMARY"
+    },
+    {
+      "case_id": "LC-04",
+      "description": "Hard landing 3.0 m/s sink rate, main gear bracket",
+      "category": "landing_gear",
+      "n_z": 1.0,
+      "mass_kg": 23000.0,
+      "sink_rate_m_s": 3.0,
+      "stroke_m": 0.25,
+      "efficiency": 0.7,
+      "section": "gear_bracket",
+      "material": "TITANIUM_6AL4V"
+    },
+    {
+      "case_id": "LC-05",
+      "description": "Payload rail under 9 g with 5,000 kg payload, 8 cells",
+      "category": "payload_rail",
+      "n_z": 9.0,
+      "mass_kg": 5000.0,
+      "cells": 8,
+      "span_m": 1.0,
+      "section": "payload_rail",
+      "material": "AL7075_T6"
+    },
+    {
+      "case_id": "LC-06",
+      "description": "Payload bay downward hard landing 6 g, 4 rails",
+      "category": "payload_bay",
+      "n_z": 6.0,
+      "mass_kg": 5000.0,
+      "rails": 4,
+      "span_m": 1.0,
+      "section": "payload_rail",
+      "material": "AL7075_T6"
+    },
+    {
+      "case_id": "LC-07",
+      "description": "Cabin pressurisation 55 kPa, fuselage skin hoop stress",
+      "category": "cabin_pressure",
+      "pressure_delta_pa": 55000.0,
+      "section": "cabin_skin",
+      "material": "AL7075_T6"
+    },
+    {
+      "case_id": "LC-08",
+      "description": "Engine mount under 95 kN thrust",
+      "category": "engine_mount",
+      "thrust_n": 95000.0,
+      "mount_area_mm2": 2000.0,
+      "section": "engine_mount",
+      "material": "TITANIUM_6AL4V"
+    }
+  ],
+  "bom": [
+    {
+      "part_id": "BOM-001",
+      "name": "Wing upper skin L/R",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup",
+      "quantity": 2,
+      "unit_mass_kg": 600.0,
+      "total_mass_kg": 1200.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-002",
+      "name": "Wing lower skin L/R",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup",
+      "quantity": 2,
+      "unit_mass_kg": 620.0,
+      "total_mass_kg": 1240.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-003",
+      "name": "Wing front spar",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup",
+      "quantity": 2,
+      "unit_mass_kg": 260.0,
+      "total_mass_kg": 520.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-004",
+      "name": "Wing rear spar",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup",
+      "quantity": 2,
+      "unit_mass_kg": 240.0,
+      "total_mass_kg": 480.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-005",
+      "name": "Wing rib",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup + machining",
+      "quantity": 24,
+      "unit_mass_kg": 15.0,
+      "total_mass_kg": 360.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-006",
+      "name": "Fuselage frame",
+      "material": "AL7075_T6",
+      "process": "CNC milling",
+      "quantity": 16,
+      "unit_mass_kg": 40.0,
+      "total_mass_kg": 640.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-007",
+      "name": "Fuselage skin panels",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup",
+      "quantity": 4,
+      "unit_mass_kg": 200.0,
+      "total_mass_kg": 800.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-008",
+      "name": "Keel beam",
+      "material": "TITANIUM_6AL4V",
+      "process": "CNC milling",
+      "quantity": 1,
+      "unit_mass_kg": 350.0,
+      "total_mass_kg": 350.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-009",
+      "name": "Payload bay door L/R",
+      "material": "CFRP_PRIMARY",
+      "process": "CFRP layup",
+      "quantity": 2,
+      "unit_mass_kg": 90.0,
+      "total_mass_kg": 180.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-010",
+      "name": "Payload rack rail",
+      "material": "AL7075_T6",
+      "process": "CNC milling",
+      "quantity": 8,
+      "unit_mass_kg": 25.0,
+      "total_mass_kg": 200.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-011",
+      "name": "Payload gate housing",
+      "material": "AL7075_T6",
+      "process": "5-axis CNC",
+      "quantity": 1,
+      "unit_mass_kg": 12.0,
+      "total_mass_kg": 12.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-012",
+      "name": "Payload gate lever",
+      "material": "TITANIUM_6AL4V",
+      "process": "CNC milling",
+      "quantity": 2,
+      "unit_mass_kg": 3.0,
+      "total_mass_kg": 6.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-013",
+      "name": "Payload cell guide",
+      "material": "PA_CF",
+      "process": "FDM prototype",
+      "quantity": 8,
+      "unit_mass_kg": 5.0,
+      "total_mass_kg": 40.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-014",
+      "name": "Main gear strut",
+      "material": "STEEL_300M",
+      "process": "Forging + machining",
+      "quantity": 2,
+      "unit_mass_kg": 120.0,
+      "total_mass_kg": 240.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-015",
+      "name": "Nose gear strut",
+      "material": "STEEL_300M",
+      "process": "Forging + machining",
+      "quantity": 1,
+      "unit_mass_kg": 60.0,
+      "total_mass_kg": 60.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-016",
+      "name": "Wheel and brake assembly",
+      "material": "STEEL_300M",
+      "process": "Purchased + machining",
+      "quantity": 6,
+      "unit_mass_kg": 45.0,
+      "total_mass_kg": 270.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-017",
+      "name": "Engine mount",
+      "material": "TITANIUM_6AL4V",
+      "process": "5-axis CNC",
+      "quantity": 2,
+      "unit_mass_kg": 55.0,
+      "total_mass_kg": 110.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-018",
+      "name": "Canopy frame",
+      "material": "TITANIUM_6AL4V",
+      "process": "Forming + machining",
+      "quantity": 1,
+      "unit_mass_kg": 85.0,
+      "total_mass_kg": 85.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-019",
+      "name": "Crew seat frame",
+      "material": "AL7075_T6",
+      "process": "CNC milling",
+      "quantity": 2,
+      "unit_mass_kg": 35.0,
+      "total_mass_kg": 70.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-020",
+      "name": "Avionics tray",
+      "material": "AL7075_T6",
+      "process": "CNC milling",
+      "quantity": 6,
+      "unit_mass_kg": 8.0,
+      "total_mass_kg": 48.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-021",
+      "name": "Antenna fairing",
+      "material": "ASA",
+      "process": "FDM prototype",
+      "quantity": 4,
+      "unit_mass_kg": 6.0,
+      "total_mass_kg": 24.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-022",
+      "name": "Cockpit floor panel",
+      "material": "AL7075_T6",
+      "process": "CNC milling",
+      "quantity": 1,
+      "unit_mass_kg": 60.0,
+      "total_mass_kg": 60.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-023",
+      "name": "Control surface horn",
+      "material": "TITANIUM_6AL4V",
+      "process": "CNC milling",
+      "quantity": 8,
+      "unit_mass_kg": 6.0,
+      "total_mass_kg": 48.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-024",
+      "name": "Hinge and bearing set",
+      "material": "STEEL_300M",
+      "process": "Purchased",
+      "quantity": 48,
+      "unit_mass_kg": 1.5,
+      "total_mass_kg": 72.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-025",
+      "name": "Fastener and insert lot",
+      "material": "TITANIUM_6AL4V",
+      "process": "Purchased",
+      "quantity": 1,
+      "unit_mass_kg": 120.0,
+      "total_mass_kg": 120.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-026",
+      "name": "Seal and gasket lot",
+      "material": "SILICONE_TPU",
+      "process": "Compression moulding",
+      "quantity": 1,
+      "unit_mass_kg": 35.0,
+      "total_mass_kg": 35.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-027",
+      "name": "Firewall",
+      "material": "TITANIUM_6AL4V",
+      "process": "Sheet forming",
+      "quantity": 1,
+      "unit_mass_kg": 45.0,
+      "total_mass_kg": 45.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-028",
+      "name": "Exhaust liner",
+      "material": "TITANIUM_6AL4V",
+      "process": "Forming + welding",
+      "quantity": 2,
+      "unit_mass_kg": 30.0,
+      "total_mass_kg": 60.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-029",
+      "name": "Fuel tank bladder",
+      "material": "FUEL_BLADDER",
+      "process": "Purchased",
+      "quantity": 2,
+      "unit_mass_kg": 90.0,
+      "total_mass_kg": 180.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-030",
+      "name": "Wiring harness lot",
+      "material": "WIRE_HARNESS",
+      "process": "Assembly",
+      "quantity": 1,
+      "unit_mass_kg": 220.0,
+      "total_mass_kg": 220.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-031",
+      "name": "Hydraulic line lot",
+      "material": "TITANIUM_6AL4V",
+      "process": "Tube bending",
+      "quantity": 1,
+      "unit_mass_kg": 160.0,
+      "total_mass_kg": 160.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-032",
+      "name": "Thermal insulation lot",
+      "material": "INSULATION",
+      "process": "Assembly",
+      "quantity": 1,
+      "unit_mass_kg": 90.0,
+      "total_mass_kg": 90.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-033",
+      "name": "Cockpit glazing",
+      "material": "POLYCARBONATE",
+      "process": "Forming",
+      "quantity": 1,
+      "unit_mass_kg": 120.0,
+      "total_mass_kg": 120.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-034",
+      "name": "Payload roller",
+      "material": "STEEL_300M",
+      "process": "Purchased",
+      "quantity": 16,
+      "unit_mass_kg": 4.0,
+      "total_mass_kg": 64.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-035",
+      "name": "Payload tie-down",
+      "material": "TITANIUM_6AL4V",
+      "process": "Purchased",
+      "quantity": 32,
+      "unit_mass_kg": 1.2,
+      "total_mass_kg": 38.4,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-036",
+      "name": "Brake line lot",
+      "material": "STEEL_300M",
+      "process": "Tube bending",
+      "quantity": 1,
+      "unit_mass_kg": 30.0,
+      "total_mass_kg": 30.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-037",
+      "name": "Actuator mount",
+      "material": "AL7075_T6",
+      "process": "CNC milling",
+      "quantity": 12,
+      "unit_mass_kg": 8.0,
+      "total_mass_kg": 96.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-038",
+      "name": "ECS ducting lot",
+      "material": "COMPOSITE_DUCT",
+      "process": "Assembly",
+      "quantity": 1,
+      "unit_mass_kg": 70.0,
+      "total_mass_kg": 70.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-039",
+      "name": "Radome",
+      "material": "QUARTZ_EPOXY",
+      "process": "Layup",
+      "quantity": 1,
+      "unit_mass_kg": 40.0,
+      "total_mass_kg": 40.0,
+      "notes": "Reference material list; not a production BOM."
+    },
+    {
+      "part_id": "BOM-040",
+      "name": "Emergency battery box",
+      "material": "AL7075_T6",
+      "process": "Sheet forming",
+      "quantity": 1,
+      "unit_mass_kg": 55.0,
+      "total_mass_kg": 55.0,
+      "notes": "Reference material list; not a production BOM."
+    }
+  ],
+  "tolerance_stack": [
+    {
+      "stack_id": "TOL-001",
+      "name": "Wing spar-to-fuselage attachment",
+      "contributors": "hole clearance 0.10 + shim 0.08 + bearing 0.06 + thermal 0.04",
+      "worst_case_mm": 0.28,
+      "limit_mm": 0.5,
+      "margin_mm": 0.22,
+      "status": "PASS"
+    },
+    {
+      "stack_id": "TOL-002",
+      "name": "Payload cell alignment",
+      "contributors": "rail straightness 0.40 + guide 0.30 + latch 0.25 + install 0.15",
+      "worst_case_mm": 1.1,
+      "limit_mm": 2.0,
+      "margin_mm": 0.9,
+      "status": "PASS"
+    },
+    {
+      "stack_id": "TOL-003",
+      "name": "Landing gear axle track",
+      "contributors": "strut 0.50 + wheel 0.25 + bearing 0.15",
+      "worst_case_mm": 0.9,
+      "limit_mm": 1.5,
+      "margin_mm": 0.6,
+      "status": "PASS"
+    },
+    {
+      "stack_id": "TOL-004",
+      "name": "Control surface hinge line",
+      "contributors": "bracket 0.15 + bearing 0.10 + horn 0.10",
+      "worst_case_mm": 0.35,
+      "limit_mm": 0.6,
+      "margin_mm": 0.25,
+      "status": "PASS"
+    },
+    {
+      "stack_id": "TOL-005",
+      "name": "Cockpit seat rail",
+      "contributors": "rail 0.80 + roller 0.60 + floor 0.40",
+      "worst_case_mm": 1.8,
+      "limit_mm": 2.5,
+      "margin_mm": 0.7,
+      "status": "PASS"
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P3-01",
+      "artifact": "performance_analysis",
+      "source_path": "03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py",
+      "sys_ids": "SYS-PLT-003; SYS-GNC-001",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-006",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-02",
+      "artifact": "structural_analysis",
+      "source_path": "03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md",
+      "sys_ids": "SYS-PLT-003",
+      "swr_ids": "SWR-HLT-001",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-03",
+      "artifact": "mass_cg",
+      "source_path": "03-flight-dynamics-and-aerodynamics/mass/mass_cg_report.md",
+      "sys_ids": "SYS-PLT-002",
+      "swr_ids": "SWR-ARC-003",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-04",
+      "artifact": "payload_bay_and_rail",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv",
+      "sys_ids": "SYS-PLT-004; SYS-PLT-006",
+      "swr_ids": "SWR-PAY-003",
+      "saf_ids": "SAF-004; SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-05",
+      "artifact": "cad_stl",
+      "source_path": "03-flight-dynamics-and-aerodynamics/exports/stl_manifest.json",
+      "sys_ids": "SYS-PLT-003; SYS-PLT-005",
+      "swr_ids": "SWR-PAY-001",
+      "saf_ids": "SAF-001; SAF-003",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-06",
+      "artifact": "manufacturing_specification",
+      "source_path": "03-flight-dynamics-and-aerodynamics/manufacturing/metal_parts_specification.md",
+      "sys_ids": "SYS-PLT-003; SYS-OPS-003",
+      "swr_ids": "SWR-ARC-003",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-07",
+      "artifact": "bom",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_bom.csv",
+      "sys_ids": "SYS-PLT-002; SYS-PLT-003",
+      "swr_ids": "SWR-ARC-003",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-08",
+      "artifact": "print_profiles",
+      "source_path": "03-flight-dynamics-and-aerodynamics/manufacturing/print_profiles.csv",
+      "sys_ids": "SYS-PLT-003",
+      "swr_ids": "SWR-HLT-001",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-09",
+      "artifact": "tolerance_stack",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_tolerance_stack.csv",
+      "sys_ids": "SYS-PLT-003; SYS-PLT-006",
+      "swr_ids": "SWR-PAY-003",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-10",
+      "artifact": "dfm_dfa",
+      "source_path": "03-flight-dynamics-and-aerodynamics/manufacturing/dfm_dfa_review.md",
+      "sys_ids": "SYS-PLT-003; SYS-OPS-003",
+      "swr_ids": "SWR-ARC-003",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-11",
+      "artifact": "boundary_scan",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-12",
+      "artifact": "mass_properties",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_mass_cg.csv",
+      "sys_ids": "SYS-PLT-002; SYS-GNC-001",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-019",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-13",
+      "artifact": "aero_derivatives",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_performance.csv",
+      "sys_ids": "SYS-GNC-001; SYS-GNC-003",
+      "swr_ids": "SWR-GNC-003",
+      "saf_ids": "SAF-006",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-14",
+      "artifact": "v_n_diagram",
+      "source_path": "03-flight-dynamics-and-aerodynamics/performance/performance_report.md",
+      "sys_ids": "SYS-PLT-003",
+      "swr_ids": "SWR-GNC-001",
+      "saf_ids": "SAF-006",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-15",
+      "artifact": "energy_range",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_performance.csv",
+      "sys_ids": "SYS-PRP-003",
+      "swr_ids": "SWR-PRP-002",
+      "saf_ids": "SAF-006",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    },
+    {
+      "trace_id": "TR-P3-16",
+      "artifact": "payload_release_envelope",
+      "source_path": "03-flight-dynamics-and-aerodynamics/data/p3_structural_margins.csv",
+      "sys_ids": "SYS-PLT-008",
+      "swr_ids": "SWR-PAY-002",
+      "saf_ids": "SAF-002",
+      "evidence_status": "HOST_REFERENCE_ONLY"
+    }
+  ]
+}

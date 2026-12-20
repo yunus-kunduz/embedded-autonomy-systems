@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   baseline:
-    name: P0-P2 baseline checks / Python ${{ matrix.python-version }}
+    name: P0-P3 baseline checks / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,13 +50,19 @@ jobs:
       - name: Type check
         run: make typecheck
 
-      - name: Baseline/boundary, traceability and architecture checks
+      - name: Baseline/boundary, traceability, architecture and mechanical/aero checks
         run: make validate
+
+      - name: Regenerate P3 CAD and analysis outputs and verify determinism
+        run: |
+          python3 03-flight-dynamics-and-aerodynamics/cad/generate_stls.py
+          python3 03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py
+          git diff --exit-code -- 03-flight-dynamics-and-aerodynamics
 
       - name: Toolchain probe
         run: make check-toolchain
 
-      - name: P0-P2 tests
+      - name: P0-P3 tests
         run: make test
 
       - name: Verify generated toolchain evidence exists
@@ -84,6 +90,7 @@ jobs:
           python3 11-configuration-and-toolchain/scripts/validate_baseline.py
           python3 11-configuration-and-toolchain/scripts/validate_traceability.py
           python3 11-configuration-and-toolchain/scripts/validate_architecture.py
+          python3 11-configuration-and-toolchain/scripts/validate_mechanical.py
 
       - name: Confirm scope and safety statements remain present
         run: |
@@ -106,3 +113,12 @@ jobs:
           grep -q "NOT_APPLICABLE_TAILORED_OUT" 02-architecture/emc/emc_applicability_matrix.csv
           grep -q "PLANNED_NOT_EXECUTED" 02-architecture/emc/emc_applicability_matrix.csv
           grep -q "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM" 02-architecture/state-machines/state_machines.json
+          grep -q "PASS_HOST_REFERENCE" 03-flight-dynamics-and-aerodynamics/data/p3_analysis_results.json
+          grep -qi "no fea solver" 03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md
+          grep -qi "no wind tunnel" 03-flight-dynamics-and-aerodynamics/performance/performance_report.md
+          grep -qi "not released for production" 03-flight-dynamics-and-aerodynamics/manufacturing/metal_parts_specification.md
+          grep -qi "no certification" 03-flight-dynamics-and-aerodynamics/README.md
+          grep -qi "no airworthiness" 03-flight-dynamics-and-aerodynamics/README.md
+          grep -q "NOT_EXECUTED" 03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json
+          grep -q "OA-06" 03-flight-dynamics-and-aerodynamics/README.md
+          grep -q "OA-08" 03-flight-dynamics-and-aerodynamics/README.md

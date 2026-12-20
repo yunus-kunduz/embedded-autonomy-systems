@@ -28,7 +28,7 @@ The product targets infrastructure and boundary inspection, mapping, environment
 | P0 | Programme setup, toolchain probe, CI, roadmap, risk register, ADR-0001 | **Complete** (2026-12-20) |
 | P1 | CONOPS, SRS/SWR/SAF, acceptance criteria, V-model gates, ADR-0002, traceability, validators | **Complete** (2026-12-20) |
 | P2 | System/airframe/power/avionics/software/crew-station architecture, ICD, state machines, EMC matrix, standards baseline, PDR | **Complete** (2026-12-20; host-reference architecture only; overall `PASS_HOST_REFERENCE`; status `HOST_REFERENCE_ARCHITECTURE_ONLY_NOT_DESIGN_RELEASED`; disposition `PDR_COMPLETE_WITH_OPEN_ACTIONS`; claim status `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`; 36 components cover 36/36 SYS, 33/33 SWR, 23/23 SAF; ICD 49 signals; 4 state machines; EMC 13 methods, no compliance claim; PDR 20 PASS + 5 open actions; no CAD/FEA/EDA/HIL/flight evidence) |
-| P3 | Aerodynamics, performance, structures, mass, CAD/STL, manufacturing drawings, CNC dimensions, BOM, DFM/DFA | Planned |
+| P3 | Aerodynamics, performance, structures, mass, CAD/STL, manufacturing drawings, CNC dimensions, BOM, DFM/DFA | **Complete** (2026-12-20; host-reference analysis and CAD-as-code only; overall `PASS_HOST_REFERENCE`; status `HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED`; disposition `P3_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS`; claim status `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`; 8 Mach points, ceiling 46,049 ft (OA-07), max dry M0.92 (OA-06), 8 structural cases 6 pass/2 fail (OA-08), mass/CG closes, 8 STL parts/70 units, BOM 40, tolerance 5/5, boundary 10/10; no wind tunnel/FEA/CNC/HIL/flight evidence) |
 | P4 | Propulsion, power, thermal and environment design | Planned |
 | P5 | Sensors, avionics, embedded software, dual-processor partition, CDR | Planned |
 | P6 | Estimation, sensor fusion, navigation integrity | Planned |
@@ -42,6 +42,8 @@ The product targets infrastructure and boundary inspection, mapping, environment
 **P1 baseline numbers:** 36 system requirements in 11 categories (`PLT`, `PRP`, `NAV`, `GNC`, `SWM`, `COM`, `HMI`, `AUT`, `ENV`, `OPS`, `SEC`), 33 software requirements, 23 safety requirements, 55 SYS→SWR and 48 SYS→SAF links, every SYS linked to at least one SWR and one SAF, 24 risks. All requirements carry a verification method. No architecture, aerodynamic, structural, propulsion, firmware, simulation, HIL, bench, environmental, EMC, drop, flight or field evidence exists at P1.
 
 **P2 baseline numbers:** host-reference architecture baseline (status `HOST_REFERENCE_ARCHITECTURE_ONLY_NOT_DESIGN_RELEASED`, disposition `PDR_COMPLETE_WITH_OPEN_ACTIONS`, overall `PASS_HOST_REFERENCE`, claim status `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`, revision P2-RevA): reference configuration 26,000 kg MTOW (envelope 24,000–27,500), 5,000 kg payload (19.2 %, envelope 4,500–6,000), tandem 2 crew (OPV-capable), blended wing-body with trapezoidal wing and LERX, field length ≤ 1,500 m, cruise Mach 0.85–0.92, supercruise target Mach 1.4+, ceiling 55,000 ft; 36 architecture components (14 hardware/22 system-software groups) cover 36/36 SYS, 33/33 SWR and 23/23 SAF with proposed DAL A 14 / B 15 / C 7; ICD 49 controlled signals with source, destination, type, units, range, rate, timeout, fail-safe action and safety class (safe/arm, inhibit and watchdog hard-wired); 4 state machines (SM-AUTH-001 7 states/14 transitions/2 global, SM-FBW-001 6/12/2, SM-PG-001 8/13/3 with 11 release interlocks, SM-SWM-001 7/12/2); 13-method MIL-STD-461-style EMC applicability matrix (12 planned `NOT_EXECUTED`, RS105 tailored out, no compliance claim); mass budget 8,200 structure + 4,200 propulsion + 2,300 systems/avionics + 500 furnishings + 700 contingency = 15,900 empty + 200 crew + 5,000 payload + 4,900 fuel = 26,000; electrical 2 × 90 kW ISG = 180 kW generation, 142 kW continuous (21 % margin), 172 kW peak (4.4 % margin), 270 V DC primary + 28 V DC essential + emergency battery; standards baseline ARP4754A/4761, DO-178C/254, DO-160G, DO-326A, MIL-STD-1472H/3009, EMC methods, with the certification basis OPEN (OA-01); DFM/DFA 8 PASS / 8 OPEN; PDR 20 checklist criteria PASS + 5 open actions; architecture validator PASS; 9 new tests / 23 total; no CAD kernel, FEA, EDA, target build, HIL, Iron Bird, wind tunnel, chamber, EMC laboratory or flight test was used.
+
+**P3 baseline numbers:** host-reference analysis and CAD-as-code baseline (status `HOST_REFERENCE_ANALYSIS_ONLY_NOT_TESTED`, disposition `P3_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS`, overall `PASS_HOST_REFERENCE`, claim status `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`, revision P3-RevA): reference 26,000 kg MTOW, 78 m² wing, 13.5 m span, AR 2.337, wing loading 333.33 kg/m²; analytical performance at 12,192 m gives stall 57.75 m/s clean (49.25 take-off / 47.16 landing), take-off distance 588.6 m, landing distance 423.1 m (both within 1,500 m), cruise climb 10.33 m/s, service ceiling 46,049 ft versus the 55,000 ft target (OA-07), and maximum sustained Mach 0.92 dry at 45,000 ft versus the Mach 1.4 supercruise target with a 70.8 kN thrust deficit (OA-06); V-n +9/−3 g limit and +13.5/−4.5 g ultimate with corner speed 128.5 m/s; 8 closed-form structural cases (wing bending, landing gear, payload rail/bay, cabin pressure, engine mount) give 6 pass / 2 fail (LC-05/LC-06 payload rail, OA-08) and min SF 1.04 against a required 1.5; mass model 25 items closes exactly to 26,000 kg, empty 15,900 kg at 10.534 m, zero-fuel 21,100 kg at 10.312 m, mission CG 10.442 m within the 9.8–12.0 m limits, payload 19.23 % and Iyy 116,439.5 kg·m², with a negative static margin at the preliminary aft limit (OA-09); 8 CAD-as-code binary STL reference parts / 70 units, all watertight, manifold, single-shell, outward-normal and build-volume fit; 40-row material/BOM list, 5/5 tolerance stacks, 16 traceability rows, 10/10 boundary checks with 0 forbidden identifier hits and one payload-gate state machine; 3 SVG plots, 6 reports/documents, provenance for parameters/catalog/generator/inputs/outputs; 11 new tests / 34 total; no wind tunnel, CFD, FEA, CNC, material coupon, HIL, chamber, EMC or flight evidence.
 
 ## Repository layout
 
@@ -72,11 +74,16 @@ cd stage-2/03-crewed-swarm-aircraft
 # Toolchain probe (writes Markdown + JSON reports)
 make check-toolchain
 
-# Baseline/boundary and traceability validators
+# Baseline/boundary, traceability, architecture and P3 mechanical/aero validators
 make validate
 
-# Test suite
+# Test suite (toolchain, traceability, baseline/boundary, architecture, mechanical/aero)
 make test
+
+# P3 CAD-as-code and analysis regeneration (deterministic)
+python3 03-flight-dynamics-and-aerodynamics/cad/generate_stls.py
+python3 03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py
+python3 11-configuration-and-toolchain/scripts/validate_mechanical.py
 
 # Everything above
 make check
