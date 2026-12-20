@@ -17,7 +17,7 @@ SAFETY_DIR := 10-safety-security-and-compliance
 ASSURANCE_DIR := 13-assurance-hardening
 EXTERNAL_DIR := 14-external-validation-readiness
 
-.PHONY: check-toolchain validate lint typecheck test check
+.PHONY: check-toolchain validate lint typecheck test check p12-evidence p12-check
 
 check-toolchain:
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/check_toolchain.py \
@@ -48,5 +48,12 @@ typecheck:
 
 test:
 	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests -q
+
+p12-evidence:
+	$(PYTHON) $(EXTERNAL_DIR)/analysis/run_p12_analysis.py
+
+p12-check: p12-evidence
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_external_validation.py
+	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests/test_external_validation.py -q
 
 check: check-toolchain validate lint typecheck test
