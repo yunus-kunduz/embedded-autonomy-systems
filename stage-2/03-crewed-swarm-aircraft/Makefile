@@ -6,6 +6,7 @@ RUFF ?= ruff
 MYPY ?= mypy
 
 TOOLCHAIN_DIR := 11-configuration-and-toolchain
+ARCHITECTURE_DIR := 02-architecture
 
 .PHONY: check-toolchain validate lint typecheck test check
 
@@ -17,10 +18,11 @@ check-toolchain:
 validate:
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_baseline.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_traceability.py
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_architecture.py
 
 lint:
-	$(RUFF) check $(TOOLCHAIN_DIR)
-	$(RUFF) format --check $(TOOLCHAIN_DIR)
+	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR)
+	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR)
 
 typecheck:
 	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests

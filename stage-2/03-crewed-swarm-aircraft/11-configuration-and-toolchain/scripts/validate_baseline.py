@@ -134,14 +134,14 @@ def validate(project_root: Path) -> list[str]:
     roadmap_path = project_root / "00-program-management/roadmap/roadmap.md"
     if roadmap_path.is_file():
         roadmap = roadmap_path.read_text(encoding="utf-8", errors="replace")
-        for phase in ("P0", "P1"):
+        for phase in ("P0", "P1", "P2"):
             row = next(
                 (line for line in roadmap.splitlines() if line.startswith(f"| {phase} |")),
                 "",
             )
             if "Complete" not in row:
                 errors.append(f"Roadmap: {phase} is not marked Complete")
-        for number in range(2, 13):
+        for number in range(3, 13):
             phase = f"P{number}"
             row = next(
                 (line for line in roadmap.splitlines() if line.startswith(f"| {phase} |")),

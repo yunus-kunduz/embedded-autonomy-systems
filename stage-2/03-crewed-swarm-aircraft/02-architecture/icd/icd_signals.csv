@@ -1,0 +1,50 @@
+signal_id,name,source,destination,type,units,range,rate_hz,timeout_ms,fail_safe,safety_class
+SIG-001,Inertial measurement,IMU-1/2,FCC-A/B/C,ARINC 429 / AFDX,"deg/s, g","±500 deg/s, ±16 g",200,20,invalid flag; hold last valid for 20 ms then degrade,CRITICAL
+SIG-002,Air data (pitot/static/AoA),ADC-1/2,FCC-A/B/C,AFDX,"Pa, deg, kt","0-1200 kt, -20..40 deg AoA",50,100,invalid flag; use alternate source; envelope limit,CRITICAL
+SIG-003,GNSS/RTK position and velocity,GNSS-1/2,FCC-A/B/C; SOC-MSN,AFDX / serial,"deg, m, m/s",global; velocity ±600 m/s,10,500,reject; dead-reckon with confidence decay,SAFETY
+SIG-004,Barometric altitude,ADC-1/2,FCC-A/B/C,AFDX,ft,-1000..60000 ft,50,100,invalid flag; altimeter cross-check,CRITICAL
+SIG-005,Radar altitude,RADALT-1/2,FCC-A/B/C,ARINC 429,ft,0..5000 ft,20,250,reject below 2500 ft agl; inhibit landing,CRITICAL
+SIG-006,LiDAR range and point cloud,LIDAR-1,FCC-B; SOC-MSN,Ethernet,m,0.1..300 m,20,100,invalid; DAA reduced; speed limit,SAFETY
+SIG-007,Camera / EO imagery,CAM-EO/IR,SOC-MSN,Ethernet,pixels,1080p+,30,200,mark stale; no autonomy authority,MISSION
+SIG-008,AESA civil tracks (weather/obstacle/traffic),AESA-1,SOC-MSN; FCC-B,AFDX,track data,range/azimuth/elevation,10,300,mark invalid; DAA uses other sources,SAFETY
+SIG-009,ADS-B traffic,TCAS/ADSB-1,SOC-MSN; FCC-B,serial,track data,-,1,2000,cooperative awareness degraded,SAFETY
+SIG-010,Swarm member state,DL-SWM,SOC-MSN,TDMA frame,"ECEF, velocity, fuel, G, BIT",frame fields,20,1000,member marked lost; break-safe if needed,SAFETY
+SIG-011,Swarm intent and task,DL-SWM,SOC-MSN,TDMA frame,"task, slot, flags",frame fields,5,2000,hold current formation; no new task,MISSION
+SIG-012,Swarm payload status,DL-SWM,SOC-MSN,TDMA frame,"count, lock, cone",frame fields,5,2000,display stale; advisory only,MISSION
+SIG-013,C2 uplink command,GCS,FCC-A; SOC-MSN,Encrypted link,command,allowlist,10,1000,reject; no authority change,SAFETY
+SIG-014,C2 telemetry downlink,FCC-A; SOC-MSN,GCS,Encrypted link,telemetry,-,10,1000,local logging continues,MISSION
+SIG-015,Actuator command FCC-A,FCC-A,ACE-1,Discrete/ARINC 429,surface command,per surface limit,200,10,ACE holds last valid then centered/null,CRITICAL
+SIG-016,Actuator command FCC-B,FCC-B,ACE-2,Discrete/ARINC 429,surface command,per surface limit,200,10,ACE holds last valid then centered/null,CRITICAL
+SIG-017,FCC cross-channel data A-B,FCC-A,FCC-B,AFDX,state vector,-,200,10,majority vote with C; degrade to alternate,CRITICAL
+SIG-018,FCC cross-channel data B-C,FCC-B,FCC-C,AFDX,state vector,-,200,10,majority vote with A; degrade to alternate,CRITICAL
+SIG-019,Actuator position feedback,ACE-1/2,FCC-A/B/C,ARINC 429,deg,per surface,200,10,invalid; surface flagged; reconfigure,CRITICAL
+SIG-020,Surface position L/R,SURF-L/R,FCC-A/B/C,Discrete/ARINC 429,deg,per surface,200,10,invalid; direct law,CRITICAL
+SIG-021,Engine N1/N2/EGT,FADEC-L/R,FCC-A; SOC-MSN,ARINC 429,"%, K","0-110 %, 0-1200 K",20,100,display invalid; engine control independent,CRITICAL
+SIG-022,Thrust command,FCC-A,FADEC-L/R,ARINC 429,%,idle..max dry,50,50,FADEC holds last valid then idle,CRITICAL
+SIG-023,Fuel quantity and level,FUEL-1,FCC-A; SOC-MSN,ARINC 429,"kg, %",0..max,10,200,invalid; use fuel-flow integration,SAFETY
+SIG-024,ISG/generator status,ISG-L/R,FCC-A; SOC-MSN,AFDX,"kW, V, A",0..100 kW,10,200,generator offline; load shed,SAFETY
+SIG-025,270 V DC bus voltage/current,ELEC-270,FCC-A; SOC-MSN,Analog/discrete,"V, A",0..300 V,50,20,over/undervoltage trip; essential bus battery,CRITICAL
+SIG-026,28 V DC essential bus,ELEC-28,FCC-A/B/C,Analog/discrete,"V, A",18..32 V,50,20,emergency battery; shed loads,CRITICAL
+SIG-027,Emergency battery state,BATT-EMER,FCC-A,ARINC 429,"V, A, SoC",20..30 V,10,100,limited endurance; emergency descent,SAFETY
+SIG-028,Watchdog heartbeat,FCC-A/B/C,WATCHDOG,Discrete,tick,-,100,10,watchdog removes actuator and payload energy,CRITICAL
+SIG-029,Watchdog safe-state command,WATCHDOG,ACE-1/2; PAY-CTRL,Hard-wired discrete,enable,-,0,5,latched safe state,CRITICAL
+SIG-030,Payload safe/arm switch,SW-PANEL,PAY-CTRL,Hard-wired discrete,safe/arm,2 states,50,20,treated as SAFE on invalid,CRITICAL
+SIG-031,Payload release inhibit,SW-PANEL,PAY-CTRL,Hard-wired discrete,inhibit,2 states,50,20,treated as INHIBIT on invalid,CRITICAL
+SIG-032,Crew release approval (two-step),FCC-A; HMI,PAY-CTRL,AFDX + discrete,approval,role-coded,0,100,deny; approval expires,CRITICAL
+SIG-033,Site verification result,SOC-MSN,PAY-CTRL,CAN-FD,friendly score,0..1 + flags,10,300,deny release,CRITICAL
+SIG-034,Payload inventory and lock,PAY-CELL,PAY-CTRL,CAN-FD,"present, lock, mass",per cell,50,50,cell invalid; no release from that cell,CRITICAL
+SIG-035,Payload cell presence and mass,PAY-CELL,PAY-CTRL,CAN-FD,kg,0..800 kg,50,50,invalid; deny,CRITICAL
+SIG-036,Gate release command,PAY-CTRL,PAY-GATE,Discrete + CAN-FD,fire,one cell pulse,0,10,fail-closed; no energy on invalid,CRITICAL
+SIG-037,Release confirmation,PAY-GATE,PAY-CTRL,Discrete,released,2 states,1000,50,latched safe fault after timeout,CRITICAL
+SIG-038,Bay door open/locked,BAY-DOOR,PAY-CTRL,CAN-FD,state,4 states,20,100,release denied unless open and locked,CRITICAL
+SIG-039,HOTAS inputs,HOTAS-F/R,FCC-A/B,ARINC 429,stick/throttle,-,200,10,neutral; autopilot hold,CRITICAL
+SIG-040,LAD touch inputs,DISP-F/R,SOC-HMI,Ethernet,touch,-,30,50,ignore stale; physical controls remain,SAFETY
+SIG-041,HMDS symbology,SOC-HMI,HMDS,Video,symbology,-,60,50,revert to LAD,MISSION
+SIG-042,Display data,FCC-A; SOC-MSN,DISP-F/R,AFDX,pages,-,30,100,show invalid; standby instruments,SAFETY
+SIG-043,Guarded switch discretes,SW-PANEL,FCC-A; PAY-CTRL,Hard-wired discrete,states,-,100,20,fail-safe position per switch,CRITICAL
+SIG-044,Tamper detection,TAMPER,SEC,Discrete,tamper,2 states,0,5,latch tamper; zeroize; safe lock,CRITICAL
+SIG-045,Zeroization and safe-lock status,SEC,FCC-A; PAY-CTRL; HMI,AFDX,status,-,0,20,assume keys zeroized and rail off,CRITICAL
+SIG-046,Landing gear position,GEAR,FCC-A/B,Discrete,up/down/lock,-,20,100,gear unsafe; speed limit,SAFETY
+SIG-047,Brake command,FCC-A; FCC-B,GEAR; BRAKE,ARINC 429,pressure,0..100 %,200,20,brake alternate mode,CRITICAL
+SIG-048,Time synchronization,PTP-GM,ALL-AFDX-USERS,AFDX,UTC,-,1,1000,use local monotonic clock; mark unsynchronized,MISSION
+SIG-049,Health and BIT status,ALL-UNITS,SOC-MSN; HMI,AFDX,fault code,-,10,500,mark unavailable,MISSION
