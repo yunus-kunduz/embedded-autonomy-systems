@@ -1,0 +1,37 @@
+component_id,name,type,description,dal,sys_ids,swr_ids,saf_ids,status
+ARCH-HW-01,Airframe primary structure,HW,"Blended wing-body CFRP primary structure, keel frames and load paths",A,SYS-PLT-003,SWR-HLT-001,SAF-019,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-02,Trapezoidal wing and LERX,HW,"Wing torque box, LERX, leading-edge structure",A,SYS-PLT-003,SWR-HLT-001,SAF-019,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-03,Control surfaces and actuation,HW,"Flaperons, elevons, rudders and actuators",A,SYS-PLT-003; SYS-GNC-004,SWR-ARC-002; SWR-AVN-001; SWR-AVN-004; SWR-GNC-004; SWR-HLT-001,SAF-007; SAF-019,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-04,Canted vertical tails,HW,Twin canted fins and rudders,A,SYS-PLT-003,SWR-HLT-001,SAF-019,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-05,Landing gear and brakes,HW,"Retractable tricycle gear, wheels, brakes, steering",A,SYS-PLT-003,SWR-HLT-001,SAF-019,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-06,Internal payload bay and doors,HW,"8-cell bay, clamshell doors, door locks and acoustic treatment",B,SYS-PLT-004,SWR-PAY-001,SAF-019; SAF-020,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-07,Single fail-closed payload gate,HW,"Normally-closed spring latch, non-pyrotechnic actuator, physical safe/arm",B,SYS-PLT-005,SWR-PAY-001; SWR-PAY-004,SAF-001; SAF-003,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-08,Payload cells and lock sensors,HW,"Serialized cells, presence/mass/lock sensing",B,SYS-PLT-006,SWR-PAY-003,SAF-004,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-09,Twin turbofan propulsion,HW,"Two low-bypass turbofans, FADEC and thrust reversers",A,SYS-PRP-001,SWR-PRP-001,SAF-012,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-10,Integrated starter-generator,HW,2 x 90 kW ISG and rectifiers,A,SYS-PRP-001; SYS-PRP-002,SWR-PRP-001,SAF-012,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-11,Fuel system,HW,"Tanks, boost pumps, cross-feed, quantity sensing",A,SYS-PRP-001; SYS-PRP-003,SWR-PRP-001; SWR-PRP-002,SAF-006; SAF-012,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-12,Electrical power distribution,HW,"270 V DC primary, 28 V DC essential, emergency battery, protection",A,SYS-PRP-002,SWR-PRP-001,SAF-012,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-13,Flight control computers,HW,Triple dissimilar-monitored FCC A/B/C,A,SYS-GNC-001; SYS-GNC-003,SWR-AVN-002; SWR-GNC-001; SWR-GNC-003,SAF-006,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-14,Actuator control electronics,HW,Dual ACE and servo drive,A,SYS-GNC-004,SWR-ARC-002; SWR-AVN-001; SWR-AVN-004; SWR-GNC-004,SAF-007,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-15,Independent watchdog/monitor,HW,Hardware timing and power-removal monitor,A,SYS-AUT-002,SWR-AVN-004; SWR-COM-002; SWR-MSN-004,SAF-006; SAF-011,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-16,Inertial and air-data sensors,HW,"IMU, ADC, pitot/static, AoA, baro altimeter",A,SYS-NAV-001; SYS-NAV-002,SWR-ARC-001; SWR-AVN-002; SWR-AVN-003; SWR-EST-001,SAF-013,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-17,GNSS/RTK and radar altimeter,HW,Satellite navigation receiver(s) and radar altitude,B,SYS-NAV-001; SYS-NAV-003,SWR-ARC-001; SWR-AVN-003; SWR-EST-002; SWR-HLT-001,SAF-013,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-18,LiDAR and camera suite,HW,Ranging and EO/IR vision sensors,B,SYS-NAV-001; SYS-NAV-004,SWR-ARC-001; SWR-AVN-003; SWR-HMI-001,SAF-010; SAF-013; SAF-021; SAF-023,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-19,X-band AESA radar,HW,GaN AESA for civil weather/obstacle/traffic sensing only,C,SYS-NAV-001; SYS-NAV-004; SYS-NAV-005,SWR-ARC-001; SWR-AVN-003; SWR-HMI-001,SAF-010; SAF-013; SAF-021; SAF-023,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-20,C2 and swarm datalinks,HW,"Encrypted C2 link, swarm TDMA mesh and remote ID",B,SYS-SWM-001; SYS-COM-001,SWR-COM-001; SWR-COM-002; SWR-MSN-003,SAF-014,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-21,Mission computer / application SoC,HW,"Mission processing, displays, AESA processing (advisory)",C,SYS-HMI-001; SYS-OPS-003,SWR-ARC-003; SWR-ARC-004; SWR-HMI-001,SAF-002; SAF-016,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-22,Payload gate controller,HW,"MCU-class payload controller, independent of mission SoC",B,SYS-PLT-005; SYS-PLT-008,SWR-PAY-001; SWR-PAY-002; SWR-PAY-003; SWR-PAY-004,SAF-001; SAF-002; SAF-003; SAF-004; SAF-005,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-23,Crew displays and HMDS,HW,"LAD 20 x 8 in, HMDS, standby instruments",B,SYS-HMI-001,SWR-ARC-004; SWR-HMI-001,SAF-016,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-24,HOTAS and side sticks,HW,"Active-feedback side stick, throttles, pedals",B,SYS-GNC-002,SWR-GNC-002,SAF-009,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-25,Guarded switch panel,HW,"Physical payload safe/arm, inhibit, swarm disable, emergency descent",B,SYS-HMI-002; SYS-HMI-003,SWR-HMI-002; SWR-HMI-003,SAF-009; SAF-017,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-26,"Crew seats, restraints and egress",HW,"Seats, restraints, canopy jettison, escape provisions",B,SYS-HMI-003; SYS-OPS-001,SWR-ARC-002; SWR-HMI-003,SAF-003; SAF-009; SAF-017,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-27,Tamper detection and zeroization,HW,"Tamper sensors, secure element and key zeroization",B,SYS-COM-002,SWR-COM-003,SAF-015,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-HW-28,Data concentrators and recorders,HW,"Sensor/bus aggregation, crash-protected recorder",C,SYS-ENV-001; SYS-OPS-002; SYS-OPS-003,SWR-ARC-001; SWR-ARC-003; SWR-ARC-004; SWR-HLT-001; SWR-HLT-002,SAF-002; SAF-008; SAF-018; SAF-022,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-01,Fly-by-wire control laws,SW,"Normal/alternate/direct laws, envelope protection",A,SYS-GNC-001; SYS-GNC-002; SYS-GNC-003,SWR-AVN-002; SWR-GNC-001; SWR-GNC-002; SWR-GNC-003,SAF-006; SAF-009,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-02,Estimation and sensor fusion,SW,"Kalman/complementary filters, fault isolation, confidence index",B,SYS-NAV-002; SYS-NAV-003; SYS-AUT-003,SWR-AVN-002; SWR-AVN-003; SWR-EST-001; SWR-EST-002; SWR-EST-003; SWR-HLT-001,SAF-007; SAF-013,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-03,Mission and authority manager,SW,"Mission phases, authority state, approval countdown, site verification",C,SYS-PLT-001; SYS-PLT-007; SYS-AUT-001; SYS-SWM-002,SWR-MSN-001; SWR-MSN-002; SWR-PAY-002,SAF-005; SAF-008; SAF-020; SAF-023,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-04,Swarm coordination manager,SW,"Formation, deconfliction, break-safe, task proposals",C,SYS-SWM-002; SYS-SWM-003,SWR-MSN-002; SWR-MSN-004,SAF-005; SAF-011,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-05,Payload gate software,SW,Single fail-closed release state machine and interlocks,B,SYS-PLT-008,SWR-PAY-001; SWR-PAY-002; SWR-PAY-003,SAF-002; SAF-004; SAF-005,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-06,Crew interface software,SW,"Display pages, alerts, HMI logic",C,SYS-NAV-004; SYS-NAV-005; SYS-HMI-001,SWR-ARC-004; SWR-HMI-001,SAF-010; SAF-016; SAF-021; SAF-023,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-07,Health monitoring and logging,SW,"BIT, fault isolation, mass/CG, evidence logging",C,SYS-PLT-002; SYS-PRP-003; SYS-OPS-001; SYS-OPS-002,SWR-ARC-001; SWR-ARC-002; SWR-ARC-003; SWR-ARC-004; SWR-PRP-002,SAF-003; SAF-006; SAF-008; SAF-009; SAF-017; SAF-019,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED
+ARCH-SW-08,Security services,SW,"Secure boot/update, keys, tamper response, boundary checks",B,SYS-COM-002; SYS-SEC-001,SWR-AVN-001; SWR-COM-003; SWR-PAY-004,SAF-001; SAF-015,ARCHITECTURE_BASELINE_NOT_IMPLEMENTED

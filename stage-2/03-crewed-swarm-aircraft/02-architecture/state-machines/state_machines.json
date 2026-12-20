@@ -1,0 +1,593 @@
+{
+  "schema_version": "1.0",
+  "phase": "P2",
+  "revision": "P2-RevA",
+  "baseline_date": "2026-12-20",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "state_machines": [
+    {
+      "id": "SM-AUTH-001",
+      "name": "Crew/autonomy authority manager",
+      "initial_state": 1,
+      "states": [
+        {
+          "id": 1,
+          "name": "CREW_DIRECT"
+        },
+        {
+          "id": 2,
+          "name": "HOTL"
+        },
+        {
+          "id": 3,
+          "name": "HITL_REQUEST"
+        },
+        {
+          "id": 4,
+          "name": "HITL_APPROVED"
+        },
+        {
+          "id": 5,
+          "name": "CONTINGENCY"
+        },
+        {
+          "id": 6,
+          "name": "SAFE_HOLD"
+        },
+        {
+          "id": 7,
+          "name": "INVALID_FAILSAFE"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "T-01",
+          "from": 1,
+          "to": 2,
+          "trigger": "Crew enables HOTL",
+          "guard": "Crew command; authority valid"
+        },
+        {
+          "id": "T-02",
+          "from": 2,
+          "to": 3,
+          "trigger": "Task requires approval",
+          "guard": "Approval list item; countdown starts"
+        },
+        {
+          "id": "T-03",
+          "from": 3,
+          "to": 4,
+          "trigger": "Crew two-step approval",
+          "guard": "Approval valid and not expired"
+        },
+        {
+          "id": "T-04",
+          "from": 3,
+          "to": 6,
+          "trigger": "Approval expired or denied",
+          "guard": "Countdown expired or crew denies"
+        },
+        {
+          "id": "T-05",
+          "from": 4,
+          "to": 2,
+          "trigger": "Approval consumed",
+          "guard": "Action complete; back to HOTL"
+        },
+        {
+          "id": "T-06",
+          "from": 1,
+          "to": 3,
+          "trigger": "Crew requests HITL action",
+          "guard": "Crew command"
+        },
+        {
+          "id": "T-07",
+          "from": 2,
+          "to": 1,
+          "trigger": "Crew reclaims",
+          "guard": "Crew command"
+        },
+        {
+          "id": "T-08",
+          "from": 6,
+          "to": 1,
+          "trigger": "Crew resets after safe state",
+          "guard": "Safe confirmed; on ground or stable flight"
+        },
+        {
+          "id": "T-09",
+          "from": 5,
+          "to": 1,
+          "trigger": "Crew clears contingency",
+          "guard": "Condition cleared and confirmed"
+        },
+        {
+          "id": "T-10",
+          "from": 1,
+          "to": 5,
+          "trigger": "Contingency declared",
+          "guard": "Link loss, low energy, health fault or geofence"
+        },
+        {
+          "id": "T-11",
+          "from": 2,
+          "to": 5,
+          "trigger": "Contingency declared",
+          "guard": "Link loss, low energy, health fault or geofence"
+        },
+        {
+          "id": "T-12",
+          "from": 3,
+          "to": 5,
+          "trigger": "Contingency declared",
+          "guard": "Link loss, low energy, health fault or geofence"
+        },
+        {
+          "id": "T-13",
+          "from": 4,
+          "to": 5,
+          "trigger": "Contingency declared",
+          "guard": "Link loss, low energy, health fault or geofence"
+        },
+        {
+          "id": "T-14",
+          "from": 6,
+          "to": 7,
+          "trigger": "Invalid authority data",
+          "guard": "Conflicting or stale authority state"
+        }
+      ],
+      "global_transitions": [
+        {
+          "id": "GT-01",
+          "to": 1,
+          "trigger": "Crew takeover",
+          "guard": "Always allowed; recorded"
+        },
+        {
+          "id": "GT-02",
+          "to": 7,
+          "trigger": "Invalid or ambiguous authority data",
+          "guard": "Any conflicting state source"
+        }
+      ],
+      "release_interlocks": []
+    },
+    {
+      "id": "SM-FBW-001",
+      "name": "Fly-by-wire mode manager",
+      "initial_state": 1,
+      "states": [
+        {
+          "id": 1,
+          "name": "NORMAL"
+        },
+        {
+          "id": 2,
+          "name": "ALTERNATE"
+        },
+        {
+          "id": 3,
+          "name": "DIRECT"
+        },
+        {
+          "id": 4,
+          "name": "DEGRADED"
+        },
+        {
+          "id": 5,
+          "name": "SAFE_HOLD"
+        },
+        {
+          "id": 6,
+          "name": "DISCONNECTED"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "T-01",
+          "from": 1,
+          "to": 2,
+          "trigger": "FCC fault",
+          "guard": "One FCC lane lost; majority still valid"
+        },
+        {
+          "id": "T-02",
+          "from": 2,
+          "to": 3,
+          "trigger": "Further FCC fault",
+          "guard": "No majority; direct law available"
+        },
+        {
+          "id": "T-03",
+          "from": 1,
+          "to": 4,
+          "trigger": "Monitor fault",
+          "guard": "Independent monitor detects discrepancy"
+        },
+        {
+          "id": "T-04",
+          "from": 2,
+          "to": 4,
+          "trigger": "Monitor fault",
+          "guard": "Independent monitor detects discrepancy"
+        },
+        {
+          "id": "T-05",
+          "from": 3,
+          "to": 4,
+          "trigger": "Monitor fault",
+          "guard": "Direct law also degraded"
+        },
+        {
+          "id": "T-06",
+          "from": 4,
+          "to": 5,
+          "trigger": "Unrecoverable fault",
+          "guard": "Envelope cannot be protected"
+        },
+        {
+          "id": "T-07",
+          "from": 1,
+          "to": 6,
+          "trigger": "Crew disconnect",
+          "guard": "Crew command"
+        },
+        {
+          "id": "T-08",
+          "from": 2,
+          "to": 6,
+          "trigger": "Crew disconnect",
+          "guard": "Crew command"
+        },
+        {
+          "id": "T-09",
+          "from": 3,
+          "to": 6,
+          "trigger": "Crew disconnect",
+          "guard": "Crew command"
+        },
+        {
+          "id": "T-10",
+          "from": 6,
+          "to": 1,
+          "trigger": "Crew reset on ground",
+          "guard": "On ground; FBW self-test pass"
+        },
+        {
+          "id": "T-11",
+          "from": 5,
+          "to": 6,
+          "trigger": "Crew selects direct",
+          "guard": "Crew command after safe state"
+        },
+        {
+          "id": "T-12",
+          "from": 6,
+          "to": 3,
+          "trigger": "Crew selects direct",
+          "guard": "Crew command"
+        }
+      ],
+      "global_transitions": [
+        {
+          "id": "GT-01",
+          "to": 6,
+          "trigger": "Crew takeover",
+          "guard": "Always allowed; recorded"
+        },
+        {
+          "id": "GT-02",
+          "to": 5,
+          "trigger": "Watchdog or monitor loss",
+          "guard": "Independent monitor trips"
+        }
+      ],
+      "release_interlocks": []
+    },
+    {
+      "id": "SM-PG-001",
+      "name": "Single fail-closed payload release gate",
+      "initial_state": 0,
+      "states": [
+        {
+          "id": 0,
+          "name": "SAFE_LOCKED"
+        },
+        {
+          "id": 1,
+          "name": "ARM_REQUESTED"
+        },
+        {
+          "id": 2,
+          "name": "ARMED"
+        },
+        {
+          "id": 3,
+          "name": "APPROVAL_PENDING"
+        },
+        {
+          "id": 4,
+          "name": "RELEASE_READY"
+        },
+        {
+          "id": 5,
+          "name": "RELEASED"
+        },
+        {
+          "id": 6,
+          "name": "FAULT_LOCKED"
+        },
+        {
+          "id": 7,
+          "name": "DENIED"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "T-01",
+          "from": 0,
+          "to": 1,
+          "trigger": "Arm request",
+          "guard": "Physical safe/arm in ARM and crew enables"
+        },
+        {
+          "id": "T-02",
+          "from": 1,
+          "to": 2,
+          "trigger": "Guards pass",
+          "guard": "Site, inventory, authority and health valid"
+        },
+        {
+          "id": "T-03",
+          "from": 1,
+          "to": 7,
+          "trigger": "Guards fail",
+          "guard": "Any guard invalid"
+        },
+        {
+          "id": "T-04",
+          "from": 2,
+          "to": 3,
+          "trigger": "Release requested",
+          "guard": "Crew requests release"
+        },
+        {
+          "id": "T-05",
+          "from": 3,
+          "to": 4,
+          "trigger": "All 11 interlocks and approval valid",
+          "guard": "Two-step approval valid and not expired"
+        },
+        {
+          "id": "T-06",
+          "from": 3,
+          "to": 7,
+          "trigger": "Approval expired or denied",
+          "guard": "Countdown expired or crew denies"
+        },
+        {
+          "id": "T-07",
+          "from": 4,
+          "to": 5,
+          "trigger": "Pulse and confirmation",
+          "guard": "One cell pulse; release sensor confirms"
+        },
+        {
+          "id": "T-08",
+          "from": 5,
+          "to": 0,
+          "trigger": "Post-release safe lock",
+          "guard": "Inventory and mass/CG updated; cell latched out"
+        },
+        {
+          "id": "T-09",
+          "from": 4,
+          "to": 6,
+          "trigger": "Unconfirmed or mismatch",
+          "guard": "Confirmation timeout, wrong cell or count mismatch"
+        },
+        {
+          "id": "T-10",
+          "from": 5,
+          "to": 6,
+          "trigger": "Count mismatch",
+          "guard": "Post-release inventory inconsistent"
+        },
+        {
+          "id": "T-11",
+          "from": 6,
+          "to": 0,
+          "trigger": "Service reset",
+          "guard": "Authorised maintenance only; keys/state verified"
+        },
+        {
+          "id": "T-12",
+          "from": 2,
+          "to": 0,
+          "trigger": "Crew disarm",
+          "guard": "Crew safe command"
+        },
+        {
+          "id": "T-13",
+          "from": 3,
+          "to": 0,
+          "trigger": "Crew cancel",
+          "guard": "Crew cancels release"
+        }
+      ],
+      "global_transitions": [
+        {
+          "id": "GT-01",
+          "to": 6,
+          "trigger": "Tamper, fault or latch inconsistency",
+          "guard": "Any critical inconsistency"
+        },
+        {
+          "id": "GT-02",
+          "to": 7,
+          "trigger": "Invalid or stale critical input",
+          "guard": "Any invalid/stale interlock input"
+        },
+        {
+          "id": "GT-03",
+          "to": 0,
+          "trigger": "Physical safe/arm to SAFE",
+          "guard": "Hard-wired safe condition"
+        }
+      ],
+      "release_interlocks": [
+        "IL-01 crew two-step approval valid",
+        "IL-02 friendly site verified (multi-cue)",
+        "IL-03 release envelope valid",
+        "IL-04 payload lock and inventory valid",
+        "IL-05 mass/CG model valid",
+        "IL-06 authority state valid",
+        "IL-07 datalink state valid or crew-local",
+        "IL-08 no critical health fault",
+        "IL-09 bay door open and locked",
+        "IL-10 drop area clear",
+        "IL-11 approval countdown not expired"
+      ]
+    },
+    {
+      "id": "SM-SWM-001",
+      "name": "Swarm coordination manager",
+      "initial_state": 1,
+      "states": [
+        {
+          "id": 1,
+          "name": "DISCONNECTED"
+        },
+        {
+          "id": 2,
+          "name": "JOINING"
+        },
+        {
+          "id": 3,
+          "name": "FORMATION"
+        },
+        {
+          "id": 4,
+          "name": "TASK_ASSIGNED"
+        },
+        {
+          "id": 5,
+          "name": "PAYLOAD_PROPOSED"
+        },
+        {
+          "id": 6,
+          "name": "BREAK_SAFE"
+        },
+        {
+          "id": 7,
+          "name": "LOST_LINK"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "T-01",
+          "from": 1,
+          "to": 2,
+          "trigger": "Swarm link detected",
+          "guard": "Authenticated peer present"
+        },
+        {
+          "id": "T-02",
+          "from": 2,
+          "to": 3,
+          "trigger": "Members authenticated and formation set",
+          "guard": "All members valid; no conflict"
+        },
+        {
+          "id": "T-03",
+          "from": 2,
+          "to": 7,
+          "trigger": "Join timeout",
+          "guard": "No formation within configured time"
+        },
+        {
+          "id": "T-04",
+          "from": 3,
+          "to": 4,
+          "trigger": "Task allocated",
+          "guard": "Crew-approved or crew-advisory task"
+        },
+        {
+          "id": "T-05",
+          "from": 4,
+          "to": 5,
+          "trigger": "Payload delegation proposed",
+          "guard": "Advisory only; crew approval awaited"
+        },
+        {
+          "id": "T-06",
+          "from": 5,
+          "to": 3,
+          "trigger": "Proposal resolved",
+          "guard": "Crew approved, denied or expired"
+        },
+        {
+          "id": "T-07",
+          "from": 4,
+          "to": 3,
+          "trigger": "Task complete",
+          "guard": "Task closed"
+        },
+        {
+          "id": "T-08",
+          "from": 3,
+          "to": 6,
+          "trigger": "Separation conflict",
+          "guard": "Predicted separation below minimum"
+        },
+        {
+          "id": "T-09",
+          "from": 6,
+          "to": 3,
+          "trigger": "Conflict cleared",
+          "guard": "Separation recovered"
+        },
+        {
+          "id": "T-10",
+          "from": 3,
+          "to": 7,
+          "trigger": "Link loss",
+          "guard": "Swarm link lost"
+        },
+        {
+          "id": "T-11",
+          "from": 7,
+          "to": 2,
+          "trigger": "Link restored",
+          "guard": "Re-authenticated"
+        },
+        {
+          "id": "T-12",
+          "from": 7,
+          "to": 1,
+          "trigger": "Crew disables swarm",
+          "guard": "Crew command"
+        }
+      ],
+      "global_transitions": [
+        {
+          "id": "GT-01",
+          "to": 6,
+          "trigger": "Predicted collision",
+          "guard": "Separation monitor"
+        },
+        {
+          "id": "GT-02",
+          "to": 7,
+          "trigger": "Authentication failure",
+          "guard": "Any unauthenticated peer or message"
+        }
+      ],
+      "release_interlocks": []
+    }
+  ]
+}

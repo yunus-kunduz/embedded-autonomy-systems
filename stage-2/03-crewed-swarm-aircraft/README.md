@@ -27,7 +27,7 @@ The product targets infrastructure and boundary inspection, mapping, environment
 | :--- | :--- | :--- |
 | P0 | Programme setup, toolchain probe, CI, roadmap, risk register, ADR-0001 | **Complete** (2026-12-20) |
 | P1 | CONOPS, SRS/SWR/SAF, acceptance criteria, V-model gates, ADR-0002, traceability, validators | **Complete** (2026-12-20) |
-| P2 | System/airframe/power/avionics/software/crew-station architecture, ICD, state machines, EMC matrix, standards baseline, PDR | Planned |
+| P2 | System/airframe/power/avionics/software/crew-station architecture, ICD, state machines, EMC matrix, standards baseline, PDR | **Complete** (2026-12-20; host-reference architecture only; overall `PASS_HOST_REFERENCE`; status `HOST_REFERENCE_ARCHITECTURE_ONLY_NOT_DESIGN_RELEASED`; disposition `PDR_COMPLETE_WITH_OPEN_ACTIONS`; claim status `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`; 36 components cover 36/36 SYS, 33/33 SWR, 23/23 SAF; ICD 49 signals; 4 state machines; EMC 13 methods, no compliance claim; PDR 20 PASS + 5 open actions; no CAD/FEA/EDA/HIL/flight evidence) |
 | P3 | Aerodynamics, performance, structures, mass, CAD/STL, manufacturing drawings, CNC dimensions, BOM, DFM/DFA | Planned |
 | P4 | Propulsion, power, thermal and environment design | Planned |
 | P5 | Sensors, avionics, embedded software, dual-processor partition, CDR | Planned |
@@ -41,13 +41,15 @@ The product targets infrastructure and boundary inspection, mapping, environment
 
 **P1 baseline numbers:** 36 system requirements in 11 categories (`PLT`, `PRP`, `NAV`, `GNC`, `SWM`, `COM`, `HMI`, `AUT`, `ENV`, `OPS`, `SEC`), 33 software requirements, 23 safety requirements, 55 SYS→SWR and 48 SYS→SAF links, every SYS linked to at least one SWR and one SAF, 24 risks. All requirements carry a verification method. No architecture, aerodynamic, structural, propulsion, firmware, simulation, HIL, bench, environmental, EMC, drop, flight or field evidence exists at P1.
 
+**P2 baseline numbers:** host-reference architecture baseline (status `HOST_REFERENCE_ARCHITECTURE_ONLY_NOT_DESIGN_RELEASED`, disposition `PDR_COMPLETE_WITH_OPEN_ACTIONS`, overall `PASS_HOST_REFERENCE`, claim status `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`, revision P2-RevA): reference configuration 26,000 kg MTOW (envelope 24,000–27,500), 5,000 kg payload (19.2 %, envelope 4,500–6,000), tandem 2 crew (OPV-capable), blended wing-body with trapezoidal wing and LERX, field length ≤ 1,500 m, cruise Mach 0.85–0.92, supercruise target Mach 1.4+, ceiling 55,000 ft; 36 architecture components (14 hardware/22 system-software groups) cover 36/36 SYS, 33/33 SWR and 23/23 SAF with proposed DAL A 14 / B 15 / C 7; ICD 49 controlled signals with source, destination, type, units, range, rate, timeout, fail-safe action and safety class (safe/arm, inhibit and watchdog hard-wired); 4 state machines (SM-AUTH-001 7 states/14 transitions/2 global, SM-FBW-001 6/12/2, SM-PG-001 8/13/3 with 11 release interlocks, SM-SWM-001 7/12/2); 13-method MIL-STD-461-style EMC applicability matrix (12 planned `NOT_EXECUTED`, RS105 tailored out, no compliance claim); mass budget 8,200 structure + 4,200 propulsion + 2,300 systems/avionics + 500 furnishings + 700 contingency = 15,900 empty + 200 crew + 5,000 payload + 4,900 fuel = 26,000; electrical 2 × 90 kW ISG = 180 kW generation, 142 kW continuous (21 % margin), 172 kW peak (4.4 % margin), 270 V DC primary + 28 V DC essential + emergency battery; standards baseline ARP4754A/4761, DO-178C/254, DO-160G, DO-326A, MIL-STD-1472H/3009, EMC methods, with the certification basis OPEN (OA-01); DFM/DFA 8 PASS / 8 OPEN; PDR 20 checklist criteria PASS + 5 open actions; architecture validator PASS; 9 new tests / 23 total; no CAD kernel, FEA, EDA, target build, HIL, Iron Bird, wind tunnel, chamber, EMC laboratory or flight test was used.
+
 ## Repository layout
 
 ```text
 03-crewed-swarm-aircraft/
 ├── 00-program-management/        # roadmap, risk register, ADRs, traceability
 ├── 01-requirements/              # CONOPS, SYS/SWR/SAF, acceptance criteria, V-model gates
-├── 02-architecture/              # P2: architecture, ICD, state machines, standards baseline
+├── 02-architecture/              # P2: system, airframe, propulsion, avionics, software, crew station, ICD, state machines, EMC, standards, budgets, DFM/DFA, PDR
 ├── 03-flight-dynamics-and-aerodynamics/  # P3: aero, performance, structures, CAD, manufacturing
 ├── 04-propulsion-power-and-environment/  # P4: propulsion, power, thermal, environment
 ├── 05-sensors-and-embedded-software/  # P5: sensors, avionics, flight-critical firmware, partition/IPC
