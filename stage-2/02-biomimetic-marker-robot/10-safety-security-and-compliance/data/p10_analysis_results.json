@@ -27,7 +27,7 @@
     "10-safety-security-and-compliance/data/p10_parameters.json": "7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa",
     "10-safety-security-and-compliance/data/p10_assessment_catalog.json": "60d15a9ecb2eecacefd27a00f744668a0fd77775616093d301fc33930db502cb",
     "10-safety-security-and-compliance/analysis/run_p10_analysis.py": "051a18663aceb0aeabe4bbc173f77d9e95fd9e68c0cec5dc0de9abe00081ae96",
-    "00-program-management/risk-register/risk_register.md": "85a5062cfc60ede41ae07ae4173e5e6ebbd935cd4adbb1bafba090fe9aa015ee",
+    "00-program-management/risk-register/risk_register.md": "f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f",
     "01-requirements/system-requirements/system_requirements.md": "4f35b17d5c5d52ea9b7f010dbc130715a0147fcb8af1a56e49c011a064a06273",
     "01-requirements/software-requirements/software_requirements.md": "ac2b496d32325f27d5c53e50e68d6b3e4dbfd8469f245594606ed891075a731e",
     "01-requirements/safety-requirements/safety_requirements.md": "3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d",
@@ -138,9 +138,9 @@
     ],
     "traceability_rows": 20,
     "artifact_index_entries": 244,
-    "artifact_index_total_bytes": 4012247,
-    "artifact_index_digest_sha256": "986a63a905551fe935441966f85e0a56b18b81e8f0e7fa98b5ade3dd542bb86c",
-    "manifest_sha256": "e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3",
+    "artifact_index_total_bytes": 4022496,
+    "artifact_index_digest_sha256": "247cdc4654c821a6ec7d47022fd2e3e8239232b28dc156f3c1efd0ea3266c3e6",
+    "manifest_sha256": "d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5",
     "boundary_pass": true,
     "boundary_checks_passed": 10,
     "boundary_checks_total": 10,
@@ -3810,7 +3810,7 @@
         "status": "PASS_WITH_LIMITATION",
         "blocking_for_operational_release": "false",
         "evidence_summary": "release/p10_release_manifest.json; data/p10_artifact_index.csv",
-        "computed_result": "artifact_index_entries=244; total_bytes=4012247; phase_digests=10; index_digest=986a63a905551fe9...; manifest_sha256=e0bf867f32e28c4c...",
+        "computed_result": "artifact_index_entries=244; total_bytes=4022496; phase_digests=10; index_digest=247cdc4654c821a6...; manifest_sha256=d4fe772fd500dea3...",
         "limitation": "Index covers P0-P9 phase artifacts only; P10 package, top-level docs and toolchain are outside the index.",
         "owner": "Configuration Management + Systems",
         "open_actions": "OA-20; OA-22",
@@ -4306,7 +4306,7 @@
   "artifact_index": {
     "summary": {
       "entries": 244,
-      "total_bytes": 4012247,
+      "total_bytes": 4022496,
       "by_phase": {
         "00-program-management": 7,
         "01-requirements": 7,
@@ -4333,14 +4333,14 @@
         {
           "phase": "00-program-management",
           "entries": 7,
-          "total_bytes": 151858,
-          "digest_sha256": "2f10cb42198eaad52ab51bd849cea1bd7256bb425bc2c992b987b9ce08e6ca4c"
+          "total_bytes": 161537,
+          "digest_sha256": "4dcc432b51ec3e19c8703127dcc01ba12b4cad4d7b72a405af2170013d85ec55"
         },
         {
           "phase": "01-requirements",
           "entries": 7,
-          "total_bytes": 116560,
-          "digest_sha256": "ab91dec7350ca0a8cdf005a4a3f3a6cee9bb1e06a8a4562877432e4381d53f8c"
+          "total_bytes": 117130,
+          "digest_sha256": "ec6dcc7461f4e9a93d4e0f9bb554276febad8a93b32dd1af2f6d7d4a696a20f7"
         },
         {
           "phase": "02-architecture",
@@ -4391,7 +4391,7 @@
           "digest_sha256": "d45b452dab05df9bfb568a3bb0fa3a77b7e33482749055f439508737fcfd60c7"
         }
       ],
-      "index_digest_sha256": "986a63a905551fe935441966f85e0a56b18b81e8f0e7fa98b5ade3dd542bb86c",
+      "index_digest_sha256": "247cdc4654c821a6ec7d47022fd2e3e8239232b28dc156f3c1efd0ea3266c3e6",
       "hash_algorithm": "SHA-256",
       "phases": [
         "00-program-management",
@@ -4458,15 +4458,15 @@
         "phase": "00-program-management",
         "path": "00-program-management/risk-register/risk_register.md",
         "extension": ".md",
-        "size_bytes": 54076,
-        "sha256": "85a5062cfc60ede41ae07ae4173e5e6ebbd935cd4adbb1bafba090fe9aa015ee"
+        "size_bytes": 56485,
+        "sha256": "f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f"
       },
       {
         "phase": "00-program-management",
         "path": "00-program-management/roadmap/roadmap.md",
         "extension": ".md",
-        "size_bytes": 52371,
-        "sha256": "e3f9090eb80f64b2ce3131e383f107780f312bed447b6d6b33db92e92f9abb7f"
+        "size_bytes": 59641,
+        "sha256": "7aea9d3e1e090ffeed30182a9177c18491da2ecea5b86fba46887d44a5ee9682"
       },
       {
         "phase": "00-program-management",
@@ -4479,8 +4479,8 @@
         "phase": "01-requirements",
         "path": "01-requirements/acceptance-criteria/acceptance_criteria.md",
         "extension": ".md",
-        "size_bytes": 54144,
-        "sha256": "cec9a657d4ebd9105b6edd20d183931fea7b7f874867b307a30236099e207561"
+        "size_bytes": 54714,
+        "sha256": "0efc5874dc2a71bdb8190d167832df229c7a58ccf561477fd0bc2efd6e454789"
       },
       {
         "phase": "01-requirements",
@@ -6145,7 +6145,7 @@
   },
   "release_manifest": {
     "path": "release/p10_release_manifest.json",
-    "sha256": "e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3",
+    "sha256": "d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5",
     "summary": {
       "fmea_modes": 23,
       "fmea_initial_critical": 4,

@@ -20,7 +20,7 @@
     "inputs": [
       {
         "path": "00-program-management/risk-register/risk_register.md",
-        "sha256": "85a5062cfc60ede41ae07ae4173e5e6ebbd935cd4adbb1bafba090fe9aa015ee"
+        "sha256": "f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f"
       },
       {
         "path": "01-requirements/system-requirements/system_requirements.md",
@@ -106,11 +106,11 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
-        "sha256": "df804e9a1bec365fad10364b586c64cd8ae33580db0f47da797ae7c08d0194c8"
+        "sha256": "b1bd2382571d70bfdb9e1b0ea83bc9f0755c4a8b0b64cb64d975dbd7b4ded5f3"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_artifact_index.csv",
-        "sha256": "45eceec1d54cddf8ccea454098e74a690542a3c03ec76d4bd47ca97efd878ef2"
+        "sha256": "b69f6bf8b58e9ce11fd843894c34470d5db64b164debc3a5125337c68eac4b1b"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_traceability.csv",
@@ -122,7 +122,7 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
-        "sha256": "6da7a4db75cc787ced01b08651a85debdd4beb0600839527fa0601f9fd4e3335"
+        "sha256": "fd676a685768c478377b18c10326191b5b8561e53e37ddfb001ebd384d9beef0"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
@@ -154,19 +154,19 @@
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_checklist.md",
-        "sha256": "000c1988ea26e2469c92e845ca44ae731011ca82c81e56dcbc45ba13794720d9"
+        "sha256": "334f99435e8273b57a2bbba76a8a3eec7fad049f32a9f62e04ddc4719f3748eb"
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
-        "sha256": "e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3"
+        "sha256": "d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5"
       },
       {
         "path": "10-safety-security-and-compliance/verification/p10_assurance_report.md",
-        "sha256": "2849894935c6bc0e4dd4ddfdc3e193d4a211ab82f1ec59b3d5f546539e22e4fb"
+        "sha256": "70fee8d5142e7be6c1c514683d1f2c1ef109ebed0a2ceae5cbb5bf84ecbd7c56"
       },
       {
         "path": "12-results-and-evidence/p10/p10_assurance_summary.md",
-        "sha256": "bb1d78de8608f0b3df3b0dea68b60f3a8926130e60e54c00c667d74ebfc9e697"
+        "sha256": "4b8a8d0fd48f29e850d0d4fa49557e668533aa4fdf58371080fb1c2e7822589a"
       }
     ]
   },

@@ -16,7 +16,7 @@
 | SBOM | 39 components; 29 source-hashed; reference inventory only |
 | Update verifier | 12 scenarios; 17 check rows; 5 accepted; 12 rejected; 17 passed |
 | Host C SIL bridge | 8 scenarios; 8 passed; 0 failed; 44 steps; host-only |
-| P0-P10 artifact index | 272 entries; 4895721 bytes; SHA-256 |
+| P0-P10 artifact index | 272 entries; 4905970 bytes; SHA-256 |
 | Boundary audit | 12/12 checks passed; 0 forbidden identifier hits |
 
 ## Boundary audit checks

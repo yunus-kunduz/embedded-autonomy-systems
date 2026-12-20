@@ -40,7 +40,7 @@ python3 -m pytest 11-configuration-and-toolchain/tests/test_safety.py -q
 | Compliance roadmap | 34 items, 10 categories, EMC 13 (12 planned + 1 tailored), 33 external gaps, 1 tailored out, 0 claims |
 | Release checklist | 18 items: 3 PASS_HOST_REFERENCE, 6 PASS_WITH_LIMITATION, 5 EXTERNAL_ACTION_REQUIRED, 4 BLOCKED_NOT_EXECUTED; 9 blocking |
 | Risk escalation | 13 (8 FMEA + 5 STRIDE); HIGH 13, CRITICAL 0; 14 risk IDs, 11 open actions |
-| Artifacts and manifest | 244 P0-P9 artifacts, 4012247 bytes, 10 phase digests; manifest flags operational_release_authorized=false / release_approved=false / certification_claimed=false / compliance_claimed=false |
+| Artifacts and manifest | 244 P0-P9 artifacts, 4022496 bytes, 10 phase digests; manifest flags operational_release_authorized=false / release_approved=false / certification_claimed=false / compliance_claimed=false |
 | Boundary scan | 10/10 checks; 0 forbidden hits; 40 firmware files; sole caller 05-embedded-control-and-avionics/firmware/src/payload_gate.c (9 call sites) |
 
 - Reference safety/security case: `10-safety-security-and-compliance/safety/p10_safety_security_case.md`.

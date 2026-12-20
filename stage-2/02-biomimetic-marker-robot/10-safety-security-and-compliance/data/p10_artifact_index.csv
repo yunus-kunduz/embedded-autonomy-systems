@@ -3,10 +3,10 @@ phase,path,extension,size_bytes,sha256
 00-program-management,00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md,.md,5137,bdd8e4b121d4495ef8a5d09e7acc7a3f7746148fd029090cc7ac51f8b250c2b6
 00-program-management,00-program-management/decisions/ADR-0003-architecture-baseline-and-safety-partition.md,.md,5447,d5acf2ed92b5107c0885d138d2c88e954e6ce48ea9482f8e652c4b99b1a0b0e1
 00-program-management,00-program-management/manufacturing/industrial_manufacturing_strategy.md,.md,20649,4e0b53e03961f28b371db4e4a80338ad3857fd58ecec2d14660167c433dfbcc4
-00-program-management,00-program-management/risk-register/risk_register.md,.md,54076,85a5062cfc60ede41ae07ae4173e5e6ebbd935cd4adbb1bafba090fe9aa015ee
-00-program-management,00-program-management/roadmap/roadmap.md,.md,52371,e3f9090eb80f64b2ce3131e383f107780f312bed447b6d6b33db92e92f9abb7f
+00-program-management,00-program-management/risk-register/risk_register.md,.md,56485,f32e5a5c2820c8fdb6f66dd548bc95d8ae73eba7085f48334da8abc46a2c1c9f
+00-program-management,00-program-management/roadmap/roadmap.md,.md,59641,7aea9d3e1e090ffeed30182a9177c18491da2ecea5b86fba46887d44a5ee9682
 00-program-management,00-program-management/traceability/traceability_matrix.csv,.csv,8641,b3a74c312be859f88f99e191bdfcfac9765b7c496fd3a050bfef2f0e815d5279
-01-requirements,01-requirements/acceptance-criteria/acceptance_criteria.md,.md,54144,cec9a657d4ebd9105b6edd20d183931fea7b7f874867b307a30236099e207561
+01-requirements,01-requirements/acceptance-criteria/acceptance_criteria.md,.md,54714,0efc5874dc2a71bdb8190d167832df229c7a58ccf561477fd0bc2efd6e454789
 01-requirements,01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md,.md,5196,809c022daa665ea9d06fb95eddce140c081530e05d49207287289cb24cccb6ca
 01-requirements,01-requirements/conops/conops.md,.md,17033,572eb864b016700ffed9c42808e1efcd2a70f766c9115f45ba8e966b6c46103b
 01-requirements,01-requirements/safety-requirements/safety_requirements.md,.md,7298,3ffa131bec2a3edde749fecd9601dd57a599c3a94300a4f468217daf135dfd0d

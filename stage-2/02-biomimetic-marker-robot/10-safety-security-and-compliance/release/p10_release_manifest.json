@@ -18,11 +18,11 @@
   },
   "artifact_index": {
     "path": "10-safety-security-and-compliance/data/p10_artifact_index.csv",
-    "sha256": "45eceec1d54cddf8ccea454098e74a690542a3c03ec76d4bd47ca97efd878ef2",
+    "sha256": "b69f6bf8b58e9ce11fd843894c34470d5db64b164debc3a5125337c68eac4b1b",
     "entry_count": 244,
-    "total_bytes": 4012247,
+    "total_bytes": 4022496,
     "hash_algorithm": "SHA-256",
-    "index_digest_sha256": "986a63a905551fe935441966f85e0a56b18b81e8f0e7fa98b5ade3dd542bb86c",
+    "index_digest_sha256": "247cdc4654c821a6ec7d47022fd2e3e8239232b28dc156f3c1efd0ea3266c3e6",
     "allowed_extensions": [
       ".md",
       ".csv",
@@ -57,14 +57,14 @@
       {
         "phase": "00-program-management",
         "entries": 7,
-        "total_bytes": 151858,
-        "digest_sha256": "2f10cb42198eaad52ab51bd849cea1bd7256bb425bc2c992b987b9ce08e6ca4c"
+        "total_bytes": 161537,
+        "digest_sha256": "4dcc432b51ec3e19c8703127dcc01ba12b4cad4d7b72a405af2170013d85ec55"
       },
       {
         "phase": "01-requirements",
         "entries": 7,
-        "total_bytes": 116560,
-        "digest_sha256": "ab91dec7350ca0a8cdf005a4a3f3a6cee9bb1e06a8a4562877432e4381d53f8c"
+        "total_bytes": 117130,
+        "digest_sha256": "ec6dcc7461f4e9a93d4e0f9bb554276febad8a93b32dd1af2f6d7d4a696a20f7"
       },
       {
         "phase": "02-architecture",

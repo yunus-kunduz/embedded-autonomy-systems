@@ -23,11 +23,11 @@
   },
   "artifact_index": {
     "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-    "sha256": "309b0be995fbcb0c9beaae160b653d4dc707677f7dabe9a7889744f2e748df50",
+    "sha256": "92720d9600c049e9044b2c551834369ba43d242328b438b774727c94854112f8",
     "entry_count": 272,
-    "total_bytes": 4895721,
+    "total_bytes": 4905970,
     "hash_algorithm": "SHA-256",
-    "index_digest_sha256": "59bc32f864518194e0ddf505c9ddb042c11d92fb0321c2cf748519c699ee08a9",
+    "index_digest_sha256": "b0c35012841111ad6069c90aa60a1e0402582e60f2c6497b2b071d07d3b1b82b",
     "allowed_extensions": [
       ".md",
       ".csv",
@@ -63,14 +63,14 @@
       {
         "phase": "00-program-management",
         "entries": 7,
-        "total_bytes": 151858,
-        "digest_sha256": "2f10cb42198eaad52ab51bd849cea1bd7256bb425bc2c992b987b9ce08e6ca4c"
+        "total_bytes": 161537,
+        "digest_sha256": "4dcc432b51ec3e19c8703127dcc01ba12b4cad4d7b72a405af2170013d85ec55"
       },
       {
         "phase": "01-requirements",
         "entries": 7,
-        "total_bytes": 116560,
-        "digest_sha256": "ab91dec7350ca0a8cdf005a4a3f3a6cee9bb1e06a8a4562877432e4381d53f8c"
+        "total_bytes": 117130,
+        "digest_sha256": "ec6dcc7461f4e9a93d4e0f9bb554276febad8a93b32dd1af2f6d7d4a696a20f7"
       },
       {
         "phase": "02-architecture",
@@ -124,7 +124,7 @@
         "phase": "10-safety-security-and-compliance",
         "entries": 28,
         "total_bytes": 883474,
-        "digest_sha256": "d7a903a76183a0263bf219b09c87c2c07aac1e61adbb85f08989fe962506f28f"
+        "digest_sha256": "ec5d651213ad5d5638ea02aefbd756f4619791bb611012661578d6fc494bea66"
       }
     ],
     "scope_note": "P0-P10 phase artifacts only; top-level programme docs, P11 package, toolchain scripts and evidence summaries are outside the P0-P10 artifact index."
@@ -168,7 +168,7 @@
     },
     {
       "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
-      "sha256": "6da7a4db75cc787ced01b08651a85debdd4beb0600839527fa0601f9fd4e3335"
+      "sha256": "fd676a685768c478377b18c10326191b5b8561e53e37ddfb001ebd384d9beef0"
     },
     {
       "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
@@ -176,7 +176,7 @@
     },
     {
       "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
-      "sha256": "e0bf867f32e28c4c3b1fa97a5a1b653b2845045827c374a049f95ce57ca2e6a3"
+      "sha256": "d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5"
     }
   ],
   "summary": {
