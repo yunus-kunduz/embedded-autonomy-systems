@@ -1,0 +1,40 @@
+component_id,name,category,version,supplier,license,source,status,sha256
+CMP-FW-01,air_data.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/air_data.c,host_reference_source,273c40ee20b298ab1ac93e359911dd3f38b09e4e57435a01e99491046ec59195
+CMP-FW-02,app.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/app.c,host_reference_source,f90de5a76bff74eaed1ad4602a789641150dc0314cbce31945763f010688c732
+CMP-FW-03,crc.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/crc.c,host_reference_source,0a2a3b53f753295b93919145cf06ac887bac6b057f12435c83c3d51973da7a5f
+CMP-FW-04,fbw.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/fbw.c,host_reference_source,43a2bb6d9d246e9beaa24963444af2f2a96ad9ae6f66182524106c8ed48c851c
+CMP-FW-05,hal_sim.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/hal_sim.c,host_reference_source,1d2dd6249c02c6ed84ca5142a31ff75f2513f499669ad077581985f736479972
+CMP-FW-06,ipc.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/ipc.c,host_reference_source,9856e342ad7d4065b888fbcb86eb09e81463f663310aec58d7417d80823fc97b
+CMP-FW-07,log.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/log.c,host_reference_source,6022a0bbd4d27b437945cfd1f3cc4eb0a49cfa91a6a83c101c8aa05018af60fa
+CMP-FW-08,payload_gate.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/payload_gate.c,host_reference_source,6924cf3390d53d4b5c068c214c7436c66a92b7ca12c57ee1336b01d809ab5c25
+CMP-FW-09,scheduler.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/scheduler.c,host_reference_source,65ca3a4bc52e6994fd9679a52b5331493b21364b0ebf09125174b3ed0a4ed3f8
+CMP-FW-10,watchdog.c,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/src/watchdog.c,host_reference_source,5ed6699b6dd15e403075cf99a87e222365c430055c5cb4eb92a9f3bce8dfb800
+CMP-FW-11,csa_air_data.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_air_data.h,host_reference_source,ab2c7eb072354f2bce58b7ccfa73ea87621f4d45ee6cc15f4abbcf7f0e48d13a
+CMP-FW-12,csa_app.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_app.h,host_reference_source,da9eff469e6c551ff4d9f51fabc720947cb978b439a7b1c26cc46f15d6d7a9b9
+CMP-FW-13,csa_config.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_config.h,host_reference_source,05c113b2080834d0b52ca59838bc197cf991bd6b6c5ace94b1af8af0c9d670ea
+CMP-FW-14,csa_crc.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_crc.h,host_reference_source,b5254f9a13261f5a11abc51aa3daa9ddf4bd82cd9aa39c0f1317890560edc9e7
+CMP-FW-15,csa_fbw.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_fbw.h,host_reference_source,cf6cc4a39040a213766d562f2a6cdcef7f2cae6ba40c604c54d105360e4cde64
+CMP-FW-16,csa_hal.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_hal.h,host_reference_source,e183de1685bce9d665d55fa008749d77776cefae9f4eb845193ff4066c7abbb3
+CMP-FW-17,csa_ipc.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_ipc.h,host_reference_source,2cf773ad9e1afc50f596e0d424a5bb5c20ac72fafc4dc93ac5dec27fb8219d40
+CMP-FW-18,csa_log.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_log.h,host_reference_source,eb2d12c1eed6da38c5bc1a75b0c4daf619c7aeb8f3feaa5f0cd8cdb2db2bc892
+CMP-FW-19,csa_payload_gate.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_payload_gate.h,host_reference_source,075b1a6e3998829a4b01128e3610bc0b7b931250aa18f7c754ec16b39c0f9c8f
+CMP-FW-20,csa_scheduler.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_scheduler.h,host_reference_source,2eaa9a9987c85f7e2f3f7e5d7541eada160ff1924914776f1f48008fc37703a5
+CMP-FW-21,csa_types.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_types.h,host_reference_source,02ad80b5c379f31eda3710a9b72d80a8d249c09880fff0b6e2dbc5524a02328a
+CMP-FW-22,csa_watchdog.h,firmware_source,P5-RevA,internal,project,05-sensors-and-embedded-software/firmware/include/csa_watchdog.h,host_reference_source,925c20c782320ae66c431512252c504fc031ddd0c868839e36bb36fc0eeb2a76
+CMP-GEN-23,run_p3_analysis.py,generator,P3-P10,internal,project,03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py,host_reference_source,d4b617b85f72bbab6c7f9a7d58096675edd64c98b87b3c245caee5a27b2317fd
+CMP-GEN-24,run_p4_analysis.py,generator,P3-P10,internal,project,04-propulsion-power-and-environment/analysis/run_p4_analysis.py,host_reference_source,434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9
+CMP-GEN-25,run_p5_analysis.py,generator,P3-P10,internal,project,05-sensors-and-embedded-software/analysis/run_p5_analysis.py,host_reference_source,db95bcb95103bc9b8c143ddf74485a162736e5eec2890b72a8eb4b774bbf096c
+CMP-GEN-26,run_p6_analysis.py,generator,P3-P10,internal,project,06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py,host_reference_source,bd3fccd6709193100d2a0ac8b6614750c19af1b87e7502ef08ddf314d43dbe1d
+CMP-GEN-27,run_p7_analysis.py,generator,P3-P10,internal,project,07-guidance-navigation-control/analysis/run_p7_analysis.py,host_reference_source,42a303aaf6ef5fb97e6a4cc8349d552ac54a400b14435dad030b6adc8b295adf
+CMP-GEN-28,run_p8_analysis.py,generator,P3-P10,internal,project,08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py,host_reference_source,abebed1a2335bceaa87406f9435414694d54cf48815da5a4ad588eff3d5c8267
+CMP-GEN-29,run_p9_analysis.py,generator,P3-P10,internal,project,09-verification-and-validation/analysis/run_p9_analysis.py,host_reference_source,74765cdcb04ff460b34b6a34cf47dd1da64d28f272fe3c4aa70e57108168ead7
+CMP-GEN-30,run_p10_analysis.py,generator,P3-P10,internal,project,10-safety-and-security/analysis/run_p10_analysis.py,host_reference_source,8f086eb537e94947d229fe53e44f579744fe93d63675f8bd4c9f50eb53d58e56
+CMP-RT-01,python_stdlib,runtime,3.10-3.12,Python Software Foundation,PSF-2.0,system,host_only,
+CMP-DEV-01,pytest,dev_tool,CI,pytest-dev,MIT,CI,dev_only,
+CMP-DEV-02,ruff,dev_tool,CI,Astral,MIT,CI,dev_only,
+CMP-DEV-03,mypy,dev_tool,CI,python/mypy,MIT,CI,dev_only,
+CMP-DEV-04,octave,dev_tool,8.4.0,GNU,GPL-3.0,host,host_only,
+CMP-HW-01,stm32h7_mcu,hardware,TBD,TBD,hardware,supplier TBD,planned,
+CMP-HW-02,mission_soc,hardware,TBD,TBD,hardware,supplier TBD,planned,
+CMP-HW-03,aesa_radar,hardware,TBD,TBD,hardware,supplier TBD,planned,
+CMP-HW-04,secure_element,hardware,TBD,TBD,hardware,supplier TBD,planned,

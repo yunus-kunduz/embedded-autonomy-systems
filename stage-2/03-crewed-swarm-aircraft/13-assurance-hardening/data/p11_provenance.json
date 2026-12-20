@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-20",
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "parameters": {
+      "path": "13-assurance-hardening/data/p11_parameters.json",
+      "sha256": "d0c397e1fb3074ab0a4d167f4849c83bbdd38b18583d56f3c76a5a27643d4c44"
+    },
+    "analysis_script": {
+      "path": "13-assurance-hardening/analysis/run_p11_analysis.py",
+      "sha256": "2eb750f5a2d2ed0e3b537c869c977c4f729c23047bdf2ac4b4c1816074c1b3cb"
+    },
+    "inputs": [
+      {
+        "path": "02-architecture/state-machines/state_machines.json",
+        "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+      },
+      {
+        "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+        "sha256": "1203d69e15fcf8dff18b2205aa6989c2c38640cc32217d289e761fb90c3ed18b"
+      },
+      {
+        "path": "13-assurance-hardening/analysis/run_p11_analysis.py",
+        "sha256": "2eb750f5a2d2ed0e3b537c869c977c4f729c23047bdf2ac4b4c1816074c1b3cb"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_parameters.json",
+        "sha256": "d0c397e1fb3074ab0a4d167f4849c83bbdd38b18583d56f3c76a5a27643d4c44"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "13-assurance-hardening/data/p11_traceability_audit.csv",
+        "sha256": "d36bf70d12a63107c849f8ee32e59d799119b1ff9ce13a9be025a7e68c1dfeeb"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_sbom.csv",
+        "sha256": "601006dae5588039d4c9f680a4b1c63bb904651cb75fc0035a0c4fc1ebce1edf"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_sbom.json",
+        "sha256": "174a66ff3f6e335b1edd706682cbb1f120155272562f6bc4fbbf22428e49d979"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_update_verification.csv",
+        "sha256": "579164108ba3c4b546ea6eed42a1342c1080a42431c09a0658533d3095582a1b"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_artifact_index.csv",
+        "sha256": "e9951dae7c6377cc82f4ceefeabb6d1a20fe5180ba8ad6afda70c86ce107f1a2"
+      },
+      {
+        "path": "13-assurance-hardening/release/p11_release_manifest.json",
+        "sha256": "dbdc09369074db8161da872794a01fc0c332fc9fe5600be5f098594b2dd2b714"
+      },
+      {
+        "path": "13-assurance-hardening/traceability/p11_traceability_audit.md",
+        "sha256": "a35f3b91f22d6e2c5b61bd01a63111a2cff3f4693dba00ae513a850d8db06feb"
+      },
+      {
+        "path": "13-assurance-hardening/security/p11_security_supply_chain_report.md",
+        "sha256": "e512ff91db599e5d62d1951852a647faf5de719537943cd835a541db488a6d51"
+      },
+      {
+        "path": "13-assurance-hardening/verification/p11_assurance_report.md",
+        "sha256": "b732e6a5770e904291ad8e3e72aefeb034801214de7543ec314cf21f87574a83"
+      },
+      {
+        "path": "13-assurance-hardening/README.md",
+        "sha256": "94165827808eb7e358f5e18cd2d3247d2670a624b9292027410f28e0c8c04c1f"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_analysis_results.json",
+        "sha256": "8ac3c5886b105891e4556609ae8770811c33fdc86fc4d4727bf2f5f2dda7f856"
+      },
+      {
+        "path": "13-assurance-hardening/data/p11_boundary_scan.json",
+        "sha256": "87046cf7c3b135ecfd6000384dae6f264de9d8efef4f9e3edbcea054a929c8b6"
+      }
+    ]
+  },
+  "algorithms": {
+    "traceability": "P1 requirement set joined to P9 coverage; host-mapped, justified physical-only or unexplained.",
+    "sbom": "Firmware sources, analysis generators and host/dev/hardware entries with SHA-256 where a file exists.",
+    "update_verifier": "HMAC-SHA256 reference stand-in over canonical headers; signature, version, key, mode and hash checks.",
+    "artifact_index": "P0-P10 phase files with whitelist extensions and exclusions, per-phase and overall SHA-256 digests.",
+    "boundary": "Forbidden-token scan plus traceability, SBOM, crypto-claim, payload-gate and no-claim checks.",
+    "limitations": "No target build, hardware secure boot, crypto validation, HIL, bench, chamber, EMC or flight."
+  },
+  "boundary": {
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  }
+}

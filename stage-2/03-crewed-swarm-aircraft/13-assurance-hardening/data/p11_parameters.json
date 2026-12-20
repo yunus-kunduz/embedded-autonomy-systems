@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED",
+  "disposition": "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P11",
+    "title": "Assurance hardening: traceability audit, SBOM, secure-update verifier and boundary audit",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "update_verifier_reference_standin": true,
+    "sbom_reference_inventory_only": true
+  },
+  "update": {
+    "format": "PROJECT03-P11-UPDATE-REFERENCE-1.0",
+    "signature_reference": "REFERENCE_SIGNATURE_STANDIN_NOT_VALIDATED",
+    "active_key": "update-key-1",
+    "revoked_keys": [
+      "update-key-0"
+    ],
+    "rollback_floor": 3,
+    "envelopes": [
+      {
+        "envelope_id": "UP-01",
+        "key_id": "update-key-1",
+        "version": 4,
+        "mode": "normal",
+        "payload": "valid update v4",
+        "recovery_state": false
+      },
+      {
+        "envelope_id": "UP-02",
+        "key_id": "update-key-1",
+        "version": 4,
+        "mode": "recovery",
+        "payload": "recovery v4",
+        "recovery_state": true
+      },
+      {
+        "envelope_id": "UP-03",
+        "key_id": "update-key-1",
+        "version": 2,
+        "mode": "normal",
+        "payload": "rollback v2",
+        "recovery_state": false
+      },
+      {
+        "envelope_id": "UP-04",
+        "key_id": "update-key-1",
+        "version": 4,
+        "mode": "normal",
+        "payload": "tampered payload",
+        "tamper": true,
+        "recovery_state": false
+      },
+      {
+        "envelope_id": "UP-05",
+        "key_id": "update-key-0",
+        "version": 4,
+        "mode": "normal",
+        "payload": "revoked key",
+        "recovery_state": false
+      },
+      {
+        "envelope_id": "UP-06",
+        "key_id": "update-key-1",
+        "version": 4,
+        "mode": "debug",
+        "payload": "debug path",
+        "recovery_state": false
+      },
+      {
+        "envelope_id": "UP-07",
+        "key_id": "update-key-1",
+        "version": 4,
+        "mode": "normal",
+        "payload": "unsigned",
+        "unsigned": true,
+        "recovery_state": false
+      },
+      {
+        "envelope_id": "UP-08",
+        "key_id": "update-key-1",
+        "version": 4,
+        "mode": "normal",
+        "payload": "bad signature",
+        "bad_signature": true,
+        "recovery_state": false
+      }
+    ]
+  },
+  "sbom_extra_components": [
+    {
+      "component_id": "CMP-RT-01",
+      "name": "python_stdlib",
+      "category": "runtime",
+      "version": "3.10-3.12",
+      "supplier": "Python Software Foundation",
+      "license": "PSF-2.0",
+      "source": "system",
+      "status": "host_only"
+    },
+    {
+      "component_id": "CMP-DEV-01",
+      "name": "pytest",
+      "category": "dev_tool",
+      "version": "CI",
+      "supplier": "pytest-dev",
+      "license": "MIT",
+      "source": "CI",
+      "status": "dev_only"
+    },
+    {
+      "component_id": "CMP-DEV-02",
+      "name": "ruff",
+      "category": "dev_tool",
+      "version": "CI",
+      "supplier": "Astral",
+      "license": "MIT",
+      "source": "CI",
+      "status": "dev_only"
+    },
+    {
+      "component_id": "CMP-DEV-03",
+      "name": "mypy",
+      "category": "dev_tool",
+      "version": "CI",
+      "supplier": "python/mypy",
+      "license": "MIT",
+      "source": "CI",
+      "status": "dev_only"
+    },
+    {
+      "component_id": "CMP-DEV-04",
+      "name": "octave",
+      "category": "dev_tool",
+      "version": "8.4.0",
+      "supplier": "GNU",
+      "license": "GPL-3.0",
+      "source": "host",
+      "status": "host_only"
+    },
+    {
+      "component_id": "CMP-HW-01",
+      "name": "stm32h7_mcu",
+      "category": "hardware",
+      "version": "TBD",
+      "supplier": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "status": "planned"
+    },
+    {
+      "component_id": "CMP-HW-02",
+      "name": "mission_soc",
+      "category": "hardware",
+      "version": "TBD",
+      "supplier": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "status": "planned"
+    },
+    {
+      "component_id": "CMP-HW-03",
+      "name": "aesa_radar",
+      "category": "hardware",
+      "version": "TBD",
+      "supplier": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "status": "planned"
+    },
+    {
+      "component_id": "CMP-HW-04",
+      "name": "secure_element",
+      "category": "hardware",
+      "version": "TBD",
+      "supplier": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "status": "planned"
+    }
+  ],
+  "artifact_index": {
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-flight-dynamics-and-aerodynamics",
+      "04-propulsion-power-and-environment",
+      "05-sensors-and-embedded-software",
+      "06-estimation-and-sensor-fusion",
+      "07-guidance-navigation-control",
+      "08-mission-autonomy-and-crew-station",
+      "09-verification-and-validation",
+      "10-safety-and-security"
+    ],
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl",
+      ".m"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ]
+  },
+  "expected_counts": {
+    "traceability_requirements": 92,
+    "sbom_components": 39,
+    "update_envelopes": 8,
+    "boundary_checks": 10
+  }
+}

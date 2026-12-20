@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "phase": "P11",
+  "revision": "P11-RevA",
+  "baseline_date": "2026-12-20",
+  "status": "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_VERIFIED",
+  "disposition": "ASSURANCE_HARDENING_COMPLETE_WITH_EXTERNAL_LIMITATIONS",
+  "overall": "PASS_HOST_REFERENCE",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "flags": {
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "compliance_claimed": false,
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "boot_time_measured": false,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  },
+  "artifact_index": {
+    "path": "13-assurance-hardening/data/p11_artifact_index.csv",
+    "sha256": "e9951dae7c6377cc82f4ceefeabb6d1a20fe5180ba8ad6afda70c86ce107f1a2",
+    "entry_count": 249,
+    "total_bytes": 1519634,
+    "index_digest_sha256": "8283dd035a86dfb77f3bbdaf0a8b602cfbb3999f07433804d9fa27d2516b9b66",
+    "phase_digests": [
+      {
+        "phase": "00-program-management",
+        "entries": 6,
+        "total_bytes": 51797,
+        "digest_sha256": "e39e457e9eb11e2b887fe215a248f35f59a5c1545d8399f03995444ca0643536"
+      },
+      {
+        "phase": "01-requirements",
+        "entries": 6,
+        "total_bytes": 62260,
+        "digest_sha256": "30c6828de36b51265fa5849d7b1b02b502b890c600f574196c5c25f648cf2e78"
+      },
+      {
+        "phase": "02-architecture",
+        "entries": 21,
+        "total_bytes": 97803,
+        "digest_sha256": "1f9ef5b9006a4302d9db84e3aec8b473a3aed98415d3c821128b939614e05a1e"
+      },
+      {
+        "phase": "03-flight-dynamics-and-aerodynamics",
+        "entries": 35,
+        "total_bytes": 406538,
+        "digest_sha256": "3bdcb462829b11dce2d150959136155a3edfba64953a8fc44638cdc7e9b2234b"
+      },
+      {
+        "phase": "04-propulsion-power-and-environment",
+        "entries": 22,
+        "total_bytes": 122689,
+        "digest_sha256": "1feebbd16dba4177f9fa73db1ce41b4ce187b4ac91d87b381ccc59b9b115a33b"
+      },
+      {
+        "phase": "05-sensors-and-embedded-software",
+        "entries": 54,
+        "total_bytes": 162242,
+        "digest_sha256": "e9854f51935817877c1e5893a6f2461c5d993e35dce82e455fe3538af04b1de5"
+      },
+      {
+        "phase": "06-estimation-and-sensor-fusion",
+        "entries": 23,
+        "total_bytes": 108121,
+        "digest_sha256": "fc40304226f13ea9a3c1bd7637a2e63fa3ffcdfcf84515aca37368db779a3004"
+      },
+      {
+        "phase": "07-guidance-navigation-control",
+        "entries": 24,
+        "total_bytes": 99399,
+        "digest_sha256": "d8dbc74770ff4a3f519e14046840b8763e2c43546020b238a57acc313d0c7a4f"
+      },
+      {
+        "phase": "08-mission-autonomy-and-crew-station",
+        "entries": 22,
+        "total_bytes": 114603,
+        "digest_sha256": "cdf6cd8a605ab051977bd0c6be51cf9cd7fe4758f1e61b5521cb64c82a5156cd"
+      },
+      {
+        "phase": "09-verification-and-validation",
+        "entries": 18,
+        "total_bytes": 216859,
+        "digest_sha256": "c8749f9b96b3c609c0dd266e6e82f2cb23590c7f36398488ef45cf60643cbb8e"
+      },
+      {
+        "phase": "10-safety-and-security",
+        "entries": 18,
+        "total_bytes": 77323,
+        "digest_sha256": "ca4a23f4536f603e41485637ad2a9e4abd63d2a929bb290c96febd8954d3a688"
+      }
+    ],
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-flight-dynamics-and-aerodynamics",
+      "04-propulsion-power-and-environment",
+      "05-sensors-and-embedded-software",
+      "06-estimation-and-sensor-fusion",
+      "07-guidance-navigation-control",
+      "08-mission-autonomy-and-crew-station",
+      "09-verification-and-validation",
+      "10-safety-and-security"
+    ]
+  },
+  "summary": {
+    "traceability_requirements": 92,
+    "traceability_unexplained": 0,
+    "sbom_components": 39,
+    "update_envelopes": 8,
+    "update_verification_rows": 40,
+    "artifact_index_entries": 249,
+    "boundary_checks": 10
+  }
+}

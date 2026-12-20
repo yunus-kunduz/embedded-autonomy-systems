@@ -14,6 +14,7 @@ GNC_DIR := 07-guidance-navigation-control
 MISSION_DIR := 08-mission-autonomy-and-crew-station
 VERIFICATION_DIR := 09-verification-and-validation
 SAFETY_DIR := 10-safety-and-security
+ASSURANCE_DIR := 13-assurance-hardening
 ARCHITECTURE_DIR := 02-architecture
 
 .PHONY: check-toolchain validate lint typecheck test check
@@ -35,13 +36,14 @@ validate:
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_mission.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_verification.py
 	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_safety.py
+	$(PYTHON) $(TOOLCHAIN_DIR)/scripts/validate_assurance.py
 
 lint:
-	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR)
-	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR)
+	$(RUFF) check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR)
+	$(RUFF) format --check $(TOOLCHAIN_DIR) $(ARCHITECTURE_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR)
 
 typecheck:
-	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR)
+	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(GNC_DIR) $(MISSION_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR)
 
 test:
 	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests -q
