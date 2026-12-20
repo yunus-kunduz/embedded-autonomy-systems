@@ -1,0 +1,37 @@
+sys_id,domain,requirement_summary,software_requirements,safety_requirements,planned_verification,status
+SYS-PLT-001,Platform/Airframe,"Crewed fixed-wing platform with manual, augmented, HITL, HOTL and contingency modes and visible authority",SWR-MSN-001,SAF-008,I; S,APPROVED_BASELINE
+SYS-PLT-002,Platform/Airframe,Parametric mass/CG/payload/energy model prevents arming or take-off when limits are invalid,SWR-ARC-003,SAF-019,A; S; T,APPROVED_BASELINE
+SYS-PLT-003,Platform/Airframe,"Airframe meets limit/ultimate loads, gust, landing and ground handling with positive margins",SWR-HLT-001,SAF-019,A; S; T,APPROVED_BASELINE
+SYS-PLT-004,Platform/Airframe,"Payload bay carries at least six serialized non-hazardous payloads with presence, mass and lock sensing",SWR-PAY-001,SAF-019; SAF-020,I; S,APPROVED_BASELINE
+SYS-PLT-005,Platform/Airframe,Single fail-closed non-pyrotechnic release gate with physical safe/arm and no second path,SWR-PAY-001; SWR-PAY-004,SAF-001; SAF-003,I; A; S,APPROVED_BASELINE
+SYS-PLT-006,Platform/Airframe,"Payload mass/CG, lock/latch and actuator status with post-release state update",SWR-PAY-003,SAF-004,A; S; T,APPROVED_BASELINE
+SYS-PLT-007,Platform/Airframe,"Friendly site verified by geofence, cooperative identification and visual marker or crew confirmation",SWR-PAY-002,SAF-020; SAF-023,S; D,APPROVED_BASELINE
+SYS-PLT-008,Platform/Airframe,Crew-approved release only with all interlocks valid and one-payload latch-out,SWR-PAY-001; SWR-PAY-002; SWR-PAY-003,SAF-002; SAF-004; SAF-005,S; T,APPROVED_BASELINE
+SYS-PRP-001,Propulsion/Power,Redundant hybrid propulsion with independent shutdown and controlled descent after single failure,SWR-PRP-001,SAF-012,A; S; T,APPROVED_BASELINE
+SYS-PRP-002,Propulsion/Power,"Redundant essential power buses, emergency power, protection and load shedding with 20 percent margin",SWR-PRP-001,SAF-012,A; S; T,APPROVED_BASELINE
+SYS-PRP-003,Propulsion/Power,Energy/range estimate with reserve and early return or divert trigger,SWR-PRP-002,SAF-006,A; S; T,APPROVED_BASELINE
+SYS-NAV-001,Navigation/Sensors,Timestamped multi-sensor ingest with validity flags,SWR-ARC-001; SWR-AVN-003,SAF-013,I; S,APPROVED_BASELINE
+SYS-NAV-002,Navigation/Sensors,Fused navigation and attitude estimate with covariance and confidence index,SWR-AVN-002; SWR-EST-001,SAF-013,S; T,APPROVED_BASELINE
+SYS-NAV-003,Navigation/Sensors,"Sensor fault detection, isolation, recovery and explicit degraded modes",SWR-AVN-003; SWR-EST-002; SWR-HLT-001,SAF-013,S; T,APPROVED_BASELINE
+SYS-NAV-004,Navigation/Sensors,"360-degree situational awareness picture including terrain, traffic, weather, geofence, swarm and landing",SWR-HMI-001,SAF-010; SAF-021; SAF-023,S; I,APPROVED_BASELINE
+SYS-NAV-005,Navigation/Sensors,DAA separation vector at least 5 Hz and at most 500 ms track-to-display latency,SWR-HMI-001,SAF-010,S; T,APPROVED_BASELINE
+SYS-GNC-001,Guidance/Control,"Fly-by-wire normal, alternate and direct modes with envelope protection and annunciation",SWR-AVN-002; SWR-GNC-001,SAF-006,S; T,APPROVED_BASELINE
+SYS-GNC-002,Guidance/Control,Crew disconnect and manual takeover with deterministic actuator safing and recorded latency,SWR-GNC-002,SAF-009,S; T; D,APPROVED_BASELINE
+SYS-GNC-003,Guidance/Control,Autopilot and flight-director modes with transition management,SWR-GNC-003,SAF-006,S; T,APPROVED_BASELINE
+SYS-GNC-004,Guidance/Control,"Actuator limits, health monitoring, reconfiguration or safing on failure",SWR-ARC-002; SWR-AVN-001; SWR-AVN-004; SWR-GNC-004,SAF-007,A; S; T,APPROVED_BASELINE
+SYS-SWM-001,Swarm/Mission,"Authenticated swarm exchange, formation geometry, separation monitoring and crewed coordination node",SWR-MSN-003,SAF-014,S; T,APPROVED_BASELINE
+SYS-SWM-002,Swarm/Mission,Advisory task allocation and payload delegation requiring crew approval with no release authority,SWR-MSN-002,SAF-005,S; I,APPROVED_BASELINE
+SYS-SWM-003,Swarm/Mission,Deterministic break-safe formation on swarm link loss without crewed dependency,SWR-MSN-004,SAF-011,S; T,APPROVED_BASELINE
+SYS-COM-001,Communication/Security,"Authenticated encrypted C2 and swarm links with anti-replay, link health, duty/EIRP limits and lost-link behaviour",SWR-COM-001; SWR-COM-002,SAF-014,A; S; T,APPROVED_BASELINE
+SYS-COM-002,Communication/Security,"Secure boot/update hooks, key management, non-destructive tamper response and boundary-audited supplier images",SWR-COM-003,SAF-015,A; I; T,APPROVED_BASELINE
+SYS-HMI-001,Operations/HMI,"Flight deck and mission station present fused picture, state, alerts, energy, geofence, DAA, swarm, payload and landing data",SWR-ARC-004; SWR-HMI-001,SAF-016,D; S,APPROVED_BASELINE
+SYS-HMI-002,Operations/HMI,"Two-action override, RTB, release inhibit or emergency descent within three seconds with feedback",SWR-HMI-002,SAF-009,D; S,APPROVED_BASELINE
+SYS-HMI-003,Operations/HMI,Reachable labelled guarded controls and switches with day/night annunciation,SWR-HMI-003,SAF-017,I; D,APPROVED_BASELINE
+SYS-AUT-001,Autonomy/Authority,"HITL/HOTL authority, approval list, transfer/reclaim, countdown and default action",SWR-MSN-001; SWR-PAY-002,SAF-005; SAF-008,S; T,APPROVED_BASELINE
+SYS-AUT-002,Autonomy/Authority,"Prioritised failsafe for crew command, energy, weather, geofence, health and link loss with logging",SWR-AVN-004; SWR-MSN-004; SWR-COM-002,SAF-006; SAF-011,S; T,APPROVED_BASELINE
+SYS-AUT-003,Autonomy/Authority,"Confidence index, rule-violation warnings and explicit degraded or safe mode",SWR-EST-003,SAF-007,S; T,APPROVED_BASELINE
+SYS-ENV-001,Environment,"Configured temperature, altitude, humidity, vibration, shock, ingress and EMC limits with external campaign evidence required",SWR-HLT-001; SWR-HLT-002,SAF-018; SAF-022,A; T,APPROVED_BASELINE
+SYS-OPS-001,Operations/Verification,"Safe procedures and verified manual-takeover and termination chain for SIL, HIL, Iron Bird and flight tests",SWR-ARC-002,SAF-003; SAF-009; SAF-017,S; T; I,APPROVED_BASELINE
+SYS-OPS-002,Operations/Verification,"Requirement-traceable reproducible verification with tool/model version, configuration hash, seed, coverage and pass/fail evidence",SWR-ARC-001; SWR-ARC-004,SAF-008,I; S,APPROVED_BASELINE
+SYS-OPS-003,Operations/Verification,ICD and step-by-step ground and flight test cards with unexecuted tests explicitly marked,SWR-ARC-003,SAF-002,I,APPROVED_BASELINE
+SYS-SEC-001,Security,"ADR-0001 boundary enforced in architecture, interfaces, code, CAD, supplier binaries and test evidence with fail-closed phase-gate audit",SWR-AVN-001; SWR-COM-003; SWR-PAY-004,SAF-001,I; A,APPROVED_BASELINE
