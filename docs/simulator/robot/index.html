@@ -269,6 +269,15 @@
   .replay-bar { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; }
   .replay-bar input[type=range] { flex: 1; accent-color: var(--accent); min-width: 80px; }
   .replay-bar .chip.replay { color: var(--info); border-color: rgba(90,169,230,.5); }
+  .verdict-list { list-style: none; margin: 6px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 11px; }
+  .verdict-list li { display: grid; grid-template-columns: 14px 1fr auto; gap: 6px; align-items: center; padding: 3px 6px; border-radius: 4px; background: #08121b; }
+  .verdict-list li.fail { border: 1px solid rgba(226,87,76,.35); }
+  .verdict-list .ok { color: var(--success); }
+  .verdict-list .no { color: var(--danger); }
+  .verdict-list .detail { font-family: var(--mono); color: var(--muted); font-size: 10px; }
+  .mini-chart { margin-top: 8px; }
+  .mini-title { display: block; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .mini-chart svg { display: block; width: 100%; height: auto; background: #08121b; border: 1px solid var(--line); border-radius: 5px; }
 
   @media (max-width: 1280px) {
     .workspace { grid-template-columns: 290px minmax(0, 1fr) 320px; }
@@ -703,6 +712,13 @@
           <div class="readout"><div class="k">Min battery</div><div class="v" id="sumBattery">100 %</div></div>
         </div>
         <div class="btn-row"><button class="btn" id="exportReport" type="button">Export report JSON</button></div>
+        <div class="debrief">
+          <ul class="verdict-list" id="verdictList"></ul>
+          <div class="mini-chart"><span class="mini-title">Static margin (mm) · limit 30 mm</span><svg id="chartMargin" viewBox="0 0 320 70"></svg></div>
+          <div class="mini-chart"><span class="mini-title">Pack temperature (°C)</span><svg id="chartTemp" viewBox="0 0 320 70"></svg></div>
+          <div class="mini-chart"><span class="mini-title">Battery (%)</span><svg id="chartBatt" viewBox="0 0 320 70"></svg></div>
+          <div class="mini-chart"><span class="mini-title">Phase timeline</span><svg id="chartPhases" viewBox="0 0 320 26"></svg></div>
+        </div>
       </div>
     </section>
   </aside>
@@ -1108,6 +1124,7 @@
     el('sumDistance').textContent = fmt(S.distance, 0) + ' m';
     el('sumPlaced').textContent = String(S.placed);
     el('sumBattery').textContent = fmt(S.minBattery, 0) + ' %';
+    renderDebrief();
     log('MODE', 'Mission complete · ' + S.placed + ' stake(s) placed');
   }
   function resetMission() {
@@ -1618,6 +1635,103 @@
     }
     S.replay.playing = !S.replay.playing;
     el('replayPlay').textContent = S.replay.playing ? '⏸' : '▶';
+  }
+
+  function drawMiniChart(svgId, samples, accessor, opts) {
+    var svg = el(svgId);
+    clear(svg);
+    if (!samples || samples.length < 2) return;
+    var W = 320, H = 70, L = 30, R = 6, T = 8, B = 14;
+    var values = samples.map(accessor);
+    var lo = opts.min, hi = opts.max;
+    values.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+    if (hi - lo < 1e-6) hi = lo + 1;
+    function X(i) { return L + (i / (samples.length - 1)) * (W - L - R); }
+    function Y(v) { return H - B - ((v - lo) / (hi - lo)) * (H - T - B); }
+    [lo, hi].forEach(function (v) {
+      svgEl('text', { x: 2, y: Y(v) + 3, fill: '#4d6b7d', 'font-size': 8, 'font-family': 'ui-monospace, monospace' }, svg).textContent = fmt(v, 0);
+    });
+    svgEl('line', { x1: L, y1: H - B, x2: W - R, y2: H - B, stroke: '#17303f' }, svg);
+    (opts.limits || []).forEach(function (lim) {
+      var colour = lim.color || '#e2574c';
+      svgEl('line', { x1: L, y1: Y(lim.value), x2: W - R, y2: Y(lim.value), stroke: colour, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.8 }, svg);
+      svgEl('text', { x: W - R, y: Y(lim.value) - 3, fill: colour, 'font-size': 8, 'text-anchor': 'end', 'font-family': 'ui-monospace, monospace' }, svg).textContent = lim.label;
+    });
+    svgEl('polyline', {
+      points: values.map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' '),
+      fill: 'none', stroke: opts.color, 'stroke-width': 1.8
+    }, svg);
+  }
+
+  function drawPhaseStrip(svgId, samples, colours) {
+    var svg = el(svgId);
+    clear(svg);
+    if (!samples || samples.length < 2) return;
+    var W = 320, L = 30, R = 6;
+    var start = 0;
+    for (var i = 1; i <= samples.length; i++) {
+      if (i === samples.length || samples[i].phase !== samples[start].phase) {
+        var x0 = L + (start / (samples.length - 1)) * (W - L - R);
+        var x1 = L + ((i - 1) / (samples.length - 1)) * (W - L - R);
+        svgEl('rect', { x: x0.toFixed(1), y: 3, width: Math.max(x1 - x0, 1).toFixed(1), height: 13, fill: colours[samples[start].phase] || '#315064' }, svg);
+        if (x1 - x0 > 40) {
+          svgEl('text', { x: ((x0 + x1) / 2).toFixed(1), y: 24, fill: '#7d98a8', 'font-size': 7, 'text-anchor': 'middle', 'font-family': 'ui-monospace, monospace' }, svg).textContent = samples[start].phase.slice(0, 8);
+        }
+        start = i;
+      }
+    }
+  }
+
+  function renderVerdicts(items) {
+    var list = el('verdictList');
+    list.innerHTML = '';
+    items.forEach(function (item) {
+      var li = document.createElement('li');
+      if (!item.pass) li.className = 'fail';
+      var mark = document.createElement('span');
+      mark.className = item.pass ? 'ok' : 'no';
+      mark.textContent = item.pass ? '✓' : '✕';
+      var label = document.createElement('span');
+      label.textContent = item.label;
+      var detail = document.createElement('span');
+      detail.className = 'detail';
+      detail.textContent = item.detail || '';
+      li.appendChild(mark); li.appendChild(label); li.appendChild(detail);
+      list.appendChild(li);
+    });
+  }
+
+  var ROBOT_PHASE_COLOURS = {
+    DOCKED: '#315064', WALKING: '#4fc26b', SITE_HOLD: '#f5b350',
+    RETURNING: '#8f7ae8', SAFE_STOP: '#e2574c'
+  };
+
+  function renderDebrief() {
+    if (!S.telemetry.length) return;
+    function batteryPct(wh) {
+      var volts = BATTERY.empty + (BATTERY.full - BATTERY.empty) * (wh / BATTERY.wh);
+      return clamp(100 * (volts - BATTERY.empty) / (BATTERY.full - BATTERY.empty), 0, 100);
+    }
+    function marginOf(row) { return staticMargin(row.stride, slopeAt(row.north, row.east)); }
+    var margins = S.telemetry.map(marginOf);
+    var minMargin = Math.min.apply(null, margins);
+    var safeStop = S.events.some(function (e) { return e.msg.indexOf('safe stop') >= 0 || e.msg.indexOf('SAFE STOP') >= 0; });
+    renderVerdicts([
+      { label: 'At least one stake placed', pass: S.placed > 0, detail: String(S.placed) },
+      { label: 'Minimum static margin ≥ 30 mm', pass: minMargin >= GAIT.minMargin, detail: fmt(minMargin, 1) + ' mm' },
+      { label: 'No safe stop', pass: !safeStop, detail: safeStop ? 'occurred' : 'none' },
+      { label: 'Battery reserve ≥ 20 %', pass: batteryPercent() >= 20, detail: fmt(batteryPercent(), 0) + ' %' }
+    ]);
+    drawMiniChart('chartMargin', S.telemetry, marginOf, {
+      min: 0, max: 60, color: '#55d18f', limits: [{ value: 30, label: '30 mm', color: '#e2574c' }]
+    });
+    drawMiniChart('chartTemp', S.telemetry, function (r) { return r.temperature; }, {
+      min: 20, max: 50, color: '#f5b350', limits: [{ value: 45, label: '45 °C', color: '#e2574c' }]
+    });
+    drawMiniChart('chartBatt', S.telemetry, function (r) { return batteryPct(r.batteryWh); }, {
+      min: 0, max: 100, color: '#5aa9e6', limits: [{ value: 20, label: 'reserve', color: '#e2574c' }]
+    });
+    drawPhaseStrip('chartPhases', S.telemetry, ROBOT_PHASE_COLOURS);
   }
 
   var lastSlow = -10;
