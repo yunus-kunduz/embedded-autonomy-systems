@@ -390,6 +390,7 @@
           <g id="mapRoute"></g>
           <g id="mapSites"></g>
           <g id="mapStakes"></g>
+          <g id="mapPerson"></g>
           <g id="mapRobot" transform="translate(500 310) rotate(0)">
             <g stroke="#55d18f" stroke-width="2.2" stroke-linecap="round" fill="none" id="robotLegs">
               <path d="M-6 -3 L-22 -14"></path><path d="M-7 0 L-24 0"></path><path d="M-6 3 L-22 14"></path>
@@ -678,6 +679,7 @@
           <button class="btn" id="stuckBtn" type="button">Stuck leg</button>
           <button class="btn" id="vioBtn" type="button">VIO dropout</button>
           <button class="btn" id="lidarBtn" type="button">LiDAR loss</button>
+          <button class="btn" id="personBtn" type="button">Person crossing</button>
           <button class="btn" id="clearFaultBtn" type="button" disabled>CLEAR FAULT</button>
         </div>
         <p class="hint" style="margin:8px 0 0" id="faultText">
@@ -800,7 +802,8 @@
     fault: null, faultUntil: 0, locConf: 0.95, poseAgeMs: 120,
     trail: [], lastTrail: -10, summary: null,
     temperature: 26, powerW: 12, holdStart: 0, manifest: [],
-    telemetry: [], lastTelemetry: -1, replay: null, liveSnapshot: null, lastReplayTick: 0
+    telemetry: [], lastTelemetry: -1, replay: null, liveSnapshot: null, lastReplayTick: 0,
+    person: null, personWarned: false
   };
   function buildManifest() {
     var cells = [];
@@ -947,6 +950,13 @@
     S.time += dt;
     var rb = S.rb;
 
+    if (S.person) {
+      S.person.north += Math.cos(S.person.hdg) * S.person.speed * dt;
+      S.person.east += Math.sin(S.person.hdg) * S.person.speed * dt;
+      S.person.t += dt;
+      if (S.person.t > 90 || Math.abs(S.person.north) > 40 || Math.abs(S.person.east) > 40) S.person = null;
+    }
+
     // battery drain: walking ~45 W, hold ~18 W, idle ~12 W
     S.powerW = S.phase === 'WALKING' ? 45 : S.phase === 'SITE_HOLD' ? 18 : 12;
     if (S.fault === 'VIO_DROPOUT') S.powerW += 5;
@@ -969,6 +979,16 @@
       S.stride = S.fault === 'SLIP' ? 80 : strideForSlope(slope);
       targetSpeed = speedForStride(S.stride);
       if (S.fault === 'STUCK') targetSpeed = 0;
+      if (S.person) {
+        var personClearance = Math.hypot(S.person.north - rb.north, S.person.east - rb.east) - 0.55;
+        if (personClearance < 1.5) {
+          targetSpeed = 0;
+          if (!S.personWarned) { S.personWarned = true; log('WARN', 'Person within 1.5 m · motion stopped'); }
+        } else if (S.personWarned) {
+          S.personWarned = false;
+          log('INFO', 'Person clear · resuming');
+        }
+      }
       var dx = S.target.north - rb.north, dy = S.target.east - rb.east;
       var desired = Math.atan2(dy, dx);
       var diff = wrapPi(desired - rb.hdg);
@@ -1099,6 +1119,8 @@
     S.locConf = 0.95; S.poseAgeMs = 120; S.trail = []; S.lastTrail = -10; S.summary = null;
     S.stride = GAIT.flatStride; S.temperature = 26; S.powerW = 12; S.holdStart = 0;
     S.manifest = buildManifest();
+    S.person = null; S.personWarned = false;
+    clear(el('mapPerson'));
     S.telemetry = []; S.lastTelemetry = -1; S.replay = null; S.liveSnapshot = null;
     el('replayMode').textContent = 'LIVE';
     el('replayMode').className = 'chip';
@@ -1121,6 +1143,22 @@
   // ------------------------------------------------------------------
   // Fault injection
   // ------------------------------------------------------------------
+  function injectPerson() {
+    if (!S.running) { log('WARN', 'Start the mission before injecting traffic'); return; }
+    if (S.person) { log('WARN', 'Person already on the field'); return; }
+    var f = { north: Math.cos(S.rb.hdg), east: Math.sin(S.rb.hdg) };
+    var l = { north: -Math.sin(S.rb.hdg), east: Math.cos(S.rb.hdg) };
+    S.person = {
+      north: S.rb.north + f.north * 2 + l.north * 3,
+      east: S.rb.east + f.east * 2 + l.east * 3,
+      hdg: wrapPi(S.rb.hdg - Math.PI / 2),
+      speed: 0.8,
+      t: 0
+    };
+    S.personWarned = false;
+    log('WARN', 'Person crossing injected · stop on detection');
+  }
+
   function injectFault(kind) {
     if (!S.running) { log('WARN', 'Start the mission before injecting faults'); return; }
     if (S.fault) { log('WARN', 'Clear the active fault first'); return; }
@@ -1375,6 +1413,17 @@
     line.setAttribute('points', pts);
   }
 
+  function renderPerson() {
+    var layer = el('mapPerson');
+    clear(layer);
+    if (!S.person) return;
+    var x = sx(S.person.east), y = sy(S.person.north);
+    svgEl('circle', { cx: x, cy: y, r: (1.5 * view.s).toFixed(1), fill: 'none', stroke: '#e2574c', 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: 0.6 }, layer);
+    svgEl('circle', { cx: x, cy: y - 4, r: 4, fill: '#e2574c' }, layer);
+    svgEl('line', { x1: x, y1: y, x2: x, y2: y + 7, stroke: '#e2574c', 'stroke-width': 2.4 }, layer);
+    svgEl('line', { x1: x - 4, y1: y + 2, x2: x + 4, y2: y + 2, stroke: '#e2574c', 'stroke-width': 2 }, layer);
+  }
+
   function renderRobot() {
     el('mapRobot').setAttribute('transform', 'translate(' + sx(S.rb.east).toFixed(1) + ' ' + sy(S.rb.north).toFixed(1) + ') rotate(' + (S.rb.hdg / DEG).toFixed(1) + ')');
     // animate legs: swing legs are lifted (shorter, lighter)
@@ -1469,6 +1518,10 @@
 
   function activeAlerts() {
     var list = [];
+    if (S.person) {
+      var clearance = Math.hypot(S.person.north - S.rb.north, S.person.east - S.rb.east) - 0.55;
+      list.push([clearance < 1.5 ? 'warning' : 'advisory', 'PERSON', (clearance < 1.5 ? 'STOP' : 'TRACKING') + ' · ' + fmt(Math.max(clearance, 0), 1) + ' m']);
+    }
     if (S.fault === 'LIDAR_LOSS') list.push(['warning', 'LIDAR', 'PERCEPTION LOST · SAFE STOP']);
     if (S.fault === 'STUCK' || S.phase === 'SAFE_STOP') list.push(['warning', 'LEG', 'SAFE STOP · PAYLOAD LOCKED']);
     if (S.fault === 'VIO_DROPOUT') list.push(['caution', 'VIO', 'DROPOUT · POSE DEGRADED']);
@@ -2160,6 +2213,7 @@
     el('stuckBtn').addEventListener('click', function () { injectFault('STUCK'); });
     el('vioBtn').addEventListener('click', function () { injectFault('VIO_DROPOUT'); });
     el('lidarBtn').addEventListener('click', function () { injectFault('LIDAR_LOSS'); });
+    el('personBtn').addEventListener('click', injectPerson);
     el('clearFaultBtn').addEventListener('click', function () { clearFault(); });
     el('exportReport').addEventListener('click', function () {
       if (S.summary) exportJson('hexapod-mission-report.json', S.summary);
@@ -2237,6 +2291,7 @@
           acc -= dt; guard++;
         }
         renderRobot();
+        renderPerson();
         drawRoute();
       }
       renderSlow();

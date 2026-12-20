@@ -436,6 +436,7 @@
           <g id="mapWaypoints"></g>
           <g id="mapHome"></g>
           <g id="mapPayload"></g>
+          <g id="mapTraffic"></g>
           <g id="mapAircraft" transform="translate(500 310) rotate(0) scale(0.55)">
             <use href="#aircraftShape"></use>
           </g>
@@ -705,6 +706,7 @@
           <button class="btn" id="imuBtn" type="button">IMU dropout</button>
           <button class="btn" id="pusherBtn" type="button">Pusher loss</button>
           <button class="btn" id="gnssLossBtn" type="button">GNSS loss</button>
+          <button class="btn" id="trafficBtn" type="button">Traffic conflict</button>
         </div>
         <p class="hint" style="margin:8px 0 0" id="faultText">
           Spoofed fixes are rejected and force a return; loss of lift or forward thrust forces
@@ -829,7 +831,14 @@
     gnssLostUntil: 0,
     replay: null,
     liveSnapshot: null,
-    lastReplayTick: 0
+    lastReplayTick: 0,
+    traffic: null,
+    daaAlert: 'NONE',
+    daaSeparation: Infinity,
+    daaCpa: Infinity,
+    daaAvoiding: false,
+    daaAvoidHeading: 0,
+    collision: false
   };
 
   // ------------------------------------------------------------------
@@ -1138,6 +1147,75 @@
     log('WARN', 'GNSS denied: navigation continues on SLAM/INS · confidence decay');
   }
 
+  function injectTraffic() {
+    if (!requireRunningFault()) return;
+    if (S.traffic) { log('WARN', 'Traffic conflict already active'); return; }
+    var ac = S.ac;
+    S.traffic = {
+      north: ac.north + Math.cos(ac.hdg) * 600,
+      east: ac.east + Math.sin(ac.hdg) * 600,
+      hdg: wrapPi(ac.hdg + Math.PI),
+      speed: 12
+    };
+    S.daaAlert = 'NONE';
+    S.daaSeparation = 600;
+    S.daaCpa = 600;
+    log('WARN', 'Traffic intruder injected 600 m ahead · DAA active');
+  }
+
+  function updateTraffic(dt) {
+    var tr = S.traffic, ac = S.ac;
+    tr.north += Math.cos(tr.hdg) * tr.speed * dt;
+    tr.east += Math.sin(tr.hdg) * tr.speed * dt;
+    var relN = tr.north - ac.north, relE = tr.east - ac.east;
+    var relVN = Math.cos(tr.hdg) * tr.speed - Math.cos(ac.hdg) * ac.gs;
+    var relVE = Math.sin(tr.hdg) * tr.speed - Math.sin(ac.hdg) * ac.gs;
+    var rel2 = relVN * relVN + relVE * relVE;
+    var tCpa = rel2 < 1e-9 ? 0 : Math.max(-(relN * relVN + relE * relVE) / rel2, 0);
+    S.daaCpa = Math.hypot(relN + relVN * tCpa, relE + relVE * tCpa);
+    S.daaSeparation = Math.hypot(relN, relE);
+    S.daaAlert = S.daaCpa < 40 ? 'WARNING' : S.daaCpa < 80 ? 'CORRECTIVE' : S.daaCpa < 150 ? 'ADVISORY' : 'NONE';
+    if (S.daaAvoiding) {
+      if (S.daaSeparation > 300 && S.daaCpa > 150) {
+        S.daaAvoiding = false;
+        log('INFO', 'Clear of conflict · resuming route');
+      }
+    } else if (S.daaAlert === 'WARNING') {
+      S.daaAvoiding = true;
+      var bearingTo = Math.atan2(tr.east - ac.east, tr.north - ac.north);
+      S.daaAvoidHeading = wrapPi(bearingTo + Math.PI / 2);
+      log('WARN', 'Resolution advisory: turn to ' + String(Math.round(((S.daaAvoidHeading / DEG) % 360 + 360) % 360)).padStart(3, '0') + '°');
+    }
+    if (S.daaSeparation < 5) {
+      S.collision = true;
+      S.traffic = null;
+      S.daaAlert = 'NONE';
+      log('SAFE', 'Simulated loss of separation · mission terminated');
+      setPhase('LANDED');
+      finishMission();
+      return;
+    }
+    if (Math.hypot(tr.north, tr.east) > 4000) {
+      S.traffic = null;
+      S.daaAlert = 'NONE';
+      log('INFO', 'Traffic clear · resuming route');
+    }
+  }
+
+  function renderTraffic() {
+    var layer = el('mapTraffic');
+    clear(layer);
+    if (!S.traffic || S.replay) return;
+    var x = sx(S.traffic.east), y = sy(S.traffic.north);
+    var colour = S.daaAlert === 'WARNING' ? '#e2574c' : S.daaAlert === 'NONE' ? '#7d98a8' : '#f5b350';
+    svgEl('circle', { cx: x, cy: y, r: 9, fill: '#1a0d10', stroke: colour, 'stroke-width': 2 }, layer);
+    svgEl('line', { x1: x, y1: y, x2: x + Math.sin(S.traffic.hdg) * 18, y2: y - Math.cos(S.traffic.hdg) * 18, stroke: colour, 'stroke-width': 2 }, layer);
+    svgEl('text', { x: x + 13, y: y + 4, fill: colour, 'font-size': 10, 'font-family': 'ui-monospace, monospace' }, layer).textContent = 'TFC ' + fmt(S.daaSeparation, 0) + ' m · CPA ' + fmt(S.daaCpa, 0) + ' m';
+    if (S.daaAlert !== 'NONE') {
+      svgEl('circle', { cx: x, cy: y, r: S.daaAlert === 'WARNING' ? 40 : 70, fill: 'none', stroke: colour, 'stroke-width': 1, 'stroke-dasharray': '4 5', opacity: 0.6 }, layer);
+    }
+  }
+
   function updateReplayControls() {
     var count = S.telemetry.length;
     el('replaySlider').max = String(Math.max(count - 1, 0));
@@ -1340,7 +1418,11 @@
     }
 
     // heading, speed, altitude, position
-    var maxTurn = AC.maxTurnDeg * DEG * dt;
+    if (S.traffic && S.daaAvoiding) {
+      desired = S.daaAvoidHeading;
+    }
+    var turnLimit = (S.traffic && S.daaAvoiding) ? 45 : AC.maxTurnDeg;
+    var maxTurn = turnLimit * DEG * dt;
     var diff = wrapPi(desired - ac.hdg);
     ac.hdg = wrapPi(ac.hdg + clamp(diff, -maxTurn, maxTurn));
     ac.gs += clamp(targetGs - ac.gs, -AC.accel * dt, AC.accel * dt);
@@ -1369,6 +1451,8 @@
       S.geoBreach = false;
       log('INFO', 'Geofence containment complete');
     }
+
+    if (S.traffic) updateTraffic(dt);
 
     // trail
     if (S.time - S.lastTrail > 0.7 && ac.gs > 0.5) {      S.lastTrail = S.time;
@@ -1400,8 +1484,9 @@
     el('simStateBadge').textContent = 'COMPLETE';
     el('simStateBadge').className = 'chip done';
     S.summary = {
-      status: (S.emergency ? 'EMERGENCY LANDING' : 'COMPLETE') + ' · ' + (S.drop.released ? 'PAYLOAD DELIVERED' : 'PAYLOAD RETAINED'),
+      status: (S.collision ? 'SIMULATED LOSS OF SEPARATION' : S.emergency ? 'EMERGENCY LANDING' : 'COMPLETE') + ' · ' + (S.drop.released ? 'PAYLOAD DELIVERED' : 'PAYLOAD RETAINED'),
       emergency_landing: S.emergency,
+      collision: S.collision,
       telemetry_samples: S.telemetry.length,
       duration_s: Number(fmt(S.time, 1)),
       distance_m: Number(fmt(S.distance, 1)),
@@ -1698,6 +1783,7 @@
     if (S.fault === 'IMU_DROPOUT') list.push(['caution', 'IMU', 'DROPOUT · HEADING DEGRADED']);
     if (ac.batt < 20) list.push(['caution', 'BATT', fmt(ac.batt, 0) + ' %']);
     if (S.phase === 'DROP_HOLD') list.push(['advisory', 'PAYLOAD', 'HOLD · AWAITING RELEASE']);
+    if (S.traffic && S.daaAlert !== 'NONE') list.push([S.daaAlert === 'WARNING' ? 'warning' : 'caution', 'TRAFFIC', S.daaAlert + ' · ' + fmt(S.daaSeparation, 0) + ' m']);
     if (ac.alt > 0 && ac.alt < 20 && ['WING_CRUISE', 'DROP_HOLD', 'RTB'].indexOf(S.phase) >= 0) list.push(['caution', 'ALT', 'BELOW CORRIDOR']);
     if (!list.length) list.push(['ok', 'STATUS', S.running ? 'ALL SYSTEMS NOMINAL' : 'STANDBY']);
     return list;
@@ -1869,6 +1955,9 @@
     S.telemetry = []; S.lastTelemetry = -1; S.fault = null; S.faultUntil = 0;
     S.spoofUntil = 0; S.emergency = false; S.holdStart = 0; S.geoBreach = false;
     S.gnssLostUntil = 0; S.replay = null; S.liveSnapshot = null;
+    S.traffic = null; S.daaAlert = 'NONE'; S.daaSeparation = Infinity; S.daaCpa = Infinity; S.collision = false;
+    S.daaAvoiding = false; S.daaAvoidHeading = 0;
+    clear(el('mapTraffic'));
     el('replayMode').textContent = 'LIVE';
     el('replayMode').className = 'chip';
     el('replayExit').disabled = true;
@@ -2001,6 +2090,7 @@
     el('imuBtn').addEventListener('click', injectImuDropout);
     el('pusherBtn').addEventListener('click', injectPusherLoss);
     el('gnssLossBtn').addEventListener('click', injectGnssLoss);
+    el('trafficBtn').addEventListener('click', injectTraffic);
     el('replayPlay').addEventListener('click', toggleReplay);
     el('replayExit').addEventListener('click', exitReplay);
     el('replaySlider').addEventListener('input', function () {
@@ -2055,6 +2145,7 @@
         }
       }
       renderAircraftOnMap();
+      renderTraffic();
       renderSlow();
       requestAnimationFrame(frame);
     }
