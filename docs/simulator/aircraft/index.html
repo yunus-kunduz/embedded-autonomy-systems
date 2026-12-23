@@ -373,15 +373,104 @@
   }
 
   /* ---------- compact breakpoints ---------- */
+  @media (max-width: 1150px) {
+    .layout, .lower { grid-template-columns: 1fr; }
+    .stack { gap: 10px; }
+  }
+  @media (max-width: 900px) {
+    .telemetry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gauge-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .interlocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .systems-view { grid-template-columns: 1fr; }
+  }
   @media (max-width: 720px) {
-    .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .topbar { padding: 8px 12px; gap: 8px; }
+    body { font-size: 13px; }
+    .topbar { position: static; padding: 8px 10px; gap: 8px; }
+    .brand { gap: 8px; }
+    .brand-mark { width: 32px; height: 32px; }
+    .brand h1 { font-size: 12px; letter-spacing: .1em; }
     .brand .sub { display: none; }
-    .command-bar { padding: 8px 12px; gap: 10px; }
-    .quick-hint { padding: 6px 12px; font-size: 11px; }
-    .quick-hint .hint-keys { display: block; margin-left: 0; margin-top: 3px; }
-    .layout, .lower { padding-left: 12px; padding-right: 12px; }
+    .topbar .status-strip { display: none; }
+    .topbar-actions { margin-left: auto; }
+    .topbar-actions .btn { padding: 5px 10px; font-size: 11px; }
+    .honesty-bar { padding: 6px 10px; font-size: 9.5px; gap: 6px; }
+    .command-bar {
+      flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 8px 10px;
+      scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    }
+    .cmd-group { flex: none; gap: 4px; }
+    .cmd-label { font-size: 8.5px; }
+    .command-bar .btn { padding: 4px 8px; font-size: 10.5px; white-space: nowrap; }
+    .command-bar .chip { padding: 2px 7px; font-size: 9.5px; }
+    .quick-hint { padding: 6px 10px; font-size: 10.5px; line-height: 1.4; }
+    .quick-hint .hint-keys { display: none; }
+    .layout, .lower { padding: 10px 10px 0; gap: 10px; }
+    .lower-2 { padding-bottom: 12px; }
+    .panel-head { padding: 7px 10px; gap: 6px; }
+    .panel-head h2 { font-size: 11px; letter-spacing: .08em; }
+    .panel-body { padding: 8px 10px; }
+    .view-tabs button { padding: 3px 7px; font-size: 10px; }
+    .legend { display: none; }
+    .canvas-wrap { padding: 6px; }
+    canvas#map, canvas#cockpit { aspect-ratio: 4 / 3; }
+    .hud { display: none; }
+    .scenario-bar {
+      flex-wrap: nowrap; overflow-x: auto; padding: 0 6px 8px; gap: 6px;
+      scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    }
+    .scenario-bar .btn { flex: none; padding: 4px 8px; font-size: 10px; white-space: nowrap; }
+    .gauge-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 0 6px 8px; }
+    .gauge { padding: 5px 5px; }
+    .gauge .label { font-size: 8px; }
+    .gauge .value { font-size: 12.5px; }
+    .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .tile { padding: 5px 6px; }
+    .tile .label { font-size: 8.5px; }
+    .tile .value { font-size: 13px; }
+    .interlocks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+    .ilock { padding: 3px 5px; font-size: 9.5px; }
+    .pg-top { gap: 6px; }
+    .pg-state { font-size: 10px; gap: 5px; }
+    .pg-state .badge { padding: 1px 6px; }
+    .pg-actions { gap: 5px; }
+    .pg-actions .btn { padding: 4px 7px; font-size: 10px; }
+    .pg-countdown { font-size: 10px; }
+    .cells { gap: 3px; margin-top: 6px; }
+    .cell { width: 27px; height: 20px; font-size: 8.5px; }
+    .chart-grid { grid-template-columns: 1fr; gap: 6px; }
+    .chart { padding: 5px 7px; }
+    .chart svg { height: 34px; }
+    .swarm-row { padding: 5px 0; }
+    .swarm-ai { font-size: 9px; }
+    .swarm-meta { font-size: 9.5px; }
+    .task-select { gap: 3px; }
+    .task-select button { padding: 1px 4px; font-size: 9px; }
+    .threat-line { gap: 6px; font-size: 10px; }
+    .threat-line .big { font-size: 15px; }
+    .options-row { gap: 5px; margin-bottom: 6px; }
+    .options-row .group-label { width: auto; font-size: 9px; }
+    .options-row .btn { padding: 3px 7px; font-size: 10px; }
+    .wp-list { max-height: 130px; }
+    .wp-item { font-size: 9.5px; padding: 3px 6px; }
+    .log { max-height: 220px; }
+    .log-row { grid-template-columns: 46px 52px 1fr; gap: 5px; font-size: 9.5px; padding: 3px 1px; }
+    .log-row .tag { font-size: 8.5px; }
+    footer { padding: 0 10px 14px; font-size: 9.5px; }
+    .modal-backdrop { padding: 10px; }
+    .modal { max-height: 90vh; }
+    .modal-head { padding: 9px 12px; }
+    .modal-body { padding: 10px 12px; font-size: 11.5px; }
+  }
+  @media (max-width: 480px) {
+    .brand-mark { display: none; }
+    .brand h1 { font-size: 11px; }
     .gauge-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .interlocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pg-countdown { width: 100%; margin-left: 0; }
+    .layout, .lower { padding-left: 8px; padding-right: 8px; }
+    .command-bar { padding: 7px 8px; }
+    .quick-hint { padding: 5px 8px; }
   }
 </style>
 </head>
@@ -408,9 +497,9 @@
     <span class="chip" id="chip-clock">T+00:00</span>
     <a class="chip" href="../">← Hybrid-VTOL sim</a>
     <a class="chip" href="../robot/">Hexapod sim →</a>
-    <button class="chip" id="helpBtn" type="button" aria-haspopup="dialog" title="Help and shortcuts">?</button>
   </div>
   <div class="topbar-actions">
+    <button class="btn" id="helpBtn" type="button" aria-haspopup="dialog" title="Help and shortcuts">?</button>
     <button class="btn btn-primary" id="btn-run" aria-pressed="true">Pause</button>
     <button class="btn" id="btn-reset">Reset</button>
   </div>
@@ -449,6 +538,13 @@
     <span class="cmd-label">Payload</span>
     <button class="btn btn-sm btn-amber" id="btn-bay-quick">Bay: closed</button>
     <button class="btn btn-sm btn-primary" id="btn-drop-quick" disabled>Drop package</button>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Faults</span>
+    <button class="btn btn-sm" id="btn-fault-engine" aria-pressed="false">Engine</button>
+    <button class="btn btn-sm" id="btn-fault-traffic">Traffic</button>
+    <button class="btn btn-sm" id="btn-fault-fuel">Low fuel</button>
+    <button class="btn btn-sm" id="btn-fault-gust">Gust</button>
   </div>
 </div>
 <div class="quick-hint">
@@ -583,6 +679,7 @@
           <div class="tile"><div class="label">Threat TTI</div><div class="value" id="t-tti">--</div></div>
           <div class="tile"><div class="label">Base dist</div><div class="value" id="t-base">-- <small>km</small></div></div>
           <div class="tile"><div class="label">Position</div><div class="value" id="t-pos">--</div></div>
+          <div class="tile"><div class="label">Engine</div><div class="value" id="t-engine">NORMAL</div></div>
         </div>
       </div>
     </section>
@@ -772,6 +869,7 @@
   const CELLS = 8;
   const SEED = 3403;
   let selectedCompId = "FCU";
+  let displayPrefs = { grid: true, trail: true, labels: window.innerWidth > 720, rings: window.innerWidth > 720 };
   const MAX_ACCEL = 3.6;       // m/s^2 at full throttle (simplified)
   const DRAG_K = 2.55e-4;      // quadratic drag coefficient
   const MASS_EMPTY = 26000;
@@ -958,8 +1056,11 @@
       releaseCount: 0,
       scenarioClock: 0,
       hit: false,
+      engineFault: false,
+      gustTimer: 0,
+      traffic: { active: false, x: 0, y: 0, hdg: 0, speed: 110, cautioned: false },
       evadeTimer: 0,
-      display: { grid: true, trail: true, labels: true, rings: true }
+      display: { ...displayPrefs }
     };
     if (scenario === "interlock") {
       state.ac.x = SITE.x + 40; state.ac.y = SITE.y + 30; state.ac.hdg = 1.2;
@@ -997,9 +1098,6 @@
       });
     }
     state.events = [];
-    $$("[data-toggle]").forEach((b) => {
-      state.display[b.dataset.toggle] = b.getAttribute("aria-pressed") === "true";
-    });
     $("#btn-add-wp").setAttribute("aria-pressed", "false");
     logEvent("info", "SIM", `Scenario loaded: ${scenario}. Host-reference kinematic model, no physical evidence.`);
     logEvent("info", "AUTH", `Authority ${state.mode}; crew remains in authority.`);
@@ -1045,6 +1143,7 @@
     stepScenario(dt);
     stepFlight(dt);
     stepSwarmAI(dt);
+    stepTraffic(dt);
     stepMissile(dt);
     stepSensors(dt);
     stepPayload(dt);
@@ -1123,7 +1222,8 @@
     }
     state.throttle = clamp(state.throttle + (state.throttleCmd - state.throttle) * 1.5 * dt, 0, 1);
     const fuelScale = ac.fuel > 0 ? 1 : 0;
-    const accel = state.throttle * MAX_ACCEL * fuelScale - DRAG_K * ac.speed * ac.speed - (state.phase === "TAKEOFF_ROLL" ? 0 : 0.15);
+    const engineScale = state.engineFault ? 0.45 : 1;
+    const accel = state.throttle * MAX_ACCEL * fuelScale * engineScale - DRAG_K * ac.speed * ac.speed - (state.phase === "TAKEOFF_ROLL" ? 0 : 0.15);
     ac.speed = clamp(ac.speed + accel * dt, 0, 128);
 
     let desired;
@@ -1153,6 +1253,11 @@
     }
     if (state.evadeTimer > 0) {
       ac.bank = lerp(ac.bank, 0.72, 1 - Math.exp(-3.2 * dt));
+    }
+    if (state.gustTimer > 0) {
+      state.gustTimer = Math.max(0, state.gustTimer - dt);
+      ac.hdg = wrapAngle(ac.hdg + Math.sin(state.t * 6.3) * 0.12 * dt);
+      ac.speed = clamp(ac.speed + Math.sin(state.t * 4.1) * 2.5 * dt, 0, 128);
     }
     let turnRate;
     if (state.rtb || state.mode === "CONTINGENCY") {
@@ -1346,6 +1451,39 @@
       missed: false
     };
     logEvent("bad", "THREAT", `Simulated inbound missile track ${String(Math.round(compHdg(bearing))).padStart(3, "0")}° at ${fmt(startRange, 0)} m. Defensive only: autonomous escort screening available.`);
+  }
+
+  function spawnTraffic() {
+    const ac = state.ac;
+    const spawnBearing = ac.hdg + Math.PI * 0.9;
+    state.traffic = {
+      active: true,
+      x: ac.x + Math.cos(spawnBearing) * 1100,
+      y: ac.y + Math.sin(spawnBearing) * 1100,
+      hdg: Math.atan2(ac.y - (ac.y + Math.sin(spawnBearing) * 1100), ac.x - (ac.x + Math.cos(spawnBearing) * 1100)),
+      speed: 105,
+      cautioned: false
+    };
+    logEvent("warn", "DAA", "Traffic injected: crossing contact converging. Advisory only; crew retains avoidance authority.");
+  }
+
+  function stepTraffic(dt) {
+    const tr = state.traffic;
+    if (!tr.active) return;
+    const desired = Math.atan2(state.ac.y - tr.y, state.ac.x - tr.x);
+    tr.hdg = wrapAngle(tr.hdg + clamp(wrapAngle(desired - tr.hdg), -0.6, 0.6) * dt);
+    tr.x += Math.cos(tr.hdg) * tr.speed * dt;
+    tr.y += Math.sin(tr.hdg) * tr.speed * dt;
+    const d = dist(tr, state.ac);
+    if (d < 320 && !tr.cautioned) {
+      tr.cautioned = true;
+      logEvent("warn", "DAA", `Traffic advisory: ${fmt(d, 0)} m, converging contact. Advisory to the crew.`);
+    }
+    if (d < 130) {
+      tr.active = false;
+      logEvent("info", "DAA", "Traffic passed at the simulated minimum range; no collision is modelled.");
+    }
+    if (tr.x < 0 || tr.y < 0 || tr.x > WORLD.w || tr.y > WORLD.h) tr.active = false;
   }
 
   function stepMissile(dt) {
@@ -1665,6 +1803,8 @@
     setTile("#t-tti", m.active ? `${fmt(m.tti, 1)} <small>s</small>` : "--", m.active ? "bad" : "");
     setTile("#t-base", `${fmt(dist(ac, base()) / 1000, 1)} <small>km</small>`, "");
     setTile("#t-pos", `${fmt(ac.x, 0)}, ${fmt(ac.y, 0)}`, "");
+    setTile("#t-engine", state.engineFault ? "FAULT" : "NORMAL", state.engineFault ? "bad" : "");
+    $("#btn-fault-engine").setAttribute("aria-pressed", String(state.engineFault));
     $("#telem-phase").textContent = state.phase;
     $("#btn-launch").disabled = !(state.phase === "GROUND" || state.phase === "LANDED");
     $("#btn-rtb").disabled = state.phase !== "AIRBORNE";
@@ -1966,6 +2106,7 @@
     drawTrail();
     if (state.display.rings) drawRings();
     drawMissile();
+    drawTraffic();
     drawDrones();
     drawAircraft();
     drawCompass();
@@ -2145,6 +2286,31 @@
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     state.trail.forEach((p, i) => { if (i === 0) ctx.moveTo(sx(p.x), sy(p.y)); else ctx.lineTo(sx(p.x), sy(p.y)); });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTraffic() {
+    const tr = state.traffic;
+    if (!tr.active) return;
+    ctx.save();
+    ctx.translate(sx(tr.x), sy(tr.y));
+    ctx.rotate(tr.hdg);
+    ctx.beginPath();
+    ctx.moveTo(9, 0); ctx.lineTo(-6, -6); ctx.lineTo(-3, 0); ctx.lineTo(-6, 6);
+    ctx.closePath();
+    ctx.fillStyle = "#f5b350";
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = "rgba(245,179,80,.9)";
+    ctx.font = "9px ui-monospace, Menlo, monospace";
+    ctx.fillText("TFC", sx(tr.x) + 10, sy(tr.y) - 7);
+    ctx.save();
+    ctx.setLineDash([2, 5]);
+    ctx.strokeStyle = "rgba(245,179,80,.4)";
+    ctx.beginPath();
+    ctx.moveTo(sx(tr.x), sy(tr.y));
+    ctx.lineTo(sx(state.ac.x), sy(state.ac.y));
     ctx.stroke();
     ctx.restore();
   }
@@ -2449,6 +2615,7 @@
     $$("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
       const key = b.dataset.toggle;
       state.display[key] = !state.display[key];
+      displayPrefs[key] = state.display[key];
       b.setAttribute("aria-pressed", String(state.display[key]));
     }));
     $("#btn-launch").addEventListener("click", () => {
@@ -2496,6 +2663,23 @@
       logEvent("info", "PLAN", "Default patrol route restored.");
     });
     $("#btn-missile").addEventListener("click", spawnMissile);
+    $("#btn-fault-engine").addEventListener("click", () => {
+      state.engineFault = !state.engineFault;
+      state.health = state.engineFault ? Math.min(state.health, 0.6) : 1;
+      logEvent(state.engineFault ? "bad" : "info", "ENGINE", state.engineFault ? "Simulated ISG/engine fault: thrust reduced to 45 %." : "Engine fault cleared: nominal thrust restored.");
+      updateDom(true);
+    });
+    $("#btn-fault-traffic").addEventListener("click", spawnTraffic);
+    $("#btn-fault-fuel").addEventListener("click", () => {
+      state.ac.fuel = 320;
+      logEvent("warn", "FUEL", "Low-fuel state injected: 320 kg remaining.");
+      updateDom(true);
+    });
+    $("#btn-fault-gust").addEventListener("click", () => {
+      state.gustTimer = 6;
+      logEvent("warn", "WIND", "Gust state injected: 6 s lateral and speed disturbance.");
+      updateDom(true);
+    });
     $("#btn-evade").addEventListener("click", () => {
       state.evadeTimer = 6;
       state.ac.bank = state.ac.bank > 0 ? -0.7 : 0.7;
@@ -2584,6 +2768,7 @@
 
   function init() {
     bind();
+    $$("[data-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(displayPrefs[b.dataset.toggle])));
     resizeMap();
     resetState("patrol");
     renderComponents();
