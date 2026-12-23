@@ -560,6 +560,7 @@
     <span class="cmd-label">Threat</span>
     <button class="btn btn-sm btn-danger" id="btn-missile">Simulate missile</button>
     <button class="btn btn-sm btn-primary" id="btn-intercept">Interceptor</button>
+    <button class="btn btn-sm btn-danger" id="btn-eject">Eject</button>
     <button class="btn btn-sm btn-amber" id="btn-evade">Defensive maneuver</button>
   </div>
   <div class="cmd-group">
@@ -573,6 +574,7 @@
     <button class="btn btn-sm" id="btn-fault-traffic">Traffic</button>
     <button class="btn btn-sm" id="btn-fault-fuel">Low fuel</button>
     <button class="btn btn-sm" id="btn-fault-gust">Gust</button>
+    <button class="btn btn-sm" id="btn-fault-defence">No defence</button>
   </div>
 </div>
 <div class="quick-hint">
@@ -818,6 +820,8 @@
           <div class="tile"><div class="label">Base dist</div><div class="value" id="t-base">-- <small>km</small></div></div>
           <div class="tile"><div class="label">Position</div><div class="value" id="t-pos">--</div></div>
           <div class="tile"><div class="label">Engine</div><div class="value" id="t-engine">NORMAL</div></div>
+          <div class="tile"><div class="label">Damage</div><div class="value" id="t-damage">NONE</div></div>
+          <div class="tile"><div class="label">Cockpit</div><div class="value" id="t-cockpit">CREW</div></div>
         </div>
       </div>
     </section>
@@ -1179,9 +1183,9 @@
 
   function makeDrones() {
     return [
-      { id: "SW-01", x: HOME.x + 120, y: HOME.y - 60, hdg: 0, task: "ESCORT", decoy: true, interceptors: 1, status: "ACTIVE", ai: "AI: boot" },
-      { id: "SW-02", x: HOME.x + 60, y: HOME.y + 90, hdg: 0, task: "RELAY", decoy: true, interceptors: 1, status: "ACTIVE", ai: "AI: boot" },
-      { id: "SW-03", x: HOME.x - 40, y: HOME.y - 40, hdg: 0, task: "MAP", decoy: true, interceptors: 1, status: "ACTIVE", ai: "AI: boot" }
+      { id: "SW-01", x: HOME.x + 120, y: HOME.y - 60, hdg: 0, task: "ESCORT", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot" },
+      { id: "SW-02", x: HOME.x + 60, y: HOME.y + 90, hdg: 0, task: "RELAY", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot" },
+      { id: "SW-03", x: HOME.x - 40, y: HOME.y - 40, hdg: 0, task: "MAP", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot" }
     ];
   }
 
@@ -1220,7 +1224,7 @@
       swarmDetached: false,
       missile: { active: false, x: 0, y: 0, hdg: 0, speed: 260, target: "BRAIN", targetId: "", range: 0, tti: 0, decoyed: false, defeatedAt: null, terminalEvaluated: false, missDistance: 0, missed: false },
       interceptor: { active: false, x: 0, y: 0, hdg: 0, speed: 380, defeatedAt: null },
-      brainInterceptors: 1,
+      brainInterceptors: 2,
       autoIntercept: true,
       interceptAt: 0,
       link: 0.98,
@@ -1247,6 +1251,10 @@
       releaseCount: 0,
       scenarioClock: 0,
       hit: false,
+      hitCount: 0,
+      damage: { level: "NONE", thrustScale: 1, turnScale: 1, descent: 0, fuelLeak: 0 },
+      cockpit: { ejected: false, x: 0, y: 0, alt: 0, chute: false, landed: false, t: 0 },
+      forcedDown: false,
       engineFault: false,
       gustTimer: 0,
       traffic: { active: false, x: 0, y: 0, hdg: 0, speed: 110, cautioned: false },
@@ -1337,6 +1345,7 @@
     stepTraffic(dt);
     stepMissile(dt);
     stepInterceptor(dt);
+    stepCockpit(dt);
     stepSensors(dt);
     stepPayload(dt);
     if (state.tick % 5 === 0) sampleHistory();
@@ -1393,6 +1402,7 @@
     const manual = state.mode === "MANUAL";
     const b = base();
 
+    if (state.phase === "FORCED_LANDING" || state.phase === "CRASHED") return;
     if (state.phase === "GROUND" || state.phase === "LANDED") {
       ac.speed = Math.max(0, ac.speed - 30 * dt);
       state.throttle = clamp(state.throttle + (state.throttleCmd - state.throttle) * dt, 0, 1);
@@ -1415,7 +1425,7 @@
     state.throttle = clamp(state.throttle + (state.throttleCmd - state.throttle) * 1.5 * dt, 0, 1);
     const fuelScale = ac.fuel > 0 ? 1 : 0;
     const engineScale = state.engineFault ? 0.45 : 1;
-    const accel = state.throttle * MAX_ACCEL * fuelScale * engineScale - DRAG_K * ac.speed * ac.speed - (state.phase === "TAKEOFF_ROLL" ? 0 : 0.15);
+    const accel = state.throttle * MAX_ACCEL * fuelScale * engineScale * state.damage.thrustScale - DRAG_K * ac.speed * ac.speed - (state.phase === "TAKEOFF_ROLL" ? 0 : 0.15);
     ac.speed = clamp(ac.speed + accel * dt, 0, 128);
 
     let desired;
@@ -1459,7 +1469,7 @@
     } else {
       turnRate = clamp(9.81 * Math.tan(ac.bank) / Math.max(ac.speed, 30), -0.55, 0.55);
     }
-    ac.hdg = wrapAngle(ac.hdg + turnRate * dt);
+    ac.hdg = wrapAngle(ac.hdg + turnRate * state.damage.turnScale * dt);
     ac.gLoad = 1 / Math.max(0.35, Math.cos(ac.bank));
 
     ac.x += Math.cos(ac.hdg) * ac.speed * dt;
@@ -1475,10 +1485,17 @@
       }
     }
     if (state.phase === "AIRBORNE") {
-      const targetAlt = 1200;
-      ac.vs = clamp((targetAlt - ac.alt) * 0.6, -6, 6);
-      ac.alt = clamp(ac.alt + ac.vs * dt, 20, 3000);
-      ac.pitch = clamp(ac.vs / Math.max(ac.speed, 30), -0.25, 0.25);
+      if (state.damage.level !== "NONE") {
+        ac.vs = state.damage.descent;
+        ac.alt = Math.max(0, ac.alt + ac.vs * dt);
+        ac.pitch = clamp(ac.vs / Math.max(ac.speed, 30), -0.3, 0.25);
+        if (ac.alt <= 0) forceDown("loss of altitude after damage");
+      } else {
+        const targetAlt = 1200;
+        ac.vs = clamp((targetAlt - ac.alt) * 0.6, -6, 6);
+        ac.alt = clamp(ac.alt + ac.vs * dt, 20, 3000);
+        ac.pitch = clamp(ac.vs / Math.max(ac.speed, 30), -0.25, 0.25);
+      }
     }
 
     if (!state.rtb && state.phase === "AIRBORNE" && state.waypoints.length) {
@@ -1504,7 +1521,7 @@
       logEvent("ok", "FLIGHT", `Landed at ${b.label}. Mission summary: ${state.releaseCount} release(s), ${state.payloadRemaining} payload(s) remaining.`);
     }
 
-    ac.fuel = Math.max(0, ac.fuel - (0.02 + 0.00025 * ac.speed * ac.speed) * dt * 4);
+    ac.fuel = Math.max(0, ac.fuel - (0.02 + 0.00025 * ac.speed * ac.speed) * dt * 4 - state.damage.fuelLeak * dt * 4);
     if (ac.fuel < 800 && !state.fuelWarned) {
       state.fuelWarned = true;
       logEvent("warn", "FUEL", "Fuel below 800 kg: reserve warning, return to base advised.");
@@ -1694,6 +1711,7 @@
       hdg: Math.atan2(m.y - origin.y, m.x - origin.x),
       speed: 380,
       launcher: launcherId,
+      size: launcherId.startsWith("SW") ? 6.5 : 9.5,
       defeatedAt: null
     };
     logEvent(automatic ? "ok" : "warn", "THREAT", automatic
@@ -1761,19 +1779,93 @@
     if (tr.x < 0 || tr.y < 0 || tr.x > WORLD.w || tr.y > WORLD.h) tr.active = false;
   }
 
+  function ejectCockpit(reason) {
+    if (state.cockpit.ejected) return;
+    state.cockpit = { ejected: true, x: state.ac.x, y: state.ac.y, alt: state.ac.alt, chute: false, landed: false, t: 0 };
+    state.mode = "AUTONOMOUS";
+    state.evadeTimer = Math.max(state.evadeTimer, 8);
+    logEvent("bad", "CREW", `Cockpit ejection: ${reason}. Crew capsule launched; the aircraft continues autonomously.`);
+    updateDom(true);
+  }
+
+  function stepCockpit(dt) {
+    const c = state.cockpit;
+    if (!c.ejected || c.landed) return;
+    c.t += dt;
+    if (c.t < 2.0) {
+      c.alt = Math.min(state.ac.alt + 150, c.alt + 90 * dt);
+    } else {
+      c.chute = true;
+      c.alt = Math.max(0, c.alt - 8 * dt);
+    }
+    c.x += Math.cos(state.ac.hdg + Math.PI) * 5 * dt;
+    c.y += Math.sin(state.ac.hdg + Math.PI) * 5 * dt;
+    if (c.alt <= 0) {
+      c.landed = true;
+      logEvent("ok", "CREW", "Crew capsule landed; recovery beacon active.");
+    }
+    if (!state.missile.active && !state.rtb && !state.forcedDown) {
+      state.rtb = true;
+      logEvent("info", "CREW", "Threat clear: the autonomous aircraft returns to base.");
+    }
+  }
+
+  function forceDown(reason) {
+    if (state.forcedDown) return;
+    state.forcedDown = true;
+    state.phase = "FORCED_LANDING";
+    state.ac.speed = 0;
+    state.ac.alt = 0;
+    state.rtb = false;
+    logEvent("bad", "DAMAGE", `Aircraft forced down in empty terrain: ${reason}. Recovery beacon active.`);
+  }
+
+  function attemptSafeLanding() {
+    const ac = state.ac;
+    const glideRange = ac.alt * 2.0;
+    const baseDistance = dist(ac, base());
+    if (baseDistance > glideRange) {
+      forceDown("insufficient glide range to the base");
+      return;
+    }
+    state.rtb = true;
+    state.mode = "AUTONOMOUS";
+    logEvent("warn", "DAMAGE", `Safe landing attempted: base ${fmt(baseDistance / 1000, 1)} km, glide range ${fmt(glideRange / 1000, 1)} km.`);
+  }
+
+  function applyMissileDamage() {
+    state.hitCount += 1;
+    const roll = mulberry32(Math.floor(state.t * 1000) + state.hitCount * 131)();
+    const critical = roll < 0.45;
+    state.hit = true;
+    if (critical) {
+      state.damage = { level: "RED", thrustScale: 0.45, turnScale: 0.5, descent: -7, fuelLeak: 1.2 };
+      logEvent("bad", "DAMAGE", "CRITICAL hit: RED. Thrust 45 %, controls degraded, altitude falling.");
+      if (!state.cockpit.ejected) ejectCockpit("critical damage to the crewed aircraft");
+    } else {
+      state.damage = { level: "YELLOW", thrustScale: 0.8, turnScale: 0.8, descent: -2.5, fuelLeak: 0.4 };
+      logEvent("warn", "DAMAGE", "Non-critical hit: YELLOW. Attempting a safe landing.");
+      attemptSafeLanding();
+    }
+    updateDom(true);
+  }
+
   function stepMissile(dt) {
     const m = state.missile;
     if (!m.active) return;
     const target = m.target === "BRAIN" ? state.ac : state.drones.find((d) => d.id === m.targetId) || state.ac;
     m.range = dist(m, target);
     m.tti = m.range / m.speed;
+    if (m.target === "BRAIN" && m.range < 320 && !state.cockpit.ejected && totalInterceptors() === 0 && !state.interceptor.active) {
+      ejectCockpit("inbound threat with no interceptor remaining");
+    }
     m.speed = state.evadeTimer > 0 ? 215 : 250;
     if (m.target === "BRAIN" && m.range < 150 && !m.terminalEvaluated) {
       m.terminalEvaluated = true;
       const screened = state.drones.some((d) => d.decoy && dist(d, m) < 500);
       const evading = state.evadeTimer > 0;
       m.missDistance = (evading ? 45 : 0) + (screened ? 45 : 0) + (state.ac.speed > 70 ? 10 : 0);
-      if (m.missDistance >= 45) {
+      if (m.missDistance >= 60) {
         m.missed = true;
         logEvent("ok", "THREAT", `Terminal threat defeated (modelled): miss distance ${m.missDistance} m from evasion and drone screening.`);
       } else {
@@ -1787,12 +1879,9 @@
           m.defeatedAt = state.t;
           logEvent("ok", "THREAT", "Missile missed after terminal evasion. Brain aircraft survived.");
         } else {
-          state.hit = true;
-          state.ac.health = 0.35;
-          state.health = 0.35;
           m.defeatedAt = state.t;
-          setMode("CONTINGENCY", true);
-          logEvent("bad", "THREAT", "Simulated impact on the brain aircraft: mission abort, emergency RTB. No physical damage is modelled.");
+          logEvent("bad", "THREAT", "Simulated impact on the brain aircraft.");
+          applyMissileDamage();
         }
       } else {
         const drone = state.drones.find((d) => d.id === m.targetId);
@@ -2079,6 +2168,9 @@
     setTile("#t-base", `${fmt(dist(ac, base()) / 1000, 1)} <small>km</small>`, "");
     setTile("#t-pos", `${fmt(ac.x, 0)}, ${fmt(ac.y, 0)}`, "");
     setTile("#t-engine", state.engineFault ? "FAULT" : "NORMAL", state.engineFault ? "bad" : "");
+    setTile("#t-damage", state.damage.level, state.damage.level === "RED" ? "bad" : state.damage.level === "YELLOW" ? "warn" : "");
+    setTile("#t-cockpit", state.cockpit.ejected ? (state.cockpit.landed ? "RECOVERED" : state.cockpit.chute ? "CHUTE" : "EJECTED") : "CREW", state.cockpit.ejected ? "warn" : "");
+    $("#btn-eject").disabled = state.phase !== "AIRBORNE" || state.cockpit.ejected;
     $("#btn-fault-engine").setAttribute("aria-pressed", String(state.engineFault));
     $("#telem-phase").textContent = state.phase;
     $("#btn-launch").disabled = !(state.phase === "GROUND" || state.phase === "LANDED");
@@ -2115,7 +2207,7 @@
       hdg: state.ac.hdg,
       task: "ESCORT",
       decoy: true,
-      interceptors: 1,
+      interceptors: 4,
       status: "ACTIVE",
       ai: "AI: joining formation"
     });
@@ -2256,7 +2348,9 @@
     set("#g-vs", Math.abs(ac.vs), 8, fmt(ac.vs, 1), "m/s", "");
     set("#g-g", ac.gLoad, 4, fmt(ac.gLoad, 1), "g", ac.gLoad > 1.5 ? "warn" : "");
     set("#g-fuel", ac.fuel, 4900, fmt(ac.fuel, 0), "kg", ac.fuel < 800 ? "warn" : "");
-    $("#cockpit-fma").textContent = `${state.mode === "MANUAL" ? "MANUAL" : "A/THR"} · ${state.rtb ? "RTB" : "HDG HOLD"}`;
+    $("#cockpit-fma").textContent = state.cockpit.ejected
+      ? "CREW EJECTED · AUTONOMOUS"
+      : `${state.mode === "MANUAL" ? "MANUAL" : "A/THR"} · ${state.rtb ? "RTB" : "HDG HOLD"}`;
     $("#cockpit-stall").textContent = ac.speed < 50 && state.phase === "AIRBORNE" ? "LOW SPEED" : "CLEAR";
   }
 
@@ -2458,6 +2552,7 @@
     drawInterceptor();
     drawTraffic();
     drawDrones();
+    drawCockpitCapsule();
     drawAircraft();
     drawCompass();
     drawScale();
@@ -2640,6 +2735,24 @@
     ctx.restore();
   }
 
+  function drawCockpitCapsule() {
+    const c = state.cockpit;
+    if (!c.ejected) return;
+    ctx.save();
+    ctx.translate(sx(c.x), sy(c.y));
+    if (c.chute && !c.landed) {
+      ctx.strokeStyle = "rgba(245,179,80,.85)";
+      ctx.beginPath(); ctx.arc(0, -14, 11, Math.PI, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-11, -14); ctx.lineTo(0, -2); ctx.lineTo(11, -14); ctx.stroke();
+    }
+    ctx.fillStyle = c.landed ? "#4fc26b" : "#f5b350";
+    ctx.fillRect(-3, -3, 6, 6);
+    ctx.restore();
+    ctx.fillStyle = "rgba(245,179,80,.9)";
+    ctx.font = "9px ui-monospace, Menlo, monospace";
+    ctx.fillText(c.landed ? "CREW CAPSULE · LANDED" : "CREW CAPSULE", sx(c.x) + 10, sy(c.y) - 6);
+  }
+
   function drawTraffic() {
     const tr = state.traffic;
     if (!tr.active) return;
@@ -2728,8 +2841,9 @@
     ctx.setLineDash([]);
     ctx.translate(sx(it.x), sy(it.y));
     ctx.rotate(it.hdg);
+    const sz = it.size || 8;
     ctx.beginPath();
-    ctx.moveTo(10, 0); ctx.lineTo(-6, -4); ctx.lineTo(-3, 0); ctx.lineTo(-6, 4);
+    ctx.moveTo(sz, 0); ctx.lineTo(-sz * 0.6, -sz * 0.4); ctx.lineTo(-sz * 0.3, 0); ctx.lineTo(-sz * 0.6, sz * 0.4);
     ctx.closePath();
     ctx.fillStyle = "#5aa9e6";
     ctx.fill();
@@ -2803,8 +2917,9 @@
     ctx.translate(sx(ac.x), sy(ac.y));
     ctx.rotate(ac.hdg + Math.PI / 2);
     drawCrewedPlanform(0.075);
-    ctx.fillStyle = state.hit ? "rgba(226,87,76,.28)" : "rgba(55,208,196,.22)";
-    ctx.strokeStyle = state.hit ? "#e2574c" : "#37d0c4";
+    const dmgColor = state.damage.level === "RED" ? "#e2574c" : state.damage.level === "YELLOW" ? "#f5b350" : "#37d0c4";
+    ctx.fillStyle = state.damage.level === "RED" ? "rgba(226,87,76,.28)" : state.damage.level === "YELLOW" ? "rgba(245,179,80,.24)" : "rgba(55,208,196,.22)";
+    ctx.strokeStyle = dmgColor;
     ctx.lineWidth = 1.2;
     ctx.fill();
     ctx.stroke();
@@ -3026,7 +3141,7 @@
     $$("[data-sysview]").forEach((b) => b.addEventListener("click", () => setSysView(b.dataset.sysview)));
     $$("[data-base]").forEach((b) => b.addEventListener("click", () => {
       state.baseType = b.dataset.base;
-      if (state.phase === "GROUND" || state.phase === "LANDED") {
+    if (state.phase === "GROUND" || state.phase === "LANDED") {
         const bb = base();
         state.ac.x = bb.x; state.ac.y = bb.y; state.ac.hdg = bb.hdg;
       }
@@ -3097,6 +3212,13 @@
     $("#btn-fault-fuel").addEventListener("click", () => {
       state.ac.fuel = 320;
       logEvent("warn", "FUEL", "Low-fuel state injected: 320 kg remaining.");
+      updateDom(true);
+    });
+    $("#btn-eject").addEventListener("click", () => ejectCockpit("crew command"));
+    $("#btn-fault-defence").addEventListener("click", () => {
+      state.drones.forEach((d) => { d.interceptors = 0; d.decoy = false; });
+      state.brainInterceptors = 0;
+      logEvent("bad", "FAULT", "Worst-case defence state injected: zero interceptors and no decoys.");
       updateDom(true);
     });
     $("#btn-fault-gust").addEventListener("click", () => {
