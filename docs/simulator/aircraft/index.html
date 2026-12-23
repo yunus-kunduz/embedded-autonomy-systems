@@ -574,6 +574,7 @@
     <button class="btn btn-sm" id="btn-fault-traffic">Traffic</button>
     <button class="btn btn-sm" id="btn-fault-fuel">Low fuel</button>
     <button class="btn btn-sm" id="btn-fault-gust">Gust</button>
+    <button class="btn btn-sm" id="btn-fault-nointercept">No interceptors</button>
     <button class="btn btn-sm" id="btn-fault-defence">No defence</button>
   </div>
 </div>
@@ -671,27 +672,28 @@
                 <stop offset="0" stop-color="rgba(55,208,196,.20)"/>
                 <stop offset="1" stop-color="rgba(55,208,196,.04)"/>
               </linearGradient>
-              <path id="acTopGeneral" d="M0 -185 C10 -162 18 -142 42 -124 L124 -88 L206 -22 L216 0 L198 26 L112 56 L60 70 L0 84 L-60 70 L-112 56 L-198 26 L-216 0 L-206 -22 L-124 -88 C-18 -142 -10 -162 0 -185 Z"/>
+              <path id="acTopGeneral" d="M0 -200 C6 -180 10 -165 16 -150 L20 -118 C36 -108 50 -100 66 -92 L198 -12 L210 8 L186 30 L120 52 L92 62 L64 72 L30 82 L0 90 L-30 82 L-64 72 L-92 62 L-120 52 L-186 30 L-210 8 L-198 -12 L-66 -92 C-50 -100 -36 -108 -20 -118 L-16 -150 C-10 -165 -6 -180 0 -200 Z"/>
             </defs>
             <text x="500" y="24" text-anchor="middle" fill="#dbe9f2" font-size="14" font-family="ui-monospace, Menlo, monospace">CS-01 · GENERAL ARRANGEMENT (reference layout)</text>
             <text x="500" y="42" text-anchor="middle" fill="#7d98a8" font-size="10" font-family="ui-monospace, Menlo, monospace">blended wing-body · trapezoidal wing · LERX · illustrative geometry, not a released drawing</text>
 
             <g transform="translate(500,245)">
               <use href="#acTopGeneral" fill="url(#skinGeneral)" stroke="#37d0c4" stroke-width="1.6" stroke-linejoin="round"/>
-              <ellipse cx="0" cy="-122" rx="15" ry="30" fill="rgba(90,169,230,.22)" stroke="#5aa9e6" stroke-width="1"/>
-              <rect x="-30" y="-4" width="14" height="30" rx="5" fill="rgba(10,20,29,.65)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="16" y="-4" width="14" height="30" rx="5" fill="rgba(10,20,29,.65)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="-28" y="66" width="16" height="9" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="12" y="66" width="16" height="9" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="-34" y="24" width="68" height="50" fill="none" stroke="#f5b350" stroke-width="1" stroke-dasharray="4 4"/>
-              <line x1="-176" y1="20" x2="176" y2="20" stroke="rgba(219,233,242,.25)" stroke-dasharray="6 5"/>
-              <line x1="0" y1="-168" x2="0" y2="82" stroke="rgba(219,233,242,.18)" stroke-dasharray="3 6"/>
-              <line x1="-198" y1="26" x2="-132" y2="50" stroke="rgba(219,233,242,.35)"/>
-              <line x1="198" y1="26" x2="132" y2="50" stroke="rgba(219,233,242,.35)"/>
-              <line x1="-112" y1="56" x2="-64" y2="68" stroke="rgba(219,233,242,.25)"/>
-              <line x1="112" y1="56" x2="64" y2="68" stroke="rgba(219,233,242,.25)"/>
-              <line x1="-42" y1="-124" x2="-8" y2="-150" stroke="rgba(90,169,230,.4)"/>
-              <line x1="42" y1="-124" x2="8" y2="-150" stroke="rgba(90,169,230,.4)"/>
+              <ellipse cx="0" cy="-142" rx="13" ry="26" fill="rgba(90,169,230,.22)" stroke="#5aa9e6" stroke-width="1"/>
+              <path d="M-20 -118 L-34 -70 L-24 -46 L-12 -86 Z" fill="rgba(10,20,29,.55)" stroke="#5aa9e6" stroke-width=".8"/>
+              <path d="M20 -118 L34 -70 L24 -46 L12 -86 Z" fill="rgba(10,20,29,.55)" stroke="#5aa9e6" stroke-width=".8"/>
+              <rect x="-32" y="70" width="16" height="10" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
+              <rect x="16" y="70" width="16" height="10" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
+              <rect x="-30" y="18" width="60" height="44" fill="none" stroke="#f5b350" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="-190" y1="14" x2="190" y2="14" stroke="rgba(219,233,242,.25)" stroke-dasharray="6 5"/>
+              <line x1="0" y1="-190" x2="0" y2="86" stroke="rgba(219,233,242,.18)" stroke-dasharray="3 6"/>
+              <line x1="-186" y1="30" x2="-128" y2="48" stroke="rgba(219,233,242,.35)"/>
+              <line x1="186" y1="30" x2="128" y2="48" stroke="rgba(219,233,242,.35)"/>
+              <line x1="-120" y1="52" x2="-72" y2="66" stroke="rgba(219,233,242,.25)"/>
+              <line x1="120" y1="52" x2="72" y2="66" stroke="rgba(219,233,242,.25)"/>
+              <line x1="-66" y1="-92" x2="-14" y2="-146" stroke="rgba(90,169,230,.4)"/>
+              <line x1="66" y1="-92" x2="14" y2="-146" stroke="rgba(90,169,230,.4)"/>
+              <circle cx="0" cy="-186" r="4" fill="none" stroke="#f5b350" stroke-width=".9"/>
               <circle cx="0" cy="-150" r="8" fill="none" stroke="#f5b350" stroke-width="1"/>
               <text x="0" y="-148" text-anchor="middle" fill="#f5b350" font-size="8" font-family="ui-monospace, Menlo, monospace">RADAR</text>
               <text x="0" y="46" text-anchor="middle" fill="#f5b350" font-size="8" font-family="ui-monospace, Menlo, monospace">PAYLOAD</text>
@@ -741,24 +743,25 @@
                 <stop offset="0" stop-color="rgba(55,208,196,.18)"/>
                 <stop offset="1" stop-color="rgba(55,208,196,.05)"/>
               </linearGradient>
-              <path id="acPlanform" d="M0 -185 C10 -162 18 -142 42 -124 L124 -88 L206 -22 L216 0 L198 26 L112 56 L60 70 L0 84 L-60 70 L-112 56 L-198 26 L-216 0 L-206 -22 L-124 -88 C-18 -142 -10 -162 0 -185 Z"/>
+              <path id="acPlanform" d="M0 -200 C6 -180 10 -165 16 -150 L20 -118 C36 -108 50 -100 66 -92 L198 -12 L210 8 L186 30 L120 52 L92 62 L64 72 L30 82 L0 90 L-30 82 L-64 72 L-92 62 L-120 52 L-186 30 L-210 8 L-198 -12 L-66 -92 C-50 -100 -36 -108 -20 -118 L-16 -150 C-10 -165 -6 -180 0 -200 Z"/>
             </defs>
             <g transform="translate(500,270)">
               <use href="#acPlanform" fill="url(#skin)" stroke="#37d0c4" stroke-width="1.6" stroke-linejoin="round"/>
-              <ellipse cx="0" cy="-122" rx="15" ry="30" fill="rgba(90,169,230,.22)" stroke="#5aa9e6" stroke-width="1"/>
-              <rect x="-30" y="-4" width="14" height="30" rx="5" fill="rgba(10,20,29,.65)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="16" y="-4" width="14" height="30" rx="5" fill="rgba(10,20,29,.65)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="-28" y="66" width="16" height="9" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="12" y="66" width="16" height="9" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
-              <rect x="-34" y="24" width="68" height="50" fill="none" stroke="#f5b350" stroke-width="1" stroke-dasharray="4 4"/>
-              <line x1="-176" y1="20" x2="176" y2="20" stroke="rgba(219,233,242,.25)" stroke-dasharray="6 5"/>
-              <line x1="0" y1="-168" x2="0" y2="82" stroke="rgba(219,233,242,.18)" stroke-dasharray="3 6"/>
-              <line x1="-198" y1="26" x2="-132" y2="50" stroke="rgba(219,233,242,.35)"/>
-              <line x1="198" y1="26" x2="132" y2="50" stroke="rgba(219,233,242,.35)"/>
-              <line x1="-112" y1="56" x2="-64" y2="68" stroke="rgba(219,233,242,.25)"/>
-              <line x1="112" y1="56" x2="64" y2="68" stroke="rgba(219,233,242,.25)"/>
-              <line x1="-42" y1="-124" x2="-8" y2="-150" stroke="rgba(90,169,230,.4)"/>
-              <line x1="42" y1="-124" x2="8" y2="-150" stroke="rgba(90,169,230,.4)"/>
+              <ellipse cx="0" cy="-142" rx="13" ry="26" fill="rgba(90,169,230,.22)" stroke="#5aa9e6" stroke-width="1"/>
+              <path d="M-20 -118 L-34 -70 L-24 -46 L-12 -86 Z" fill="rgba(10,20,29,.55)" stroke="#5aa9e6" stroke-width=".8"/>
+              <path d="M20 -118 L34 -70 L24 -46 L12 -86 Z" fill="rgba(10,20,29,.55)" stroke="#5aa9e6" stroke-width=".8"/>
+              <rect x="-32" y="70" width="16" height="10" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
+              <rect x="16" y="70" width="16" height="10" rx="3" fill="rgba(10,20,29,.8)" stroke="#5aa9e6" stroke-width=".8"/>
+              <rect x="-30" y="18" width="60" height="44" fill="none" stroke="#f5b350" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="-190" y1="14" x2="190" y2="14" stroke="rgba(219,233,242,.25)" stroke-dasharray="6 5"/>
+              <line x1="0" y1="-190" x2="0" y2="86" stroke="rgba(219,233,242,.18)" stroke-dasharray="3 6"/>
+              <line x1="-186" y1="30" x2="-128" y2="48" stroke="rgba(219,233,242,.35)"/>
+              <line x1="186" y1="30" x2="128" y2="48" stroke="rgba(219,233,242,.35)"/>
+              <line x1="-120" y1="52" x2="-72" y2="66" stroke="rgba(219,233,242,.25)"/>
+              <line x1="120" y1="52" x2="72" y2="66" stroke="rgba(219,233,242,.25)"/>
+              <line x1="-66" y1="-92" x2="-14" y2="-146" stroke="rgba(90,169,230,.4)"/>
+              <line x1="66" y1="-92" x2="14" y2="-146" stroke="rgba(90,169,230,.4)"/>
+              <circle cx="0" cy="-186" r="4" fill="none" stroke="#f5b350" stroke-width=".9"/>
               <line x1="-188" y1="48" x2="-120" y2="80" stroke="rgba(219,233,242,.3)"/>
               <line x1="188" y1="48" x2="120" y2="80" stroke="rgba(219,233,242,.3)"/>
               <line x1="-96" y1="92" x2="-40" y2="120" stroke="rgba(219,233,242,.3)"/>
@@ -1554,6 +1557,15 @@
       let target = { x: d.x, y: d.y };
       let decision = "";
 
+      if (d.status === "LOST") {
+        d.ai = "AI: LOST · no control authority";
+        return;
+      }
+      if (d.status === "DAMAGED") {
+        d.ai = "AI: damaged → returning home under own control";
+        steerDrone(d, HOME, 38, dt);
+        return;
+      }
       if (state.link < 0.2) {
         d.status = "LOST_LINK";
         target = HOME;
@@ -1885,9 +1897,19 @@
         }
       } else {
         const drone = state.drones.find((d) => d.id === m.targetId);
-        if (drone) { drone.decoy = false; drone.status = "DECOY_SPENT"; }
+        if (drone) {
+          drone.decoy = false;
+          const roll = mulberry32(Math.floor(state.t * 1000) + drone.id.length * 37)();
+          if (roll < 0.6) {
+            drone.status = "DAMAGED";
+            logEvent("warn", "THREAT", `${drone.id} took the diverted impact: DAMAGED (yellow). Returning home.`);
+          } else {
+            drone.status = "LOST";
+            drone.interceptors = 0;
+            logEvent("bad", "THREAT", `${drone.id} took the diverted impact: LOST (red). Brain aircraft survived.`);
+          }
+        }
         m.defeatedAt = state.t;
-        logEvent("ok", "THREAT", `${m.targetId} autonomous decoy defeated the threat. Brain aircraft survived; decoy spent.`);
       }
       return;
     }
@@ -2783,7 +2805,7 @@
       ctx.save();
       ctx.translate(sx(d.x), sy(d.y));
       ctx.rotate(d.hdg + Math.PI / 2);
-      drawVtolShape(0.32);
+      drawVtolShape(0.32, d.status);
       ctx.restore();
       if (state.display.labels) {
         ctx.fillStyle = "rgba(125,152,168,.85)";
@@ -2852,26 +2874,35 @@
 
   function drawCrewedPlanform(scale) {
     ctx.beginPath();
-    ctx.moveTo(0, -185 * scale);
-    ctx.bezierCurveTo(10 * scale, -162 * scale, 18 * scale, -142 * scale, 42 * scale, -124 * scale);
-    ctx.lineTo(124 * scale, -88 * scale);
-    ctx.lineTo(206 * scale, -22 * scale);
-    ctx.lineTo(216 * scale, 0);
-    ctx.lineTo(198 * scale, 26 * scale);
-    ctx.lineTo(112 * scale, 56 * scale);
-    ctx.lineTo(60 * scale, 70 * scale);
-    ctx.lineTo(0, 84 * scale);
-    ctx.lineTo(-60 * scale, 70 * scale);
-    ctx.lineTo(-112 * scale, 56 * scale);
-    ctx.lineTo(-198 * scale, 26 * scale);
-    ctx.lineTo(-216 * scale, 0);
-    ctx.lineTo(-206 * scale, -22 * scale);
-    ctx.lineTo(-124 * scale, -88 * scale);
-    ctx.bezierCurveTo(-18 * scale, -142 * scale, -10 * scale, -162 * scale, 0, -185 * scale);
+    ctx.moveTo(0, -200 * scale);
+    ctx.bezierCurveTo(6 * scale, -180 * scale, 10 * scale, -165 * scale, 16 * scale, -150 * scale);
+    ctx.lineTo(20 * scale, -118 * scale);
+    ctx.bezierCurveTo(36 * scale, -108 * scale, 50 * scale, -100 * scale, 66 * scale, -92 * scale);
+    ctx.lineTo(198 * scale, -12 * scale);
+    ctx.lineTo(210 * scale, 8 * scale);
+    ctx.lineTo(186 * scale, 30 * scale);
+    ctx.lineTo(120 * scale, 52 * scale);
+    ctx.lineTo(92 * scale, 62 * scale);
+    ctx.lineTo(64 * scale, 72 * scale);
+    ctx.lineTo(30 * scale, 82 * scale);
+    ctx.lineTo(0, 90 * scale);
+    ctx.lineTo(-30 * scale, 82 * scale);
+    ctx.lineTo(-64 * scale, 72 * scale);
+    ctx.lineTo(-92 * scale, 62 * scale);
+    ctx.lineTo(-120 * scale, 52 * scale);
+    ctx.lineTo(-186 * scale, 30 * scale);
+    ctx.lineTo(-210 * scale, 8 * scale);
+    ctx.lineTo(-198 * scale, -12 * scale);
+    ctx.lineTo(-66 * scale, -92 * scale);
+    ctx.bezierCurveTo(-50 * scale, -100 * scale, -36 * scale, -108 * scale, -20 * scale, -118 * scale);
+    ctx.lineTo(-16 * scale, -150 * scale);
+    ctx.bezierCurveTo(-10 * scale, -165 * scale, -6 * scale, -180 * scale, 0, -200 * scale);
     ctx.closePath();
   }
 
-  function drawVtolShape(scale) {
+  function drawVtolShape(scale, status) {
+    const edge = status === "LOST" ? "#e2574c" : status === "DAMAGED" ? "#f5b350" : "#37d0c4";
+    const bodyFill = status === "LOST" ? "rgba(60,20,20,.95)" : status === "DAMAGED" ? "rgba(60,45,15,.95)" : "rgba(34,56,74,.95)";
     ctx.beginPath();
     ctx.moveTo(0, -6 * scale);
     ctx.lineTo(34 * scale, 22 * scale);
@@ -2882,8 +2913,8 @@
     ctx.lineTo(-30 * scale, 26 * scale);
     ctx.lineTo(-34 * scale, 22 * scale);
     ctx.closePath();
-    ctx.fillStyle = "rgba(34,56,74,.95)";
-    ctx.strokeStyle = "#37d0c4";
+    ctx.fillStyle = bodyFill;
+    ctx.strokeStyle = edge;
     ctx.lineWidth = 1;
     ctx.fill();
     ctx.stroke();
@@ -3215,6 +3246,12 @@
       updateDom(true);
     });
     $("#btn-eject").addEventListener("click", () => ejectCockpit("crew command"));
+    $("#btn-fault-nointercept").addEventListener("click", () => {
+      state.drones.forEach((d) => { d.interceptors = 0; });
+      state.brainInterceptors = 0;
+      logEvent("bad", "FAULT", "Interceptor inventory zeroed; decoys remain available.");
+      updateDom(true);
+    });
     $("#btn-fault-defence").addEventListener("click", () => {
       state.drones.forEach((d) => { d.interceptors = 0; d.decoy = false; });
       state.brainInterceptors = 0;
