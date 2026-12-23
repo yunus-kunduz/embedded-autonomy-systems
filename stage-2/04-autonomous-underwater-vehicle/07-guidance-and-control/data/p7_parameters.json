@@ -1,0 +1,114 @@
+{
+  "project": "industrial-survey-auv",
+  "module": "07-guidance-and-control",
+  "seed": 20261223,
+  "depth": {
+    "dt_s": 0.01,
+    "duration_s": 80.0,
+    "step_time_s": 5.0,
+    "start_depth_m": 10.0,
+    "target_depth_m": 20.0,
+    "mass_kg": 120.0,
+    "linear_damping_ns_m": 60.0,
+    "quadratic_damping_ns2_m2": 80.0,
+    "thrust_limit_n": 400.0,
+    "outer_kp": 0.25,
+    "outer_ki": 0.02,
+    "velocity_limit_mps": 1.0,
+    "inner_kp": 900.0,
+    "inner_ki": 120.0,
+    "control_period_s": 0.1,
+    "acceptance_m": 0.1,
+    "settling_band_m": 0.2,
+    "outer_integral_zone_m": 1.0,
+    "inner_integral_zone_mps": 0.1
+  },
+  "heading": {
+    "dt_s": 0.01,
+    "duration_s": 40.0,
+    "step_time_s": 2.0,
+    "step_deg": 30.0,
+    "inertia_kgm2": 8.0,
+    "damping_nms": 6.0,
+    "moment_limit_nm": 40.0,
+    "kp": 35.0,
+    "ki": 4.0,
+    "kd": 22.0,
+    "acceptance_deg": 2.0,
+    "settling_band_deg": 0.6,
+    "integral_zone_deg": 10.0
+  },
+  "allocation": {
+    "thruster_limit_n": 250.0,
+    "horizontal": [
+      {
+        "name": "H1",
+        "x_m": 0.9,
+        "y_m": 0.45,
+        "direction_deg": 45.0
+      },
+      {
+        "name": "H2",
+        "x_m": 0.9,
+        "y_m": -0.45,
+        "direction_deg": 135.0
+      },
+      {
+        "name": "H3",
+        "x_m": -0.9,
+        "y_m": 0.45,
+        "direction_deg": 225.0
+      },
+      {
+        "name": "H4",
+        "x_m": -0.9,
+        "y_m": -0.45,
+        "direction_deg": 315.0
+      }
+    ],
+    "vertical": [
+      {
+        "name": "V5",
+        "x_m": 0.9,
+        "y_m": 0.3
+      },
+      {
+        "name": "V6",
+        "x_m": 0.9,
+        "y_m": -0.3
+      },
+      {
+        "name": "V7",
+        "x_m": -0.9,
+        "y_m": 0.3
+      },
+      {
+        "name": "V8",
+        "x_m": -0.9,
+        "y_m": -0.3
+      }
+    ],
+    "nominal_command": {
+      "surge_n": 120.0,
+      "sway_n": 40.0,
+      "yaw_nm": 20.0,
+      "heave_n": 60.0
+    },
+    "overdemand_command": {
+      "surge_n": 400.0,
+      "sway_n": 150.0,
+      "yaw_nm": 80.0,
+      "heave_n": 200.0
+    },
+    "failure_thrusters": [
+      "H2",
+      "V5"
+    ]
+  },
+  "current": {
+    "vertical_speed_mps": 0.5,
+    "start_time_s": 20.0,
+    "yaw_disturbance_nm": 6.0,
+    "yaw_start_time_s": 10.0
+  }
+}

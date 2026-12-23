@@ -1,0 +1,221 @@
+{
+  "module": "06-navigation-and-fusion",
+  "project": "industrial-survey-auv",
+  "parameters_file": "data/p6_parameters.json",
+  "metrics": {
+    "scenario": {
+      "seed": 20261223,
+      "duration_s": 300.0,
+      "filter_dt_s": 0.02,
+      "imu_rate_hz": 200.0,
+      "dvl_rate_hz": 5.0,
+      "depth_rate_hz": 1.7310627775657394e-08,
+      "compass_rate_hz": 2.0,
+      "gnss_rate_hz": 1.0,
+      "dvl_dropout_s": [
+        120.0,
+        180.0
+      ]
+    },
+    "sensor_counts": {
+      "imu_samples": 60000,
+      "imu_expected": 60000,
+      "dvl_available_samples": 1200,
+      "dvl_accepted": 1197,
+      "dvl_rejected": 3,
+      "depth_accepted": 2998,
+      "depth_rejected": 2,
+      "compass_accepted": 600,
+      "compass_rejected": 0,
+      "gnss_accepted": 10,
+      "gnss_rejected": 0
+    },
+    "travelled_distance_m": 453.526264,
+    "eskf": {
+      "final_error_3d_m": 2.125448,
+      "final_error_horizontal_m": 2.125447,
+      "percent_of_distance_3d": 0.468649,
+      "percent_of_distance_horizontal": 0.468649,
+      "percent_at_dropout_start": 0.395188,
+      "rmse_3d_m": 1.889141,
+      "rmse_horizontal_m": 1.889116
+    },
+    "dead_reckoning": {
+      "final_error_3d_m": 136.721058,
+      "final_error_horizontal_m": 131.45664,
+      "rmse_3d_m": 75.778908,
+      "rmse_horizontal_m": 71.583688,
+      "final_heading_error_deg": -36.513102
+    },
+    "dropout": {
+      "start_s": 120.0,
+      "end_s": 180.0,
+      "duration_s": 60.0,
+      "error_at_start_m": 0.714252,
+      "error_at_end_m": 6.361706,
+      "error_growth_m": 5.647454,
+      "drift_rate_mps": 0.09572,
+      "position_std_start_m": 0.462927,
+      "position_std_end_m": 4.921247,
+      "max_position_std_m": 4.921247,
+      "covariance_trace_start": 0.21437,
+      "covariance_trace_end": 24.218833,
+      "trace_growth": 24.004463,
+      "warning_threshold_m": 2.0,
+      "warning_required": true,
+      "warning_time_s": 160.0,
+      "mission_manager_action": "WARN: request depth-hold/DVL reacquisition or abort the survey leg"
+    },
+    "nis": {
+      "dvl": {
+        "dof": 3,
+        "accepted": 1197,
+        "rejected": 3,
+        "mean_nis": 3.009605,
+        "mean_nis_over_dof": 1.003202,
+        "mean_predicted_error": 0.007201,
+        "mean_corrected_error": 0.00675
+      },
+      "depth": {
+        "dof": 1,
+        "accepted": 2998,
+        "rejected": 2,
+        "mean_nis": 0.973347,
+        "mean_nis_over_dof": 0.973347,
+        "mean_predicted_error": 0.008125,
+        "mean_corrected_error": 0.007986
+      },
+      "compass": {
+        "dof": 1,
+        "accepted": 600,
+        "rejected": 0,
+        "mean_nis": 0.944684,
+        "mean_nis_over_dof": 0.944684,
+        "mean_predicted_error": 0.002975,
+        "mean_corrected_error": 0.002907
+      },
+      "gnss": {
+        "dof": 3,
+        "accepted": 10,
+        "rejected": 0,
+        "mean_nis": 2.940793,
+        "mean_nis_over_dof": 0.980264,
+        "mean_predicted_error": 0.454878,
+        "mean_corrected_error": 0.495201
+      }
+    },
+    "predicted_vs_corrected": {
+      "dvl": {
+        "mean_predicted_error": 0.007201,
+        "mean_corrected_error": 0.00675
+      },
+      "depth": {
+        "mean_predicted_error": 0.008125,
+        "mean_corrected_error": 0.007986
+      },
+      "compass": {
+        "mean_predicted_error": 0.002975,
+        "mean_corrected_error": 0.002907
+      },
+      "gnss": {
+        "mean_predicted_error": 0.454878,
+        "mean_corrected_error": 0.495201
+      }
+    },
+    "outlier_gate": {
+      "time_s": 210.0,
+      "injected_mps": 3.0,
+      "nis": 80509.632035,
+      "rejected": true
+    },
+    "final_biases": {
+      "gyro_bias_radps": 0.00226,
+      "gyro_bias_true_initial_radps": 0.002,
+      "accel_bias_mps2": [
+        0.058563,
+        -0.037641,
+        0.021182
+      ],
+      "accel_bias_true_initial_mps2": [
+        0.05,
+        -0.03,
+        0.02
+      ]
+    },
+    "propagation_selfcheck": {
+      "max_abs_diff": 2.710505431213761e-20
+    },
+    "limitations": [
+      "During the DVL dropout the error grows from 0.714 m to 6.362 m (1.40% of the total travelled distance), above the 0.5% target; the target applies while DVL is available and the filter recovers after DVL returns."
+    ]
+  },
+  "checks": [
+    {
+      "id": "NAV-TGT-01",
+      "name": "Navigation error below 0.5% of travelled distance with DVL available",
+      "passes": true,
+      "detail": "final 2.125448 m over 453.5 m = 0.469%; at dropout start = 0.395%"
+    },
+    {
+      "id": "NAV-CMP-02",
+      "name": "ESKF beats dead reckoning",
+      "passes": true,
+      "detail": "ESKF RMSE 1.889141 m / final 2.125448 m vs DR RMSE 75.778908 m / final 136.721058 m"
+    },
+    {
+      "id": "NAV-NIS-03",
+      "name": "DVL, depth and compass NIS are statistically consistent",
+      "passes": true,
+      "detail": "DVL mean NIS/dof 1.003202, depth 0.973347, compass 0.944684"
+    },
+    {
+      "id": "NAV-GATE-04",
+      "name": "Innovation gate rejects the injected DVL outlier",
+      "passes": true,
+      "detail": "outlier NIS 80509.632035 vs gate 16.266 at 210.0 s"
+    },
+    {
+      "id": "NAV-COV-05",
+      "name": "Covariance remains symmetric with positive diagonal",
+      "passes": true,
+      "detail": "minimum final covariance diagonal 4.954e-09"
+    },
+    {
+      "id": "NAV-DRP-06",
+      "name": "Uncertainty grows during the DVL dropout",
+      "passes": true,
+      "detail": "std 0.462927 -> 4.921247 m, trace 0.21437 -> 24.218833"
+    },
+    {
+      "id": "NAV-DRP-07",
+      "name": "Mission-manager warning decision follows the uncertainty policy",
+      "passes": true,
+      "detail": "max std 4.921247 m vs threshold 2.0 m -> warning=True at 160.0 s"
+    },
+    {
+      "id": "NAV-BIA-08",
+      "name": "IMU biases converge towards the true values",
+      "passes": true,
+      "detail": "gyro bias estimate 0.00226 rad/s vs true 0.002 rad/s; accel bias estimate [0.058563, -0.037641, 0.021182] vs true [0.05, -0.03, 0.02] m/s^2"
+    },
+    {
+      "id": "NAV-SEN-09",
+      "name": "Sensor sample counts match the configured rates",
+      "passes": true,
+      "detail": "IMU 60000 samples, DVL 1200 available, depth 3000 events, GNSS 10 accepted"
+    },
+    {
+      "id": "NAV-PRP-11",
+      "name": "Sparse covariance propagation matches the dense F P F^T + Q form",
+      "passes": true,
+      "detail": "max absolute difference 2.711e-20"
+    },
+    {
+      "id": "NAV-DET-10",
+      "name": "Repeated runs are bit-identical (seeded, no wall-clock input)",
+      "passes": true,
+      "detail": "sha256(metrics) 65f22923a1be4b9e vs 65f22923a1be4b9e"
+    }
+  ],
+  "all_checks_pass": true
+}

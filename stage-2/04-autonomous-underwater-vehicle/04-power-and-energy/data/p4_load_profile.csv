@@ -1,0 +1,13 @@
+id,subsystem,average_w,peak_w,average_share_percent,peak_share_percent
+main-propulsion,Main propulsion,100.0,1200.0,37.31,49.18
+vertical-balance-thrusters,Vertical and balance thrusters,40.0,800.0,14.93,32.79
+mission-computer,Mission computer,30.0,60.0,11.19,2.46
+stm32-control-boards,STM32 control boards,5.0,10.0,1.87,0.41
+dvl,DVL,10.0,25.0,3.73,1.02
+ins-imu,INS and IMU,5.0,10.0,1.87,0.41
+sonar,Sonar,25.0,80.0,9.33,3.28
+camera,Camera,8.0,15.0,2.99,0.61
+lighting,Lighting,20.0,100.0,7.46,4.1
+acoustic-modem,Acoustic modem,5.0,50.0,1.87,2.05
+other-sensors,Other sensors,5.0,10.0,1.87,0.41
+power-conversion-losses,Power-conversion losses,15.0,80.0,5.6,3.28

@@ -1,0 +1,183 @@
+{
+  "schema": "p4-auv-power-parameters/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/04-power-and-energy",
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey",
+    "mission_duration_h": 4.0,
+    "operating_depth_m": 100.0,
+    "bus_voltage_nominal_v": 48.0,
+    "basis": "Preliminary AUV design point: 48 V nominal bus, 4 h mission, 100 m operating depth."
+  },
+  "energy_policy": {
+    "reserve_fraction": 0.2,
+    "end_of_life_capacity_fraction": 0.8,
+    "basis": "20 % reserve retained at the end of the mission and 80 % end-of-life capacity, applied multiplicatively: usable = nominal x (1 - 0.2) x 0.8."
+  },
+  "loads": [
+    {
+      "id": "main-propulsion",
+      "subsystem": "Main propulsion",
+      "average_w": 100.0,
+      "peak_w": 1200.0,
+      "basis": "4 h mission average at cruise speed; peak is a full-thrust manoeuvre with motor inrush."
+    },
+    {
+      "id": "vertical-balance-thrusters",
+      "subsystem": "Vertical and balance thrusters",
+      "average_w": 40.0,
+      "peak_w": 800.0,
+      "basis": "Depth hold, ascent/descent and pitch/roll trim; peak is both vertical thrusters at full command."
+    },
+    {
+      "id": "mission-computer",
+      "subsystem": "Mission computer",
+      "average_w": 30.0,
+      "peak_w": 60.0,
+      "basis": "Survey compute, payload processing and logging; peak is full processor load."
+    },
+    {
+      "id": "stm32-control-boards",
+      "subsystem": "STM32 control boards",
+      "average_w": 5.0,
+      "peak_w": 10.0,
+      "basis": "Safety controller and I/O boards; peak is all boards active."
+    },
+    {
+      "id": "dvl",
+      "subsystem": "DVL",
+      "average_w": 10.0,
+      "peak_w": 25.0,
+      "basis": "Doppler velocity log, 4-beam bottom track; peak is maximum ping rate."
+    },
+    {
+      "id": "ins-imu",
+      "subsystem": "INS and IMU",
+      "average_w": 5.0,
+      "peak_w": 10.0,
+      "basis": "Inertial navigation and IMU; peak is maximum update rate."
+    },
+    {
+      "id": "sonar",
+      "subsystem": "Sonar",
+      "average_w": 25.0,
+      "peak_w": 80.0,
+      "basis": "Side-scan or multibeam survey sonar; peak is maximum range and source level."
+    },
+    {
+      "id": "camera",
+      "subsystem": "Camera",
+      "average_w": 8.0,
+      "peak_w": 15.0,
+      "basis": "Survey camera and compression; peak is simultaneous recording and capture."
+    },
+    {
+      "id": "lighting",
+      "subsystem": "Lighting",
+      "average_w": 20.0,
+      "peak_w": 100.0,
+      "basis": "Survey lights at nominal intensity; peak is all lights at maximum."
+    },
+    {
+      "id": "acoustic-modem",
+      "subsystem": "Acoustic modem",
+      "average_w": 5.0,
+      "peak_w": 50.0,
+      "basis": "USBL and acoustic communications; peak is a transmit burst."
+    },
+    {
+      "id": "other-sensors",
+      "subsystem": "Other sensors",
+      "average_w": 5.0,
+      "peak_w": 10.0,
+      "basis": "CTD, turbidity, magnetometer and leak sensors; peak is all sensors active."
+    },
+    {
+      "id": "power-conversion-losses",
+      "subsystem": "Power-conversion losses",
+      "average_w": 15.0,
+      "peak_w": 80.0,
+      "basis": "DC-DC conversion losses at average and peak throughput."
+    }
+  ],
+  "battery": {
+    "chemistry": "Li-ion",
+    "series_cells": 13,
+    "parallel_strings": 1,
+    "cell_nominal_v": 3.7,
+    "pack_nominal_v": 48.1,
+    "capacity_ah": 40.0,
+    "voltage_min_v": 40.0,
+    "voltage_max_v": 54.6,
+    "bms_continuous_a": 100.0,
+    "bms_peak_a": 150.0,
+    "cell_max_discharge_c_rate": 3.0,
+    "basis": "13S1P Li-ion, 48.1 V nominal, 40 Ah = 1924 Wh; 40 V minimum is 3.08 V per cell; the 100 A continuous / 150 A peak BMS envelope is an allocation, not a selected product; 3 C is a cell-selection envelope to be confirmed against a datasheet."
+  },
+  "counter_current": {
+    "ground_speed_m_s": 1.5,
+    "head_current_m_s": 0.5,
+    "propulsion_power_w": 228.0,
+    "basis": "Preliminary design propulsion power at 2.0 m/s through water (1.5 m/s ground speed against a 0.5 m/s head current); all other loads are unchanged from the 4 h profile. This is a feasibility scenario, not a mission segment."
+  },
+  "cable": {
+    "description": "Battery main positive and return between the 48 V bus and propulsion distribution",
+    "one_way_length_m": 2.0,
+    "conductor_area_mm2": 10.0,
+    "copper_resistivity_ohm_mm2_per_m": 0.0175,
+    "design_current_a": 60.0,
+    "voltage_drop_limit_fraction": 0.03,
+    "ambient_c": 30.0,
+    "thermal_resistance_k_per_w": 1.5,
+    "insulation_limit_c": 105.0,
+    "basis": "Loop is 2 m out plus 2 m return at 20 C copper resistivity. The 1.5 K/W loop-to-ambient thermal resistance is a lumped estimate for two insulated conductors (about 0.057 m2 of surface, about 12 W/(m2 K) combined convection and radiation); no CFD. 60 A is the specified sizing current, the 61 A worst-case peak at 40 V is evaluated as well."
+  },
+  "emergency_ascent": {
+    "depth_m": 100.0,
+    "ascent_speed_m_s": 0.6,
+    "power_w": 50.0,
+    "basis": "100 m at 0.6 m/s with a 50 W dedicated ascent actuator; the energy is held in the pack reserve and is not part of the 4 h mission load profile."
+  },
+  "depth_hold": {
+    "residual_buoyancy_n": 20.0,
+    "correction_velocity_m_s": 0.05,
+    "vertical_current_m_s": 0.3,
+    "thruster_efficiency": 0.5,
+    "peak_burst_duration_s": 10.0,
+    "basis": "Residual buoyancy 20 N is an allocation; 50 % thruster efficiency is a conservative marine-propeller estimate; 0.3 m/s vertical current is a design disturbance."
+  },
+  "bms": {
+    "cell_overvoltage_v": 4.25,
+    "cell_overvoltage_recovery_v": 4.15,
+    "overvoltage_delay_s": 1.0,
+    "cell_undervoltage_v": 2.8,
+    "cell_undervoltage_recovery_v": 3.0,
+    "undervoltage_delay_s": 2.0,
+    "pack_overcurrent_discharge_a": 150.0,
+    "overcurrent_discharge_delay_ms": 100.0,
+    "pack_overcurrent_charge_a": 60.0,
+    "overcurrent_charge_delay_s": 1.0,
+    "short_circuit_a": 300.0,
+    "short_circuit_delay_ms": 10.0,
+    "cell_overtemperature_c": 60.0,
+    "overtemperature_delay_s": 2.0,
+    "cell_undertemperature_charge_c": 0.0,
+    "cell_undertemperature_discharge_c": -10.0,
+    "isolation_fault_kohm": 100.0,
+    "isolation_delay_s": 1.0,
+    "precharge_timeout_s": 2.0,
+    "precharge_bus_fraction": 0.9,
+    "contactor_weld_voltage_v": 5.0,
+    "leak_alarm_delay_s": 1.0,
+    "can_timeout_ms": 200.0,
+    "watchdog_timeout_ms": 100.0,
+    "watchdog_resets_in_window": 3,
+    "watchdog_window_s": 60.0,
+    "soc_warning_fraction": 0.3,
+    "soc_reserve_fraction": 0.2,
+    "balance_start_v": 4.0,
+    "balance_delta_v": 0.02,
+    "balance_disable_overtemperature_c": 45.0,
+    "basis": "Preliminary protection thresholds for a 13S Li-ion pack; they must be confirmed against the selected cell, BMS and fuse coordination. Every protection row keeps the payload release inhibited and drives the thrusters to a de-energized or zero-thrust state."
+  }
+}

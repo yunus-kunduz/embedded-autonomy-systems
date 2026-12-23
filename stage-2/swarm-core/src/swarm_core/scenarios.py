@@ -117,7 +117,10 @@ class SwarmRig:
             self.step(t, dt, deliver=deliver)
 
 
-def _rig(specs: list[tuple[str, str, LocalPoint, int]]) -> SwarmRig:
+def _rig(
+    specs: list[tuple[str, str, LocalPoint, int]],
+    lost_link_actions: dict[str, str] | None = None,
+) -> SwarmRig:
     brain_signer = ReferenceSigner("brain-key-1", _secret("brain"))
     member_keys = {member_id: _secret(member_id) for member_id, _, _, _ in specs}
     brain_verifier = ReferenceVerifier(
@@ -148,7 +151,8 @@ def _rig(specs: list[tuple[str, str, LocalPoint, int]]) -> SwarmRig:
                 start=start,
                 fence=FENCE,
                 payload_available=payload,
-                rally_point=LocalPoint(400.0, 500.0),
+                rally_point=LocalPoint(400.0, 500.0, 0.0),
+                lost_link_action=(lost_link_actions or {}).get(member_id, "RETURN_HOME"),
             ),
             signer=member_signer,
             verifier=member_side_verifier,
@@ -526,6 +530,61 @@ def scenario_separation_and_frames() -> ScenarioResult:
     )
 
 
+def scenario_underwater_member() -> ScenarioResult:
+    rig = _rig(
+        [
+            ("AUV-01", "UNDERWATER_VEHICLE", LocalPoint(800.0, 900.0, -20.0), 2),
+            ("SW-01", "UNCREWED_AIRCRAFT", LocalPoint(1500.0, 1200.0), 4),
+        ],
+        lost_link_actions={"AUV-01": "SURFACE"},
+    )
+    checks: list[tuple[str, bool, str]] = []
+    target = LocalPoint(1800.0, 1000.0, -80.0)
+    task = rig.issue("AUV-01", "MAP", target, now_s=0.0)
+    rig.pump(now_s=0.0, steps=50)
+    auv = rig.members["AUV-01"]
+    _check(
+        checks,
+        "UW-01",
+        rig.brain.task_status(task.task_id) == "ACKED",
+        "underwater member acknowledged the task",
+    )
+    _check(
+        checks,
+        "UW-02",
+        horizontal_distance(auv.position, target) < 1.0 and auv.position.z_m == -80.0,
+        f"underwater member reached the 3-D coordinate (z={auv.position.z_m:.1f} m)",
+    )
+    _check(
+        checks,
+        "UW-03",
+        rig.brain.members()[0].last_state is not None
+        or rig.brain.members()[1].last_state is not None,
+        "brain received states from the mixed air/underwater swarm",
+    )
+    depth_before = auv.position.z_m
+    rig.pump(now_s=50.0, steps=20, deliver=False)
+    plan = auv.lost_link_plan
+    _check(
+        checks,
+        "UW-04",
+        plan is not None and plan["action"] == "SURFACE",
+        "underwater lost-link plan is to surface, not to fly home",
+    )
+    _check(
+        checks,
+        "UW-05",
+        auv.position.z_m > depth_before,
+        f"underwater member ascends on its own (z {depth_before:.1f} -> {auv.position.z_m:.1f} m)",
+    )
+    return ScenarioResult(
+        "underwater-member",
+        "AUV joins the swarm as an underwater member with its own surface lost-link plan.",
+        tuple(checks),
+        {"auv": auv.summary(), "brain": rig.brain.summary()},
+    )
+
+
 def run_all() -> list[ScenarioResult]:
     return [
         scenario_joint_navigation(),
@@ -534,6 +593,7 @@ def run_all() -> list[ScenarioResult]:
         scenario_link_security(),
         scenario_geofence_and_authority(),
         scenario_separation_and_frames(),
+        scenario_underwater_member(),
     ]
 
 

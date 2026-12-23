@@ -1,0 +1,689 @@
+{
+  "schema": "p4-auv-power-results/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/04-power-and-energy",
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey",
+    "operating_depth_m": 100.0,
+    "mission_duration_h": 4.0,
+    "bus_voltage_nominal_v": 48.0
+  },
+  "status": "PASS_WITH_LIMITATION",
+  "inputs": {
+    "parameters_sha256": "c7767e25081c975f5038cf10286ab2df320f4fce22b4d1ab33805b38bb325d68"
+  },
+  "load_profile": {
+    "rows": [
+      {
+        "id": "main-propulsion",
+        "subsystem": "Main propulsion",
+        "average_w": 100.0,
+        "peak_w": 1200.0,
+        "average_share_percent": 37.31,
+        "peak_share_percent": 49.18,
+        "basis": "4 h mission average at cruise speed; peak is a full-thrust manoeuvre with motor inrush."
+      },
+      {
+        "id": "vertical-balance-thrusters",
+        "subsystem": "Vertical and balance thrusters",
+        "average_w": 40.0,
+        "peak_w": 800.0,
+        "average_share_percent": 14.93,
+        "peak_share_percent": 32.79,
+        "basis": "Depth hold, ascent/descent and pitch/roll trim; peak is both vertical thrusters at full command."
+      },
+      {
+        "id": "mission-computer",
+        "subsystem": "Mission computer",
+        "average_w": 30.0,
+        "peak_w": 60.0,
+        "average_share_percent": 11.19,
+        "peak_share_percent": 2.46,
+        "basis": "Survey compute, payload processing and logging; peak is full processor load."
+      },
+      {
+        "id": "stm32-control-boards",
+        "subsystem": "STM32 control boards",
+        "average_w": 5.0,
+        "peak_w": 10.0,
+        "average_share_percent": 1.87,
+        "peak_share_percent": 0.41,
+        "basis": "Safety controller and I/O boards; peak is all boards active."
+      },
+      {
+        "id": "dvl",
+        "subsystem": "DVL",
+        "average_w": 10.0,
+        "peak_w": 25.0,
+        "average_share_percent": 3.73,
+        "peak_share_percent": 1.02,
+        "basis": "Doppler velocity log, 4-beam bottom track; peak is maximum ping rate."
+      },
+      {
+        "id": "ins-imu",
+        "subsystem": "INS and IMU",
+        "average_w": 5.0,
+        "peak_w": 10.0,
+        "average_share_percent": 1.87,
+        "peak_share_percent": 0.41,
+        "basis": "Inertial navigation and IMU; peak is maximum update rate."
+      },
+      {
+        "id": "sonar",
+        "subsystem": "Sonar",
+        "average_w": 25.0,
+        "peak_w": 80.0,
+        "average_share_percent": 9.33,
+        "peak_share_percent": 3.28,
+        "basis": "Side-scan or multibeam survey sonar; peak is maximum range and source level."
+      },
+      {
+        "id": "camera",
+        "subsystem": "Camera",
+        "average_w": 8.0,
+        "peak_w": 15.0,
+        "average_share_percent": 2.99,
+        "peak_share_percent": 0.61,
+        "basis": "Survey camera and compression; peak is simultaneous recording and capture."
+      },
+      {
+        "id": "lighting",
+        "subsystem": "Lighting",
+        "average_w": 20.0,
+        "peak_w": 100.0,
+        "average_share_percent": 7.46,
+        "peak_share_percent": 4.1,
+        "basis": "Survey lights at nominal intensity; peak is all lights at maximum."
+      },
+      {
+        "id": "acoustic-modem",
+        "subsystem": "Acoustic modem",
+        "average_w": 5.0,
+        "peak_w": 50.0,
+        "average_share_percent": 1.87,
+        "peak_share_percent": 2.05,
+        "basis": "USBL and acoustic communications; peak is a transmit burst."
+      },
+      {
+        "id": "other-sensors",
+        "subsystem": "Other sensors",
+        "average_w": 5.0,
+        "peak_w": 10.0,
+        "average_share_percent": 1.87,
+        "peak_share_percent": 0.41,
+        "basis": "CTD, turbidity, magnetometer and leak sensors; peak is all sensors active."
+      },
+      {
+        "id": "power-conversion-losses",
+        "subsystem": "Power-conversion losses",
+        "average_w": 15.0,
+        "peak_w": 80.0,
+        "average_share_percent": 5.6,
+        "peak_share_percent": 3.28,
+        "basis": "DC-DC conversion losses at average and peak throughput."
+      }
+    ],
+    "totals": {
+      "average_w": 268.0,
+      "peak_w": 2440.0,
+      "peak_to_average_ratio": 9.104,
+      "rows": 12
+    }
+  },
+  "mission_energy": {
+    "average_power_w": 268.0,
+    "duration_h": 4.0,
+    "mission_energy_wh": 1072.0,
+    "reserve_fraction": 0.2,
+    "end_of_life_capacity_fraction": 0.8,
+    "combined_derating_factor": 0.64,
+    "required_installed_energy_wh": 1675.0,
+    "bus_voltage_v": 48.0,
+    "required_capacity_ah_at_bus_voltage": 34.896
+  },
+  "battery_pack": {
+    "chemistry": "Li-ion",
+    "series_cells": 13,
+    "parallel_strings": 1,
+    "cell_nominal_v": 3.7,
+    "series_voltage_v": 48.1,
+    "pack_nominal_v": 48.1,
+    "capacity_ah": 40.0,
+    "nominal_energy_wh": 1924.0,
+    "voltage_min_v": 40.0,
+    "voltage_max_v": 54.6,
+    "min_cell_voltage_v": 3.077,
+    "max_cell_voltage_v": 4.2,
+    "reserve_fraction": 0.2,
+    "reserve_energy_wh": 384.8,
+    "end_of_life_capacity_fraction": 0.8,
+    "usable_energy_wh": 1231.36,
+    "bms_continuous_a": 100.0,
+    "bms_peak_a": 150.0,
+    "cell_max_discharge_c_rate": 3.0
+  },
+  "pack_comparison": {
+    "mission_energy_wh": 1072.0,
+    "usable_energy_wh": 1231.36,
+    "margin_wh": 159.36,
+    "margin_percent_of_mission": 14.87,
+    "margin_percent_of_usable": 12.94,
+    "passes": true,
+    "endurance_h_at_average": 4.595,
+    "endurance_min_at_average": 275.68,
+    "endurance_margin_h": 0.595
+  },
+  "counter_current": {
+    "ground_speed_m_s": 1.5,
+    "head_current_m_s": 0.5,
+    "through_water_speed_m_s": 2.0,
+    "propulsion_power_w": 228.0,
+    "non_propulsion_power_w": 168.0,
+    "total_power_w": 396.0,
+    "mission_duration_h": 4.0,
+    "mission_energy_wh": 1584.0,
+    "combined_derating_factor": 0.64,
+    "required_installed_energy_wh": 2475.0,
+    "required_capacity_ah_at_pack_voltage": 51.455,
+    "pack_nominal_energy_wh": 1924.0,
+    "pack_usable_energy_wh": 1231.36,
+    "deficit_vs_required_wh": 551.0,
+    "deficit_vs_usable_wh": 352.64,
+    "endurance_h_at_usable": 3.109,
+    "endurance_fraction_of_mission": 0.777,
+    "feasible": false,
+    "status": "insufficient"
+  },
+  "peak_current": {
+    "peak_power_w": 2440.0,
+    "bus_voltage_nominal_v": 48.0,
+    "current_at_nominal_v_a": 50.833,
+    "pack_min_voltage_v": 40.0,
+    "current_at_min_v_a": 61.0,
+    "c_rate_at_min_v": 1.525,
+    "bms_continuous_a": 100.0,
+    "bms_peak_a": 150.0,
+    "continuous_margin_percent": 63.93,
+    "peak_margin_percent": 145.9,
+    "cell_max_discharge_c_rate": 3.0,
+    "c_rate_ok": true
+  },
+  "cable": {
+    "description": "Battery main positive and return between the 48 V bus and propulsion distribution",
+    "one_way_length_m": 2.0,
+    "loop_length_m": 4.0,
+    "conductor_area_mm2": 10.0,
+    "copper_resistivity_ohm_mm2_per_m": 0.0175,
+    "loop_resistance_ohm": 0.007,
+    "rows": [
+      {
+        "id": "CBL-01",
+        "case": "Average mission load",
+        "current_a": 5.583,
+        "bus_voltage_v": 48.0,
+        "current_density_a_per_mm2": 0.558,
+        "loop_resistance_ohm": 0.007,
+        "voltage_drop_v": 0.0391,
+        "voltage_drop_percent": 0.0814,
+        "loss_w": 0.2182,
+        "thermal_resistance_k_per_w": 1.5,
+        "temperature_rise_k": 0.327,
+        "ambient_c": 30.0,
+        "conductor_temp_c": 30.327,
+        "insulation_limit_c": 105.0,
+        "voltage_drop_limit_percent": 3.0,
+        "voltage_drop_ok": true,
+        "temperature_ok": true
+      },
+      {
+        "id": "CBL-02",
+        "case": "Peak at 48 V nominal",
+        "current_a": 50.833,
+        "bus_voltage_v": 48.0,
+        "current_density_a_per_mm2": 5.083,
+        "loop_resistance_ohm": 0.007,
+        "voltage_drop_v": 0.3558,
+        "voltage_drop_percent": 0.7413,
+        "loss_w": 18.0882,
+        "thermal_resistance_k_per_w": 1.5,
+        "temperature_rise_k": 27.132,
+        "ambient_c": 30.0,
+        "conductor_temp_c": 57.132,
+        "insulation_limit_c": 105.0,
+        "voltage_drop_limit_percent": 3.0,
+        "voltage_drop_ok": true,
+        "temperature_ok": true
+      },
+      {
+        "id": "CBL-03",
+        "case": "Specified 60 A sizing case",
+        "current_a": 60.0,
+        "bus_voltage_v": 48.0,
+        "current_density_a_per_mm2": 6.0,
+        "loop_resistance_ohm": 0.007,
+        "voltage_drop_v": 0.42,
+        "voltage_drop_percent": 0.875,
+        "loss_w": 25.2,
+        "thermal_resistance_k_per_w": 1.5,
+        "temperature_rise_k": 37.8,
+        "ambient_c": 30.0,
+        "conductor_temp_c": 67.8,
+        "insulation_limit_c": 105.0,
+        "voltage_drop_limit_percent": 3.0,
+        "voltage_drop_ok": true,
+        "temperature_ok": true
+      },
+      {
+        "id": "CBL-04",
+        "case": "Peak at 40 V pack minimum",
+        "current_a": 61.0,
+        "bus_voltage_v": 40.0,
+        "current_density_a_per_mm2": 6.1,
+        "loop_resistance_ohm": 0.007,
+        "voltage_drop_v": 0.427,
+        "voltage_drop_percent": 1.0675,
+        "loss_w": 26.047,
+        "thermal_resistance_k_per_w": 1.5,
+        "temperature_rise_k": 39.071,
+        "ambient_c": 30.0,
+        "conductor_temp_c": 69.071,
+        "insulation_limit_c": 105.0,
+        "voltage_drop_limit_percent": 3.0,
+        "voltage_drop_ok": true,
+        "temperature_ok": true
+      }
+    ]
+  },
+  "bms": {
+    "matrix": [
+      {
+        "id": "BMS-01",
+        "function_key": "cell_overvoltage",
+        "function": "Cell over-voltage",
+        "class": "protective",
+        "detection": "Independent hardware comparator plus AFE per-cell measurement",
+        "threshold": "any cell >= 4.25 V for 1 s",
+        "reaction": "Charge disabled, main contactor opened, fault latched",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset after all cells < 4.15 V"
+      },
+      {
+        "id": "BMS-02",
+        "function_key": "cell_undervoltage",
+        "function": "Cell under-voltage",
+        "class": "protective",
+        "detection": "AFE per-cell measurement",
+        "threshold": "any cell <= 2.80 V for 2 s",
+        "reaction": "Main contactor opened, fault latched, emergency-ascent reserve retained",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset after charge to > 3.00 V"
+      },
+      {
+        "id": "BMS-03",
+        "function_key": "pack_overcurrent",
+        "function": "Pack over-current",
+        "class": "protective",
+        "detection": "BMS shunt plus independent hardware comparator",
+        "threshold": "discharge > 150 A for 100 ms; charge > 60 A for 1 s",
+        "reaction": "Main contactor opened, fault latched",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset after current is below the trip level"
+      },
+      {
+        "id": "BMS-04",
+        "function_key": "cell_overtemperature",
+        "function": "Cell over-temperature",
+        "class": "protective",
+        "detection": "Cell NTC sensors",
+        "threshold": "any cell >= 60 C for 2 s",
+        "reaction": "Main contactor opened, charge and discharge inhibited",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset after all cells are below the warning level"
+      },
+      {
+        "id": "BMS-05",
+        "function_key": "cell_undertemperature",
+        "function": "Cell under-temperature",
+        "class": "protective",
+        "detection": "Cell NTC sensors",
+        "threshold": "charge prohibited at <= 0 C; discharge trip at <= -10 C",
+        "reaction": "Charge FET off below 0 C; main contactor opened below -10 C",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Automatic charge inhibit release above 0 C; manual after discharge trip"
+      },
+      {
+        "id": "BMS-06",
+        "function_key": "isolation_fault",
+        "function": "Isolation fault",
+        "class": "protective",
+        "detection": "Isolation monitoring between pack terminals and hull",
+        "threshold": "< 100 kOhm for 1 s",
+        "reaction": "Main contactor opened, fault latched",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset after insulation is restored and inspected"
+      },
+      {
+        "id": "BMS-07",
+        "function_key": "precharge",
+        "function": "Precharge",
+        "class": "protective",
+        "detection": "Bus voltage sense during precharge",
+        "threshold": "bus < 90 % of pack voltage after 2.0 s",
+        "reaction": "Precharge FET off, main contactor close inhibited",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset after the precharge fault is cleared"
+      },
+      {
+        "id": "BMS-08",
+        "function_key": "contactor_weld",
+        "function": "Contactor weld",
+        "class": "protective",
+        "detection": "Bus voltage with the contactor commanded open",
+        "threshold": "bus > 5.0 V after the open command",
+        "reaction": "Close inhibited, fault latched, alarm to the flight controller",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual after contactor replacement and inspection"
+      },
+      {
+        "id": "BMS-09",
+        "function_key": "leak_interlock",
+        "function": "Leak interlock",
+        "class": "protective",
+        "detection": "Battery-compartment leak sensor",
+        "threshold": "wet signal for 1 s",
+        "reaction": "Main contactor opened, fault latched",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual after the compartment is dried and the sensor is verified"
+      },
+      {
+        "id": "BMS-10",
+        "function_key": "soc_estimate",
+        "function": "SOC estimate",
+        "class": "advisory",
+        "detection": "Coulomb counting with OCV correction",
+        "threshold": "warning at 30 %; reserve limit at 20 %",
+        "reaction": "Mission abort request and controlled ascent at the reserve limit; no payload action",
+        "thruster_state": "zero-thrust",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Automatic after recharge above the warning level"
+      },
+      {
+        "id": "BMS-11",
+        "function_key": "balancing",
+        "function": "Balancing",
+        "class": "advisory",
+        "detection": "Cell voltage delta at rest or during charge",
+        "threshold": "enable > 4.00 V and delta > 20 mV; disable above 45 C",
+        "reaction": "Passive balancing enabled; disabled on over-voltage or over-temperature",
+        "thruster_state": "unchanged",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Automatic"
+      },
+      {
+        "id": "BMS-12",
+        "function_key": "can_status",
+        "function": "CAN status",
+        "class": "protective",
+        "detection": "BMS CAN frames and error counters",
+        "threshold": "no frame for 200 ms or bus-off",
+        "reaction": "Flight-controller failsafe: zero thrust, mission abort, controlled ascent",
+        "thruster_state": "zero-thrust",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Automatic on CAN recovery; manual after bus-off"
+      },
+      {
+        "id": "BMS-13",
+        "function_key": "watchdog",
+        "function": "Watchdog",
+        "class": "protective",
+        "detection": "BMS hardware watchdog",
+        "threshold": "no kick for 100 ms; 3 resets in 60 s",
+        "reaction": "BMS outputs latch off (main contactor open)",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual reset"
+      },
+      {
+        "id": "BMS-14",
+        "function_key": "short_circuit",
+        "function": "Short circuit",
+        "class": "protective",
+        "detection": "Hardware over-current comparator and main fuse",
+        "threshold": "> 300 A",
+        "reaction": "Main contactor opened within 10 ms or fuse clears",
+        "thruster_state": "de-energized",
+        "payload_release": "inhibited (fail-closed)",
+        "recovery": "Manual after fuse and BMS inspection"
+      }
+    ],
+    "safety": {
+      "rows": 14,
+      "required_functions": [
+        "cell_overvoltage",
+        "cell_undervoltage",
+        "pack_overcurrent",
+        "cell_overtemperature",
+        "cell_undertemperature",
+        "isolation_fault",
+        "precharge",
+        "contactor_weld",
+        "leak_interlock",
+        "soc_estimate",
+        "balancing",
+        "can_status",
+        "watchdog"
+      ],
+      "required_functions_present": [
+        "cell_overvoltage",
+        "cell_undervoltage",
+        "pack_overcurrent",
+        "cell_overtemperature",
+        "cell_undertemperature",
+        "isolation_fault",
+        "precharge",
+        "contactor_weld",
+        "leak_interlock",
+        "soc_estimate",
+        "balancing",
+        "can_status",
+        "watchdog"
+      ],
+      "all_required_functions_present": true,
+      "all_payload_release_inhibited": true,
+      "protective_rows": 12,
+      "protective_rows_with_safe_thruster_state": true,
+      "invariant": "The BMS never commands payload release; on a protective trip propulsion and vertical thrusters are de-energized or commanded to zero thrust."
+    }
+  },
+  "emergency_ascent": {
+    "depth_m": 100.0,
+    "ascent_speed_m_s": 0.6,
+    "ascent_duration_s": 166.7,
+    "power_w": 50.0,
+    "raw_ascent_energy_wh": 2.315,
+    "reserve_fraction": 0.2,
+    "held_energy_wh": 2.894,
+    "included_in_mission_budget": false
+  },
+  "depth_hold": {
+    "vertical_thruster_average_w": 40.0,
+    "vertical_thruster_peak_w": 800.0,
+    "mission_duty_cycle": 0.05,
+    "residual_buoyancy_n": 20.0,
+    "correction_velocity_m_s": 0.05,
+    "vertical_current_m_s": 0.3,
+    "thruster_efficiency": 0.5,
+    "hold_power_w": 2.0,
+    "hold_duty_cycle": 0.0025,
+    "hold_power_in_vertical_current_w": 12.0,
+    "hold_duty_cycle_in_vertical_current": 0.015,
+    "peak_burst_duration_s": 10.0,
+    "peak_burst_energy_wh": 2.2222,
+    "allocation_4h_wh": 160.0,
+    "allocation_fraction_of_mission": 0.1493
+  },
+  "checks": [
+    {
+      "id": "CHK-01",
+      "name": "Load profile average matches the 268 W design budget",
+      "passes": true,
+      "required": true,
+      "detail": "computed 268.00 W vs design 268.00 W"
+    },
+    {
+      "id": "CHK-02",
+      "name": "Load profile peak matches the 2440 W design budget",
+      "passes": true,
+      "required": true,
+      "detail": "computed 2440.00 W vs design 2440.00 W"
+    },
+    {
+      "id": "CHK-03",
+      "name": "Mission energy matches 268 W x 4 h = 1072 Wh",
+      "passes": true,
+      "required": true,
+      "detail": "computed 1072.00 Wh vs design 1072.00 Wh"
+    },
+    {
+      "id": "CHK-04",
+      "name": "Required installed energy is 1675 Wh (34.9 Ah at 48 V)",
+      "passes": true,
+      "required": true,
+      "detail": "computed 1675.00 Wh = 34.90 Ah at 48 V"
+    },
+    {
+      "id": "CHK-05",
+      "name": "Pack nominal energy is 1924 Wh",
+      "passes": true,
+      "required": true,
+      "detail": "13S x 3.70 V = 48.10 V; 48.10 V x 40.00 Ah = 1924.00 Wh"
+    },
+    {
+      "id": "CHK-06",
+      "name": "Usable energy is 1231.36 Wh with 20 % reserve and 80 % aging",
+      "passes": true,
+      "required": true,
+      "detail": "computed 1231.36 Wh vs design 1231.36 Wh"
+    },
+    {
+      "id": "CHK-07",
+      "name": "Nominal mission fits the usable pack energy",
+      "passes": true,
+      "required": true,
+      "detail": "mission 1072.00 Wh <= usable 1231.36 Wh; margin 159.36 Wh (14.87 %)"
+    },
+    {
+      "id": "CHK-08",
+      "name": "Peak current is 50.83 A at 48 V and 61 A at 40 V",
+      "passes": true,
+      "required": true,
+      "detail": "50.833 A at 48 V; 61.000 A at 40 V"
+    },
+    {
+      "id": "CHK-09",
+      "name": "Peak current stays within the BMS continuous rating",
+      "passes": true,
+      "required": true,
+      "detail": "61.00 A peak <= 100.00 A BMS continuous (63.93 % margin)"
+    },
+    {
+      "id": "CHK-10",
+      "name": "Peak C-rate stays within the cell-selection envelope",
+      "passes": true,
+      "required": true,
+      "detail": "1.52 C <= 3.00 C envelope"
+    },
+    {
+      "id": "CHK-11",
+      "name": "Cable voltage drop stays below 3 %",
+      "passes": true,
+      "required": true,
+      "detail": "maximum 1.0675 % < 3.0000 %"
+    },
+    {
+      "id": "CHK-12",
+      "name": "Cable conductor temperature stays below the insulation limit",
+      "passes": true,
+      "required": true,
+      "detail": "maximum 69.07 C < 105 C"
+    },
+    {
+      "id": "CHK-13",
+      "name": "Emergency ascent energy is held in reserve and excluded from the mission budget",
+      "passes": true,
+      "required": true,
+      "detail": "2.315 Wh raw / 2.894 Wh held <= 384.80 Wh reserve; not in the 1072.00 Wh mission budget"
+    },
+    {
+      "id": "CHK-14",
+      "name": "BMS matrix covers all required protection functions",
+      "passes": true,
+      "required": true,
+      "detail": "14 rows; missing functions: none"
+    },
+    {
+      "id": "CHK-15",
+      "name": "BMS actuator effects are safe (no payload release, thrusters safe)",
+      "passes": true,
+      "required": true,
+      "detail": "payload release inhibited in all 14 rows: True; 12 protective rows with a safe thruster state: True"
+    },
+    {
+      "id": "CHK-16",
+      "name": "Depth-hold duty cycle stays within the vertical-thruster allocation",
+      "passes": true,
+      "required": true,
+      "detail": "mission duty 5.00 %; worst-case hold duty 1.50 %"
+    },
+    {
+      "id": "CHK-17",
+      "name": "Usable energy supports the 4 h mission at average load",
+      "passes": true,
+      "required": true,
+      "detail": "endurance 4.59 h >= 4.00 h"
+    },
+    {
+      "id": "LIM-01",
+      "name": "Limitation: counter-current scenario is correctly detected as insufficient",
+      "passes": true,
+      "required": false,
+      "detail": "required 2475.00 Wh > pack 1924.00 Wh; deficit 551.00 Wh"
+    }
+  ],
+  "summary": {
+    "status": "PASS_WITH_LIMITATION",
+    "average_load_w": 268.0,
+    "peak_load_w": 2440.0,
+    "mission_energy_wh": 1072.0,
+    "required_installed_energy_wh": 1675.0,
+    "pack_nominal_energy_wh": 1924.0,
+    "pack_usable_energy_wh": 1231.36,
+    "nominal_margin_wh": 159.36,
+    "nominal_margin_percent": 14.87,
+    "peak_current_48v_a": 50.833,
+    "peak_current_40v_a": 61.0,
+    "cable_max_drop_percent": 1.0675,
+    "cable_max_conductor_temp_c": 69.071,
+    "counter_current_total_w": 396.0,
+    "counter_current_required_wh": 2475.0,
+    "counter_current_status": "insufficient",
+    "emergency_ascent_held_wh": 2.894,
+    "depth_hold_mission_duty_cycle": 0.05,
+    "checks_total": 18,
+    "checks_passed": 18,
+    "required_checks_failed": [],
+    "overall_pass": true
+  },
+  "limitations": [
+    "The counter-current scenario (1.5 m/s ground speed against 0.5 m/s head current) needs 2475.00 Wh installed against a 1924.00 Wh pack; the 4 h mission is not achievable in that condition without a larger pack or a shorter mission."
+  ]
+}

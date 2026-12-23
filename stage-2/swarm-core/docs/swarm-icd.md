@@ -15,6 +15,7 @@ This ICD defines how the Stage 2 projects navigate and coordinate as one civil s
 | `CREWED_BRAIN` | 03 | Coordinate, propose tasks and delegation, record crew decisions. Never releases. |
 | `UNCREWED_AIRCRAFT` | 01 | Autonomous member: validate, execute, report, own lost-link plan. |
 | `GROUND_ROBOT` | 02 | Autonomous member: validate coordinates, run its placement gate, propose placement. |
+| `UNDERWATER_VEHICLE` | 04 | Autonomous underwater member: validate depth/geofence/energy, run its payload gate, surface on lost link. |
 | `RELAY_NODE` | any | Optional communication relay with no release authority. |
 
 ## 3. Navigation frame
@@ -53,7 +54,7 @@ This ICD defines how the Stage 2 projects navigate and coordinate as one civil s
 | `LOST_LINK_PLAN` | Member | `plan_id action rally_point max_duration_s autonomous` |
 | `BRAIN_HEARTBEAT` | Brain | `position heading_deg authority_mode swarm_mode members_expected` |
 
-Task kinds: `INSPECT MAP RELAY PAYLOAD_DROP HANDOFF RETURN_HOME SCREEN`. Authority modes: `AUTONOMOUS HITL HOTL MANUAL CONTINGENCY`. Lost-link actions: `RETURN_HOME HOLD LAND`.
+Task kinds: `INSPECT MAP RELAY PAYLOAD_DROP HANDOFF RETURN_HOME SCREEN`. Authority modes: `AUTONOMOUS HITL HOTL MANUAL CONTINGENCY`. Lost-link actions: `RETURN_HOME HOLD LAND SURFACE` (`SURFACE` is the underwater member default).
 
 ## 5. Authentication and anti-replay
 
@@ -71,7 +72,7 @@ Task kinds: `INSPECT MAP RELAY PAYLOAD_DROP HANDOFF RETURN_HOME SCREEN`. Authori
 
 ## 7. Lost link
 
-- Each member keeps a heartbeat age. After its own timeout it computes and executes its own plan (`RETURN_HOME` by default) without waiting for the brain.
+- Each member keeps a heartbeat age. After its own timeout it computes and executes its own plan without waiting for the brain: `RETURN_HOME` for air/ground members and `SURFACE` for the underwater member, whose rally point is at the surface.
 - The brain detects lost links independently and records them; it never assumes a member is following.
 - On link restoration the member resumes normal operation; the plan is cleared.
 
@@ -86,6 +87,7 @@ Deterministic scoring over capable members: proximity (500 m scale), link qualit
 | 01 | `07-mission-autonomy-and-failsafe/src/mission_autonomy/swarm_link.py` | `07-mission-autonomy-and-failsafe/tests/test_p7_swarm_link.py` |
 | 02 | `07-mission-comms-and-hmi/swarm/robot_link.py` | `11-configuration-and-toolchain/tests/test_swarm_link.py` |
 | 03 | `08-mission-autonomy-and-crew-station/swarm/crewed_brain.py` | `08-mission-autonomy-and-crew-station/swarm/tests/test_crewed_brain.py` |
+| 04 | `08-mission-and-swarm/swarm/auv_link.py` | `08-mission-and-swarm/tests/test_auv_link.py` |
 
 Shared package: `stage-2/swarm-core/` (`swarm_core`). Cross-project scenarios: `swarm_core.scenarios` and `evidence/swarm_scenarios.json`.
 

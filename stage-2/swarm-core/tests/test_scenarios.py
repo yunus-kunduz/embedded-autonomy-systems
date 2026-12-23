@@ -11,6 +11,7 @@ from swarm_core.scenarios import (
     scenario_joint_navigation,
     scenario_lost_link,
     scenario_payload_delegation,
+    scenario_underwater_member,
 )
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "evidence" / "swarm_scenarios.json"
@@ -22,7 +23,7 @@ def _by_name(results: list[ScenarioResult], name: str) -> ScenarioResult:
 
 def test_all_scenarios_pass() -> None:
     results = run_all()
-    assert len(results) == 6
+    assert len(results) == 7
     for result in results:
         failed = [check for check in result.checks if not check[1]]
         assert result.passes, f"{result.name} failed: {failed}"
@@ -43,6 +44,12 @@ def test_payload_delegation_is_uncrewed_first() -> None:
     result = scenario_payload_delegation()
     assert result.passes
     assert result.metrics["proposal_3"] == "UNCREWED"
+
+
+def test_underwater_member_surfaces_on_lost_link() -> None:
+    result = scenario_underwater_member()
+    assert result.passes
+    assert result.metrics["auv"]["lost_link_plan"]["action"] == "SURFACE"
 
 
 def test_lost_link_is_independent() -> None:

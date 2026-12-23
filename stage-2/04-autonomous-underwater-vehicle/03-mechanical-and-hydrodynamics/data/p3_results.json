@@ -1,0 +1,551 @@
+{
+  "schema": "auv-p3-results/1.0",
+  "parameter_sha256": "7f03397638fc7cb9ab9d07c843fcf0871b25a1dbbe852a83dfd7de1a3ee27ddd",
+  "summary": {
+    "checks_total": 17,
+    "checks_passed": 17,
+    "checks_failed": 0,
+    "overall_pass": true,
+    "limitations_open": 1,
+    "mass_budget_closes": false,
+    "hull_structural_mass_kg": 44.034448,
+    "mass_margin_kg": -2.234448,
+    "selected_wall_thickness_mm": 10.0
+  },
+  "hydrostatics": {
+    "seawater_density_kg_m3": 1025.0,
+    "gravity_m_s2": 9.81,
+    "atmospheric_pressure_pa": 101325.0,
+    "internal_pressure_pa": 101325.0,
+    "design_depth_m": 100.0,
+    "table": [
+      {
+        "depth_m": 0.0,
+        "absolute_pressure_pa": 101325.0,
+        "absolute_pressure_bar": 1.01325,
+        "differential_pressure_pa": 0.0,
+        "differential_pressure_bar": 0.0
+      },
+      {
+        "depth_m": 10.0,
+        "absolute_pressure_pa": 201877.5,
+        "absolute_pressure_bar": 2.018775,
+        "differential_pressure_pa": 100552.5,
+        "differential_pressure_bar": 1.005525
+      },
+      {
+        "depth_m": 30.0,
+        "absolute_pressure_pa": 402982.5,
+        "absolute_pressure_bar": 4.029825,
+        "differential_pressure_pa": 301657.5,
+        "differential_pressure_bar": 3.016575
+      },
+      {
+        "depth_m": 50.0,
+        "absolute_pressure_pa": 604087.5,
+        "absolute_pressure_bar": 6.040875,
+        "differential_pressure_pa": 502762.5,
+        "differential_pressure_bar": 5.027625
+      },
+      {
+        "depth_m": 100.0,
+        "absolute_pressure_pa": 1106850.0,
+        "absolute_pressure_bar": 11.0685,
+        "differential_pressure_pa": 1005525.0,
+        "differential_pressure_bar": 10.05525
+      },
+      {
+        "depth_m": 200.0,
+        "absolute_pressure_pa": 2112375.0,
+        "absolute_pressure_bar": 21.12375,
+        "differential_pressure_pa": 2011050.0,
+        "differential_pressure_bar": 20.1105
+      },
+      {
+        "depth_m": 500.0,
+        "absolute_pressure_pa": 5128950.0,
+        "absolute_pressure_bar": 51.2895,
+        "differential_pressure_pa": 5027625.0,
+        "differential_pressure_bar": 50.27625
+      },
+      {
+        "depth_m": 1000.0,
+        "absolute_pressure_pa": 10156575.0,
+        "absolute_pressure_bar": 101.56575,
+        "differential_pressure_pa": 10055250.0,
+        "differential_pressure_bar": 100.5525
+      }
+    ],
+    "design_point": {
+      "depth_m": 100.0,
+      "absolute_pressure_pa": 1106850.0,
+      "absolute_pressure_bar": 11.0685,
+      "differential_pressure_pa": 1005525.0,
+      "differential_pressure_bar": 10.05525
+    }
+  },
+  "hull_strength": {
+    "material": "Al 6061-T6",
+    "outside_diameter_m": 0.3,
+    "outside_radius_m": 0.15,
+    "design_differential_pressure_pa": 1005525.0,
+    "required_yield_safety_factor": 1.5,
+    "required_buckling_factor": 2.0,
+    "buckling_imperfection_knockdown": 0.5,
+    "candidates": [
+      {
+        "wall_thickness_mm": 6.0,
+        "mean_diameter_m": 0.294,
+        "hoop_stress_mpa": 25.138125,
+        "axial_stress_mpa": 12.569062,
+        "von_mises_stress_mpa": 21.770255,
+        "yield_safety_factor": 12.677849,
+        "yield_requirement_met": true,
+        "critical_pressure_pa": 717409.291494,
+        "buckling_factor": 0.713467,
+        "knockdown_critical_pressure_pa": 358704.645747,
+        "knockdown_buckling_factor": 0.356734,
+        "buckling_requirement_met": false
+      },
+      {
+        "wall_thickness_mm": 8.0,
+        "mean_diameter_m": 0.292,
+        "hoop_stress_mpa": 18.853594,
+        "axial_stress_mpa": 9.426797,
+        "von_mises_stress_mpa": 16.327691,
+        "yield_safety_factor": 16.903798,
+        "yield_requirement_met": true,
+        "critical_pressure_pa": 1735707.91477,
+        "buckling_factor": 1.726171,
+        "knockdown_critical_pressure_pa": 867853.957385,
+        "knockdown_buckling_factor": 0.863085,
+        "buckling_requirement_met": false
+      },
+      {
+        "wall_thickness_mm": 10.0,
+        "mean_diameter_m": 0.29,
+        "hoop_stress_mpa": 15.082875,
+        "axial_stress_mpa": 7.541437,
+        "von_mises_stress_mpa": 13.062153,
+        "yield_safety_factor": 21.129748,
+        "yield_requirement_met": true,
+        "critical_pressure_pa": 3460678.409734,
+        "buckling_factor": 3.441663,
+        "knockdown_critical_pressure_pa": 1730339.204867,
+        "knockdown_buckling_factor": 1.720832,
+        "buckling_requirement_met": true
+      }
+    ],
+    "minimum_thickness_for_yield_mm": 6.0,
+    "minimum_thickness_for_buckling_mm": 10.0,
+    "selected_wall_thickness_mm": 10.0,
+    "selected": {
+      "wall_thickness_mm": 10.0,
+      "mean_diameter_m": 0.29,
+      "hoop_stress_mpa": 15.082875,
+      "axial_stress_mpa": 7.541437,
+      "von_mises_stress_mpa": 13.062153,
+      "yield_safety_factor": 21.129748,
+      "yield_requirement_met": true,
+      "critical_pressure_pa": 3460678.409734,
+      "buckling_factor": 3.441663,
+      "knockdown_critical_pressure_pa": 1730339.204867,
+      "knockdown_buckling_factor": 1.720832,
+      "buckling_requirement_met": true
+    }
+  },
+  "hull_mass": {
+    "geometry": {
+      "cylinder_length_m": 1.5,
+      "overall_length_m": 1.8,
+      "outside_diameter_m": 0.3,
+      "wall_thickness_mm": 10.0,
+      "end_caps": "two hemispherical caps, outer radius 0.15 m, same 10 mm wall as the cylinder",
+      "material": "Al 6061-T6",
+      "material_density_kg_m3": 2700.0
+    },
+    "cylinder_shell_mass_kg": 36.898006,
+    "end_caps_shell_mass_kg": 7.136442,
+    "hull_structural_mass_kg": 44.034448,
+    "hull_mass_fraction_of_vehicle": 0.733907,
+    "hull_displacement_volume_m3": 0.120166,
+    "hull_displacement_mass_kg": 123.170067,
+    "hull_displacement_ratio_to_vehicle_mass": 2.052834,
+    "mass_budget": {
+      "vehicle_total_mass_kg": 60.0,
+      "remaining_after_hull_kg": 15.965552,
+      "payload_mass_kg": 5.0,
+      "available_for_battery_thrusters_electronics_kg": 10.965552,
+      "estimated_battery_kg": 5.3,
+      "estimated_thrusters_and_escs_kg": 3.9,
+      "estimated_electronics_and_harness_kg": 4.0,
+      "estimated_subsystems_total_kg": 13.2,
+      "estimated_vehicle_mass_kg": 62.234448,
+      "mass_margin_kg": -2.234448,
+      "closes": false,
+      "shortfall_kg": 2.234448
+    },
+    "architecture_upper_length": {
+      "cylinder_length_m": 2.0,
+      "hull_structural_mass_kg": 56.333783,
+      "available_for_subsystems_after_payload_kg": -1.333783,
+      "mass_margin_kg": -14.533783,
+      "closes": false
+    },
+    "max_cylinder_length_for_mass_closure_m": 1.409164
+  },
+  "hull_alternatives": [
+    {
+      "id": "ALT-01",
+      "name": "Al 6061-T6 8 mm with ring stiffeners",
+      "preliminary": true,
+      "wall_thickness_mm": 8.0,
+      "shell_mass_kg": 35.509306,
+      "ring_stiffener_mass_kg": 1.8449,
+      "total_hull_mass_kg": 37.354206,
+      "mass_delta_vs_baseline_kg": -6.680241,
+      "strength_sf_indicative": 16.903798,
+      "buckling_factor_unstiffened": 1.726171,
+      "buckling_requirement_met_unstiffened": false,
+      "note": "Saves mass versus 10 mm; the ring buckling benefit is not quantified here and needs FEA.",
+      "buckling_note": "Long-cylinder factor shown unstiffened; rings force shorter buckling waves and are expected to clear 2.0."
+    },
+    {
+      "id": "ALT-02",
+      "name": "Titanium Grade 5 (Ti-6Al-4V) 8 mm",
+      "preliminary": true,
+      "wall_thickness_mm": 8.0,
+      "shell_mass_kg": 58.261565,
+      "ring_stiffener_mass_kg": 0.0,
+      "total_hull_mass_kg": 58.261565,
+      "mass_delta_vs_baseline_kg": 14.227118,
+      "strength_sf_indicative": 53.896169,
+      "buckling_factor_unstiffened": 2.862717,
+      "buckling_requirement_met_unstiffened": true,
+      "note": "Strength is excellent, but density dominates the buckling-limited mass: 97 % of the 60 kg budget.",
+      "buckling_note": "Classical long-cylinder factor; stronger and stiffer than Al but much denser."
+    },
+    {
+      "id": "ALT-03",
+      "name": "Carbon-fibre composite 10 mm (quasi-isotropic)",
+      "preliminary": true,
+      "wall_thickness_mm": 10.0,
+      "shell_mass_kg": 26.094487,
+      "ring_stiffener_mass_kg": 0.0,
+      "total_hull_mass_kg": 26.094487,
+      "mass_delta_vs_baseline_kg": -17.93996,
+      "strength_sf_indicative": 22.967117,
+      "buckling_factor_unstiffened": 2.961509,
+      "buckling_requirement_met_unstiffened": true,
+      "note": "Largest mass saving; delamination, impact, fatigue, penetrator joints and imperfection sensitivity are unassessed.",
+      "buckling_note": "Indicative membrane modulus only; composite buckling and failure criteria require test and FEA."
+    }
+  ],
+  "buoyancy_and_stability": {
+    "vehicle_mass_kg": 60.0,
+    "weight_n": 588.6,
+    "reserve_buoyancy_mass_equivalent_kg": 1.5,
+    "reserve_buoyancy_force_n": 14.715,
+    "neutral_displacement_volume_m3": 0.058537,
+    "design_displacement_volume_m3": 0.06,
+    "neutral_buoyant_force_n": 588.6,
+    "equivalent_cylinder_length_neutral_m": 0.828123,
+    "cb_above_cg_m": 0.03,
+    "metacentric_height_m": 0.03,
+    "heel_angle_deg": 10.0,
+    "righting_moment_n_m": 3.06628
+  },
+  "hydrodynamics": {
+    "drag_area_cda_m2": 0.025,
+    "propulsion_efficiency": 0.45,
+    "vehicle_length_m": 1.8,
+    "cruise_speed_m_s": 1.5,
+    "max_speed_m_s": 2.5,
+    "table": [
+      {
+        "speed_m_s": 0.5,
+        "dynamic_pressure_pa": 128.125,
+        "drag_force_n": 3.203125,
+        "mechanical_power_w": 1.601562,
+        "electrical_power_w": 3.559028
+      },
+      {
+        "speed_m_s": 1.0,
+        "dynamic_pressure_pa": 512.5,
+        "drag_force_n": 12.8125,
+        "mechanical_power_w": 12.8125,
+        "electrical_power_w": 28.472222
+      },
+      {
+        "speed_m_s": 1.5,
+        "dynamic_pressure_pa": 1153.125,
+        "drag_force_n": 28.828125,
+        "mechanical_power_w": 43.242188,
+        "electrical_power_w": 96.09375
+      },
+      {
+        "speed_m_s": 2.0,
+        "dynamic_pressure_pa": 2050.0,
+        "drag_force_n": 51.25,
+        "mechanical_power_w": 102.5,
+        "electrical_power_w": 227.777778
+      },
+      {
+        "speed_m_s": 2.5,
+        "dynamic_pressure_pa": 3203.125,
+        "drag_force_n": 80.078125,
+        "mechanical_power_w": 200.195312,
+        "electrical_power_w": 444.878472
+      },
+      {
+        "speed_m_s": 3.0,
+        "dynamic_pressure_pa": 4612.5,
+        "drag_force_n": 115.3125,
+        "mechanical_power_w": 345.9375,
+        "electrical_power_w": 768.75
+      }
+    ],
+    "cruise_point": {
+      "speed_m_s": 1.5,
+      "dynamic_pressure_pa": 1153.125,
+      "drag_force_n": 28.828125,
+      "mechanical_power_w": 43.242188,
+      "electrical_power_w": 96.09375
+    },
+    "max_speed_point": {
+      "speed_m_s": 2.5,
+      "dynamic_pressure_pa": 3203.125,
+      "drag_force_n": 80.078125,
+      "mechanical_power_w": 200.195312,
+      "electrical_power_w": 444.878472
+    },
+    "reynolds": {
+      "speed_m_s": 1.5,
+      "length_m": 1.8,
+      "dynamic_viscosity_pa_s": 0.00105,
+      "kinematic_viscosity_m2_s": 1e-06,
+      "reynolds_number": 2635714.285714
+    }
+  },
+  "thrusters": {
+    "thruster_rating_n": 50.0,
+    "sizing_margin": 1.3,
+    "cruise_drag_n": 28.828125,
+    "max_speed_drag_n": 80.078125,
+    "required_thrust_cruise_n": 37.476562,
+    "required_thrust_max_speed_n": 104.101562,
+    "thruster_count_cruise": 1,
+    "thruster_count_max_speed": 3,
+    "thruster_count_max_speed_no_margin": 2,
+    "installed_thrust_cruise_n": 50.0,
+    "installed_thrust_max_speed_n": 150.0,
+    "thruster_utilisation_max_speed": 0.69401
+  },
+  "vertical_transit": {
+    "ascent_rate_m_s": 0.6,
+    "descent_rate_m_s": 0.5,
+    "transit_depth_m": 100.0,
+    "ascent_drag_force_n": 4.6125,
+    "descent_drag_force_n": 3.203125,
+    "vertical_thrust_estimate_ascent_n": 4.6125,
+    "vertical_thrust_estimate_descent_n": 3.203125,
+    "ascent_thrust_with_reserve_n": 0.0,
+    "descent_thrust_with_reserve_n": 17.918125,
+    "ascent_time_s": 166.666667,
+    "descent_time_s": 200.0,
+    "ascent_mechanical_power_w": 2.7675,
+    "ascent_electrical_power_w": 6.15,
+    "ascent_electrical_energy_j": 1025.0,
+    "descent_electrical_energy_j": 711.805556,
+    "potential_energy_100m_j": 58860.0,
+    "trim_assumption": "Neutral (ballasted); vertical thrust covers drag only."
+  },
+  "checks": [
+    {
+      "id": "CHK-PRS-01",
+      "name": "Absolute pressure at 100 m design depth",
+      "passes": true,
+      "computed": 1106850.0,
+      "expected": 1106850.0,
+      "tolerance": 1.0,
+      "comparison": "absolute",
+      "unit": "Pa"
+    },
+    {
+      "id": "CHK-PRS-02",
+      "name": "Differential pressure at 100 m against 1 atm internal",
+      "passes": true,
+      "computed": 1005525.0,
+      "expected": 1005525.0,
+      "tolerance": 1.0,
+      "comparison": "absolute",
+      "unit": "Pa"
+    },
+    {
+      "id": "CHK-STR-01",
+      "name": "Hull yield safety factor at selected wall thickness",
+      "passes": true,
+      "computed": 21.129748,
+      "expected": 1.5,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "-"
+    },
+    {
+      "id": "CHK-STR-02",
+      "name": "Hull external-pressure buckling factor at selected wall thickness",
+      "passes": true,
+      "computed": 3.441663,
+      "expected": 2.0,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "-"
+    },
+    {
+      "id": "CHK-BUO-01",
+      "name": "Vehicle weight from 60 kg mass",
+      "passes": true,
+      "computed": 588.6,
+      "expected": 588.6,
+      "tolerance": 0.01,
+      "comparison": "absolute",
+      "unit": "N"
+    },
+    {
+      "id": "CHK-BUO-02",
+      "name": "Positive reserve buoyancy",
+      "passes": true,
+      "computed": 1.5,
+      "expected": 1.5,
+      "tolerance": 0.001,
+      "comparison": "minimum",
+      "unit": "kg"
+    },
+    {
+      "id": "CHK-BUO-03",
+      "name": "Righting moment at 10 deg heel with CB 30 mm above CG",
+      "passes": true,
+      "computed": 3.06628,
+      "expected": 3.07,
+      "tolerance": 0.01,
+      "comparison": "absolute",
+      "unit": "N.m"
+    },
+    {
+      "id": "CHK-DYN-01",
+      "name": "Drag force at 1.5 m/s cruise",
+      "passes": true,
+      "computed": 28.828125,
+      "expected": 28.83,
+      "tolerance": 0.05,
+      "comparison": "absolute",
+      "unit": "N"
+    },
+    {
+      "id": "CHK-DYN-02",
+      "name": "Electrical power at 1.5 m/s cruise",
+      "passes": true,
+      "computed": 96.09375,
+      "expected": 96.1,
+      "tolerance": 0.5,
+      "comparison": "absolute",
+      "unit": "W"
+    },
+    {
+      "id": "CHK-DYN-03",
+      "name": "Reynolds number at 1.5 m/s over 1.8 m",
+      "passes": true,
+      "computed": 2635714.285714,
+      "expected": 2640000.0,
+      "tolerance": 10000.0,
+      "comparison": "absolute",
+      "unit": "-"
+    },
+    {
+      "id": "CHK-THR-01",
+      "name": "Installed thrust at max speed covers the 1.3 sizing margin",
+      "passes": true,
+      "computed": 150.0,
+      "expected": 104.101562,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "N"
+    },
+    {
+      "id": "CHK-THR-02",
+      "name": "Number of 50 N-class thrusters at max speed",
+      "passes": true,
+      "computed": 3.0,
+      "expected": 3.0,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "-"
+    },
+    {
+      "id": "CHK-VER-01",
+      "name": "Ascent time from 100 m at 0.6 m/s",
+      "passes": true,
+      "computed": 166.666667,
+      "expected": 166.67,
+      "tolerance": 1.0,
+      "comparison": "absolute",
+      "unit": "s"
+    },
+    {
+      "id": "CHK-VER-02",
+      "name": "Ascent electrical energy from 100 m",
+      "passes": true,
+      "computed": 1025.0,
+      "expected": 1025.0,
+      "tolerance": 5.0,
+      "comparison": "absolute",
+      "unit": "J"
+    },
+    {
+      "id": "CHK-MAS-01",
+      "name": "Mass remaining after the hull covers the 5 kg payload",
+      "passes": true,
+      "computed": 15.965552,
+      "expected": 5.0,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "kg"
+    },
+    {
+      "id": "CHK-ALT-01",
+      "name": "Composite alternative saves hull mass versus the 10 mm Al baseline",
+      "passes": true,
+      "computed": 17.93996,
+      "expected": 0.0,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "kg"
+    },
+    {
+      "id": "CHK-ALT-02",
+      "name": "Titanium alternative meets the buckling factor (unstiffened)",
+      "passes": true,
+      "computed": 2.862717,
+      "expected": 2.0,
+      "tolerance": 0.0,
+      "comparison": "minimum",
+      "unit": "-"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIM-MASS-01",
+      "name": "Pressure-hull mass does not close within the 60 kg vehicle budget",
+      "status": "open",
+      "severity": "major",
+      "hull_structural_mass_kg": 44.034448,
+      "hull_mass_fraction_of_vehicle": 0.733907,
+      "available_after_hull_and_payload_kg": 10.965552,
+      "estimated_subsystems_kg": 13.2,
+      "mass_margin_kg": -2.234448,
+      "shortfall_kg": 2.234448,
+      "statement": "The 10 mm Al hull at the 1.5-2.0 m architecture length consumes most of the 60 kg budget; the nominal battery/thruster/electronics estimate exceeds the mass left after the 5 kg payload. The pressure hull alone also displaces more seawater than the whole vehicle weighs, so a 60 kg vehicle would need large trim ballast. The hull architecture must be revisited.",
+      "action": "Revisit the hull architecture (shorter pressure hull, 8 mm ring-stiffened wall or composite) and re-run P3 before CDR."
+    }
+  ]
+}

@@ -56,8 +56,8 @@ __all__ = [
     "allocate_task",
     "decode_message",
     "encode_message",
-    "make_message",
     "geo_to_local",
     "local_to_geo",
+    "make_message",
     "propose_payload_member",
 ]

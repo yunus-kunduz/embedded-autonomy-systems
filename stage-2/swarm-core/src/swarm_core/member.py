@@ -179,7 +179,8 @@ class SwarmMember:
     def _move_toward(self, target: LocalPoint, dt: float) -> None:
         dx = target.x_m - self.position.x_m
         dy = target.y_m - self.position.y_m
-        distance = math.hypot(dx, dy)
+        dz = target.z_m - self.position.z_m
+        distance = math.sqrt(dx * dx + dy * dy + dz * dz)
         if distance < 1e-6:
             return
         self.heading_deg = (math.degrees(math.atan2(dx, dy)) + 360.0) % 360.0
@@ -187,7 +188,7 @@ class SwarmMember:
         self.position = LocalPoint(
             self.position.x_m + dx / distance * travel,
             self.position.y_m + dy / distance * travel,
-            self.position.z_m,
+            self.position.z_m + dz / distance * travel,
         )
 
     def _enter_lost_link(self, now_s: float) -> None:

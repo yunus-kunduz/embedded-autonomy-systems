@@ -1,0 +1,369 @@
+{
+  "module": "07-guidance-and-control",
+  "project": "industrial-survey-auv",
+  "parameters_file": "data/p7_parameters.json",
+  "metrics": {
+    "scenario": {
+      "seed": 20261223,
+      "depth_dt_s": 0.01,
+      "heading_dt_s": 0.01,
+      "thruster_limit_n": 250.0,
+      "current_speed_mps": 0.5,
+      "yaw_disturbance_nm": 6.0
+    },
+    "depth_step": {
+      "start_depth_m": 10.0,
+      "target_depth_m": 20.0,
+      "acceptance_m": 0.1,
+      "nominal": {
+        "rise_time_s": 11.46,
+        "overshoot_pct": 1.728349,
+        "settling_time_s": 17.28,
+        "settling_time_acceptance_s": 35.06,
+        "steady_state_error_m": -0.0012,
+        "peak_depth_m": 20.172835,
+        "final_depth_m": 19.9988,
+        "max_thrust_n": 400.0,
+        "velocity_limit_hit": true,
+        "disturbance_max_deviation_m": 0.0,
+        "disturbance_settling_s": 0.0
+      },
+      "current_0p5_mps": {
+        "rise_time_s": 11.46,
+        "overshoot_pct": 2.262268,
+        "settling_time_s": 27.72,
+        "settling_time_acceptance_s": 33.44,
+        "steady_state_error_m": -0.00327,
+        "peak_depth_m": 20.226227,
+        "final_depth_m": 19.99673,
+        "max_thrust_n": 400.0,
+        "velocity_limit_hit": true,
+        "disturbance_max_deviation_m": 0.52173,
+        "disturbance_settling_s": 12.72
+      }
+    },
+    "heading_step": {
+      "step_deg": 30.0,
+      "acceptance_deg": 2.0,
+      "nominal": {
+        "rise_time_s": 1.24,
+        "overshoot_pct": 2.048395,
+        "settling_time_s": 3.06,
+        "settling_time_acceptance_s": 1.6,
+        "steady_state_error_deg": 0.006604,
+        "peak_heading_deg": 30.614519,
+        "final_heading_deg": 30.006604,
+        "max_moment_nm": 18.325957,
+        "moment_limit_hit": false,
+        "disturbance_max_deviation_deg": 0.0,
+        "disturbance_settling_s": 0.0
+      },
+      "current_disturbance": {
+        "rise_time_s": 1.24,
+        "overshoot_pct": 30.899612,
+        "settling_time_s": 31.87,
+        "settling_time_acceptance_s": 22.37,
+        "steady_state_error_deg": 0.359643,
+        "peak_heading_deg": 39.269884,
+        "final_heading_deg": 30.359643,
+        "max_moment_nm": 18.325957,
+        "moment_limit_hit": false,
+        "disturbance_max_deviation_deg": 9.269884,
+        "disturbance_settling_s": 23.87
+      }
+    },
+    "allocation": {
+      "rank": 4,
+      "rows": [
+        "surge",
+        "sway",
+        "yaw",
+        "heave"
+      ],
+      "thruster_names": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "V5",
+        "V6",
+        "V7",
+        "V8"
+      ],
+      "thruster_kinds": [
+        "horizontal",
+        "horizontal",
+        "horizontal",
+        "horizontal",
+        "vertical",
+        "vertical",
+        "vertical",
+        "vertical"
+      ],
+      "matrix": [
+        [
+          0.707107,
+          -0.707107,
+          -0.707107,
+          0.707107,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.707107,
+          0.707107,
+          -0.707107,
+          -0.707107,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.318198,
+          0.318198,
+          0.954594,
+          0.954594,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "nominal": {
+        "thrust_n": [
+          71.496352,
+          -13.356461,
+          -41.640733,
+          43.212081,
+          15.0,
+          15.0,
+          15.0,
+          15.0
+        ],
+        "max_abs_thrust_n": 71.496352,
+        "saturated": false,
+        "achieved_wrench": [
+          120.0,
+          40.0,
+          20.0,
+          60.0
+        ],
+        "achieved_wrench_clamped": [
+          120.0,
+          40.0,
+          20.0,
+          60.0
+        ],
+        "demanded_wrench": [
+          120.0,
+          40.0,
+          20.0,
+          60.0
+        ]
+      },
+      "overdemand": {
+        "thrust_n": [
+          252.397837,
+          -30.444875,
+          -136.510892,
+          146.33182,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "max_abs_thrust_n": 252.397837,
+        "saturated": true,
+        "achieved_wrench": [
+          400.0,
+          150.0,
+          80.0,
+          200.0
+        ],
+        "achieved_wrench_clamped": [
+          398.304473,
+          148.304473,
+          79.237013,
+          200.0
+        ],
+        "demanded_wrench": [
+          400.0,
+          150.0,
+          80.0,
+          200.0
+        ]
+      },
+      "pinv_residual_left": 1.1102230246251565e-16,
+      "pinv_residual_right": 1.1102230246251565e-16,
+      "identity_residual": 2.220446049250313e-16
+    },
+    "failures": [
+      {
+        "failed_thruster": "H2",
+        "rank": 4,
+        "rank_horizontal": 3,
+        "surge_controllable": true,
+        "sway_controllable": true,
+        "yaw_controllable": true,
+        "heave_controllable": true,
+        "degraded_thrust_n": [
+          58.139887,
+          0.0,
+          -54.997141,
+          56.568488,
+          14.999996,
+          14.999996,
+          14.999996,
+          14.999996
+        ],
+        "max_abs_thrust_n": 58.139887,
+        "saturated": false,
+        "achieved_wrench": [
+          119.999921,
+          39.999998,
+          19.999998,
+          59.999985
+        ],
+        "demanded_wrench": [
+          120.0,
+          40.0,
+          20.0,
+          60.0
+        ]
+      },
+      {
+        "failed_thruster": "V5",
+        "rank": 4,
+        "rank_horizontal": 3,
+        "surge_controllable": true,
+        "sway_controllable": true,
+        "yaw_controllable": true,
+        "heave_controllable": true,
+        "degraded_thrust_n": [
+          71.496306,
+          -13.356466,
+          -41.640715,
+          43.212056,
+          0.0,
+          19.999993,
+          19.999993,
+          19.999993
+        ],
+        "max_abs_thrust_n": 71.496306,
+        "saturated": false,
+        "achieved_wrench": [
+          119.99994,
+          39.999969,
+          19.999977,
+          59.99998
+        ],
+        "demanded_wrench": [
+          120.0,
+          40.0,
+          20.0,
+          60.0
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "GNC-DEP-01",
+      "name": "Depth step steady-state error within acceptance",
+      "passes": true,
+      "detail": "steady-state error -0.0012 m (acceptance +/-0.1 m)"
+    },
+    {
+      "id": "GNC-DEP-02",
+      "name": "Depth step overshoot acceptable",
+      "passes": true,
+      "detail": "overshoot 1.728349% (limit 5%)"
+    },
+    {
+      "id": "GNC-DEP-03",
+      "name": "Depth step settling time acceptable",
+      "passes": true,
+      "detail": "settling 17.28 s in +/-0.2 m band (rise 11.46 s)"
+    },
+    {
+      "id": "GNC-HEA-01",
+      "name": "Heading step steady-state error within acceptance",
+      "passes": true,
+      "detail": "steady-state error 0.006604 deg (acceptance +/-2.0 deg)"
+    },
+    {
+      "id": "GNC-HEA-02",
+      "name": "Heading step overshoot acceptable",
+      "passes": true,
+      "detail": "overshoot 2.048395% (limit 10%)"
+    },
+    {
+      "id": "GNC-HEA-03",
+      "name": "Heading step settling time acceptable",
+      "passes": true,
+      "detail": "settling 3.06 s in +/-0.6 deg band (rise 1.24 s)"
+    },
+    {
+      "id": "GNC-ALL-01",
+      "name": "Allocation matrix has full rank 4",
+      "passes": true,
+      "detail": "rank 4 of 4 (8 thrusters)"
+    },
+    {
+      "id": "GNC-ALL-02",
+      "name": "Pseudo-inverse satisfies the Moore-Penrose identities",
+      "passes": true,
+      "detail": "|B B+ B - B| 1.11e-16, |B+ B B+ - B+| 1.11e-16, |B B+ - I| 2.22e-16"
+    },
+    {
+      "id": "GNC-ALL-03",
+      "name": "Nominal allocation stays within thruster saturation limits",
+      "passes": true,
+      "detail": "max thruster 71.496352 N (limit 250.0 N)"
+    },
+    {
+      "id": "GNC-ALL-04",
+      "name": "Over-demand command is correctly flagged as saturated",
+      "passes": true,
+      "detail": "max thruster 252.397837 N (limit 250.0 N)"
+    },
+    {
+      "id": "GNC-FAI-01",
+      "name": "Depth and heading remain controllable after one-thruster failure",
+      "passes": true,
+      "detail": "H2: rank 4, heave=True, yaw=True; V5: rank 4, heave=True, yaw=True"
+    },
+    {
+      "id": "GNC-CUR-01",
+      "name": "Depth rejects a 0.5 m/s current disturbance",
+      "passes": true,
+      "detail": "steady-state error -0.00327 m under 0.5 m/s current"
+    },
+    {
+      "id": "GNC-CUR-02",
+      "name": "Heading rejects a current-induced yaw disturbance",
+      "passes": true,
+      "detail": "steady-state error 0.359643 deg under 6.0 N m disturbance"
+    },
+    {
+      "id": "GNC-DET-03",
+      "name": "Repeated runs are bit-identical (no wall-clock input)",
+      "passes": true,
+      "detail": "sha256(metrics) 9a0d87e8b7bf0be1 vs 9a0d87e8b7bf0be1"
+    }
+  ],
+  "all_checks_pass": true
+}

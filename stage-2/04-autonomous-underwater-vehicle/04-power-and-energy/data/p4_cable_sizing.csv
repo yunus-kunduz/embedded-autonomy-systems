@@ -1,0 +1,5 @@
+id,case,current_a,bus_voltage_v,current_density_a_per_mm2,loop_resistance_ohm,voltage_drop_v,voltage_drop_percent,loss_w,thermal_resistance_k_per_w,temperature_rise_k,ambient_c,conductor_temp_c,insulation_limit_c,voltage_drop_limit_percent,voltage_drop_ok,temperature_ok
+CBL-01,Average mission load,5.583,48.0,0.558,0.007,0.0391,0.0814,0.2182,1.5,0.327,30.0,30.327,105.0,3.0,True,True
+CBL-02,Peak at 48 V nominal,50.833,48.0,5.083,0.007,0.3558,0.7413,18.0882,1.5,27.132,30.0,57.132,105.0,3.0,True,True
+CBL-03,Specified 60 A sizing case,60.0,48.0,6.0,0.007,0.42,0.875,25.2,1.5,37.8,30.0,67.8,105.0,3.0,True,True
+CBL-04,Peak at 40 V pack minimum,61.0,40.0,6.1,0.007,0.427,1.0675,26.047,1.5,39.071,30.0,69.071,105.0,3.0,True,True

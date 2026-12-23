@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "project": "stage-2/04-autonomous-underwater-vehicle",
+  "revision": "P2-RevA",
+  "state_machines": [
+    {
+      "id": "SM-MIS-001",
+      "name": "Mission state machine",
+      "states": ["PRELAUNCH", "DESCENT", "TRANSIT", "MISSION", "PAYLOAD_HOLD", "ASCENT", "SURFACE", "RECOVERY", "EMERGENCY", "TERMINATED"],
+      "initial": "PRELAUNCH",
+      "transitions": [
+        {"from": "PRELAUNCH", "to": "DESCENT", "event": "launch_confirmed"},
+        {"from": "DESCENT", "to": "TRANSIT", "event": "working_depth_reached"},
+        {"from": "TRANSIT", "to": "MISSION", "event": "survey_start"},
+        {"from": "MISSION", "to": "PAYLOAD_HOLD", "event": "site_reached_and_approved"},
+        {"from": "PAYLOAD_HOLD", "to": "MISSION", "event": "payload_complete"},
+        {"from": "MISSION", "to": "ASCENT", "event": "mission_complete_or_energy_limit"},
+        {"from": "ASCENT", "to": "SURFACE", "event": "surface_reached"},
+        {"from": "SURFACE", "to": "RECOVERY", "event": "support_vessel_ready"},
+        {"from": "RECOVERY", "to": "TERMINATED", "event": "power_off"},
+        {"from": "DESCENT", "to": "EMERGENCY", "event": "leak_or_overdepth_or_power_fault"},
+        {"from": "TRANSIT", "to": "EMERGENCY", "event": "leak_or_overdepth_or_power_fault"},
+        {"from": "MISSION", "to": "EMERGENCY", "event": "leak_or_overdepth_or_power_fault"},
+        {"from": "PAYLOAD_HOLD", "to": "EMERGENCY", "event": "leak_or_overdepth_or_power_fault"},
+        {"from": "EMERGENCY", "to": "SURFACE", "event": "ascent_complete"},
+        {"from": "EMERGENCY", "to": "TERMINATED", "event": "unrecoverable"}
+      ],
+      "global_transitions": [
+        {"to": "EMERGENCY", "event": "safety_mcu_ascent_or_motor_disable"},
+        {"to": "TERMINATED", "event": "operator_abort_and_power_off"}
+      ]
+    },
+    {
+      "id": "SM-PWR-001",
+      "name": "Power and battery state machine",
+      "states": ["OFF", "PRECHARGE", "READY", "MISSION", "RESERVE", "ISOLATED", "EMERGENCY_RESERVE"],
+      "initial": "OFF",
+      "transitions": [
+        {"from": "OFF", "to": "PRECHARGE", "event": "power_on_and_bms_ok"},
+        {"from": "PRECHARGE", "to": "READY", "event": "bus_stable"},
+        {"from": "READY", "to": "MISSION", "event": "mission_start"},
+        {"from": "MISSION", "to": "RESERVE", "event": "soc_below_reserve"},
+        {"from": "RESERVE", "to": "EMERGENCY_RESERVE", "event": "ascent_required"},
+        {"from": "MISSION", "to": "ISOLATED", "event": "overcurrent_or_overtemp_or_isolation_fault"},
+        {"from": "RESERVE", "to": "ISOLATED", "event": "overcurrent_or_overtemp_or_isolation_fault"},
+        {"from": "ISOLATED", "to": "EMERGENCY_RESERVE", "event": "safety_battery_only"}
+      ],
+      "global_transitions": [
+        {"to": "ISOLATED", "event": "bms_hard_trip"},
+        {"to": "EMERGENCY_RESERVE", "event": "safety_mcu_ascent"}
+      ]
+    },
+    {
+      "id": "SM-PAY-001",
+      "name": "Single payload gate state machine",
+      "states": ["SAFE", "ARMED", "APPROVAL_PENDING", "RELEASED", "FAULT_LOCKED"],
+      "initial": "SAFE",
+      "transitions": [
+        {"from": "SAFE", "to": "ARMED", "event": "physical_arm_and_interlocks_valid"},
+        {"from": "ARMED", "to": "APPROVAL_PENDING", "event": "operator_requests_release"},
+        {"from": "APPROVAL_PENDING", "to": "RELEASED", "event": "operator_approves_and_all_interlocks_valid"},
+        {"from": "APPROVAL_PENDING", "to": "ARMED", "event": "approval_expired_or_denied"},
+        {"from": "ARMED", "to": "SAFE", "event": "disarm_or_inhibit"},
+        {"from": "RELEASED", "to": "FAULT_LOCKED", "event": "cell_used_latch"},
+        {"from": "ARMED", "to": "FAULT_LOCKED", "event": "interlock_fault_or_service_required"}
+      ],
+      "release_interlocks": [
+        "operator_approval",
+        "site_surveyed",
+        "depth_envelope",
+        "inventory_cell",
+        "mass_cg",
+        "navigation_valid",
+        "link_or_local_authority",
+        "vehicle_health",
+        "payload_door",
+        "area_clear"
+      ]
+    }
+  ]
+}

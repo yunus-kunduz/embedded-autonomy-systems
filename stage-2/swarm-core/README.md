@@ -5,6 +5,7 @@ Shared interoperability package for the Stage 2 projects:
 - **Project 03** (`03-crewed-swarm-aircraft`) is the crewed coordination brain.
 - **Project 01** (`01-autonomous-aircraft`) is an autonomous uncrewed aircraft member.
 - **Project 02** (`02-biomimetic-marker-robot`) is an autonomous ground robot member.
+- **Project 04** (`04-autonomous-underwater-vehicle`) is an autonomous underwater member with acoustic-link latency and a surface lost-link plan.
 
 The package gives every member the same versioned message contract, the same
 `LOCAL_NED` navigation frame (with a WGS-84 tangent-plane bridge for Project 01),

@@ -1,0 +1,82 @@
+{
+  "project": "industrial-survey-auv",
+  "module": "06-navigation-and-fusion",
+  "seed": 20261223,
+  "duration_s": 300.0,
+  "filter_dt_s": 0.02,
+  "sensor_rates_hz": {
+    "imu": 200.0,
+    "dvl": 5.0,
+    "depth": 10.0,
+    "gnss": 1.0
+  },
+  "mission": {
+    "speed_mps": 1.5,
+    "speed_ramp_s": 5.0,
+    "max_turn_rate_degps": 10.0,
+    "turn_gain": 0.8,
+    "depth_gain": 0.35,
+    "depth_rate_limit_mps": 0.6,
+    "heading_schedule": [
+      [0.0, 0.0],
+      [20.0, 90.0],
+      [70.0, 180.0],
+      [120.0, 270.0],
+      [170.0, 0.0],
+      [220.0, 90.0],
+      [270.0, 180.0]
+    ],
+    "depth_schedule": [
+      [0.0, 0.0],
+      [10.0, 20.0],
+      [70.0, 15.0],
+      [130.0, 25.0],
+      [190.0, 20.0],
+      [250.0, 22.0]
+    ]
+  },
+  "imu": {
+    "accel_noise_mps2": 0.02,
+    "gyro_noise_radps": 0.0005,
+    "accel_bias_mps2": [0.05, -0.03, 0.02],
+    "gyro_bias_radps": 0.002,
+    "accel_bias_walk": 0.0005,
+    "gyro_bias_walk": 0.00001
+  },
+  "dvl": {
+    "noise_mps": 0.01,
+    "dropout_start_s": 120.0,
+    "dropout_end_s": 180.0,
+    "outlier_time_s": 210.0,
+    "outlier_mps": 3.0
+  },
+  "depth_sensor": {
+    "noise_m": 0.05
+  },
+  "gnss": {
+    "noise_m": 1.0,
+    "surface_depth_m": 0.5
+  },
+  "compass": {
+    "noise_deg": 1.0,
+    "rate_hz": 2.0,
+    "note": "AHRS magnetic heading; absolute yaw is unobservable from body-frame DVL and IMU alone"
+  },
+  "eskf": {
+    "initial_sigma": {
+      "position_m": 1.0,
+      "velocity_mps": 0.5,
+      "attitude_deg": 1.0,
+      "gyro_bias_radps": 0.005,
+      "accel_bias_mps2": 0.05
+    },
+    "gate_probability": 0.999,
+    "gate_thresholds": {
+      "dof1": 10.828,
+      "dof3": 16.266
+    }
+  },
+  "mission_manager": {
+    "position_std_warn_m": 2.0
+  }
+}

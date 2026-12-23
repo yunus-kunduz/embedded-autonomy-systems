@@ -24,6 +24,7 @@ MEMBER_ROLES: tuple[str, ...] = (
     "CREWED_BRAIN",
     "UNCREWED_AIRCRAFT",
     "GROUND_ROBOT",
+    "UNDERWATER_VEHICLE",
     "RELAY_NODE",
 )
 TASK_KINDS: tuple[str, ...] = (
@@ -42,7 +43,7 @@ AUTHORITY_MODES: tuple[str, ...] = (
     "MANUAL",
     "CONTINGENCY",
 )
-LOST_LINK_ACTIONS: tuple[str, ...] = ("RETURN_HOME", "HOLD", "LAND")
+LOST_LINK_ACTIONS: tuple[str, ...] = ("RETURN_HOME", "HOLD", "LAND", "SURFACE")
 PAYLOAD_AUTHORITIES: tuple[str, ...] = ("CREW", "BRAIN_ADVISORY")
 
 # The civil scope is enforced structurally: these keys may never appear in a

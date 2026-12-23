@@ -425,6 +425,97 @@
         ]
       },
       "honesty": "Host-reference software scenario only; no physical evidence."
+    },
+    {
+      "name": "underwater-member",
+      "purpose": "AUV joins the swarm as an underwater member with its own surface lost-link plan.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "UW-01",
+          "passes": true,
+          "detail": "underwater member acknowledged the task"
+        },
+        {
+          "id": "UW-02",
+          "passes": true,
+          "detail": "underwater member reached the 3-D coordinate (z=-80.0 m)"
+        },
+        {
+          "id": "UW-03",
+          "passes": true,
+          "detail": "brain received states from the mixed air/underwater swarm"
+        },
+        {
+          "id": "UW-04",
+          "passes": true,
+          "detail": "underwater lost-link plan is to surface, not to fly home"
+        },
+        {
+          "id": "UW-05",
+          "passes": true,
+          "detail": "underwater member ascends on its own (z -80.0 -> -25.2 m)"
+        }
+      ],
+      "metrics": {
+        "auv": {
+          "member_id": "AUV-01",
+          "role": "UNDERWATER_VEHICLE",
+          "position_m": [
+            840.81,
+            657.43
+          ],
+          "heading_deg": 250.35,
+          "payload_remaining": 2,
+          "released": 0,
+          "active_task": "TASK-0001",
+          "lost_link_plan": {
+            "plan_id": "LLP-AUV-01",
+            "action": "SURFACE",
+            "rally_point": {
+              "frame": "LOCAL_NED",
+              "x_m": 400.0,
+              "y_m": 500.0,
+              "z_m": 0.0
+            },
+            "max_duration_s": 300.0,
+            "autonomous": true
+          },
+          "link": {
+            "local_id": "AUV-01",
+            "remote_id": "CS-01",
+            "sent": 51,
+            "accepted": 26,
+            "rejected": 0,
+            "rejections": [],
+            "crypto_validation": false
+          },
+          "audit_events": 2
+        },
+        "brain": {
+          "brain_id": "CS-01",
+          "members": 2,
+          "member_ids": [
+            "AUV-01",
+            "SW-01"
+          ],
+          "roles": {
+            "AUV-01": "UNDERWATER_VEHICLE",
+            "SW-01": "UNCREWED_AIRCRAFT"
+          },
+          "tasks": 1,
+          "task_status": {
+            "TASK-0001": "ACKED"
+          },
+          "payload_proposals": 0,
+          "payload_decisions": {},
+          "lost_links": [],
+          "audit_events": 3,
+          "release_authority": "NONE_ADVISORY_ONLY_TO_CARRYING_PLATFORM_GATE",
+          "external_evidence": "NONE"
+        }
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
     }
   ],
   "honesty": "Host-reference software scenarios only. No hardware, HIL, bench, flight or certification evidence is claimed."
