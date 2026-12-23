@@ -193,11 +193,37 @@
   .gauge.bad .value { color: var(--danger); }
 
   /* ---------- systems view ---------- */
-  .systems-view { padding: 10px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 12px; }
+  .systems-view { padding: 10px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(270px, .72fr); gap: 12px; }
   .systems-view[hidden] { display: none; }
   @media (max-width: 900px) { .systems-view { grid-template-columns: 1fr; } }
-  .systems-drawing { border: 1px solid var(--line); border-radius: 8px; background: #08131d; padding: 6px; }
-  .systems-drawing svg { display: block; width: 100%; height: auto; }
+  .systems-main { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sys-toolbar { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sys-toolbar button {
+    padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); cursor: pointer; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .sys-toolbar button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+  .sys-layer { border: 1px solid var(--line); border-radius: 8px; background: #08131d; padding: 6px; }
+  .sys-layer[hidden] { display: none; }
+  .sys-layer svg { display: block; width: 100%; height: auto; }
+  .callout { cursor: pointer; }
+  .callout .leader { stroke: rgba(125,152,168,.5); stroke-width: 1; fill: none; }
+  .callout .node { fill: #0b1620; stroke: #37d0c4; stroke-width: 1; }
+  .callout .num { fill: #dbe9f2; font-family: var(--mono); font-size: 8.5px; text-anchor: middle; pointer-events: none; }
+  .callout .name { fill: #7d98a8; font-family: var(--mono); font-size: 9px; pointer-events: none; }
+  .callout.active .leader { stroke: #37d0c4; stroke-width: 1.8; }
+  .callout.active .node { fill: rgba(55,208,196,.3); stroke-width: 2; }
+  .callout.active .name { fill: #dbe9f2; }
+  .callout.dim { opacity: .3; }
+  .mfg-wrap { max-height: 560px; overflow: auto; }
+  .mfg-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 10px; }
+  .mfg-table th, .mfg-table td { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+  .mfg-table th { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 9px; position: sticky; top: 0; background: var(--panel); }
+  .mfg-table td.num { text-align: right; }
+  .mfg-note { font-size: 10.5px; color: var(--amber); margin: 8px 2px 0; font-family: var(--mono); }
+  .systems-view.wide { grid-template-columns: 1fr; }
+  .mfg-line { font-family: var(--mono); font-size: 10.5px; color: var(--amber); margin: 4px 0 0; }
   .systems-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .systems-list { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; }
   .comp-btn {
@@ -625,24 +651,118 @@
     </div>
 
     <div class="systems-view" id="view-systems" hidden>
-      <div class="systems-drawing">
-        <svg id="systemsSvg" viewBox="0 0 1000 430" role="img" aria-label="Top view of the crewed swarm aircraft with inspectable component hotspots">
-          <defs>
-            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="rgba(55,208,196,.16)"/>
-              <stop offset="1" stop-color="rgba(55,208,196,.05)"/>
-            </linearGradient>
-          </defs>
-          <g stroke="#37d0c4" stroke-width="1.4" fill="url(#skin)" stroke-linejoin="round">
-            <path d="M500 48 L528 176 L566 206 L900 226 L936 246 L900 262 L566 274 L532 332 L552 392 L500 382 L448 392 L468 332 L434 274 L100 262 L64 246 L100 226 L434 206 L472 176 Z"/>
-            <path d="M468 332 L500 382 L532 332 L500 356 Z" fill="rgba(55,208,196,.28)"/>
-            <path d="M430 232 L570 232" stroke-dasharray="5 5" stroke-width="1"/>
-          </g>
-          <text x="500" y="30" text-anchor="middle" fill="#7d98a8" font-family="ui-monospace, Menlo, monospace" font-size="13">CS-01 · blended wing-body · top reference</text>
-          <g id="hotspots" font-family="ui-monospace, Menlo, monospace" font-size="10"></g>
-        </svg>
+      <div class="systems-main">
+        <div class="sys-toolbar" role="tablist" aria-label="Systems views">
+          <button role="tab" data-sysview="general" aria-selected="true">General view</button>
+          <button role="tab" data-sysview="components" aria-selected="false">Components</button>
+          <button role="tab" data-sysview="manufacturing" aria-selected="false">Manufacturing</button>
+        </div>
+
+        <div class="sys-layer" id="sys-general">
+          <svg viewBox="0 0 1000 620" role="img" aria-label="General arrangement: top, side and front views with documented dimensions">
+            <defs>
+              <marker id="dimArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 5 L10 0 L10 10 Z" fill="#f5b350"/>
+              </marker>
+              <linearGradient id="skinGeneral" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(55,208,196,.20)"/>
+                <stop offset="1" stop-color="rgba(55,208,196,.04)"/>
+              </linearGradient>
+              <path id="acTopGeneral" d="M0 -170 C16 -132 34 -96 92 -62 L210 22 L188 48 L96 92 C58 108 28 122 0 132 C-28 122 -58 108 -96 92 L-188 48 L-210 22 L-92 -62 C-34 -96 -16 -132 0 -170 Z"/>
+            </defs>
+            <text x="500" y="24" text-anchor="middle" fill="#dbe9f2" font-size="14" font-family="ui-monospace, Menlo, monospace">CS-01 · GENERAL ARRANGEMENT (reference layout)</text>
+            <text x="500" y="42" text-anchor="middle" fill="#7d98a8" font-size="10" font-family="ui-monospace, Menlo, monospace">blended wing-body · trapezoidal wing · LERX · illustrative geometry, not a released drawing</text>
+
+            <g transform="translate(500,245)">
+              <use href="#acTopGeneral" fill="url(#skinGeneral)" stroke="#37d0c4" stroke-width="1.6" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="-105" rx="20" ry="38" fill="rgba(90,169,230,.22)" stroke="#5aa9e6" stroke-width="1"/>
+              <rect x="-66" y="80" width="36" height="46" rx="8" fill="rgba(90,169,230,.15)" stroke="#5aa9e6" stroke-width="1"/>
+              <rect x="30" y="80" width="36" height="46" rx="8" fill="rgba(90,169,230,.15)" stroke="#5aa9e6" stroke-width="1"/>
+              <rect x="-34" y="28" width="68" height="54" fill="none" stroke="#f5b350" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="-170" y1="26" x2="170" y2="26" stroke="rgba(219,233,242,.25)" stroke-dasharray="6 5"/>
+              <line x1="0" y1="-160" x2="0" y2="130" stroke="rgba(219,233,242,.18)" stroke-dasharray="3 6"/>
+              <circle cx="0" cy="-150" r="8" fill="none" stroke="#f5b350" stroke-width="1"/>
+              <text x="0" y="-148" text-anchor="middle" fill="#f5b350" font-size="8" font-family="ui-monospace, Menlo, monospace">RADAR</text>
+              <text x="0" y="46" text-anchor="middle" fill="#f5b350" font-size="8" font-family="ui-monospace, Menlo, monospace">PAYLOAD</text>
+              <text x="0" y="-80" text-anchor="middle" fill="#5aa9e6" font-size="8" font-family="ui-monospace, Menlo, monospace">COCKPIT</text>
+              <text x="0" y="182" text-anchor="middle" fill="#7d98a8" font-size="9" font-family="ui-monospace, Menlo, monospace">TOP VIEW</text>
+            </g>
+
+            <line x1="290" y1="462" x2="710" y2="462" stroke="#f5b350" stroke-width="1" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+            <line x1="290" y1="262" x2="290" y2="468" stroke="rgba(245,179,80,.45)" stroke-width="1"/>
+            <line x1="710" y1="262" x2="710" y2="468" stroke="rgba(245,179,80,.45)" stroke-width="1"/>
+            <text x="500" y="454" text-anchor="middle" fill="#f5b350" font-size="11" font-family="ui-monospace, Menlo, monospace">SPAN 13,5 m · WING AREA 78 m²</text>
+
+            <g transform="translate(210,520)">
+              <path d="M-130 8 C-105 -8 -55 -16 10 -16 C70 -16 108 -10 130 2 L126 12 L-126 12 Z" fill="url(#skinGeneral)" stroke="#37d0c4" stroke-width="1.2"/>
+              <path d="M-42 -14 C-30 -34 -4 -34 8 -14" fill="rgba(90,169,230,.2)" stroke="#5aa9e6" stroke-width="1"/>
+              <path d="M92 6 L122 16 L92 18 Z" fill="rgba(90,169,230,.25)" stroke="#5aa9e6" stroke-width="1"/>
+              <line x1="-34" y1="12" x2="-34" y2="28" stroke="#7d98a8"/>
+              <circle cx="-34" cy="30" r="4" fill="none" stroke="#7d98a8"/>
+              <line x1="58" y1="12" x2="58" y2="28" stroke="#7d98a8"/>
+              <circle cx="58" cy="30" r="4" fill="none" stroke="#7d98a8"/>
+              <text x="0" y="50" text-anchor="middle" fill="#7d98a8" font-size="9" font-family="ui-monospace, Menlo, monospace">SIDE VIEW (reference)</text>
+            </g>
+
+            <g transform="translate(790,520)">
+              <path d="M-110 18 L-96 -10 L-30 -22 L0 -18 L30 -22 L96 -10 L110 18 L22 12 L0 16 L-22 12 Z" fill="url(#skinGeneral)" stroke="#37d0c4" stroke-width="1.2"/>
+              <line x1="-42" y1="12" x2="-42" y2="30" stroke="#7d98a8"/>
+              <circle cx="-42" cy="32" r="4" fill="none" stroke="#7d98a8"/>
+              <line x1="42" y1="12" x2="42" y2="30" stroke="#7d98a8"/>
+              <circle cx="42" cy="32" r="4" fill="none" stroke="#7d98a8"/>
+              <text x="0" y="52" text-anchor="middle" fill="#7d98a8" font-size="9" font-family="ui-monospace, Menlo, monospace">FRONT VIEW (reference)</text>
+            </g>
+
+            <g font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7d98a8">
+              <text x="30" y="596">MTOW 26 000 kg · CG LIMITS 9,8-12,0 m · 2 CREW · HYBRID PROPULSION</text>
+              <text x="30" y="611">DOCUMENTED (P3): SPAN 13,5 m · WING AREA 78 m² · AR 2,337 · WING LOADING 333,3 kg/m²</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="sys-layer" id="sys-components" hidden>
+          <svg id="systemsSvg" viewBox="0 0 1000 620" role="img" aria-label="Top view of CS-01 with a numbered arrow callout for every component">
+            <defs>
+              <marker id="calloutArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#37d0c4"/>
+              </marker>
+              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="rgba(55,208,196,.18)"/>
+                <stop offset="1" stop-color="rgba(55,208,196,.05)"/>
+              </linearGradient>
+              <path id="acPlanform" d="M0 -170 C16 -132 34 -96 92 -62 L210 22 L188 48 L96 92 C58 108 28 122 0 132 C-28 122 -58 108 -96 92 L-188 48 L-210 22 L-92 -62 C-34 -96 -16 -132 0 -170 Z"/>
+            </defs>
+            <g transform="translate(500,270)">
+              <use href="#acPlanform" fill="url(#skin)" stroke="#37d0c4" stroke-width="1.6" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="-105" rx="20" ry="38" fill="rgba(90,169,230,.22)" stroke="#5aa9e6" stroke-width="1"/>
+              <rect x="-66" y="80" width="36" height="46" rx="8" fill="rgba(90,169,230,.15)" stroke="#5aa9e6" stroke-width="1"/>
+              <rect x="30" y="80" width="36" height="46" rx="8" fill="rgba(90,169,230,.15)" stroke="#5aa9e6" stroke-width="1"/>
+              <rect x="-34" y="28" width="68" height="54" fill="none" stroke="#f5b350" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="-170" y1="26" x2="170" y2="26" stroke="rgba(219,233,242,.25)" stroke-dasharray="6 5"/>
+              <line x1="0" y1="-160" x2="0" y2="130" stroke="rgba(219,233,242,.18)" stroke-dasharray="3 6"/>
+              <line x1="-188" y1="48" x2="-120" y2="80" stroke="rgba(219,233,242,.3)"/>
+              <line x1="188" y1="48" x2="120" y2="80" stroke="rgba(219,233,242,.3)"/>
+              <line x1="-96" y1="92" x2="-40" y2="120" stroke="rgba(219,233,242,.3)"/>
+              <line x1="96" y1="92" x2="40" y2="120" stroke="rgba(219,233,242,.3)"/>
+            </g>
+            <g id="callouts"></g>
+          </svg>
+        </div>
+
+        <div class="sys-layer" id="sys-manufacturing" hidden>
+          <div class="mfg-wrap">
+            <table class="mfg-table">
+              <thead>
+                <tr><th>Part</th><th>Material</th><th>Process</th><th>Qty</th><th>Unit kg</th><th>Tolerance / notes</th><th>Zone</th></tr>
+              </thead>
+              <tbody id="mfg-body"></tbody>
+            </table>
+          </div>
+          <p class="mfg-note">Reference specification only - NOT RELEASED FOR PRODUCTION. CNC cut dimensions, tolerances and material callouts are preliminary (P3 manufacturing baseline) and must be verified against CAD and supplier capability.</p>
+        </div>
       </div>
-      <div class="systems-side">
+
+      <div class="systems-side" id="systems-side">
         <div class="systems-list" id="systems-list" role="group" aria-label="Aircraft components"></div>
         <div class="component-detail" id="component-detail" aria-live="polite"></div>
       </div>
@@ -907,63 +1027,106 @@
   // Component catalog
   // -------------------------------------------------------------------------
   const COMPONENTS = [
-    { id: "FCU", group: "AVIONICS", name: "Flight control computer", dal: "A", status: "ok",
-      function: "Real-time flight-critical control, envelope protection, watchdog.",
-      detail: "STM32H7-class host-reference target. 8-task schedule at 200/200/50/50/10/20/20/200 Hz with 19.78 % WCET utilisation. Target build is BLOCKED_NOT_EXECUTED." },
-    { id: "MSOC", group: "AVIONICS", name: "Mission computer (SoC)", dal: "C", status: "ok",
-      function: "Mission planning, swarm coordination, sensor processing, crew displays.",
-      detail: "Advisory only: no direct actuator or payload-release authority. It proposes tasks and releases; the crew and the flight computer retain authority." },
-    { id: "IMU", group: "SENSORS", name: "Inertial measurement unit", dal: "A", status: "ok",
+    { id: "FCU", group: "AVIONICS", name: "Flight control computer", dal: "A", pos: [14, -108], label: [210, 310], anchor: "end",
+      function: "Real-time flight-critical control, envelope protection and watchdog.",
+      detail: "STM32H7-class host-reference target. 8-task schedule at 200/200/50/50/10/20/20/200 Hz with 19.78 % WCET utilisation. Target build is BLOCKED_NOT_EXECUTED.",
+      mfg: "6-layer PCB assembly, SMT, conformal coating; no machined structure." },
+    { id: "MSOC", group: "AVIONICS", name: "Mission computer (SoC)", dal: "C", pos: [0, -88], label: [210, 360], anchor: "end",
+      function: "Mission planning, swarm coordination, sensor processing and crew displays.",
+      detail: "Advisory only: no direct actuator or payload-release authority. It proposes tasks and releases; the crew and flight computer retain authority.",
+      mfg: "SoC module on a carrier PCB with a machined AL6061 heat sink." },
+    { id: "IMU", group: "SENSORS", name: "Inertial measurement unit", dal: "A", pos: [-14, -108], label: [210, 260], anchor: "end",
       function: "Attitude, angular rate and acceleration for the flight loop.",
-      detail: "Feeds the estimator with an independent watchdog on data freshness. Invalid data is isolated and the degradation is annunciated." },
-    { id: "GNSS", group: "SENSORS", name: "GNSS / RTK receiver", dal: "B", status: "ok",
+      detail: "Feeds the estimator with an independent watchdog on data freshness. Invalid data is isolated and the degradation is annunciated.",
+      mfg: "Sensor PCB with a precision mounting interface, ±0.02 mm." },
+    { id: "GNSS", group: "SENSORS", name: "GNSS / RTK receiver", dal: "B", pos: [-22, -128], label: [210, 160], anchor: "end",
       function: "Position and velocity, with integrity monitoring and exclusion.",
-      detail: "Innovation gating rejects faulty fixes. In the spoof scenario, integrity alerts reduce site trust. Slow-ramp spoof detection remains an open action (OA)." },
-    { id: "ADC", group: "SENSORS", name: "Air data computer", dal: "B", status: "ok",
+      detail: "Innovation gating rejects faulty fixes. In the spoof scenario integrity alerts reduce site trust. Slow-ramp spoof detection remains an open action.",
+      mfg: "Antenna fairing FDM in ASA, 0.2 mm layer, 25 % infill - prototype fit-check only." },
+    { id: "ADC", group: "SENSORS", name: "Air data computer", dal: "B", pos: [22, -128], label: [210, 210], anchor: "end",
       function: "Airspeed, altitude, angle of attack and temperature.",
-      detail: "Pitot/static with cross-checks against the inertial solution. Stall warning is derived from airspeed." },
-    { id: "RADAR", group: "SENSORS", name: "Multimode radar (civil modes)", dal: "C", status: "ok",
+      detail: "Pitot/static with cross-checks against the inertial solution. Stall warning is derived from airspeed.",
+      mfg: "Sensor manifold CNC milled from AL7075-T6, ±0.05 mm general." },
+    { id: "RADAR", group: "SENSORS", name: "Multimode radar (civil modes)", dal: "C", pos: [0, -150], label: [210, 110], anchor: "end",
       function: "Weather, terrain and traffic awareness in civil modes.",
-      detail: "Civil weather/terrain/traffic modes only. No electronic attack and no combat mode is implemented." },
-    { id: "DAA", group: "SENSORS", name: "Detect and avoid", dal: "A", status: "ok",
+      detail: "Civil weather/terrain/traffic modes only. No electronic attack and no combat mode is implemented.",
+      mfg: "AESA tile carrier reference; no antenna hardware exists." },
+    { id: "DAA", group: "SENSORS", name: "Detect and avoid", dal: "A", pos: [-36, -30], label: [790, 140], anchor: "start",
       function: "Traffic and obstacle alerts with separation advisories.",
-      detail: "Advisory to the crew. Minimum simulated CPA in the P6 encounters was 15 m against a 50 m separation target." },
-    { id: "DLINK", group: "COMMS", name: "Datalink (C2 + swarm)", dal: "B", status: "ok",
+      detail: "Advisory to the crew. Minimum simulated CPA in the P6 encounters was 15 m against a 50 m separation target.",
+      mfg: "Software function sharing radar and datalink antennas." },
+    { id: "DLINK", group: "COMMS", name: "Datalink (C2 + swarm)", dal: "B", pos: [30, -20], label: [790, 220], anchor: "start",
       function: "Authenticated encrypted command and swarm mesh.",
-      detail: "6-message budget, 24.256 kbit/s, duty 2.5 %. The simulator models link quality only; cryptography is a reference stand-in, not validated." },
-    { key: "PGATE", id: "PGATE", group: "PAYLOAD", name: "Payload gate controller", dal: "A", status: "ok",
+      detail: "6-message budget, 24.256 kbit/s, duty 2.5 %. Cryptography is a reference stand-in, not validated.",
+      mfg: "RF module with an isolated serial interface; no hardware exists." },
+    { id: "PGATE", group: "PAYLOAD", name: "Payload gate controller", dal: "A", pos: [0, 60], label: [210, 460], anchor: "end",
       function: "Single fail-closed release path with 11 interlocks.",
-      detail: "One-hot cells, latch-out after release, physical safe/arm, crew authority. The P5 C gate is the sole latch and cell-energy caller." },
-    { id: "PWR", group: "AIRFRAME", name: "Power distribution (270/28 V)", dal: "B", status: "ok",
-      function: "270 V DC primary, 28 V DC essential, emergency battery.",
-      detail: "180 kW generation, 143 kW continuous / 199 kW peak with load shedding. Bus protection has hysteresis." },
-    { id: "ISG", group: "PROPULSION", name: "Hybrid propulsion / ISG", dal: "B", status: "ok",
+      detail: "One-hot cells, latch-out after release, physical safe/arm and crew authority. The P5 C gate is the sole latch and cell-energy caller.",
+      mfg: "Housing AL7075-T6, 5-axis CNC, ±0.02 mm interface; lever Ti-6Al-4V." },
+    { id: "PWR", group: "AIRFRAME", name: "Power distribution (270/28 V)", dal: "B", pos: [-16, 14], label: [210, 410], anchor: "end",
+      function: "270 V DC primary, 28 V DC essential and emergency battery.",
+      detail: "180 kW generation, 143 kW continuous / 199 kW peak with load shedding. Bus protection has hysteresis.",
+      mfg: "Bus bars, contactor panel and current sensors; cable sizing per P4." },
+    { id: "ISG", group: "PROPULSION", name: "Hybrid propulsion / ISG", dal: "B", pos: [52, 104], label: [790, 380], anchor: "start",
       function: "Twin engines with electric boost and 2 × 90 kW ISG.",
-      detail: "Redundant hybrid propulsion. Thrust model is a host-reference cycle: SLS 232.48 kN, cruise 189.43 kN." },
-    { id: "ACT", group: "AIRFRAME", name: "Actuator control", dal: "A", status: "ok",
+      detail: "Redundant hybrid propulsion. Thrust model is a host-reference cycle: SLS 232.48 kN, cruise 189.43 kN.",
+      mfg: "Engine-mounted generator; rotor forging and machining (STEEL 300M reference)." },
+    { id: "ACT", group: "AIRFRAME", name: "Actuator control", dal: "A", pos: [150, 60], label: [790, 300], anchor: "start",
       function: "Control surfaces, flaps, trim and landing gear.",
-      detail: "Fly-by-wire with normal/alternate/direct law. Manual mode in the simulator uses bank-to-turn with a limited turn rate." },
-    { id: "STICK", group: "COCKPIT", name: "Side stick", dal: "A", status: "ok",
-      function: "PIC pitch/roll command.",
-      detail: "Physical, dedicated control at 420 mm reach. In MANUAL the simulator maps ←/→ to bank and ↑/↓ to throttle." },
-    { id: "THR", group: "COCKPIT", name: "Throttle HOTAS", dal: "A", status: "ok",
-      function: "Thrust command.",
-      detail: "Physical, dedicated control at 440 mm reach. Throttle changes spool gradually; airspeed accelerates with thrust and decays with drag." },
-    { id: "PED", group: "COCKPIT", name: "Rudder pedals", dal: "A", status: "ok",
-      function: "Yaw control and wheel brakes.",
-      detail: "Physical control at 650 mm reach, within the 700 mm limit." },
-    { id: "SAFEARM", group: "COCKPIT", name: "Payload safe/arm", dal: "A", status: "ok",
-      function: "Physical safe/arm interlock for the single release gate.",
-      detail: "Guarded physical switch at 520 mm reach. Release is impossible without arm state and crew approval." },
-    { id: "INHIBIT", group: "COCKPIT", name: "Release inhibit", dal: "A", status: "ok",
-      function: "Crew inhibit of payload release.",
-      detail: "Guarded physical control at 500 mm reach. Both crew positions can inhibit." },
-    { id: "WARN", group: "COCKPIT", name: "Master warning / caution", dal: "B", status: "ok",
+      detail: "Fly-by-wire with normal/alternate/direct law. In MANUAL the simulator maps ←/→ to bank and ↑/↓ to throttle.",
+      mfg: "Flight-control actuators; hinge-line tolerance ±0.02 mm." },
+    { id: "WARN", group: "COCKPIT", name: "Master warning / caution", dal: "B", pos: [0, -120], label: [330, 30], anchor: "middle",
       function: "Consolidated crew alerts.",
-      detail: "Physical control at 480 mm reach. Alerts are also mirrored in the event log." },
-    { id: "DISPLAY", group: "COCKPIT", name: "Crew displays (PFD/MFD)", dal: "B", status: "ok",
+      detail: "Physical control at 480 mm reach. Alerts are also mirrored in the event log.",
+      mfg: "Warning/caution panel; 480 mm reach." },
+    { id: "DISPLAY", group: "COCKPIT", name: "Crew displays (PFD/MFD)", dal: "B", pos: [-18, -118], label: [250, 30], anchor: "middle",
       function: "Primary flight display and multi-function display.",
-      detail: "Touchscreen LAD at 460 mm reach. Critical controls remain physical." }
+      detail: "Touchscreen LAD at 460 mm reach. Critical controls remain physical.",
+      mfg: "LAD touchscreen assembly; 460 mm reach." },
+    { id: "STICK", group: "COCKPIT", name: "Side stick", dal: "A", pos: [-12, -96], label: [410, 30], anchor: "middle",
+      function: "PIC pitch/roll command.",
+      detail: "Physical, dedicated control at 420 mm reach. In MANUAL the simulator maps ←/→ to bank and ↑/↓ to throttle.",
+      mfg: "Machined grip AL7075-T6; 420 mm reach." },
+    { id: "THR", group: "COCKPIT", name: "Throttle HOTAS", dal: "A", pos: [12, -96], label: [490, 30], anchor: "middle",
+      function: "Thrust command.",
+      detail: "Physical, dedicated control at 440 mm reach. Throttle spools gradually; airspeed accelerates with thrust and decays with drag.",
+      mfg: "Throttle quadrant AL7075-T6; 440 mm reach." },
+    { id: "PED", group: "COCKPIT", name: "Rudder pedals", dal: "A", pos: [0, -82], label: [570, 30], anchor: "middle",
+      function: "Yaw control and wheel brakes.",
+      detail: "Physical control at 650 mm reach, within the 700 mm limit.",
+      mfg: "Ti-6Al-4V pedal arms; 650 mm reach." },
+    { id: "SAFEARM", group: "COCKPIT", name: "Payload safe/arm", dal: "A", pos: [-14, -66], label: [650, 30], anchor: "middle",
+      function: "Physical safe/arm interlock for the single release gate.",
+      detail: "Guarded physical switch at 520 mm reach. Release is impossible without arm state and crew approval.",
+      mfg: "Guarded switch; panel cut-out ±0.1 mm." },
+    { id: "INHIBIT", group: "COCKPIT", name: "Release inhibit", dal: "A", pos: [14, -66], label: [730, 30], anchor: "middle",
+      function: "Crew inhibit of payload release.",
+      detail: "Guarded physical control at 500 mm reach. Both crew positions can inhibit.",
+      mfg: "Guarded switch; 500 mm reach." }
+  ];
+
+  const MANUFACTURING = [
+    ["Wing upper skin L/R", "CFRP primary", "CFRP layup", 2, "600.0", "per drawing", "Wing"],
+    ["Wing lower skin L/R", "CFRP primary", "CFRP layup", 2, "620.0", "per drawing", "Wing"],
+    ["Wing front spar", "CFRP primary", "CFRP layup", 2, "260.0", "per drawing", "Wing"],
+    ["Wing rear spar", "CFRP primary", "CFRP layup", 2, "240.0", "per drawing", "Wing"],
+    ["Wing rib", "CFRP primary", "Layup + machining", 24, "15.0", "per drawing", "Wing"],
+    ["Fuselage frame", "AL7075-T6", "3-axis CNC milling", 16, "40.0", "±0.05 general / ±0.02 interface", "Fuselage"],
+    ["Fuselage skin panels", "CFRP primary", "CFRP layup", 4, "200.0", "per drawing", "Fuselage"],
+    ["Keel beam", "Ti-6Al-4V", "5-axis CNC milling", 1, "350.0", "±0.05 general / ±0.02 interface", "Fuselage"],
+    ["Payload bay door L/R", "CFRP primary", "CFRP layup", 2, "90.0", "per drawing", "Payload"],
+    ["Payload rack rail", "AL7075-T6", "CNC milling", 8, "25.0", "±0.05 general / ±0.02 interface", "Payload"],
+    ["Payload gate housing", "AL7075-T6", "5-axis CNC", 1, "12.0", "±0.02 interface", "Payload gate"],
+    ["Payload gate lever", "Ti-6Al-4V", "5-axis CNC", 2, "-", "±0.02 interface", "Payload gate"],
+    ["Main gear strut", "STEEL 300M", "Forging + machining", 2, "-", "±0.05 general", "Landing gear"],
+    ["Nose gear strut", "STEEL 300M", "Forging + machining", 1, "-", "±0.05 general", "Landing gear"],
+    ["Wheel and brake", "STEEL 300M", "Machining", 6, "-", "per drawing", "Landing gear"],
+    ["Engine mount", "Ti-6Al-4V", "5-axis CNC", 2, "-", "±0.02 interface", "Propulsion"],
+    ["Canopy frame", "Ti-6Al-4V", "Forming + CNC", 1, "-", "±0.05 general", "Cockpit"],
+    ["Crew seat frame", "AL7075-T6", "CNC + forming", 2, "-", "±0.05 general", "Cockpit"],
+    ["Avionics tray", "AL7075-T6", "CNC milling", 6, "-", "±0.05 general", "Avionics"],
+    ["Antenna fairing", "ASA", "FDM prototype (0.2 mm, 25 %)", 1, "-", "prototype fit-check only", "Comms"],
+    ["Payload cell guide", "PA-CF", "FDM prototype (0.2 mm, 40 %)", 8, "-", "prototype fit-check only", "Payload"]
   ];
 
   // -------------------------------------------------------------------------
@@ -1942,14 +2105,6 @@
     $("#cockpit-stall").textContent = ac.speed < 50 && state.phase === "AIRBORNE" ? "LOW SPEED" : "CLEAR";
   }
 
-  const HOTSPOT_POS = {
-    FCU: [500, 205], MSOC: [530, 250], IMU: [478, 178], GNSS: [452, 158],
-    ADC: [548, 158], RADAR: [418, 242], DAA: [582, 242], DLINK: [602, 198],
-    PGATE: [500, 318], PWR: [448, 262], ISG: [372, 248], ACT: [624, 250],
-    STICK: [518, 132], THR: [542, 132], PED: [566, 132], SAFEARM: [470, 318],
-    INHIBIT: [530, 318], WARN: [500, 148], DISPLAY: [560, 182]
-  };
-
   function componentState(comp) {
     if (!state) return "ok";
     if (comp.id === "GNSS" && state.gnssError > 20) return "bad";
@@ -1960,6 +2115,13 @@
     return "ok";
   }
 
+  function setSysView(name) {
+    ["general", "components", "manufacturing"].forEach((v) => { $(`#sys-${v}`).hidden = v !== name; });
+    $$("[data-sysview]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.sysview === name)));
+    $("#view-systems").classList.toggle("wide", name === "manufacturing");
+    $("#systems-side").hidden = name === "manufacturing";
+  }
+
   function renderComponents() {
     const list = $("#systems-list");
     list.innerHTML = COMPONENTS.map((c, i) => `
@@ -1968,32 +2130,58 @@
         <span class="dot"></span>
         <span>${c.name}</span>
       </button>`).join("");
-    list.querySelectorAll("[data-comp]").forEach((b) => b.addEventListener("click", () => selectComponent(b.dataset.comp)));
+    list.querySelectorAll("[data-comp]").forEach((b) => b.addEventListener("click", () => {
+      setSysView("components");
+      selectComponent(b.dataset.comp);
+    }));
+
     const ns = "http://www.w3.org/2000/svg";
-    const g = $("#hotspots");
+    const g = $("#callouts");
     g.innerHTML = "";
     COMPONENTS.forEach((c, i) => {
-      const [x, y] = HOTSPOT_POS[c.id] || [500, 200];
+      const px = 500 + c.pos[0];
+      const py = 270 + c.pos[1];
       const group = document.createElementNS(ns, "g");
+      group.setAttribute("class", "callout");
+      group.setAttribute("data-callout", c.id);
       group.setAttribute("tabindex", "0");
       group.setAttribute("role", "button");
       group.setAttribute("aria-label", `${String(i + 1).padStart(2, "0")} ${c.name}`);
-      group.setAttribute("class", "hotspot");
-      group.style.cursor = "pointer";
+
+      const line = document.createElementNS(ns, "polyline");
+      line.setAttribute("class", "leader");
+      line.setAttribute("points", `${c.label[0]},${c.label[1]} ${px},${py}`);
+      line.setAttribute("marker-end", "url(#calloutArrow)");
+
       const circle = document.createElementNS(ns, "circle");
-      circle.setAttribute("cx", String(x)); circle.setAttribute("cy", String(y)); circle.setAttribute("r", "11");
-      circle.setAttribute("fill", "#0b1620"); circle.setAttribute("stroke", "#37d0c4"); circle.setAttribute("stroke-width", "1");
-      const text = document.createElementNS(ns, "text");
-      text.setAttribute("x", String(x)); text.setAttribute("y", String(y + 3));
-      text.setAttribute("text-anchor", "middle"); text.setAttribute("fill", "#dbe9f2");
-      text.setAttribute("font-size", "8.5"); text.textContent = String(i + 1).padStart(2, "0");
-      group.append(circle, text);
+      circle.setAttribute("class", "node");
+      circle.setAttribute("cx", String(c.label[0]));
+      circle.setAttribute("cy", String(c.label[1]));
+      circle.setAttribute("r", "9");
+
+      const num = document.createElementNS(ns, "text");
+      num.setAttribute("class", "num");
+      num.setAttribute("x", String(c.label[0]));
+      num.setAttribute("y", String(c.label[1] + 3));
+      num.textContent = String(i + 1).padStart(2, "0");
+
+      const name = document.createElementNS(ns, "text");
+      name.setAttribute("class", "name");
+      name.setAttribute("text-anchor", c.anchor);
+      name.setAttribute("x", String(c.anchor === "end" ? c.label[0] - 14 : c.anchor === "start" ? c.label[0] + 14 : c.label[0]));
+      name.setAttribute("y", String(c.anchor === "middle" ? c.label[1] + 19 : c.label[1] + 3));
+      name.textContent = c.name;
+
+      group.append(line, circle, num, name);
       group.addEventListener("click", () => selectComponent(c.id));
       group.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectComponent(c.id); }
       });
       g.appendChild(group);
     });
+
+    $("#mfg-body").innerHTML = MANUFACTURING.map((row) => `<tr>${row.map((cell, idx) => `<td class="${idx === 3 || idx === 4 ? "num" : ""}">${cell}</td>`).join("")}</tr>`).join("");
+    setSysView("general");
     selectComponent("FCU");
   }
 
@@ -2013,8 +2201,13 @@
       </div>
       <p>${comp.function}</p>
       <p>${comp.detail}</p>
+      <p class="mfg-line">Manufacturing: ${comp.mfg}</p>
       <p class="honest">Host-reference architecture only: no component has been tested in hardware.</p>`;
     $$("#systems-list [data-comp]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.comp === id)));
+    $$("#callouts [data-callout]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.callout === id);
+      el.classList.toggle("dim", el.dataset.callout !== id);
+    });
   }
 
   function updateSystemsStatus() {
@@ -2604,6 +2797,7 @@
     $$("[data-scenario]").forEach((b) => b.addEventListener("click", () => resetState(b.dataset.scenario)));
     $$("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode, false)));
     $$("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+    $$("[data-sysview]").forEach((b) => b.addEventListener("click", () => setSysView(b.dataset.sysview)));
     $$("[data-base]").forEach((b) => b.addEventListener("click", () => {
       state.baseType = b.dataset.base;
       if (state.phase === "GROUND" || state.phase === "LANDED") {
