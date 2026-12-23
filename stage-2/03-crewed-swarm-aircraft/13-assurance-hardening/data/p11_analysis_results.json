@@ -67,8 +67,8 @@
     "update_verification_rows": 40,
     "update_accepted_envelopes": 2,
     "update_rejected_envelopes": 6,
-    "artifact_index_entries": 249,
-    "artifact_index_total_bytes": 1524766,
+    "artifact_index_entries": 251,
+    "artifact_index_total_bytes": 1533051,
     "boundary_checks": 10,
     "boundary_checks_passed": 10,
     "boundary_pass": true,
@@ -127,8 +127,8 @@
     }
   },
   "artifact_index": {
-    "entries": 249,
-    "total_bytes": 1524766,
+    "entries": 251,
+    "total_bytes": 1533051,
     "by_phase": {
       "00-program-management": 6,
       "01-requirements": 6,
@@ -138,7 +138,7 @@
       "05-sensors-and-embedded-software": 54,
       "06-estimation-and-sensor-fusion": 23,
       "07-guidance-navigation-control": 24,
-      "08-mission-autonomy-and-crew-station": 22,
+      "08-mission-autonomy-and-crew-station": 24,
       "09-verification-and-validation": 18,
       "10-safety-and-security": 18
     },
@@ -193,9 +193,9 @@
       },
       {
         "phase": "08-mission-autonomy-and-crew-station",
-        "entries": 22,
-        "total_bytes": 114603,
-        "digest_sha256": "cdf6cd8a605ab051977bd0c6be51cf9cd7fe4758f1e61b5521cb64c82a5156cd"
+        "entries": 24,
+        "total_bytes": 122888,
+        "digest_sha256": "4929815c5a64e0fb328c481571de4fea97be7c2e2d7c98fb309278eda82248e6"
       },
       {
         "phase": "09-verification-and-validation",
@@ -210,11 +210,11 @@
         "digest_sha256": "ca4a23f4536f603e41485637ad2a9e4abd63d2a929bb290c96febd8954d3a688"
       }
     ],
-    "index_digest_sha256": "5fa0c89196006190e9b05cef5971b5718dbe8e31a7dbfedf2b66c1f908cf593f"
+    "index_digest_sha256": "9779797dd21159d098f41a9d4cde805a33a17abfebd476ac2cb6352b516cc279"
   },
   "release_manifest": {
     "path": "13-assurance-hardening/release/p11_release_manifest.json",
-    "sha256": "80965c0bb256cf5901562453e6b22151f7e93bc80438987ec7d027a761b58496"
+    "sha256": "32b20bb2a161d6c9e5d1f5e80e560aaf4c330c0621c646b9fbb0646f81a8f54f"
   },
   "boundary_scan": {
     "path": "13-assurance-hardening/data/p11_boundary_scan.json",

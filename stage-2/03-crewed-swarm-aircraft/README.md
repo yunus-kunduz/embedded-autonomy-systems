@@ -6,6 +6,8 @@ The product targets infrastructure and boundary inspection, mapping, environment
 
 **Interactive reference:** [Crewed Swarm Mission Simulator](../../docs/simulator/aircraft/) — host-simulation crew authority modes, per-aircraft swarm AI, defensive threat screening, cockpit and systems views, base selection and the single fail-closed payload gate with 11 interlocks; no real aircraft control.
 
+**Swarm interoperability:** coordination node of the shared [swarm-core](../swarm-core/) contract; the crewed-brain adapter is [`crewed_brain.py`](08-mission-autonomy-and-crew-station/swarm/crewed_brain.py). See the [swarm ICD](../swarm-core/docs/swarm-icd.md).
+
 - **Crew:** at least one pilot-in-command on the flight deck; a mission operator station supports a second crew member.
 - **Control:** crewed manual, augmented, human-in-the-loop (HITL), human-on-the-loop (HOTL), and autonomous contingency modes with always-visible authority.
 - **Swarm:** coordination node for Stage 2 / Project 01 uncrewed aircraft over an authenticated civil datalink; task allocation is advisory to the crew.

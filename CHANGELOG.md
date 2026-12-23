@@ -10,6 +10,8 @@ capabilities, `PATCH` for fixes and documentation.
 
 - `stage-1/README.md` as the index for the ten subsystem projects.
 - Interactive simulators under `docs/simulator/`: the Hybrid-VTOL mission simulator and the hexapod placement simulator (terrain-adaptive gait, static margin, surveyed-site gate, fault injection), each with an annotated systems view of the platform.
+- Crewed swarm mission simulator (`docs/simulator/aircraft/`) for Stage 2 / Project 03: map, cockpit and systems views, per-aircraft swarm AI, defensive inbound-threat screening, airport/carrier launch and recovery, add-stop waypoints, fault states and the single fail-closed payload gate with 11 interlocks.
+- `stage-2/swarm-core/`: shared civil swarm interoperability contract (`stage2.swarm.v1`) with a common `LOCAL_NED` frame and WGS-84 bridge, reference authenticated link with anti-replay, deterministic task allocation, brain/member nodes and six cross-project scenarios; adapters and tests in Projects 01, 02 and 03 with a shared swarm ICD.
 - Simulator operator features: pre-flight checklists, energy-feasibility estimate, waypoint reordering, vertical-profile plotting, telemetry CSV export and fault injection (GNSS spoof, lift-fan failure, IMU dropout) for the aircraft; route-queue management, payload manifest, pack power/thermal telemetry and a replay of the 15 P6 site-gate cases for the hexapod.
 - Simulator safety and planning additions: operator alert strip, geofence containment with wind drift, no-go-zone route validation and an in-app help dialog for both simulators.
 - Simulator replay and failure scenarios: recorded-telemetry replay with a scrub slider for both simulators, plus pusher-propulsor loss, GNSS loss and LiDAR-perception loss injected faults.

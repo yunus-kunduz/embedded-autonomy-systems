@@ -5,7 +5,7 @@
   "baseline_date": "2026-12-20",
   "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
   "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
-  "scanned_file_count": 22,
+  "scanned_file_count": 24,
   "scanned_files": [
     "08-mission-autonomy-and-crew-station/README.md",
     "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
@@ -27,7 +27,9 @@
     "08-mission-autonomy-and-crew-station/plots/p8_payload_gate.svg",
     "08-mission-autonomy-and-crew-station/plots/p8_swarm_scenarios.svg",
     "08-mission-autonomy-and-crew-station/security/security_and_sbom_reference.md",
+    "08-mission-autonomy-and-crew-station/swarm/crewed_brain.py",
     "08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md",
+    "08-mission-autonomy-and-crew-station/swarm/tests/test_crewed_brain.py",
     "08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md"
   ],
   "forbidden_identifier_hits": 0,

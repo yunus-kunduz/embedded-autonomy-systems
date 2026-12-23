@@ -6,6 +6,8 @@ The product targets boundary/perimeter marking, critical-infrastructure and indu
 
 **Interactive reference:** [Hexapod Placement Simulator](../../docs/simulator/robot/) — host-simulation terrain-adaptive gait, static-margin monitoring, surveyed-site verification and the single fail-closed placement gate; no real robot control.
 
+**Swarm interoperability:** ground member of the shared [swarm-core](../swarm-core/) contract; the adapter is [`07-mission-comms-and-hmi/swarm/robot_link.py`](07-mission-comms-and-hmi/swarm/robot_link.py). See the [swarm ICD](../swarm-core/docs/swarm-icd.md).
+
 - **Platform class:** six legs, 18 actuated joints, 20–30 cm class, 1.0–2.0 kg including payload (payload 20–30 % of total mass).
 - **Payload:** 6–12 individually identified visible markers or sensor nodes, released one at a time through a single fail-closed placement gate (non-pyrotechnic, normally-closed spring-biased latch).
 - **Avionics:** STM32H7-class real-time MCU with an independent watchdog for motion, safety, and payload interlocks; Jetson Orin Nano / i.MX8-class application SoC for perception, SLAM, and planning with no direct actuator or payload authority.

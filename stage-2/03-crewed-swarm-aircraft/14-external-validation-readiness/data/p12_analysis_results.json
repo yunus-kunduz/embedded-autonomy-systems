@@ -99,8 +99,8 @@
     "open_actions": 12,
     "open_actions_covered": 12,
     "open_actions_uncovered": [],
-    "artifact_index_entries": 264,
-    "artifact_index_total_bytes": 1667764,
+    "artifact_index_entries": 266,
+    "artifact_index_total_bytes": 1676392,
     "boundary_checks": 15,
     "boundary_checks_passed": 15,
     "boundary_pass": true,
@@ -222,8 +222,8 @@
     "checks_total": 10
   },
   "artifact_index": {
-    "entries": 264,
-    "total_bytes": 1667764,
+    "entries": 266,
+    "total_bytes": 1676392,
     "by_phase": {
       "00-program-management": 6,
       "01-requirements": 6,
@@ -233,7 +233,7 @@
       "05-sensors-and-embedded-software": 54,
       "06-estimation-and-sensor-fusion": 23,
       "07-guidance-navigation-control": 24,
-      "08-mission-autonomy-and-crew-station": 22,
+      "08-mission-autonomy-and-crew-station": 24,
       "09-verification-and-validation": 18,
       "10-safety-and-security": 18,
       "13-assurance-hardening": 15
@@ -289,9 +289,9 @@
       },
       {
         "phase": "08-mission-autonomy-and-crew-station",
-        "entries": 22,
-        "total_bytes": 114603,
-        "digest_sha256": "cdf6cd8a605ab051977bd0c6be51cf9cd7fe4758f1e61b5521cb64c82a5156cd"
+        "entries": 24,
+        "total_bytes": 122888,
+        "digest_sha256": "4929815c5a64e0fb328c481571de4fea97be7c2e2d7c98fb309278eda82248e6"
       },
       {
         "phase": "09-verification-and-validation",
@@ -308,11 +308,11 @@
       {
         "phase": "13-assurance-hardening",
         "entries": 15,
-        "total_bytes": 142998,
-        "digest_sha256": "141eaf22a1abdf50af2275d45079aa9c5105fa39230c5f8ce12c717d8eb8665f"
+        "total_bytes": 143341,
+        "digest_sha256": "37b1198b827bcb043cf6fddf1311c9bc5022e58da73b50019c090fee9ec9a3d8"
       }
     ],
-    "index_digest_sha256": "28895dd9629914761aff242e18d34ddfbe0b07ee6a3738d61ca59eab37e4dec0"
+    "index_digest_sha256": "ef4527ba19b6007010a9f190bf05a84161b7ed5bd67056b21d57a50a898f2b3a"
   },
   "boundary_scan": {
     "path": "14-external-validation-readiness/data/p12_boundary_scan.json",

@@ -10,6 +10,8 @@ Industrial baseline for an **unarmed, civil/industrial hybrid fixed-wing/VTOL au
 
 **Interactive reference:** [Hybrid-VTOL Mission Simulator](../../docs/simulator/) — host-simulation waypoint flight, telemetry and the single fail-closed cargo-release path; no real aircraft control.
 
+**Swarm interoperability:** member of the shared [swarm-core](../swarm-core/) contract; the adapter is [`mission_autonomy/swarm_link.py`](07-mission-autonomy-and-failsafe/src/mission_autonomy/swarm_link.py). See the [swarm ICD](../swarm-core/docs/swarm-icd.md).
+
 ## Current status
 
 | Phase | Scope | Status |

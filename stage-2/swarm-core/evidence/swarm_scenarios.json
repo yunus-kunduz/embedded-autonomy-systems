@@ -1,0 +1,431 @@
+{
+  "schema": "stage2.swarm.evidence.v1",
+  "status": "PASS_HOST_REFERENCE",
+  "scenarios": [
+    {
+      "name": "joint-navigation",
+      "purpose": "Project 03 brain tasks Project 01 aircraft and Project 02 ground robot in one shared frame.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "JN-01",
+          "passes": true,
+          "detail": "aircraft task acknowledged"
+        },
+        {
+          "id": "JN-02",
+          "passes": true,
+          "detail": "robot task acknowledged"
+        },
+        {
+          "id": "JN-03",
+          "passes": true,
+          "detail": "robot released once through the single gate (released=1, left=1)"
+        },
+        {
+          "id": "JN-04",
+          "passes": true,
+          "detail": "robot proposed payload (1)"
+        },
+        {
+          "id": "JN-05",
+          "passes": true,
+          "detail": "aircraft reached the assigned coordinate"
+        },
+        {
+          "id": "JN-06",
+          "passes": true,
+          "detail": "robot reached the release radius (46.6 m)"
+        },
+        {
+          "id": "JN-07",
+          "passes": true,
+          "detail": "no separation conflict ([])"
+        },
+        {
+          "id": "JN-08",
+          "passes": true,
+          "detail": "brain received every member state"
+        }
+      ],
+      "metrics": {
+        "brain": {
+          "brain_id": "CS-01",
+          "members": 2,
+          "member_ids": [
+            "R-01",
+            "SW-01"
+          ],
+          "roles": {
+            "R-01": "GROUND_ROBOT",
+            "SW-01": "UNCREWED_AIRCRAFT"
+          },
+          "tasks": 2,
+          "task_status": {
+            "TASK-0001": "ACKED",
+            "TASK-0002": "ACKED"
+          },
+          "payload_proposals": 1,
+          "payload_decisions": {
+            "PROP-R-01-001": "APPROVED"
+          },
+          "lost_links": [],
+          "audit_events": 6,
+          "release_authority": "NONE_ADVISORY_ONLY_TO_CARRYING_PLATFORM_GATE",
+          "external_evidence": "NONE"
+        },
+        "aircraft": {
+          "member_id": "SW-01",
+          "role": "UNCREWED_AIRCRAFT",
+          "position_m": [
+            2200.0,
+            1400.0
+          ],
+          "heading_deg": 74.05,
+          "payload_remaining": 4,
+          "released": 0,
+          "active_task": "TASK-0001",
+          "lost_link_plan": null,
+          "link": {
+            "local_id": "SW-01",
+            "remote_id": "CS-01",
+            "sent": 61,
+            "accepted": 31,
+            "rejected": 0,
+            "rejections": [],
+            "crypto_validation": false
+          },
+          "audit_events": 1
+        },
+        "robot": {
+          "member_id": "R-01",
+          "role": "GROUND_ROBOT",
+          "position_m": [
+            2356.11,
+            1015.68
+          ],
+          "heading_deg": 109.65,
+          "payload_remaining": 1,
+          "released": 1,
+          "active_task": "",
+          "lost_link_plan": null,
+          "link": {
+            "local_id": "R-01",
+            "remote_id": "CS-01",
+            "sent": 62,
+            "accepted": 32,
+            "rejected": 0,
+            "rejections": [],
+            "crypto_validation": false
+          },
+          "audit_events": 3
+        }
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
+    },
+    {
+      "name": "payload-delegation",
+      "purpose": "Uncrewed aircraft or robot first when sufficient, crewed otherwise; crew approval always required.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "PD-01",
+          "passes": true,
+          "detail": "uncrewed member has enough payload"
+        },
+        {
+          "id": "PD-02",
+          "passes": true,
+          "detail": "insufficient uncrewed payload -> crewed proposal"
+        },
+        {
+          "id": "PD-03",
+          "passes": true,
+          "detail": "nearest capable member chosen (Allocation(member_id='R-01', score=1.009615, reason='capable for PAYLOAD_DROP; best proximity/link/energy/payload score'))"
+        },
+        {
+          "id": "PD-04",
+          "passes": true,
+          "detail": "brain is never allocated a release task"
+        },
+        {
+          "id": "PD-05",
+          "passes": true,
+          "detail": "payload task without crew approval is refused"
+        }
+      ],
+      "metrics": {
+        "allocation": "R-01",
+        "proposal_3": "UNCREWED"
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
+    },
+    {
+      "name": "lost-link",
+      "purpose": "Each member keeps navigating on its own lost-link plan; the brain is not required.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "LL-01",
+          "passes": true,
+          "detail": "brain detects both lost links (['SW-01', 'R-01'])"
+        },
+        {
+          "id": "LL-02-SW-01",
+          "passes": true,
+          "detail": "own plan for SW-01"
+        },
+        {
+          "id": "LL-03-SW-01",
+          "passes": true,
+          "detail": "SW-01 executes its plan without brain input"
+        },
+        {
+          "id": "LL-02-R-01",
+          "passes": true,
+          "detail": "own plan for R-01"
+        },
+        {
+          "id": "LL-03-R-01",
+          "passes": true,
+          "detail": "R-01 executes its plan without brain input"
+        }
+      ],
+      "metrics": {
+        "detected": [
+          "SW-01",
+          "R-01"
+        ],
+        "members": {
+          "SW-01": {
+            "member_id": "SW-01",
+            "role": "UNCREWED_AIRCRAFT",
+            "position_m": [
+              943.18,
+              845.66
+            ],
+            "heading_deg": 237.53,
+            "payload_remaining": 4,
+            "released": 0,
+            "active_task": "",
+            "lost_link_plan": {
+              "plan_id": "LLP-SW-01",
+              "action": "RETURN_HOME",
+              "rally_point": {
+                "frame": "LOCAL_NED",
+                "x_m": 400.0,
+                "y_m": 500.0,
+                "z_m": 0.0
+              },
+              "max_duration_s": 300.0,
+              "autonomous": true
+            },
+            "link": {
+              "local_id": "SW-01",
+              "remote_id": "CS-01",
+              "sent": 5,
+              "accepted": 3,
+              "rejected": 0,
+              "rejections": [],
+              "crypto_validation": false
+            },
+            "audit_events": 1
+          },
+          "R-01": {
+            "member_id": "R-01",
+            "role": "GROUND_ROBOT",
+            "position_m": [
+              660.43,
+              934.05
+            ],
+            "heading_deg": 210.96,
+            "payload_remaining": 2,
+            "released": 0,
+            "active_task": "",
+            "lost_link_plan": {
+              "plan_id": "LLP-R-01",
+              "action": "RETURN_HOME",
+              "rally_point": {
+                "frame": "LOCAL_NED",
+                "x_m": 400.0,
+                "y_m": 500.0,
+                "z_m": 0.0
+              },
+              "max_duration_s": 300.0,
+              "autonomous": true
+            },
+            "link": {
+              "local_id": "R-01",
+              "remote_id": "CS-01",
+              "sent": 5,
+              "accepted": 3,
+              "rejected": 0,
+              "rejections": [],
+              "crypto_validation": false
+            },
+            "audit_events": 1
+          }
+        }
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
+    },
+    {
+      "name": "link-security",
+      "purpose": "Reference authenticated link rejects replay, tampering and stale traffic.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "LS-01",
+          "passes": true,
+          "detail": "authenticated message accepted"
+        },
+        {
+          "id": "LS-02",
+          "passes": true,
+          "detail": "replayed sequence rejected"
+        },
+        {
+          "id": "LS-03",
+          "passes": true,
+          "detail": "tampered payload rejected"
+        },
+        {
+          "id": "LS-04",
+          "passes": true,
+          "detail": "stale message rejected"
+        },
+        {
+          "id": "LS-05",
+          "passes": true,
+          "detail": "reference auth is not claimed as validated cryptography"
+        }
+      ],
+      "metrics": {
+        "link": {
+          "local_id": "SW-01",
+          "remote_id": "CS-01",
+          "sent": 0,
+          "accepted": 1,
+          "rejected": 3,
+          "rejections": [
+            "AUTH_FAILED",
+            "REPLAY",
+            "STALE"
+          ],
+          "crypto_validation": false
+        }
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
+    },
+    {
+      "name": "geofence-and-authority",
+      "purpose": "Both brain and member validate the fence; the brain never releases.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "GA-01",
+          "passes": true,
+          "detail": "brain refuses a target outside the fence"
+        },
+        {
+          "id": "GA-02",
+          "passes": true,
+          "detail": "member independently refuses the same target"
+        },
+        {
+          "id": "GA-03",
+          "passes": true,
+          "detail": "aircraft accepts a crew-approved payload task"
+        },
+        {
+          "id": "GA-04",
+          "passes": true,
+          "detail": "brain has no release authority"
+        }
+      ],
+      "metrics": {
+        "member": {
+          "member_id": "SW-01",
+          "role": "UNCREWED_AIRCRAFT",
+          "position_m": [
+            1500.0,
+            1200.0
+          ],
+          "heading_deg": 0.0,
+          "payload_remaining": 4,
+          "released": 0,
+          "active_task": "TASK-OK-2",
+          "lost_link_plan": null,
+          "link": {
+            "local_id": "SW-01",
+            "remote_id": "CS-01",
+            "sent": 2,
+            "accepted": 2,
+            "rejected": 0,
+            "rejections": [],
+            "crypto_validation": false
+          },
+          "audit_events": 2
+        },
+        "brain": {
+          "brain_id": "CS-01",
+          "members": 1,
+          "member_ids": [
+            "SW-01"
+          ],
+          "roles": {
+            "SW-01": "UNCREWED_AIRCRAFT"
+          },
+          "tasks": 0,
+          "task_status": {},
+          "payload_proposals": 0,
+          "payload_decisions": {},
+          "lost_links": [],
+          "audit_events": 1,
+          "release_authority": "NONE_ADVISORY_ONLY_TO_CARRYING_PLATFORM_GATE",
+          "external_evidence": "NONE"
+        }
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
+    },
+    {
+      "name": "separation-and-frames",
+      "purpose": "Shared navigation frame round-trips and separation conflicts are detected.",
+      "passes": true,
+      "checks": [
+        {
+          "id": "SF-01",
+          "passes": true,
+          "detail": "30 m pair flagged ([{'pair': 'SW-01/SW-02', 'distance_m': 30.0, 'limit_m': 50.0, 'status': 'CONFLICT'}])"
+        },
+        {
+          "id": "SF-02",
+          "passes": true,
+          "detail": "WGS-84 tangent-plane round trip is exact to 1e-6 m"
+        },
+        {
+          "id": "SF-03",
+          "passes": true,
+          "detail": "local point maps to a nearby WGS-84 coordinate"
+        }
+      ],
+      "metrics": {
+        "findings": [
+          {
+            "pair": "SW-01/SW-02",
+            "distance_m": 30.0,
+            "limit_m": 50.0,
+            "status": "CONFLICT"
+          }
+        ],
+        "geo": [
+          39.91890136543298,
+          32.85136064097716,
+          120.0
+        ]
+      },
+      "honesty": "Host-reference software scenario only; no physical evidence."
+    }
+  ],
+  "honesty": "Host-reference software scenarios only. No hardware, HIL, bench, flight or certification evidence is claimed."
+}

@@ -90,11 +90,11 @@
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_analysis_results.json",
-        "sha256": "f4f6b53dd155568ccce4095a1b6e28d4a2a74b0f4b07a4f34100db107f2f4c34"
+        "sha256": "0075ad30ac2460c31761f692358154d75379d9c7a3e17f50001427510caaa8da"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json",
-        "sha256": "11ea7d842f5c0489ab1f3032aa7f29cf9c7d702684ed43ca61ae56901e68d2d8"
+        "sha256": "39a08f3f55af1324913b25c0135aecd835f2048fa5462004b675e2ebb1480821"
       }
     ]
   },

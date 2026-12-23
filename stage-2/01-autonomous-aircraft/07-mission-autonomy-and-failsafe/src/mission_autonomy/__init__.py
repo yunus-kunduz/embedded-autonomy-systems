@@ -45,6 +45,7 @@ from .models import (
     TaskItem,
     TimelineEvent,
 )
+from .swarm_link import AUTHORITY_TO_SWARM, SWARM_TO_AUTHORITY, SwarmLinkMapping
 from .scenarios import (
     SCENARIO_NAMES,
     ScenarioDefinition,
@@ -81,6 +82,9 @@ __all__ = [
     "FailsafeManager",
     "FailsafeStatus",
     "FailsafeTrigger",
+    "AUTHORITY_TO_SWARM",
+    "SWARM_TO_AUTHORITY",
+    "SwarmLinkMapping",
     "FleetPeer",
     "FleetReport",
     "GroundResetRequest",

@@ -23,10 +23,10 @@
   },
   "artifact_index": {
     "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-    "sha256": "2549bfca6ff9bfffe5fcf46f6567d82df1de8e9862b647d83b3d5496006e2939",
-    "entry_count": 249,
-    "total_bytes": 1524766,
-    "index_digest_sha256": "5fa0c89196006190e9b05cef5971b5718dbe8e31a7dbfedf2b66c1f908cf593f",
+    "sha256": "27e5e21ddb9d9db32ef3208f05aba978ab8320e29a44a3973e1752f7ae181aa6",
+    "entry_count": 251,
+    "total_bytes": 1533051,
+    "index_digest_sha256": "9779797dd21159d098f41a9d4cde805a33a17abfebd476ac2cb6352b516cc279",
     "phase_digests": [
       {
         "phase": "00-program-management",
@@ -78,9 +78,9 @@
       },
       {
         "phase": "08-mission-autonomy-and-crew-station",
-        "entries": 22,
-        "total_bytes": 114603,
-        "digest_sha256": "cdf6cd8a605ab051977bd0c6be51cf9cd7fe4758f1e61b5521cb64c82a5156cd"
+        "entries": 24,
+        "total_bytes": 122888,
+        "digest_sha256": "4929815c5a64e0fb328c481571de4fea97be7c2e2d7c98fb309278eda82248e6"
       },
       {
         "phase": "09-verification-and-validation",
@@ -115,7 +115,7 @@
     "sbom_components": 39,
     "update_envelopes": 8,
     "update_verification_rows": 40,
-    "artifact_index_entries": 249,
+    "artifact_index_entries": 251,
     "boundary_checks": 10
   }
 }
