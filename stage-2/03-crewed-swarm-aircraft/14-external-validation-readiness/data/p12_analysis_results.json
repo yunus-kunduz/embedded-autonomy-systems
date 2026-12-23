@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-23",
+  "overall": "PASS_HOST_REFERENCE",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P12",
+    "title": "External validation readiness: campaign dossiers, target toolchain and qualification plan, security remediation roadmap, regulatory/partner/insurance tracker and fail-closed readiness gates",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "planning_only": true,
+    "external_execution": "NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "compliance_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety_flags": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "planning_only_no_external_execution": true,
+    "physical_cards_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "campaigns_traceable_to_p9_cards": true,
+    "security_roadmap_covers_all_threats": true,
+    "regulatory_tracker_covers_all_external_gaps": true,
+    "readiness_gates_fail_closed": true,
+    "external_execution_blocked": true,
+    "no_target_build_or_hil_claim": true,
+    "crypto_validation_not_claimed": true,
+    "sbom_provenance_not_claimed": true
+  },
+  "input_hashes": {
+    "14-external-validation-readiness/data/p12_parameters.json": "f3e86c5192aec047d710922a213d9a5264c57a75b29c53109f19e80c050ccfaf",
+    "14-external-validation-readiness/analysis/run_p12_analysis.py": "3bc5c999cca796abf1377e398df62019d7749130fb44f7ab9dc6e47b0de98cf3",
+    "09-verification-and-validation/data/p9_test_cards.csv": "31a7abb5faabd1a421f0b0c5eb7344fe22dc70d663ff1d68977c8f9b97019afd",
+    "10-safety-and-security/data/p10_threat_model.csv": "ab6b840b27012ca671fb09a42943f769618a641b777ea9e18187d27e9b6198b2",
+    "10-safety-and-security/data/p10_compliance_roadmap.csv": "71a03da4c90c77277ddb40b46517fcf321d46cf790c94ca4c6568f00b80dbf89",
+    "10-safety-and-security/data/p10_risk_escalation.csv": "914424cce3579abb7461b6217ae56283a2530a1bd00d41eed3d6949e1ea0b657",
+    "02-architecture/state-machines/state_machines.json": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
+  },
+  "summary": {
+    "overall": "PASS_HOST_REFERENCE",
+    "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+    "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "operational_release_authorized": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "compliance_claimed": false,
+    "external_execution": "NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "campaigns": 29,
+    "campaigns_executed": 0,
+    "campaigns_by_category": {
+      "BENCH": 5,
+      "DROP": 3,
+      "EMC": 3,
+      "ENVIRONMENTAL": 4,
+      "FIELD": 4,
+      "FLIGHT": 2,
+      "HIL": 4,
+      "IRON_BIRD": 2,
+      "PROPULSION": 1,
+      "WIND_TUNNEL": 1
+    },
+    "p9_physical_cards": 22,
+    "p9_cards_covered": 22,
+    "toolchain_items": 15,
+    "security_actions": 22,
+    "security_residual_high": 5,
+    "threats_total": 18,
+    "threats_covered": 18,
+    "regulatory_actions": 29,
+    "compliance_items": 20,
+    "compliance_covered": 20,
+    "readiness_gates": 10,
+    "gates_passed": 0,
+    "gates_blocked_external": 10,
+    "external_actions_total": 95,
+    "external_executions_claimed": 0,
+    "open_actions": 12,
+    "open_actions_covered": 12,
+    "open_actions_uncovered": [],
+    "artifact_index_entries": 264,
+    "artifact_index_total_bytes": 1667764,
+    "boundary_checks": 15,
+    "boundary_checks_passed": 15,
+    "boundary_pass": true,
+    "forbidden_identifier_hits": 0,
+    "prr_recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED",
+    "prr_ready": false,
+    "readiness_evaluation_checks": 10,
+    "readiness_evaluation_passed": 10
+  },
+  "campaigns": {
+    "campaigns": 29,
+    "by_category": {
+      "BENCH": 5,
+      "DROP": 3,
+      "EMC": 3,
+      "ENVIRONMENTAL": 4,
+      "FIELD": 4,
+      "FLIGHT": 2,
+      "HIL": 4,
+      "IRON_BIRD": 2,
+      "PROPULSION": 1,
+      "WIND_TUNNEL": 1
+    },
+    "by_class": {
+      "EXTERNAL_ACTION_NOT_ON_P9_CARD": 7,
+      "P9_PHYSICAL_TEST_CARD": 22
+    },
+    "by_status": {
+      "PLANNED_NOT_EXECUTED": 29
+    },
+    "executed": 0,
+    "execution_claims": 0,
+    "p9_physical_cards": 22,
+    "p9_cards_covered": 22,
+    "p9_card_duplicates": 0,
+    "coverage_complete": true
+  },
+  "toolchain": {
+    "items": 15,
+    "by_category": {
+      "ANALYSIS": 3,
+      "QUALIFICATION": 1,
+      "SECURITY": 2,
+      "TARGET_TOOLCHAIN": 2,
+      "TEST_FACILITY": 7
+    },
+    "open": 15,
+    "executed": 0,
+    "qualified": 0
+  },
+  "security": {
+    "actions": 22,
+    "open": 22,
+    "implemented": 0,
+    "by_priority": {
+      "P1": 8,
+      "P2": 9,
+      "P3": 5
+    },
+    "by_residual_band": {
+      "HIGH": 8,
+      "LOW": 5,
+      "MEDIUM": 9
+    },
+    "threats_total": 18,
+    "threats_covered": 18,
+    "residual_high": 5,
+    "high_priority_actions": 8,
+    "assurance_gaps": 4
+  },
+  "regulatory": {
+    "actions": 29,
+    "open": 29,
+    "completed": 0,
+    "by_category": {
+      "AUTHORITY": 2,
+      "BATTERY": 2,
+      "DEVELOPMENT": 1,
+      "EMC": 2,
+      "ENVIRONMENTAL": 1,
+      "FUNCTIONAL_SAFETY": 1,
+      "HARDWARE": 1,
+      "INGRESS": 1,
+      "INSURANCE": 2,
+      "LEGAL": 1,
+      "MACHINERY": 3,
+      "MATERIALS": 1,
+      "NOISE": 1,
+      "OPERATIONS": 1,
+      "PARTNER": 2,
+      "PRIVACY": 1,
+      "RADIO": 2,
+      "REVIEW": 1,
+      "SECURITY": 2,
+      "SOFTWARE": 1
+    },
+    "compliance_items": 20,
+    "compliance_covered": 20,
+    "external_gaps": 20,
+    "external_gaps_covered": 20,
+    "blocking_actions": 29
+  },
+  "readiness_gates": {
+    "gates": 10,
+    "passes": 0,
+    "blocked_external": 10,
+    "planning_ready": 10,
+    "campaigns_assigned": 29,
+    "actions_assigned": 66,
+    "by_status": {
+      "BLOCKED_EXTERNAL": 10
+    }
+  },
+  "readiness_evaluation": {
+    "path": "14-external-validation-readiness/readiness/p12_readiness_evaluation.json",
+    "sha256": "5363ba399db6bb606045d6db4edd4f93e5ee884417621353fe89276ccd1d734c",
+    "passes": true,
+    "checks_passed": 10,
+    "checks_total": 10
+  },
+  "artifact_index": {
+    "entries": 264,
+    "total_bytes": 1667764,
+    "by_phase": {
+      "00-program-management": 6,
+      "01-requirements": 6,
+      "02-architecture": 21,
+      "03-flight-dynamics-and-aerodynamics": 35,
+      "04-propulsion-power-and-environment": 22,
+      "05-sensors-and-embedded-software": 54,
+      "06-estimation-and-sensor-fusion": 23,
+      "07-guidance-navigation-control": 24,
+      "08-mission-autonomy-and-crew-station": 22,
+      "09-verification-and-validation": 18,
+      "10-safety-and-security": 18,
+      "13-assurance-hardening": 15
+    },
+    "phase_digests": [
+      {
+        "phase": "00-program-management",
+        "entries": 6,
+        "total_bytes": 55058,
+        "digest_sha256": "50dfcc0253f5f35eb0aa2996d1d8c953d154fd8ba353d1be6892d2e526da425d"
+      },
+      {
+        "phase": "01-requirements",
+        "entries": 6,
+        "total_bytes": 64131,
+        "digest_sha256": "45cc021a611e55d36c8b336356044476006a61b25e694c52883eac5940e4c2c5"
+      },
+      {
+        "phase": "02-architecture",
+        "entries": 21,
+        "total_bytes": 97803,
+        "digest_sha256": "1f9ef5b9006a4302d9db84e3aec8b473a3aed98415d3c821128b939614e05a1e"
+      },
+      {
+        "phase": "03-flight-dynamics-and-aerodynamics",
+        "entries": 35,
+        "total_bytes": 406538,
+        "digest_sha256": "3bdcb462829b11dce2d150959136155a3edfba64953a8fc44638cdc7e9b2234b"
+      },
+      {
+        "phase": "04-propulsion-power-and-environment",
+        "entries": 22,
+        "total_bytes": 122689,
+        "digest_sha256": "1feebbd16dba4177f9fa73db1ce41b4ce187b4ac91d87b381ccc59b9b115a33b"
+      },
+      {
+        "phase": "05-sensors-and-embedded-software",
+        "entries": 54,
+        "total_bytes": 162242,
+        "digest_sha256": "e9854f51935817877c1e5893a6f2461c5d993e35dce82e455fe3538af04b1de5"
+      },
+      {
+        "phase": "06-estimation-and-sensor-fusion",
+        "entries": 23,
+        "total_bytes": 108121,
+        "digest_sha256": "fc40304226f13ea9a3c1bd7637a2e63fa3ffcdfcf84515aca37368db779a3004"
+      },
+      {
+        "phase": "07-guidance-navigation-control",
+        "entries": 24,
+        "total_bytes": 99399,
+        "digest_sha256": "d8dbc74770ff4a3f519e14046840b8763e2c43546020b238a57acc313d0c7a4f"
+      },
+      {
+        "phase": "08-mission-autonomy-and-crew-station",
+        "entries": 22,
+        "total_bytes": 114603,
+        "digest_sha256": "cdf6cd8a605ab051977bd0c6be51cf9cd7fe4758f1e61b5521cb64c82a5156cd"
+      },
+      {
+        "phase": "09-verification-and-validation",
+        "entries": 18,
+        "total_bytes": 216859,
+        "digest_sha256": "c8749f9b96b3c609c0dd266e6e82f2cb23590c7f36398488ef45cf60643cbb8e"
+      },
+      {
+        "phase": "10-safety-and-security",
+        "entries": 18,
+        "total_bytes": 77323,
+        "digest_sha256": "ca4a23f4536f603e41485637ad2a9e4abd63d2a929bb290c96febd8954d3a688"
+      },
+      {
+        "phase": "13-assurance-hardening",
+        "entries": 15,
+        "total_bytes": 142998,
+        "digest_sha256": "141eaf22a1abdf50af2275d45079aa9c5105fa39230c5f8ce12c717d8eb8665f"
+      }
+    ],
+    "index_digest_sha256": "28895dd9629914761aff242e18d34ddfbe0b07ee6a3738d61ca59eab37e4dec0"
+  },
+  "boundary_scan": {
+    "path": "14-external-validation-readiness/data/p12_boundary_scan.json",
+    "passes": true,
+    "checks_passed": 15,
+    "checks_total": 15,
+    "forbidden_identifier_hits": 0,
+    "payload_gate_machines": 1,
+    "bench_or_field_evidence": "NONE"
+  },
+  "flags": {
+    "operational_release_authorized": false,
+    "release_approved": false,
+    "airworthiness_claimed": false,
+    "certification_claimed": false,
+    "compliance_claimed": false,
+    "crypto_validation": false,
+    "secure_boot_verified": false,
+    "sbom_provenance_verified": false,
+    "external_execution": "NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE"
+  },
+  "prr": {
+    "recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED",
+    "ready": false,
+    "operational_release_authorized": false,
+    "input_path": "14-external-validation-readiness/readiness/p12_prr_input.md"
+  }
+}

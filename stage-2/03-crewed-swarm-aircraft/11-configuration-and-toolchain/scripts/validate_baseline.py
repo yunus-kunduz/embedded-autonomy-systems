@@ -134,21 +134,27 @@ def validate(project_root: Path) -> list[str]:
     roadmap_path = project_root / "00-program-management/roadmap/roadmap.md"
     if roadmap_path.is_file():
         roadmap = roadmap_path.read_text(encoding="utf-8", errors="replace")
-        for phase in ("P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"):
+        for phase in (
+            "P0",
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8",
+            "P9",
+            "P10",
+            "P11",
+            "P12",
+        ):
             row = next(
                 (line for line in roadmap.splitlines() if line.startswith(f"| {phase} |")),
                 "",
             )
             if "Complete" not in row:
                 errors.append(f"Roadmap: {phase} is not marked Complete")
-        for number in range(11, 13):
-            phase = f"P{number}"
-            row = next(
-                (line for line in roadmap.splitlines() if line.startswith(f"| {phase} |")),
-                "",
-            )
-            if "Planned" not in row:
-                errors.append(f"Roadmap: {phase} is not marked Planned")
 
     risk_path = project_root / "00-program-management/risk-register/risk_register.md"
     if risk_path.is_file():

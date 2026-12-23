@@ -1,0 +1,642 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-23",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "scope": {
+    "project": "stage-2/03-crewed-swarm-aircraft",
+    "phase": "P12",
+    "title": "External validation readiness: campaign dossiers, target toolchain and qualification plan, security remediation roadmap, regulatory/partner/insurance tracker and fail-closed readiness gates",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "planning_only": true,
+    "external_execution": "NOT_EXECUTED",
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "compliance_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_airworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "planning_only_no_external_execution": true,
+    "physical_cards_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "campaigns_traceable_to_p9_cards": true,
+    "security_roadmap_covers_all_threats": true,
+    "regulatory_tracker_covers_all_external_gaps": true,
+    "readiness_gates_fail_closed": true,
+    "external_execution_blocked": true,
+    "no_target_build_or_hil_claim": true,
+    "crypto_validation_not_claimed": true,
+    "sbom_provenance_not_claimed": true
+  },
+  "campaign_policy": {
+    "status": "PLANNED_NOT_EXECUTED",
+    "readiness": "EXECUTION_BLOCKED_EXTERNAL",
+    "execution_claim": false,
+    "evidence_rule": "A campaign result is recorded only with article serial, facility, procedure, date, operator and result; simulation and host-reference outputs are never labelled as physical evidence."
+  },
+  "campaign_extras": [
+    {
+      "campaign_id": "CAM-EXT-HIL-01",
+      "category": "HIL",
+      "source": "EXT-HIL-INTEGRATION",
+      "title": "Closed-loop avionics HIL integration: flight computer, payload gate, crew station and swarm datalink on one rig",
+      "requirement_ids": "SYS-PLT-003;SYS-NAV-001;SWR-PAY-003",
+      "objective": "Prove end-to-end timing, fault containment, mode authority and the single payload release path with fault injection.",
+      "facility_class": "HIL_LABORATORY_TBD",
+      "gate_id": "RG-02",
+      "blocking_reason": "No HIL rig, target hardware, qualified harness or trained operators."
+    },
+    {
+      "campaign_id": "CAM-EXT-BENCH-01",
+      "category": "BENCH",
+      "source": "EXT-SECURE-BOOT-BENCH",
+      "title": "Secure-boot, update-verifier and key-storage bench validation",
+      "requirement_ids": "SWR-SEC-001;SWR-SEC-002",
+      "objective": "Validate signed update acceptance, rollback rejection, revoked-key rejection and hardware key storage outside the host reference.",
+      "facility_class": "SECURITY_BENCH_TBD",
+      "gate_id": "RG-07",
+      "blocking_reason": "No target secure element, cryptographic validation service or hardware programmer."
+    },
+    {
+      "campaign_id": "CAM-EXT-BENCH-02",
+      "category": "BENCH",
+      "source": "EXT-PAYLOAD-GATE-BENCH",
+      "title": "Payload gate iron-bird bench: single fail-closed path, safe/arm interlock and zero-energy negatives",
+      "requirement_ids": "SAF-006;SAF-007;SWR-PAY-001;SWR-PAY-002",
+      "objective": "Demonstrate by measurement that interlock negatives produce zero release energy and that no second release path exists.",
+      "facility_class": "PAYLOAD_BENCH_TBD",
+      "gate_id": "RG-02",
+      "blocking_reason": "No instrumented iron-bird rig or serialized payload hardware."
+    },
+    {
+      "campaign_id": "CAM-EXT-FIELD-01",
+      "category": "FIELD",
+      "source": "EXT-HUMAN-FACTORS",
+      "title": "Crew-station human-factors trial: reach, workload, authority visibility and takeover timing",
+      "requirement_ids": "SYS-HMI-003",
+      "objective": "Measure control reach, crew workload, authority mode awareness and takeover latency with representative crew.",
+      "facility_class": "HUMAN_FACTORS_FACILITY_TBD",
+      "gate_id": "RG-05",
+      "linked_open_actions": "OA-04;OA-13",
+      "blocking_reason": "No crew-station mock-up, representative crew or human-factors facility."
+    },
+    {
+      "campaign_id": "CAM-EXT-WT-01",
+      "category": "WIND_TUNNEL",
+      "source": "EXT-WIND-TUNNEL",
+      "title": "Wind-tunnel aerodynamic validation and aero-model correlation",
+      "requirement_ids": "SYS-GNC-004;SWR-GNC-004",
+      "objective": "Correlate the analytical aero model with tunnel data and quantify the supercruise and ceiling shortfalls.",
+      "facility_class": "WIND_TUNNEL_TBD",
+      "gate_id": "RG-04",
+      "linked_open_actions": "OA-02;OA-06;OA-07",
+      "blocking_reason": "No wind tunnel, model hardware or aero-test campaign."
+    },
+    {
+      "campaign_id": "CAM-EXT-ENG-01",
+      "category": "PROPULSION",
+      "source": "EXT-ENGINE-CELL",
+      "title": "Engine test cell and altitude chamber: thrust, TSFC and thermal validation",
+      "requirement_ids": "SYS-PRP-001;SWR-PRP-001",
+      "objective": "Measure installed thrust and specific fuel consumption and reconcile the cycle model with the aero assumption.",
+      "facility_class": "ENGINE_TEST_CELL_TBD",
+      "gate_id": "RG-04",
+      "linked_open_actions": "OA-10",
+      "blocking_reason": "No engine hardware, test cell or altitude chamber."
+    },
+    {
+      "campaign_id": "CAM-EXT-FUEL-01",
+      "category": "ENVIRONMENTAL",
+      "source": "EXT-FUEL-RIG",
+      "title": "Fuel rig and thermal-vacuum validation of the fuel heat-sink shortfall",
+      "requirement_ids": "SYS-PRP-002",
+      "objective": "Measure fuel heat-sink capacity and close or confirm the TM-06 thermal finding.",
+      "facility_class": "THERMAL_VACUUM_TBD",
+      "gate_id": "RG-03",
+      "linked_open_actions": "OA-11",
+      "blocking_reason": "No fuel rig, thermal-vacuum chamber or instrumented fuel system."
+    }
+  ],
+  "toolchain_items": [
+    {
+      "item_id": "TC-01",
+      "name": "Qualifiable ARM cross-toolchain and target build",
+      "category": "TARGET_TOOLCHAIN",
+      "purpose": "Build, link and measure the flight-critical firmware on the target MCU.",
+      "current_status": "NOT_INSTALLED",
+      "planned_action": "Select a qualifiable ARM compiler/linker set, produce a DO-330 qualification basis and execute the target build.",
+      "qualification_need": "DO-330 tool qualification or independent tool assessment.",
+      "owner": "Software lead",
+      "gate_id": "RG-01",
+      "external_dependency": "ARM toolchain licence and target hardware."
+    },
+    {
+      "item_id": "TC-02",
+      "name": "Qualifiable static analyser",
+      "category": "ANALYSIS",
+      "purpose": "Replace advisory host analysis with a qualified abstract-interpretation or equivalent analyzer.",
+      "current_status": "NOT_QUALIFIED",
+      "planned_action": "Procure or license a qualified analyser, configure the project ruleset and record evidence.",
+      "qualification_need": "DO-330 TQL-1 or TQL-2 depending on credit taken.",
+      "owner": "Verification lead",
+      "gate_id": "RG-01",
+      "external_dependency": "Commercial analyser licence."
+    },
+    {
+      "item_id": "TC-03",
+      "name": "Object-code MC/DC coverage tool",
+      "category": "ANALYSIS",
+      "purpose": "Measure DO-178C structural coverage on the target build.",
+      "current_status": "NOT_INSTALLED",
+      "planned_action": "Select a target-capable coverage tool, integrate with HIL and record per-object coverage.",
+      "qualification_need": "DO-330 qualification for coverage credit.",
+      "owner": "Verification lead",
+      "gate_id": "RG-01",
+      "external_dependency": "Tool licence and target trace probe."
+    },
+    {
+      "item_id": "TC-04",
+      "name": "On-target trace and timing measurement",
+      "category": "TARGET_TOOLCHAIN",
+      "purpose": "Measure worst-case execution time and stack on the target instead of the host estimate.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Procure trace probe and timing analysis tooling, then measure the 8-task schedule.",
+      "qualification_need": "Timing evidence must be reproducible and versioned.",
+      "owner": "Software lead",
+      "gate_id": "RG-01",
+      "external_dependency": "Target board and debug probe."
+    },
+    {
+      "item_id": "TC-05",
+      "name": "HIL real-time simulator with fault injection",
+      "category": "TEST_FACILITY",
+      "purpose": "Run closed-loop avionics integration and fault-injection campaigns.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Specify rig, I/O, plant models and fault insertion units; integrate the flight computer and crew station.",
+      "qualification_need": "Rig calibration and configuration control.",
+      "owner": "Integration lead",
+      "gate_id": "RG-02",
+      "external_dependency": "Rig hardware, plant models and laboratory."
+    },
+    {
+      "item_id": "TC-06",
+      "name": "Iron Bird rig for control, power and payload gate",
+      "category": "TEST_FACILITY",
+      "purpose": "Exercise actuators, electrical buses and the single payload gate on representative hardware.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Design and build the iron-bird structure, harness and instrumentation.",
+      "qualification_need": "Load calibration and safety review.",
+      "owner": "Integration lead",
+      "gate_id": "RG-02",
+      "external_dependency": "Hardware, actuators and facility."
+    },
+    {
+      "item_id": "TC-07",
+      "name": "Accredited EMC laboratory and chamber",
+      "category": "TEST_FACILITY",
+      "purpose": "Execute MIL-STD-461G-style and DO-160G EMC campaigns.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Select an accredited laboratory, agree the test matrix and reserve chamber time.",
+      "qualification_need": "Laboratory accreditation and calibrated instrumentation.",
+      "owner": "EMC lead",
+      "gate_id": "RG-03",
+      "external_dependency": "Accredited laboratory and funded slot."
+    },
+    {
+      "item_id": "TC-08",
+      "name": "Environmental, vibration, IP67 and drop rigs",
+      "category": "TEST_FACILITY",
+      "purpose": "Execute MIL-STD-810H-style environmental, ingress and drop campaigns.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Select facility, define test profiles and instrument the articles.",
+      "qualification_need": "Calibrated chambers and shaker tables.",
+      "owner": "Environmental lead",
+      "gate_id": "RG-03",
+      "external_dependency": "Laboratory and engineering units."
+    },
+    {
+      "item_id": "TC-09",
+      "name": "Flight-test instrumentation, telemetry and chase support",
+      "category": "TEST_FACILITY",
+      "purpose": "Execute the flight campaigns with recorded, traceable data.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Define instrumentation, telemetry, data-reduction chain and flight-test card set.",
+      "qualification_need": "Calibrated sensors and independent data review.",
+      "owner": "Flight-test lead",
+      "gate_id": "RG-04",
+      "external_dependency": "Flight-test aircraft, crew, permit and range."
+    },
+    {
+      "item_id": "TC-10",
+      "name": "Drop and shock rig",
+      "category": "TEST_FACILITY",
+      "purpose": "Execute the drop campaigns on representative articles.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Select rig and fixture, define drop orientations and instrumentation.",
+      "qualification_need": "Rig calibration and recoverable article design.",
+      "owner": "Mechanical lead",
+      "gate_id": "RG-04",
+      "external_dependency": "Rig, articles and safety approval."
+    },
+    {
+      "item_id": "TC-11",
+      "name": "Crew-station mock-up and human-factors facility",
+      "category": "TEST_FACILITY",
+      "purpose": "Measure reach, visibility, workload and takeover timing.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Build an adjustable mock-up and recruit representative crew.",
+      "qualification_need": "Protocol ethics approval and calibrated measurement.",
+      "owner": "Human-factors lead",
+      "gate_id": "RG-05",
+      "external_dependency": "Mock-up, participants and facility."
+    },
+    {
+      "item_id": "TC-12",
+      "name": "Cryptographic validation service and secure-element provisioner",
+      "category": "SECURITY",
+      "purpose": "Replace the HMAC-SHA256 reference stand-in with validated cryptography and hardware key storage.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Select validated crypto module and provisioner, document key lifecycle and validate.",
+      "qualification_need": "Cryptographic module validation and key ceremony.",
+      "owner": "Security lead",
+      "gate_id": "RG-07",
+      "external_dependency": "Validation service, secure element and key ceremony."
+    },
+    {
+      "item_id": "TC-13",
+      "name": "SBOM provenance, signing and supplier audit service",
+      "category": "SECURITY",
+      "purpose": "Turn the reference SBOM into a signed, attributable inventory with supplier qualification.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Establish signing identity, provenance attestation and supplier audit process.",
+      "qualification_need": "Independent audit and signature verification.",
+      "owner": "Supply-chain lead",
+      "gate_id": "RG-07",
+      "external_dependency": "Suppliers, signing infrastructure and audit body."
+    },
+    {
+      "item_id": "TC-14",
+      "name": "DO-330 tool-qualification plan for generators and validators",
+      "category": "QUALIFICATION",
+      "purpose": "Qualify or independently assess the Python generators and validators used as verification evidence.",
+      "current_status": "NOT_STARTED",
+      "planned_action": "Define tool requirements, TQL levels, qualification method and evidence for each tool.",
+      "qualification_need": "DO-330 plan, tool requirements and qualification evidence.",
+      "owner": "Quality lead",
+      "gate_id": "RG-10",
+      "external_dependency": "Independent assessor and certification liaison."
+    },
+    {
+      "item_id": "TC-15",
+      "name": "FEA solver and structural correlation capability",
+      "category": "ANALYSIS",
+      "purpose": "Correlate closed-form structural margins with FEA and resolve the payload-rail and aft-CG findings.",
+      "current_status": "NOT_AVAILABLE",
+      "planned_action": "Select a validated FEA environment, build the load cases and correlate with test.",
+      "qualification_need": "FEA verification and validation plus test correlation.",
+      "owner": "Structures lead",
+      "gate_id": "RG-01",
+      "linked_open_actions": "OA-08;OA-09",
+      "external_dependency": "FEA licence, engineering time and structural test data."
+    }
+  ],
+  "security_extra_actions": [
+    {
+      "action_id": "SEC-A01",
+      "source": "P11-CRYPTO-STANDIN",
+      "source_type": "ASSURANCE_GAP",
+      "title": "Validate update and datalink cryptography; replace the HMAC-SHA256 reference stand-in",
+      "priority": "P1",
+      "residual_band": "HIGH",
+      "planned_action": "Select a validated cryptographic module, define key lifecycle, implement and validate signatures.",
+      "validation_method": "Cryptographic module validation plus bench and HIL negative tests.",
+      "gate_id": "RG-07",
+      "external_dependency": "Validated crypto module and key ceremony."
+    },
+    {
+      "action_id": "SEC-A02",
+      "source": "P11-SECURE-BOOT",
+      "source_type": "ASSURANCE_GAP",
+      "title": "Implement and validate hardware secure boot with secure-element key storage",
+      "priority": "P1",
+      "residual_band": "HIGH",
+      "planned_action": "Design the boot chain, provision keys, measure boot time and validate rollback protection.",
+      "validation_method": "Bench fault injection and independent boot-chain review.",
+      "gate_id": "RG-07",
+      "external_dependency": "Secure element, target board and validation lab."
+    },
+    {
+      "action_id": "SEC-A03",
+      "source": "P11-SBOM-PROVENANCE",
+      "source_type": "ASSURANCE_GAP",
+      "title": "Establish signed SBOM provenance and supplier security qualification",
+      "priority": "P2",
+      "residual_band": "MEDIUM",
+      "planned_action": "Sign the SBOM, attach provenance attestations and qualify each supplier.",
+      "validation_method": "Independent signature verification and supplier audit.",
+      "gate_id": "RG-07",
+      "external_dependency": "Suppliers, signing infrastructure and audit."
+    },
+    {
+      "action_id": "SEC-A04",
+      "source": "P11-PEN-TEST",
+      "source_type": "ASSURANCE_GAP",
+      "title": "Independent penetration test of datalink, crew station and payload gate",
+      "priority": "P1",
+      "residual_band": "HIGH",
+      "planned_action": "Scope the test, run it against HIL and bench targets, and close all findings.",
+      "validation_method": "Independent penetration-test report with retest.",
+      "gate_id": "RG-06",
+      "external_dependency": "External test team and target hardware."
+    }
+  ],
+  "regulatory_extras": [
+    {
+      "action_id": "PART-01",
+      "category": "PARTNER",
+      "authority_or_partner": "Civil swarm operator / datalink partner",
+      "requirement_or_standard": "Cooperative civil operation agreement",
+      "action": "Agree datalink interoperability, roles, data handling and joint operating procedures.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Signed interface control document and operating agreement.",
+      "gate_id": "RG-09"
+    },
+    {
+      "action_id": "PART-02",
+      "category": "PARTNER",
+      "authority_or_partner": "Airframe, propulsion and payload suppliers",
+      "requirement_or_standard": "Supplier quality and PPAP",
+      "action": "Qualify suppliers and establish incoming inspection and part approval.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Supplier qualification records and part approval submission warrant.",
+      "gate_id": "RG-09",
+      "linked_open_actions": "OA-03;OA-05"
+    },
+    {
+      "action_id": "INS-01",
+      "category": "INSURANCE",
+      "authority_or_partner": "Hull and liability insurer",
+      "requirement_or_standard": "Flight-test and operations insurance",
+      "action": "Obtain a survey and bind hull, liability and third-party cover for the campaigns.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Insurance certificate and survey report.",
+      "gate_id": "RG-09"
+    },
+    {
+      "action_id": "INS-02",
+      "category": "INSURANCE",
+      "authority_or_partner": "Payload release liability insurer",
+      "requirement_or_standard": "Payload release at surveyed sites",
+      "action": "Agree the surveyed-site release operation with the insurer and obtain cover.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Endorsement covering the single-gate release operation.",
+      "gate_id": "RG-09"
+    },
+    {
+      "action_id": "AUTH-01",
+      "category": "AUTHORITY",
+      "authority_or_partner": "Civil airworthiness authority",
+      "requirement_or_standard": "Certification basis",
+      "action": "Engage the authority, agree the certification basis and the means of compliance.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Certification basis record and issue paper list.",
+      "gate_id": "RG-08",
+      "linked_open_actions": "OA-01"
+    },
+    {
+      "action_id": "AUTH-02",
+      "category": "AUTHORITY",
+      "authority_or_partner": "Civil airworthiness authority",
+      "requirement_or_standard": "Flight-test permit",
+      "action": "Apply for an experimental or flight-test permit for the flight campaigns.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Permit or experimental certificate.",
+      "gate_id": "RG-08"
+    },
+    {
+      "action_id": "LEG-01",
+      "category": "LEGAL",
+      "authority_or_partner": "Legal counsel",
+      "requirement_or_standard": "Export-control and end-use review",
+      "action": "Complete the legal end-use review of the civil boundary before external engagement.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Legal opinion and end-use statement.",
+      "gate_id": "RG-08",
+      "linked_open_actions": "RISK-005"
+    },
+    {
+      "action_id": "OPS-01",
+      "category": "OPERATIONS",
+      "authority_or_partner": "Maintenance organisation and training provider",
+      "requirement_or_standard": "Continuing airworthiness and crew training",
+      "action": "Establish the maintenance organisation, crew training and operating procedures.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Approved maintenance programme and crew training records.",
+      "gate_id": "RG-09",
+      "linked_open_actions": "RISK-020"
+    },
+    {
+      "action_id": "REV-01",
+      "category": "REVIEW",
+      "authority_or_partner": "Independent safety and security reviewer",
+      "requirement_or_standard": "Independent review",
+      "action": "Commission an independent safety/security review of the full package.",
+      "blocking_for_operational_release": true,
+      "evidence_required": "Independent review report with findings closed.",
+      "gate_id": "RG-10",
+      "linked_open_actions": "RISK-024"
+    }
+  ],
+  "gate_definitions": [
+    {
+      "gate_id": "RG-01",
+      "gate": "Target platform build, qualified toolchain and timing evidence",
+      "owner": "Software lead",
+      "entry_criteria": "Target hardware and a qualifiable ARM toolchain are available; analysis and coverage tools are qualified.",
+      "blocking_reason": "Target build was BLOCKED_NOT_EXECUTED in P5; no qualified compiler, analyser, coverage tool or trace probe exists.",
+      "evidence_required": "Target build log, tool-qualification records, target WCET and stack report."
+    },
+    {
+      "gate_id": "RG-02",
+      "gate": "HIL and bench integration executed",
+      "owner": "Integration lead",
+      "entry_criteria": "HIL rig, iron-bird bench, harnesses, plant models and fault injection are available.",
+      "blocking_reason": "No HIL rig or iron bird exists and the payload gate has never been exercised on hardware.",
+      "evidence_required": "HIL and bench test reports with serialized configuration and fault-injection results."
+    },
+    {
+      "gate_id": "RG-03",
+      "gate": "Environmental and EMC campaigns executed",
+      "owner": "Environmental/EMC lead",
+      "entry_criteria": "Accredited laboratories, calibrated chambers and engineering units are available.",
+      "blocking_reason": "No environmental chamber, EMC chamber, shaker, IP67 or drop rig is available locally.",
+      "evidence_required": "Accredited test reports against the agreed methods."
+    },
+    {
+      "gate_id": "RG-04",
+      "gate": "Drop, iron-bird and flight campaigns executed",
+      "owner": "Flight-test lead",
+      "entry_criteria": "Instrumented articles, rigs, flight-test aircraft, crew, range and permits are available.",
+      "blocking_reason": "No flight-test article, Iron Bird, drop rig, crew or permit exists.",
+      "evidence_required": "Flight, Iron Bird and drop reports with full provenance."
+    },
+    {
+      "gate_id": "RG-05",
+      "gate": "Human factors and crew-station validation complete",
+      "owner": "Human-factors lead",
+      "entry_criteria": "Crew-station mock-up and representative crew are available.",
+      "blocking_reason": "Reach and workload estimates have never been measured; no mock-up or trial exists.",
+      "evidence_required": "Measured reach, workload and takeover-latency study."
+    },
+    {
+      "gate_id": "RG-06",
+      "gate": "Security remediation: residual HIGH threats closed",
+      "owner": "Security lead",
+      "entry_criteria": "All P10 STRIDE mitigations are implemented and independently retested.",
+      "blocking_reason": "Five residual HIGH STRIDE threats remain open and no mitigation is externally validated.",
+      "evidence_required": "Mitigation evidence, penetration-test report and residual-risk sign-off."
+    },
+    {
+      "gate_id": "RG-07",
+      "gate": "Cryptography, secure boot and supply-chain provenance validated",
+      "owner": "Security/supply-chain lead",
+      "entry_criteria": "Validated crypto, secure element, signing infrastructure and supplier audits are available.",
+      "blocking_reason": "P11 used HMAC-SHA256 stand-in signatures and a reference SBOM with no supplier qualification.",
+      "evidence_required": "Crypto validation report, boot-chain evidence, signed SBOM and supplier audit records."
+    },
+    {
+      "gate_id": "RG-08",
+      "gate": "Regulatory basis and authority engagement complete",
+      "owner": "Certification lead",
+      "entry_criteria": "Certification basis is agreed and the flight-test permit is issued.",
+      "blocking_reason": "The certification basis is OPEN (OA-01) and no authority engagement or permit exists.",
+      "evidence_required": "Certification basis record, means of compliance and permit."
+    },
+    {
+      "gate_id": "RG-09",
+      "gate": "Insurance, partners and operational agreements complete",
+      "owner": "Programme lead",
+      "entry_criteria": "Insurance is bound and partner agreements are signed.",
+      "blocking_reason": "No insurer, partner or site agreement exists.",
+      "evidence_required": "Insurance certificates, signed partner agreements and site approvals."
+    },
+    {
+      "gate_id": "RG-10",
+      "gate": "Independent review and PRR closure",
+      "owner": "Quality lead",
+      "entry_criteria": "Independent safety/security review and tool qualification are complete and PRR inputs are satisfied.",
+      "blocking_reason": "No independent review exists and PRR input is empty because zero external campaigns are executed.",
+      "evidence_required": "Independent review report, tool-qualification evidence and PRR closure record."
+    }
+  ],
+  "campaign_gate_by_category": {
+    "HIL": "RG-02",
+    "BENCH": "RG-02",
+    "ENVIRONMENTAL": "RG-03",
+    "EMC": "RG-03",
+    "DROP": "RG-04",
+    "IRON_BIRD": "RG-04",
+    "FLIGHT": "RG-04",
+    "FIELD": "RG-05",
+    "WIND_TUNNEL": "RG-04",
+    "PROPULSION": "RG-04"
+  },
+  "open_action_tracking": {
+    "source": "00-program-management/risk-register and phase CDR/PDR checklists",
+    "open_actions": [
+      "OA-01",
+      "OA-02",
+      "OA-03",
+      "OA-04",
+      "OA-05",
+      "OA-06",
+      "OA-07",
+      "OA-08",
+      "OA-09",
+      "OA-10",
+      "OA-11",
+      "OA-13"
+    ],
+    "note": "OA-12 does not exist. Every open action must be linked to at least one external action in this package."
+  },
+  "prr": {
+    "recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED",
+    "operational_release_authorized": false,
+    "input_state": "EMPTY_NO_EXTERNAL_EVIDENCE",
+    "highest_open_risk_source": "10-safety-and-security/data/p10_risk_escalation.csv"
+  },
+  "artifact_index": {
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-flight-dynamics-and-aerodynamics",
+      "04-propulsion-power-and-environment",
+      "05-sensors-and-embedded-software",
+      "06-estimation-and-sensor-fusion",
+      "07-guidance-navigation-control",
+      "08-mission-autonomy-and-crew-station",
+      "09-verification-and-validation",
+      "10-safety-and-security",
+      "13-assurance-hardening"
+    ],
+    "allowed_extensions": [
+      ".md",
+      ".csv",
+      ".json",
+      ".svg",
+      ".py",
+      ".c",
+      ".h",
+      ".stl",
+      ".m"
+    ],
+    "excluded_path_parts": [
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      "build",
+      ".git"
+    ]
+  },
+  "expected_counts": {
+    "campaigns": 29,
+    "campaign_hil": 4,
+    "campaign_bench": 5,
+    "campaign_environmental": 4,
+    "campaign_emc": 3,
+    "campaign_drop": 3,
+    "campaign_field": 4,
+    "campaign_flight": 2,
+    "campaign_iron_bird": 2,
+    "campaign_wind_tunnel": 1,
+    "campaign_propulsion": 1,
+    "campaigns_executed": 0,
+    "toolchain_items": 15,
+    "security_actions": 22,
+    "threats_total": 18,
+    "threats_residual_high": 5,
+    "regulatory_actions": 29,
+    "compliance_items": 20,
+    "readiness_gates": 10,
+    "gates_blocked": 10,
+    "external_actions_total": 95,
+    "open_actions": 12,
+    "open_actions_covered": 12,
+    "boundary_checks": 15
+  }
+}

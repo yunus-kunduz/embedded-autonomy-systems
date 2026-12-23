@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "phase": "P12",
+  "revision": "P12-RevA",
+  "baseline_date": "2026-12-23",
+  "overall": "PASS_HOST_REFERENCE",
+  "status": "HOST_REFERENCE_PLANNING_ONLY_NOT_EXECUTED",
+  "disposition": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "planning": {
+    "package_complete": true,
+    "campaign_dossiers": 29,
+    "toolchain_items": 15,
+    "security_actions": 22,
+    "regulatory_actions": 29,
+    "readiness_gates": 10,
+    "gates_planning_ready": 10
+  },
+  "external_execution": {
+    "external_actions_total": 95,
+    "campaigns_executed": 0,
+    "toolchain_executed": 0,
+    "security_actions_implemented": 0,
+    "regulatory_actions_completed": 0,
+    "external_executions_claimed": 0,
+    "external_execution_complete": false
+  },
+  "readiness": {
+    "gates": 10,
+    "gates_passed": 0,
+    "gates_blocked_external": 10,
+    "readiness_percentage": 0.0,
+    "planning_percentage": 100.0
+  },
+  "prr": {
+    "recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED",
+    "input_state": "EMPTY_NO_EXTERNAL_EVIDENCE",
+    "ready": false,
+    "operational_release_authorized": false
+  },
+  "counts": {
+    "campaigns": 29,
+    "toolchain_items": 15,
+    "security_actions": 22,
+    "regulatory_actions": 29,
+    "readiness_gates": 10,
+    "external_actions_total": 95
+  },
+  "checks": [
+    {
+      "check_id": "RE-01",
+      "name": "all campaigns are planned and not executed",
+      "passes": true
+    },
+    {
+      "check_id": "RE-02",
+      "name": "all P9 physical cards are covered",
+      "passes": true
+    },
+    {
+      "check_id": "RE-03",
+      "name": "all toolchain items are open",
+      "passes": true
+    },
+    {
+      "check_id": "RE-04",
+      "name": "all security actions are open",
+      "passes": true
+    },
+    {
+      "check_id": "RE-05",
+      "name": "all regulatory actions are open",
+      "passes": true
+    },
+    {
+      "check_id": "RE-06",
+      "name": "no readiness gate passes",
+      "passes": true
+    },
+    {
+      "check_id": "RE-07",
+      "name": "all gates have planned requirements",
+      "passes": true
+    },
+    {
+      "check_id": "RE-08",
+      "name": "zero external executions are claimed",
+      "passes": true
+    },
+    {
+      "check_id": "RE-09",
+      "name": "PRR is not ready and release is not authorized",
+      "passes": true
+    },
+    {
+      "check_id": "RE-10",
+      "name": "boundary audit passes",
+      "passes": true
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "passes": true
+}

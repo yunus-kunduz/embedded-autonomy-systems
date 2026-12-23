@@ -68,7 +68,7 @@
     "update_accepted_envelopes": 2,
     "update_rejected_envelopes": 6,
     "artifact_index_entries": 249,
-    "artifact_index_total_bytes": 1519634,
+    "artifact_index_total_bytes": 1524766,
     "boundary_checks": 10,
     "boundary_checks_passed": 10,
     "boundary_pass": true,
@@ -128,7 +128,7 @@
   },
   "artifact_index": {
     "entries": 249,
-    "total_bytes": 1519634,
+    "total_bytes": 1524766,
     "by_phase": {
       "00-program-management": 6,
       "01-requirements": 6,
@@ -146,14 +146,14 @@
       {
         "phase": "00-program-management",
         "entries": 6,
-        "total_bytes": 51797,
-        "digest_sha256": "e39e457e9eb11e2b887fe215a248f35f59a5c1545d8399f03995444ca0643536"
+        "total_bytes": 55058,
+        "digest_sha256": "50dfcc0253f5f35eb0aa2996d1d8c953d154fd8ba353d1be6892d2e526da425d"
       },
       {
         "phase": "01-requirements",
         "entries": 6,
-        "total_bytes": 62260,
-        "digest_sha256": "30c6828de36b51265fa5849d7b1b02b502b890c600f574196c5c25f648cf2e78"
+        "total_bytes": 64131,
+        "digest_sha256": "45cc021a611e55d36c8b336356044476006a61b25e694c52883eac5940e4c2c5"
       },
       {
         "phase": "02-architecture",
@@ -210,11 +210,11 @@
         "digest_sha256": "ca4a23f4536f603e41485637ad2a9e4abd63d2a929bb290c96febd8954d3a688"
       }
     ],
-    "index_digest_sha256": "8283dd035a86dfb77f3bbdaf0a8b602cfbb3999f07433804d9fa27d2516b9b66"
+    "index_digest_sha256": "5fa0c89196006190e9b05cef5971b5718dbe8e31a7dbfedf2b66c1f908cf593f"
   },
   "release_manifest": {
     "path": "13-assurance-hardening/release/p11_release_manifest.json",
-    "sha256": "dbdc09369074db8161da872794a01fc0c332fc9fe5600be5f098594b2dd2b714"
+    "sha256": "80965c0bb256cf5901562453e6b22151f7e93bc80438987ec7d027a761b58496"
   },
   "boundary_scan": {
     "path": "13-assurance-hardening/data/p11_boundary_scan.json",

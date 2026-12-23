@@ -2,6 +2,41 @@
 
 All notable changes to the crewed swarm aircraft baseline are recorded here. The project follows a phase-gated V-model; each phase adds a reviewable artefact set.
 
+## [P12] — 2026-12-23
+
+### Added — P12 external validation readiness and PRR input (planning reference)
+
+- [P12 package](14-external-validation-readiness/README.md), [campaign dossiers](14-external-validation-readiness/readiness/p12_campaign_dossiers.md), [PRR input](14-external-validation-readiness/readiness/p12_prr_input.md) and [external validation report](14-external-validation-readiness/readiness/p12_external_validation_report.md).
+- **Campaign dossiers:** 29 planned campaigns, 0 executed, covering all 22 P9 `NOT_EXECUTED` physical cards exactly once (HIL 3, BENCH 3, ENVIRONMENTAL 3, EMC 3, DROP 3, FIELD 3, FLIGHT 2, IRON_BIRD 2) plus 7 external campaigns (HIL integration, secure-boot bench, payload-gate bench, human factors, wind tunnel, engine cell, fuel rig). Every dossier records facility class, article serial (TBD), instrumentation, procedure, approvals, preconditions, pass/abort criteria, data package, gate and blocking reason; all remain `PLANNED_NOT_EXECUTED`.
+- **Toolchain and qualification plan:** 15 items (ARM target toolchain, qualified analyser, MC/DC coverage, target trace, HIL, Iron Bird, EMC lab, environmental rigs, flight-test instrumentation, drop rig, human-factors facility, crypto validation and provisioner, SBOM provenance, DO-330 plan, FEA correlation); 0 executed.
+- **Security roadmap:** 22 actions covering 18/18 P10 STRIDE threats, including all 5 residual HIGH (TH-01, TH-05, TH-10, TH-11, TH-18), plus crypto validation, hardware secure boot, SBOM provenance and an independent penetration test; 0 implemented.
+- **Regulatory, partner and insurance tracker:** 29 actions = 20 P10 compliance items covered exactly once + 9 programme actions (partner, supplier, insurance ×2, authority ×2, legal, operations, independent review); 0 completed.
+- **Readiness gates:** 10 fail-closed gates, all `BLOCKED_EXTERNAL`, 0 passed; PRR recommendation `PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED`; operational release not authorized. All 12 declared open actions (OA-01…OA-11, OA-13) are linked to at least one external action.
+- **Verification:** `validate_readiness.py` PASS; 7 new tests (**109 total**); boundary 15/15 with 0 forbidden identifier hits, one payload-gate state machine and 0 external execution claims.
+- **Honesty boundary:** no external campaign, target build, HIL, bench, environmental, EMC, drop, flight, crypto-validation, penetration or certification test was executed. No certification, compliance or airworthiness claim is made.
+
+## [P11] — 2026-12-20
+
+### Added — P11 assurance hardening (host-reference)
+
+- [P11 package](13-assurance-hardening/README.md), [traceability audit](13-assurance-hardening/traceability/p11_traceability_audit.md), [security and supply-chain report](13-assurance-hardening/security/p11_security_supply_chain_report.md) and [assurance report](13-assurance-hardening/verification/p11_assurance_report.md).
+- **Traceability:** 92 requirements audited (36 SYS, 33 SWR, 23 SAF); 70 host-mapped, 22 justified physical-only, 0 unexplained gaps; all verification closures OPEN.
+- **SBOM:** 39 reference components with 30 SHA-256 hashes; 0 supplier-qualified, no production BOM, vulnerability scan or licence audit.
+- **Secure-update verifier:** 8 envelopes / 40 verification rows; 2 accepted, 6 rejected (rollback, hash mismatch, revoked key, debug path, unsigned, invalid signature); HMAC-SHA256 reference stand-in with `crypto_validation=false` and no hardware secure boot.
+- **Artifact index:** 249 entries / 1,519,634 bytes with per-phase and overall SHA-256 digests.
+- **Verification:** `validate_assurance.py` PASS; 5 new tests (**102 total**); boundary 10/10 with 0 forbidden hits and one payload-gate state machine.
+- **Honesty boundary:** target secure boot, cryptographic validation, signed SBOM provenance and supplier qualification remain external. No certification or airworthiness claim.
+
+## [P10] — 2026-12-20
+
+### Added — P10 safety, security, compliance and release baseline (host-reference)
+
+- [P10 package](10-safety-and-security/README.md) with FMEA, FTA, STRIDE threat model, safety/security case, compliance roadmap, release checklist and release manifest.
+- **Safety and security:** FMEA 23 modes (4 residual HIGH/CRITICAL), FTA 2 trees / 13 basic events / 9 minimal cut sets, STRIDE 18 threats with 5 residual HIGH, 9 risk escalations.
+- **Compliance and release:** 20-item compliance roadmap, all external and not executed; 12-item release checklist with 7 blocking items; release is not authorized.
+- **Verification:** `validate_safety.py` PASS; boundary 8/8 with 0 forbidden hits; no certification, compliance or airworthiness claim.
+- **Honesty boundary:** no certification, compliance, airworthiness or flight evidence exists.
+
 ## [P9] — 2026-12-20
 
 ### Added — P9 integration, verification and validation baseline (host-reference, TRR evidence)
