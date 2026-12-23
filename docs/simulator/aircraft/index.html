@@ -1186,9 +1186,9 @@
 
   function makeDrones() {
     return [
-      { id: "SW-01", x: HOME.x + 120, y: HOME.y - 60, hdg: 0, task: "ESCORT", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot" },
-      { id: "SW-02", x: HOME.x + 60, y: HOME.y + 90, hdg: 0, task: "RELAY", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot" },
-      { id: "SW-03", x: HOME.x - 40, y: HOME.y - 40, hdg: 0, task: "MAP", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot" }
+      { id: "SW-01", x: HOME.x + 120, y: HOME.y - 60, hdg: 0, task: "ESCORT", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot", alt: 1200, damage: { level: "NONE", controlFactor: 1, thrustFactor: 1, descent: 0 }, recovering: false },
+      { id: "SW-02", x: HOME.x + 60, y: HOME.y + 90, hdg: 0, task: "RELAY", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot", alt: 1200, damage: { level: "NONE", controlFactor: 1, thrustFactor: 1, descent: 0 }, recovering: false },
+      { id: "SW-03", x: HOME.x - 40, y: HOME.y - 40, hdg: 0, task: "MAP", decoy: true, interceptors: 4, status: "ACTIVE", ai: "AI: boot", alt: 1200, damage: { level: "NONE", controlFactor: 1, thrustFactor: 1, descent: 0 }, recovering: false }
     ];
   }
 
@@ -1225,7 +1225,7 @@
       drones: makeDrones(),
       droneCounter: 3,
       swarmDetached: false,
-      missile: { active: false, x: 0, y: 0, hdg: 0, speed: 260, target: "BRAIN", targetId: "", range: 0, tti: 0, decoyed: false, defeatedAt: null, terminalEvaluated: false, missDistance: 0, missed: false },
+      missile: { active: false, x: 0, y: 0, hdg: 0, speed: 260, target: "BRAIN", targetId: "", range: 0, tti: 0, decoyed: false, defeatedAt: null, terminalEvaluated: false, missDistance: 0, missed: false, closeTime: 0 },
       interceptor: { active: false, x: 0, y: 0, hdg: 0, speed: 380, defeatedAt: null },
       brainInterceptors: 2,
       autoIntercept: true,
@@ -1559,13 +1559,25 @@
       let target = { x: d.x, y: d.y };
       let decision = "";
 
-      if (d.status === "LOST") {
-        d.ai = "AI: LOST · no control authority";
+      if (d.status === "DOWN") {
+        d.ai = "AI: down · no control authority";
         return;
       }
-      if (d.status === "DAMAGED") {
-        d.ai = "AI: damaged → returning home under own control";
-        steerDrone(d, HOME, 38, dt);
+      if (d.damage.level !== "NONE") {
+        d.alt = Math.max(0, d.alt + d.damage.descent * dt);
+        if (d.alt <= 0) {
+          d.status = "DOWN";
+          d.ai = "AI: forced down";
+          logEvent("bad", "SWARM", `${d.id} forced down in empty terrain; recovery beacon active.`);
+          return;
+        }
+        if (d.recovering) {
+          d.ai = `AI: ${d.damage.level} damage → returning home`;
+          steerDrone(d, HOME, 38 * d.damage.controlFactor, dt);
+        } else {
+          d.ai = `AI: ${d.damage.level} damage → ditching in empty terrain`;
+          steerDrone(d, { x: d.x - 40, y: d.y + 40 }, 18, dt);
+        }
         return;
       }
       if (state.link < 0.2) {
@@ -1658,9 +1670,10 @@
     }
     const ac = state.ac;
     state.missileCount += 1;
-    const slots = state.drones.length + 1;
+    const candidates = state.drones.filter((d) => d.status !== "DOWN");
+    const slots = candidates.length + 1;
     const slot = (state.missileCount - 1) % slots;
-    const initialTarget = slot === 0 ? "BRAIN" : state.drones[slot - 1];
+    const initialTarget = slot === 0 ? "BRAIN" : candidates[slot - 1];
     const targetId = initialTarget === "BRAIN" ? "" : initialTarget.id;
     const targetPos = initialTarget === "BRAIN" ? ac : initialTarget;
     state.defencePolled = false;
@@ -1683,7 +1696,8 @@
       defeatedAt: null,
       terminalEvaluated: false,
       missDistance: 0,
-      missed: false
+      missed: false,
+      closeTime: 0
     };
     state.interceptAt = state.t + 1.0;
     updateDom(true);
@@ -1852,34 +1866,64 @@
     logEvent("bad", "DAMAGE", `Aircraft forced down in empty terrain: ${reason}. Recovery beacon active.`);
   }
 
-  function attemptSafeLanding() {
-    const ac = state.ac;
-    const glideRange = ac.alt * 2.0;
-    const baseDistance = dist(ac, base());
-    if (baseDistance > glideRange) {
-      forceDown("insufficient glide range to the base");
-      return;
-    }
-    state.rtb = true;
-    state.mode = "AUTONOMOUS";
-    logEvent("warn", "DAMAGE", `Safe landing attempted: base ${fmt(baseDistance / 1000, 1)} km, glide range ${fmt(glideRange / 1000, 1)} km.`);
-  }
 
   const DAMAGE_RANK = { NONE: 0, YELLOW: 1, RED: 2 };
+  const IMPACT_POINTS_BRAIN = [
+    ["right wing", false], ["left wing", false], ["engine nacelle", true],
+    ["cockpit", true], ["payload bay", false], ["aft fuselage", false]
+  ];
+  const IMPACT_POINTS_DRONE = [
+    ["rotor", true], ["wing", false], ["battery bay", true], ["avionics", true], ["fuselage", false]
+  ];
+
+  function assessImpact(platform, isBrain) {
+    const points = isBrain ? IMPACT_POINTS_BRAIN : IMPACT_POINTS_DRONE;
+    const seed = Math.floor(state.t * 1000) + (platform.id ? platform.id.length * 37 : 0) + state.hitCount * 131;
+    const rng = mulberry32(seed);
+    const point = points[Math.floor(rng() * points.length) % points.length];
+    const severityRoll = rng();
+    const speed = isBrain ? state.ac.speed : 60;
+    const speedFactor = clamp(speed / 120, 0, 1);
+    const severity = clamp(severityRoll * 0.5 + (point[1] ? 0.33 : 0.12) + speedFactor * 0.15, 0, 1);
+    const level = severity >= 0.5 ? "RED" : "YELLOW";
+    const controlFactor = level === "RED" ? 0.45 : 0.78;
+    const thrustFactor = level === "RED" ? 0.4 : 0.75;
+    const descent = level === "RED" ? -6.5 : -2.2;
+    const anchor = isBrain ? base() : HOME;
+    const distance = dist(platform, anchor);
+    const alt = platform.alt || 1200;
+    const glide = alt * 2.0 * controlFactor;
+    let recovery = 0.15 + 0.8 * clamp(glide / Math.max(1, distance), 0, 1);
+    recovery *= controlFactor;
+    if (level === "RED") recovery *= 0.65;
+    if (alt < 250) recovery *= 0.5;
+    recovery = clamp(recovery, 0.02, 0.95);
+    const canRecover = rng() < recovery;
+    return { level, point: point[0], critical: point[1], severity, controlFactor, thrustFactor, descent, recovery, canRecover };
+  }
 
   function applyMissileDamage() {
     state.hitCount += 1;
-    const roll = mulberry32(Math.floor(state.t * 1000) + state.hitCount * 131)();
-    let level = roll < 0.45 ? "RED" : "YELLOW";
-    if (DAMAGE_RANK[level] < DAMAGE_RANK[state.damage.level]) level = state.damage.level;
+    const result = assessImpact({ x: state.ac.x, y: state.ac.y, alt: state.ac.alt }, true);
+    const level = DAMAGE_RANK[result.level] < DAMAGE_RANK[state.damage.level] ? state.damage.level : result.level;
     state.hit = true;
-    if (level === "RED") {
-      state.damage = { level: "RED", thrustScale: 0.45, turnScale: 0.5, descent: -7, fuelLeak: 1.2 };
-      logEvent("bad", "DAMAGE", "CRITICAL hit: RED. Thrust 45 %, controls degraded, altitude falling.");
+    state.damage = {
+      level,
+      thrustScale: result.thrustFactor,
+      turnScale: result.controlFactor,
+      descent: result.descent,
+      fuelLeak: level === "RED" ? 1.2 : 0.4
+    };
+    logEvent(
+      level === "RED" ? "bad" : "warn",
+      "DAMAGE",
+      `${level} impact at ${result.point} (severity ${fmt(result.severity * 100, 0)} %, recovery probability ${fmt(result.recovery * 100, 0)} %) -> ${result.canRecover ? "attempting return to base" : "base unreachable"}.`
+    );
+    if (result.canRecover) {
+      state.rtb = true;
+      state.mode = "AUTONOMOUS";
     } else {
-      state.damage = { level: "YELLOW", thrustScale: 0.8, turnScale: 0.8, descent: -2.5, fuelLeak: 0.4 };
-      logEvent("warn", "DAMAGE", "Non-critical hit: YELLOW. Attempting a safe landing.");
-      attemptSafeLanding();
+      forceDown(`recovery probability ${fmt(result.recovery * 100, 0)} % after a ${level.toLowerCase()} impact`);
     }
     updateDom(true);
   }
@@ -1887,58 +1931,10 @@
   function stepMissile(dt) {
     const m = state.missile;
     if (!m.active) return;
-    const target = m.target === "BRAIN" ? state.ac : state.drones.find((d) => d.id === m.targetId) || state.ac;
-    m.range = dist(m, target);
-    m.tti = m.range / m.speed;
+    m.speed = state.evadeTimer > 0 ? 215 : 250;
     if (m.target === "BRAIN" && m.range < 600 && !state.cockpit.ejected && !state.defencePolled) {
       state.defencePolled = true;
       pollDefenceInventory();
-    }
-    m.speed = state.evadeTimer > 0 ? 215 : 250;
-    if (m.target === "BRAIN" && m.range < 150 && !m.terminalEvaluated) {
-      m.terminalEvaluated = true;
-      const screened = state.drones.some((d) => d.decoy && dist(d, m) < 500);
-      const evading = state.evadeTimer > 0;
-      m.missDistance = (evading ? 45 : 0) + (screened ? 45 : 0) + (state.ac.speed > 70 ? 10 : 0);
-      if (m.missDistance >= 60) {
-        m.missed = true;
-        logEvent("ok", "THREAT", `Terminal threat defeated (modelled): miss distance ${m.missDistance} m from evasion and drone screening.`);
-      } else {
-        logEvent("bad", "THREAT", `Terminal threat: modelled miss distance ${m.missDistance} m is insufficient. Evade or let the swarm intercept earlier.`);
-      }
-    }
-    if (m.range < 16) {
-      m.active = false;
-      if (m.target === "BRAIN") {
-        if (m.missed) {
-          m.defeatedAt = state.t;
-          logEvent("ok", "THREAT", "Missile missed after terminal evasion. Brain aircraft survived.");
-        } else {
-          m.defeatedAt = state.t;
-          logEvent("bad", "THREAT", "Simulated impact on the brain aircraft.");
-          applyMissileDamage();
-        }
-      } else {
-        const drone = state.drones.find((d) => d.id === m.targetId);
-        if (drone) {
-          drone.decoy = false;
-          const roll = mulberry32(Math.floor(state.t * 1000) + drone.id.length * 37)();
-          if (drone.status !== "LOST") {
-            if (roll < 0.6) {
-              if (drone.status !== "DAMAGED") {
-                drone.status = "DAMAGED";
-                logEvent("warn", "THREAT", `${drone.id} took the diverted impact: DAMAGED (yellow). Returning home.`);
-              }
-            } else {
-              drone.status = "LOST";
-              drone.interceptors = 0;
-              logEvent("bad", "THREAT", `${drone.id} took the diverted impact: LOST (red). Brain aircraft survived.`);
-            }
-          }
-        }
-        m.defeatedAt = state.t;
-      }
-      return;
     }
     if (!m.decoyed) {
       const candidates = state.drones
@@ -1952,13 +1948,63 @@
         logEvent("warn", "THREAT", `${escort.id} AI: threat within decoy envelope. Autonomously repositioning to divert it from the brain.`);
       }
     }
-    const desired = Math.atan2(target.y - m.y, target.x - m.x);
-    m.hdg = wrapAngle(m.hdg + clamp(wrapAngle(desired - m.hdg), -1, 1) * 1.8 * dt);
+    const liveTarget = m.target === "BRAIN"
+      ? state.ac
+      : state.drones.find((d) => d.id === m.targetId) || state.ac;
+    const desired = Math.atan2(liveTarget.y - m.y, liveTarget.x - m.x);
+    m.hdg = wrapAngle(m.hdg + clamp(wrapAngle(desired - m.hdg), -1, 1) * 2.2 * dt);
     m.x += Math.cos(m.hdg) * m.speed * dt;
     m.y += Math.sin(m.hdg) * m.speed * dt;
-    const liveTarget = m.target === "BRAIN" ? state.ac : state.drones.find((d) => d.id === m.targetId) || state.ac;
     m.range = dist(m, liveTarget);
     m.tti = m.range / m.speed;
+    if (m.range < 130) m.closeTime += dt; else m.closeTime = 0;
+
+    if (m.target === "BRAIN" && m.range < 150 && !m.terminalEvaluated) {
+      m.terminalEvaluated = true;
+      const screened = state.drones.some((d) => d.decoy && dist(d, m) < 500);
+      const evading = state.evadeTimer > 0;
+      m.missDistance = (evading ? 45 : 0) + (screened ? 45 : 0) + (state.ac.speed > 70 ? 10 : 0);
+      if (m.missDistance >= 60) {
+        m.missed = true;
+        logEvent("ok", "THREAT", `Terminal threat defeated (modelled): miss distance ${m.missDistance} m from evasion and drone screening.`);
+      } else {
+        logEvent("bad", "THREAT", `Terminal threat: modelled miss distance ${m.missDistance} m is insufficient. Evade or let the swarm intercept earlier.`);
+      }
+    }
+
+    if (m.range < 22 || m.closeTime > 1.5) {
+      m.active = false;
+      m.defeatedAt = state.t;
+      if (m.target === "BRAIN") {
+        if (m.missed) {
+          logEvent("ok", "THREAT", "Missile missed after terminal evasion. Brain aircraft survived.");
+        } else {
+          logEvent("bad", "THREAT", "Simulated impact on the brain aircraft.");
+          applyMissileDamage();
+        }
+      } else {
+        const drone = state.drones.find((d) => d.id === m.targetId);
+        if (drone) {
+          drone.decoy = false;
+          state.hitCount += 1;
+          const result = assessImpact(drone, false);
+          const level = DAMAGE_RANK[result.level] < DAMAGE_RANK[drone.damage.level] ? drone.damage.level : result.level;
+          drone.damage = {
+            level,
+            controlFactor: result.controlFactor,
+            thrustFactor: result.thrustFactor,
+            descent: result.descent
+          };
+          drone.recovering = result.canRecover;
+          drone.status = level === "RED" ? "CRITICAL" : "DAMAGED";
+          logEvent(
+            level === "RED" ? "bad" : "warn",
+            "DAMAGE",
+            `${drone.id} hit at ${result.point} (severity ${fmt(result.severity * 100, 0)} %, recovery probability ${fmt(result.recovery * 100, 0)} %) -> ${result.canRecover ? "returning home" : "ditching"}.`
+          );
+        }
+      }
+    }
   }
 
   function stepSensors(dt) {
@@ -2258,7 +2304,10 @@
       decoy: true,
       interceptors: 4,
       status: "ACTIVE",
-      ai: "AI: joining formation"
+      ai: "AI: joining formation",
+      alt: 1200,
+      damage: { level: "NONE", controlFactor: 1, thrustFactor: 1, descent: 0 },
+      recovering: false
     });
     $("#swarm-list").dataset.ready = "";
     renderSwarm();
@@ -2315,7 +2364,7 @@
       row.querySelector(".swarm-meta-text").textContent = `pos ${fmt(d.x, 0)}, ${fmt(d.y, 0)} m · brain ${fmt(dist(d, state.ac), 0)} m · hdg ${String(Math.round(compHdg(d.hdg))).padStart(3, "0")}°`;
       const statusChip = row.querySelector(".chip-status");
       statusChip.textContent = d.status;
-      statusChip.className = `chip chip-status ${d.status === "ACTIVE" ? "chip-success" : d.status === "LOST_LINK" ? "chip-danger" : "chip-amber"}`;
+      statusChip.className = `chip chip-status ${d.status === "ACTIVE" ? "chip-success" : d.status === "LOST_LINK" || d.status === "CRITICAL" || d.status === "DOWN" ? "chip-danger" : "chip-amber"}`;
       const decoyChip = row.querySelector(".chip-decoy");
       decoyChip.textContent = `DECOY ${d.decoy ? "READY" : "SPENT"}`;
       decoyChip.className = `chip chip-decoy ${d.decoy ? "" : "chip-amber"}`;
@@ -2834,20 +2883,6 @@
       ctx.rotate(d.hdg + Math.PI / 2);
       drawVtolShape(0.32, d.status);
       ctx.restore();
-      if (d.status === "LOST") {
-        ctx.save();
-        ctx.strokeStyle = "#e2574c";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(sx(d.x) - 8, sy(d.y) - 8); ctx.lineTo(sx(d.x) + 8, sy(d.y) + 8);
-        ctx.moveTo(sx(d.x) + 8, sy(d.y) - 8); ctx.lineTo(sx(d.x) - 8, sy(d.y) + 8);
-        ctx.stroke();
-        ctx.beginPath(); ctx.arc(sx(d.x), sy(d.y), 13, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#e2574c";
-        ctx.font = "9px ui-monospace, Menlo, monospace";
-        ctx.fillText("LOST", sx(d.x) + 15, sy(d.y) + 12);
-        ctx.restore();
-      }
       if (state.display.labels) {
         ctx.fillStyle = "rgba(125,152,168,.85)";
         ctx.font = "9px ui-monospace, Menlo, monospace";
@@ -2942,8 +2977,9 @@
   }
 
   function drawVtolShape(scale, status) {
-    const edge = status === "LOST" ? "#e2574c" : status === "DAMAGED" ? "#f5b350" : "#37d0c4";
-    const bodyFill = status === "LOST" ? "rgba(60,20,20,.95)" : status === "DAMAGED" ? "rgba(60,45,15,.95)" : "rgba(34,56,74,.95)";
+    const red = status === "CRITICAL" || status === "DOWN";
+    const edge = red ? "#e2574c" : status === "DAMAGED" ? "#f5b350" : "#37d0c4";
+    const bodyFill = red ? "rgba(60,20,20,.95)" : status === "DAMAGED" ? "rgba(60,45,15,.95)" : "rgba(34,56,74,.95)";
     ctx.beginPath();
     ctx.moveTo(0, -6 * scale);
     ctx.lineTo(34 * scale, 22 * scale);
