@@ -1,0 +1,12 @@
+id,item,category,purpose,qualification_basis,current_status,evidence,blocking,external
+TL-01,Pressure chamber,PRESSURE,Hydrostatic proof of the hull and penetrators at 1.25 x design pressure,Chamber calibration certificate and a qualified operator crew,NOT_AVAILABLE,NONE,No chamber booked; the hull design is not frozen.,true
+TL-02,Pool facility,POOL,"Shallow-water buoyancy, trim, depth hold and emergency ascent","Pool depth, diver or tether support and rescue plan verified",NOT_AVAILABLE,NONE,No pool access agreement.,true
+TL-03,Sea trial support vessel,SEA_TRIAL,Open-water trials with recovery and traffic coordination,"Vessel with recovery gear, crew and range permit",NOT_AVAILABLE,NONE,No vessel charter or range permit.,true
+TL-04,EMC facility,EMC,Emission and immunity testing with marine limits,Accredited laboratory and an approved test plan,NOT_AVAILABLE,NONE,No laboratory booking.,true
+TL-05,Battery abuse laboratory,BATTERY,"Overcharge, over-discharge, thermal, short-circuit and crush testing","Accredited laboratory, fire suppression and cell samples",NOT_AVAILABLE,NONE,No cell lot selected.,true
+TL-06,Vibration and shock facility,VIBRATION,"Launch, transit and shock spectra",Shaker or shock sled with data acquisition and an approved spectrum,NOT_AVAILABLE,NONE,No shaker time and no approved spectrum.,true
+TL-07,HIL rig,HIL,"Controller, safety MCU and payload gate with fault injection",Plant and sensor models and a harness built to the ICD,NOT_AVAILABLE,NONE,No flight-representative boards.,true
+TL-08,Target ARM cross toolchain,SOFTWARE,Build and flash the STM32H7 and safety MCU firmware,Pinned arm-none-eabi toolchain and board support package,NOT_INSTALLED,NONE,Only the host C build exists; no ARM toolchain is installed.,true
+TL-09,Cryptographic validation laboratory,SECURITY,Acoustic-link and update-channel crypto validation,Accredited laboratory and a vetted crypto design,NOT_AVAILABLE,NONE,No vetted crypto design exists; the P11 verifier is a stand-in.,true
+TL-10,DO-330 style tool qualification,SOFTWARE,Qualify the analysis and code-generation tools,Tool qualification plan and an independent assessor,NOT_STARTED,NONE,No tool qualification plan.,true
+TL-11,Nonlinear FEA solver and qualified analyst,ANALYSIS,Hull buckling and sealing finite element analysis,Solver verification cases and a validated analyst,NOT_QUALIFIED,NONE,No FEA performed; buckling imperfection sensitivity stays open.,true

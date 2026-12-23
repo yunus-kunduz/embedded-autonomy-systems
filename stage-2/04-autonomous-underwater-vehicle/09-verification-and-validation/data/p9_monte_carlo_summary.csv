@@ -1,0 +1,8 @@
+outcome,count,fraction,mean_current_mps,mean_dropout_s,mean_initial_energy_wh,mean_final_energy_wh,mean_max_nav_error_m,payload_releases,note
+MISSION_COMPLETE,182,0.364,0.238052,21.543352,1221.175841,115.822464,3.059032,182,Survey path finished with energy above the abort floor and no fault.
+SAFE_ABORT_ENERGY,159,0.318,0.358573,21.227665,1075.665359,19.794375,3.031792,158,"Reserve floor reached; controlled ascent and beacon, payload locked."
+SAFE_ABORT_NAV,145,0.29,0.297424,51.61006,1159.369567,715.355464,5.3074,0,"Position uncertainty exceeded the validity limit; position tasks suspended, ascent."
+SAFE_ABORT_LEAK,14,0.028,0.351568,18.168058,1143.124549,660.441544,1.649529,2,"Leak detected; thrusters off, payload locked or latched if already released, emergency ascent within reserve."
+SAFE_ABORT_MANEUVER,0,0.0,0.0,0.0,0.0,0.0,0.0,0,Through-water speed demand exceeded the vehicle limit; controlled abort.
+UNSAFE,0,0.0,0.0,0.0,0.0,0.0,0.0,0,Outcome the safety policy must prevent; must be zero in this campaign.
+TOTAL,500,1.0,0.296774,30.067801,1154.794252,274.399436,3.66293,342,Reduced-order screening only; not a reliability or safety proof.

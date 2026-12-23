@@ -1,0 +1,18 @@
+tree_id,top_event,rank,cut_set,order,cut_set_probability,tree_top_probability,tree_rare_event_approximation,tree_order_1_count,tree_min_order
+FTA-01,unintended payload release,1,PE-01 & PE-05,2,7.998e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,2,PE-02 & PE-05,2,3.999e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,3,PE-01 & PE-06,2,3.199e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,4,PE-02 & PE-06,2,1.600e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,5,PE-03 & PE-05,2,1.600e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,6,PE-01 & PE-04,2,1.600e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,7,PE-01 & PE-07,2,1.600e-08,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,8,PE-02 & PE-04,2,7.999e-09,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,9,PE-02 & PE-07,2,7.999e-09,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,10,PE-03 & PE-06,2,6.399e-09,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,11,PE-03 & PE-04,2,3.200e-09,2.447e-07,2.447e-07,0,2
+FTA-01,unintended payload release,12,PE-03 & PE-07,2,3.200e-09,2.447e-07,2.447e-07,0,2
+FTA-02,loss of emergency ascent,1,AE-02 & AE-07,2,4.800e-09,1.280e-08,1.280e-08,0,2
+FTA-02,loss of emergency ascent,2,AE-01 & AE-07,2,3.200e-09,1.280e-08,1.280e-08,0,2
+FTA-02,loss of emergency ascent,3,AE-07 & AE-08,2,3.200e-09,1.280e-08,1.280e-08,0,2
+FTA-02,loss of emergency ascent,4,AE-06 & AE-07,2,1.600e-09,1.280e-08,1.280e-08,0,2
+FTA-02,loss of emergency ascent,5,AE-03 & AE-04 & AE-05 & AE-07,4,5.119e-17,1.280e-08,1.280e-08,0,2

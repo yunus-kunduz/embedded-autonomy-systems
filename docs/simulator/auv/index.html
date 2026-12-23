@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive host-reference simulator for the Stage 2 / Project 04 industrial autonomous underwater vehicle: depth cascade, thruster allocation, battery budget, leak safety, sonar and the single fail-closed payload gate. Simulation only.">
+<title>AUV Mission Simulator</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060b12; --panel: #0b1620; --panel-2: #0f1e2b; --line: #17303f; --line-2: #22475c;
+    --text: #dbe9f2; --muted: #7d98a8; --accent: #37d0c4; --accent-dim: rgba(55,208,196,.18);
+    --amber: #f5b350; --danger: #e2574c; --success: #4fc26b; --info: #5aa9e6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(55,208,196,.07), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(90,169,230,.06), transparent 60%), var(--bg);
+    color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.45; min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  button { font: inherit; color: inherit; }
+  h1, h2 { font-weight: 600; margin: 0; }
+  h1 { font-size: 15px; letter-spacing: .14em; }
+  h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  .topbar {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(15,30,43,.92), rgba(11,22,32,.92));
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 42px; height: 42px; flex: none; }
+  .brand .sub { color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+  .topbar-spacer { flex: 1; }
+  .status-strip { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+    border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--mono);
+    font-size: 11px; color: var(--muted); background: rgba(15,30,43,.6); white-space: nowrap;
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+  .chip-accent { border-color: rgba(55,208,196,.45); color: var(--accent); }
+  .chip-amber { border-color: rgba(245,179,80,.45); color: var(--amber); }
+  .chip-danger { border-color: rgba(226,87,76,.45); color: var(--danger); }
+  .chip-success { border-color: rgba(79,194,107,.45); color: var(--success); }
+  .topbar-actions { display: flex; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--text); cursor: pointer; font-size: 12px;
+    transition: border-color .15s, background .15s, opacity .15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn-primary { border-color: rgba(55,208,196,.5); background: var(--accent-dim); color: var(--accent); }
+  .btn-danger { border-color: rgba(226,87,76,.5); background: rgba(226,87,76,.12); color: var(--danger); }
+  .btn-amber { border-color: rgba(245,179,80,.5); background: rgba(245,179,80,.1); color: var(--amber); }
+  .btn-sm { padding: 4px 9px; font-size: 11px; }
+  .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+  .honesty-bar {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 7px 18px;
+    border-bottom: 1px solid var(--line); background: rgba(245,179,80,.06); color: var(--amber);
+    font-family: var(--mono); font-size: 11px;
+  }
+  .honesty-bar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex: none; }
+
+  .command-bar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 9px 18px; border-bottom: 1px solid var(--line); background: rgba(11,22,32,.72); }
+  .cmd-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .cmd-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(330px, 1fr); gap: 12px; padding: 12px 18px 0; align-items: start; }
+  .lower { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; padding: 12px 18px 18px; }
+  @media (max-width: 1100px) { .layout, .lower { grid-template-columns: 1fr; } }
+  .panel { background: linear-gradient(180deg, rgba(15,30,43,.65), rgba(11,22,32,.65)); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+  .panel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 13px; border-bottom: 1px solid var(--line); }
+  .panel-head .spacer { flex: 1; }
+  .panel-body { padding: 11px 13px; }
+  .stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  .canvas-wrap { position: relative; padding: 8px; }
+  canvas#scene { display: block; width: 100%; aspect-ratio: 16 / 8; border-radius: 8px; background: #04121c; }
+  .hud { position: absolute; inset: 18px; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+  .hud-box {
+    background: rgba(6,11,18,.75); border: 1px solid var(--line-2); border-radius: 8px;
+    padding: 5px 8px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .hud-box b { color: var(--text); }
+
+  .tel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 6px 7px; background: rgba(6,11,18,.45); min-width: 0; }
+  .tile .label { font-family: var(--mono); font-size: 8.5px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .tile .value { font-family: var(--mono); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .value small { font-size: 8.5px; color: var(--muted); }
+  .tile.warn { border-color: rgba(245,179,80,.55); } .tile.warn .value { color: var(--amber); }
+  .tile.bad { border-color: rgba(226,87,76,.6); } .tile.bad .value { color: var(--danger); }
+
+  .scenario-bar { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 8px 8px; }
+  .scenario-bar .btn { flex: 0 1 auto; }
+  .speed-row { display: flex; align-items: center; gap: 8px; }
+  .speed-row .bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .speed-row .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
+
+  .thr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .thr { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .thr .row { display: flex; justify-content: space-between; gap: 6px; }
+  .thr .track { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 3px; }
+  .thr .track > i { display: block; height: 100%; width: 0; background: var(--info); }
+  .thr.failed { border-color: rgba(226,87,76,.5); color: var(--danger); }
+  .thr.failed .track > i { background: var(--danger); }
+
+  .interlocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+  .ilock {
+    display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 5px;
+    border: 1px solid var(--line); font-family: var(--mono); font-size: 9.5px; color: var(--muted);
+    background: rgba(6,11,18,.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ilock .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); flex: none; }
+  .ilock.pass { border-color: rgba(79,194,107,.35); color: var(--text); } .ilock.pass .dot { background: var(--success); }
+  .ilock.fail { border-color: rgba(226,87,76,.45); color: var(--danger); } .ilock.fail .dot { background: var(--danger); }
+
+  .cells { display: flex; gap: 4px; margin-top: 7px; flex-wrap: wrap; }
+  .cell { width: 30px; height: 20px; border-radius: 4px; border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 8.5px; color: var(--muted); background: rgba(6,11,18,.4); }
+  .cell.loaded { border-color: rgba(55,208,196,.45); color: var(--accent); }
+  .cell.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+  .cell.used { border-color: rgba(226,87,76,.4); color: var(--danger); text-decoration: line-through; }
+
+  .pg-result { font-family: var(--mono); font-size: 10.5px; margin-top: 7px; color: var(--muted); min-height: 15px; }
+  .pg-result.bad { color: var(--danger); } .pg-result.ok { color: var(--success); }
+
+  .chart { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: rgba(6,11,18,.4); margin-bottom: 8px; }
+  .chart:last-child { margin-bottom: 0; }
+  .chart .chart-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .chart .chart-head b { color: var(--text); font-weight: 600; }
+  .chart svg { display: block; width: 100%; height: 36px; margin-top: 3px; }
+
+  .log { max-height: 250px; overflow-y: auto; font-family: var(--mono); font-size: 10.5px; }
+  .log-row { display: grid; grid-template-columns: 56px 62px 1fr; gap: 6px; padding: 3px 1px; border-bottom: 1px dashed rgba(23,48,63,.8); align-items: baseline; }
+  .log-row .t { color: var(--muted); }
+  .log-row .tag { font-size: 9px; color: var(--info); }
+  .log-row .tag.ok { color: var(--success); } .log-row .tag.warn { color: var(--amber); } .log-row .tag.bad { color: var(--danger); }
+  .log-row:first-child { background: rgba(55,208,196,.04); }
+
+  footer { padding: 0 18px 20px; color: var(--muted); font-size: 11px; }
+
+  @media (max-width: 720px) {
+    body { font-size: 13px; }
+    .topbar { position: static; padding: 8px 10px; gap: 8px; }
+    .brand-mark { display: none; }
+    .brand h1 { font-size: 12px; }
+    .brand .sub { display: none; }
+    .topbar .status-strip { display: none; }
+    .honesty-bar { padding: 6px 10px; font-size: 9.5px; }
+    .command-bar { flex-wrap: nowrap; overflow-x: auto; padding: 7px 10px; gap: 8px; scrollbar-width: thin; }
+    .cmd-group { flex: none; }
+    .cmd-label { font-size: 8.5px; }
+    .command-bar .btn { padding: 4px 8px; font-size: 10.5px; white-space: nowrap; }
+    .layout, .lower { padding: 10px 10px 0; gap: 10px; }
+    .panel-head { padding: 7px 10px; } .panel-body { padding: 8px 10px; }
+    .canvas-wrap { padding: 5px; }
+    canvas#scene { aspect-ratio: 4 / 3; }
+    .hud { inset: 12px; } .hud-box { font-size: 9.5px; padding: 3px 6px; gap: 8px; }
+    .tel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .thr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .interlocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .log-row { grid-template-columns: 44px 50px 1fr; font-size: 9px; }
+    footer { padding: 0 10px 14px; font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="AUV mark" fill="none">
+      <circle cx="24" cy="24" r="21" stroke="#22475c" stroke-width="1.2"/>
+      <ellipse cx="24" cy="24" rx="16" ry="7" stroke="#37d0c4" stroke-width="1.3" fill="rgba(55,208,196,.14)"/>
+      <circle cx="24" cy="24" r="3" fill="#37d0c4"/>
+      <path d="M38 20 L43 24 L38 28" stroke="#5aa9e6" stroke-width="1.3"/>
+    </svg>
+    <div>
+      <h1>AUV-01</h1>
+      <div class="sub">Underwater Vehicle Simulator · Stage 2 / Project 04</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="status-strip">
+    <span class="chip chip-amber"><b>SIMULATION ONLY</b></span>
+    <span class="chip chip-accent" id="chip-mode">MODE <b>AUTO</b></span>
+    <span class="chip" id="chip-depth">DEPTH <b>0 m</b></span>
+    <span class="chip" id="chip-batt">BATTERY <b>100%</b></span>
+    <span class="chip" id="chip-clock">T+00:00</span>
+    <a class="chip" href="../../">← Project site</a>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-primary" id="btn-run" aria-pressed="true">Pause</button>
+    <button class="btn" id="btn-reset">Reset</button>
+  </div>
+</header>
+
+<div class="honesty-bar">
+  <span class="dot"></span>
+  <span>Host-reference simulation only · Not pool, sea or certification evidence · No seaworthiness claim · Single fail-closed payload gate · Independent safety path simplified</span>
+</div>
+
+<div class="command-bar" role="toolbar" aria-label="Primary controls">
+  <div class="cmd-group">
+    <span class="cmd-label">Vehicle</span>
+    <button class="btn btn-primary" id="btn-launch">Launch</button>
+    <button class="btn" id="btn-recover">Recover</button>
+    <button class="btn btn-sm" data-mode="AUTO" aria-pressed="true">AUTO</button>
+    <button class="btn btn-sm" data-mode="MANUAL" aria-pressed="false">MANUAL</button>
+    <button class="btn btn-sm" data-mode="ASCEND" aria-pressed="false">ASCEND</button>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Depth</span>
+    <button class="btn btn-sm" id="btn-depth-down">− 5 m</button>
+    <button class="btn btn-sm" id="btn-depth-up">+ 5 m</button>
+    <span class="chip">SET <b id="depth-set">40 m</b></span>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Faults</span>
+    <button class="btn btn-sm btn-danger" id="btn-leak">Leak</button>
+    <button class="btn btn-sm" id="btn-dvl">DVL loss</button>
+    <button class="btn btn-sm" id="btn-overdepth">Over-depth</button>
+    <button class="btn btn-sm" id="btn-lowbatt">Low battery</button>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Payload</span>
+    <button class="btn btn-sm btn-amber" id="btn-arm">Arm / bay</button>
+    <button class="btn btn-sm btn-primary" id="btn-drop" disabled>Drop package</button>
+    <button class="btn btn-sm btn-danger" id="btn-inhibit">Inhibit</button>
+  </div>
+</div>
+
+<main class="layout">
+  <section class="panel" aria-labelledby="scene-title">
+    <div class="panel-head">
+      <h2 id="scene-title">Water column · side view</h2><span class="spacer"></span>
+      <span class="chip" id="scene-phase">SURFACE</span>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="scene" aria-label="Underwater side view with the AUV, support vessel, depth scale, sonar cone, seabed and payload site"></canvas>
+      <div class="hud">
+        <div class="hud-box">
+          <span>DEPTH <b id="hud-depth">0.0</b> m</span>
+          <span>RATE <b id="hud-rate">0.0</b> m/s</span>
+          <span>SPD <b id="hud-spd">0.0</b> m/s</span>
+        </div>
+        <div class="hud-box">
+          <span>MODE <b id="hud-mode">AUTO</b></span>
+          <span>BATT <b id="hud-batt">100</b>%</span>
+          <span>SWARM <b id="hud-swarm">AUV-01</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="scenario-bar" role="group" aria-label="Scenarios">
+      <button class="btn btn-sm" data-scenario="survey" aria-pressed="true">Survey run</button>
+      <button class="btn btn-sm" data-scenario="inspection">Inspection</button>
+      <button class="btn btn-sm" data-scenario="payload">Payload drop</button>
+      <button class="btn btn-sm btn-danger" data-scenario="leak">Leak emergency</button>
+      <button class="btn btn-sm" data-scenario="overdepth">Over-depth</button>
+      <button class="btn btn-sm" data-scenario="dvl">DVL loss</button>
+      <button class="btn btn-sm" data-scenario="lowbatt">Low battery</button>
+    </div>
+    <div class="panel-body">
+      <div class="speed-row"><span class="mono" style="font-size:10px;color:var(--muted)">THROTTLE</span><div class="bar"><i id="throttle-bar"></i></div><span class="mono" id="throttle-text" style="font-size:10px">0%</span></div>
+    </div>
+  </section>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="depth-title">
+      <div class="panel-head"><h2 id="depth-title">Depth control</h2><span class="spacer"></span><span class="chip" id="depth-mode">CASCADE PI</span></div>
+      <div class="panel-body">
+        <div class="tel-grid">
+          <div class="tile"><div class="label">Setpoint</div><div class="value" id="t-set">40 <small>m</small></div></div>
+          <div class="tile"><div class="label">Depth</div><div class="value" id="t-depth">0.0 <small>m</small></div></div>
+          <div class="tile"><div class="label">Error</div><div class="value" id="t-error">-- <small>m</small></div></div>
+          <div class="tile"><div class="label">Rate</div><div class="value" id="t-rate">0.0 <small>m/s</small></div></div>
+          <div class="tile"><div class="label">Vert thrust</div><div class="value" id="t-vthr">0 <small>%</small></div></div>
+          <div class="tile"><div class="label">Seafloor</div><div class="value" id="t-floor">-- <small>m</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="energy-title">
+      <div class="panel-head"><h2 id="energy-title">Energy</h2><span class="spacer"></span><span class="chip" id="energy-chip">1924 Wh</span></div>
+      <div class="panel-body">
+        <div class="tel-grid">
+          <div class="tile"><div class="label">Battery</div><div class="value" id="e-batt">100 <small>%</small></div></div>
+          <div class="tile"><div class="label">Voltage</div><div class="value" id="e-volt">48.1 <small>V</small></div></div>
+          <div class="tile"><div class="label">Current</div><div class="value" id="e-curr">0 <small>A</small></div></div>
+          <div class="tile"><div class="label">Load</div><div class="value" id="e-load">0 <small>W</small></div></div>
+          <div class="tile"><div class="label">Pack temp</div><div class="value" id="e-temp">25 <small>°C</small></div></div>
+          <div class="tile"><div class="label">Endurance</div><div class="value" id="e-end">-- <small>h</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="thr-title">
+      <div class="panel-head"><h2 id="thr-title">Thruster set · 8 units</h2><span class="spacer"></span><span class="chip" id="thr-summary">0 %</span></div>
+      <div class="panel-body"><div class="thr-grid" id="thr-grid"></div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="gate-title">
+      <div class="panel-head"><h2 id="gate-title">Payload gate · single path</h2><span class="spacer"></span><span class="chip" id="gate-chip">SAFE</span></div>
+      <div class="panel-body">
+        <div class="interlocks" id="interlocks"></div>
+        <div class="cells" id="cells"></div>
+        <div class="pg-result" id="gate-result">Gate idle. Release requires the surveyed site, depth envelope and crew authority.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="lower">
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="panel-head"><h2 id="chart-title">History</h2><span class="spacer"></span><span class="chip" id="chart-count">0 samples</span></div>
+    <div class="panel-body">
+      <div class="chart"><div class="chart-head"><span>DEPTH</span><b id="ch-depth-now">0.0 m</b></div><svg id="ch-depth" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <div class="chart"><div class="chart-head"><span>BATTERY</span><b id="ch-batt-now">100%</b></div><svg id="ch-batt" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="log-title">
+    <div class="panel-head"><h2 id="log-title">Event log</h2><span class="spacer"></span><button class="btn btn-sm" id="btn-clear-log">Clear</button></div>
+    <div class="panel-body"><div class="log" id="log" role="log" aria-live="polite"></div></div>
+  </section>
+</div>
+
+<footer>
+  <span class="mono">AUV-01 · Stage 2 / Project 04</span> · Host-reference kinematic simulator of an industrial survey AUV: depth cascade, thruster allocation, energy budget, leak safety and a single fail-closed payload gate. Simplified physics, no real modem, no hardware, no pressure chamber, no pool or sea trial. The swarm role is <span class="mono">UNDERWATER_VEHICLE</span> with an own <span class="mono">SURFACE</span> lost-link plan.
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const WORLD = { x0: 0, x1: 2000, depthMax: 130 };
+  const SITE = { x: 1250, floor: 96, r: 120 };
+  const SUPPORT = { x: 170 };
+  const MAX_SPEED = 2.5;
+  const BATTERY_WH = 1924;
+  const INTERLOCKS = [
+    ["operator_approval", "OPERATOR APPROVAL"],
+    ["site_surveyed", "SITE SURVEYED"],
+    ["depth_envelope", "DEPTH ENVELOPE"],
+    ["inventory_cell", "INVENTORY CELL"],
+    ["mass_cg", "MASS / CG"],
+    ["navigation_valid", "NAVIGATION VALID"],
+    ["link_or_local", "LINK OR LOCAL"],
+    ["vehicle_health", "VEHICLE HEALTH"],
+    ["payload_door", "PAYLOAD DOOR"],
+    ["area_clear", "AREA CLEAR"]
+  ];
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (v, d) => Number(v).toFixed(d === undefined ? 1 : d);
+  const mmss = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+
+  const canvas = $("#scene");
+  const ctx = canvas.getContext("2d");
+  let state = null;
+  let lastTime = 0;
+  let acc = 0;
+  let raf = 0;
+  const keys = { up: false, down: false };
+
+  function seabed(x) {
+    return 95 + Math.sin(x / 260) * 6 + Math.sin(x / 90) * 1.5;
+  }
+
+  function makeCells() {
+    return Array.from({ length: 4 }, (_, i) => ({ id: `C${i + 1}`, loaded: true, used: false }));
+  }
+
+  function resetState(scenario) {
+    Object.keys(keys).forEach((k) => { keys[k] = false; });
+    state = {
+      scenario: scenario || "survey",
+      running: true, t: 0, tick: 0,
+      mode: "AUTO",
+      phase: "SURFACE",
+      x: SUPPORT.x + 30, depth: 0, rate: 0,
+      depthCmd: 40, speed: 0, throttle: 0,
+      batteryWh: BATTERY_WH, temp: 25, voltage: 48.1,
+      leak: false, dvlOk: true, navError: 0.5, health: 1,
+      ascentCmd: false, motorEnabled: true,
+      armed: false, inhibited: false, doorOpen: false,
+      cells: makeCells(), activeCell: 0, payloadLeft: 4,
+      dropCountdown: null, latch: "--",
+      falling: null, released: 0,
+      history: [], events: [],
+      thrust: [0, 0, 0, 0, 0, 0, 0, 0],
+      failed: [false, false, false, false, false, false, false, false],
+      lastResult: "", lastResultKind: ""
+    };
+    const sc = state.scenario;
+    if (sc === "inspection") {
+      state.x = 760; state.depth = 80; state.depthCmd = 80; state.phase = "WORKING";
+    } else if (sc === "payload") {
+      state.x = SITE.x; state.depth = 60; state.depthCmd = 60; state.phase = "WORKING";
+      state.armed = true; state.doorOpen = true;
+    } else if (sc === "leak") {
+      state.x = 820; state.depth = 70; state.depthCmd = 70; state.phase = "WORKING";
+      state.leak = true;
+    } else if (sc === "overdepth") {
+      state.depth = 90; state.depthCmd = 118; state.phase = "WORKING";
+    } else if (sc === "dvl") {
+      state.dvlOk = false; state.phase = "WORKING"; state.depth = 60; state.depthCmd = 60;
+    } else if (sc === "lowbatt") {
+      state.batteryWh = BATTERY_WH * 0.18; state.phase = "WORKING"; state.depth = 50; state.depthCmd = 50;
+    }
+    ["info:SIM: Underwater simulator started (host reference, no physical evidence).",
+     "info:AUTH: Crew authority active; payload gate single and fail-closed."].forEach((line) => {
+      const [kind, tag, msg] = line.split(":");
+      logEvent(kind, tag, msg.trim());
+    });
+    if (sc !== "survey") logEvent("info", "SCEN", `Scenario loaded: ${sc}.`);
+    $$("[data-scenario]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scenario === sc)));
+    updateDom(true);
+  }
+
+  function logEvent(kind, tag, msg) {
+    if (!state) return;
+    state.events.unshift({ t: state.t, kind, tag, msg });
+    if (state.events.length > 140) state.events.pop();
+    const log = $("#log");
+    log.innerHTML = state.events.slice(0, 80).map((e) => {
+      const cls = e.kind === "ok" ? "ok" : e.kind === "warn" ? "warn" : e.kind === "bad" ? "bad" : "";
+      return `<div class="log-row"><span class="t">T+${mmss(e.t)}</span><span class="tag ${cls}">${e.tag}</span><span>${e.msg}</span></div>`;
+    }).join("");
+  }
+
+  function setResult(text, kind) {
+    state.lastResult = text;
+    state.lastResultKind = kind || "";
+    const el = $("#gate-result");
+    el.textContent = text;
+    el.className = `pg-result ${kind || ""}`;
+  }
+
+  // -- simulation ----------------------------------------------------------
+  function step(dt) {
+    state.t += dt;
+    const floor = seabed(state.x);
+
+    if (state.mode === "MANUAL") {
+      const dir = (keys.up ? 1 : 0) - (keys.down ? 1 : 0);
+      state.throttle = clamp(state.throttle + dir * 0.6 * dt, -1, 1);
+    } else if (state.mode === "ASCEND" || state.ascentCmd) {
+      state.throttle = 1;
+    } else {
+      const err = state.depthCmd - state.depth;
+      state.throttle = clamp(err * 0.09 - state.rate * 0.9, -1, 1);
+    }
+    if (!state.motorEnabled) state.throttle = 0;
+    if (state.batteryWh <= 0) state.throttle = 0;
+
+    const accel = state.throttle * 0.65 - 0.8 * state.rate * Math.abs(state.rate);
+    state.rate = clamp(state.rate + accel * dt, -2.5, 2.5);
+    state.depth = clamp(state.depth + state.rate * dt, 0, WORLD.depthMax);
+    if (state.depth <= 0 && state.rate < 0) state.rate = 0;
+    if (state.depth >= floor - 3 && state.rate > 0) { state.rate = 0; state.depth = floor - 3; }
+
+    if (state.phase === "SURFACE" && state.depth > 1) state.phase = "DIVING";
+    if (state.phase === "DIVING" && Math.abs(state.depth - state.depthCmd) < 2) state.phase = "WORKING";
+    if (state.phase === "WORKING" && state.depth < 1) state.phase = "SURFACE";
+
+    // forward motion
+    const targetSpeed = state.mode === "MANUAL" ? MAX_SPEED * 0.6 : state.phase === "WORKING" ? 1.5 : 0.4;
+    state.speed = clamp(lerp(state.speed, state.depth > 0 ? targetSpeed : 0, 1 - Math.exp(-0.5 * dt)), 0, MAX_SPEED);
+    state.x = clamp(state.x + state.speed * dt * 4, 40, WORLD.x1 - 40);
+
+    // energy
+    const vertical = Math.abs(state.throttle) * 4;
+    const power = 120 + vertical * 220 + state.speed * 60;
+    const loadW = state.batteryWh > 0 ? power : 0;
+    state.batteryWh = Math.max(0, state.batteryWh - (loadW * dt) / 3600);
+    state.temp = clamp(state.temp + (loadW / 2440 * 6 - (state.temp - 25) * 0.04) * dt, 20, 90);
+    state.voltage = clamp(44 + (state.batteryWh / BATTERY_WH) * 6, 36, 54);
+    if (state.batteryWh < BATTERY_WH * 0.2 && !state.lowBattWarned) {
+      state.lowBattWarned = true;
+      logEvent("warn", "BATT", "Battery below 20 %: reserve reached, return and recover recommended.");
+    }
+    if (state.batteryWh <= 0 && !state.battOut) {
+      state.battOut = true;
+      logEvent("bad", "BATT", "Battery exhausted: thrusters unavailable, emergency ascent path only.");
+      state.ascentCmd = true;
+    }
+
+    // safety path (simplified independent monitor)
+    if (state.leak && !state.leakHandled) {
+      state.leakHandled = true;
+      state.motorEnabled = false;
+      state.ascentCmd = true;
+      state.phase = "EMERGENCY";
+      logEvent("bad", "SAFETY", "Leak detected: thrusters disabled, payload locked, emergency ascent commanded.");
+      setResult("Leak: motor disabled, payload locked, ascent commanded.", "bad");
+    }
+    if (state.depth > 110 && !state.overdepthHandled) {
+      state.overdepthHandled = true;
+      state.ascentCmd = true;
+      logEvent("bad", "SAFETY", "Over-depth at 110 m: descent stopped, ascent commanded.");
+    }
+    if (state.ascentCmd && state.depth > 1) state.phase = "EMERGENCY";
+    if (state.ascentCmd && state.depth <= 1) {
+      state.phase = "SURFACE";
+      state.ascentCmd = false;
+      state.leak = false;
+      state.leakHandled = false;
+      state.overdepthHandled = false;
+      logEvent("ok", "SAFETY", "Surfaced. Beacon and recovery procedure active.");
+    }
+
+    if (!state.dvlOk) state.navError = Math.min(60, state.navError + dt * 0.12);
+    else state.navError = Math.max(0.5, state.navError - dt * 0.1);
+
+    // thrusters
+    const v = state.throttle;
+    state.thrust = [0.5 * v, 0.5 * v, 0.4 * v, 0.4 * v, v, v, v, v].map((c, i) => state.failed[i] ? 0 : clamp(c, -1, 1));
+
+    // payload countdown
+    if (state.dropCountdown !== null) {
+      state.dropCountdown -= dt;
+      if (state.dropCountdown <= 0) attemptRelease();
+    }
+    // falling payload animation
+    if (state.falling) {
+      state.falling.depth += state.falling.v * dt;
+      state.falling.v += 0.6 * dt;
+      if (state.falling.depth >= seabed(state.falling.x) - 1) {
+        state.falling = null;
+        logEvent("ok", "PAYLOAD", "Payload reached the seabed at the surveyed site (simulated).");
+      }
+    }
+
+    state.tick += 1;
+    if (state.tick % 5 === 0) { sampleHistory(); updateDom(false); updateCharts(); }
+  }
+
+  // -- payload gate ---------------------------------------------------------
+  function evaluateInterlocks() {
+    const inSite = Math.abs(state.x - SITE.x) <= SITE.r;
+    const cell = state.cells[state.activeCell];
+    return {
+      values: {
+        operator_approval: state.armed,
+        site_surveyed: inSite,
+        depth_envelope: state.depth >= 20 && state.depth <= 100,
+        inventory_cell: Boolean(cell && cell.loaded && !cell.used),
+        mass_cg: true,
+        navigation_valid: state.dvlOk && state.navError < 10,
+        link_or_local: true,
+        vehicle_health: !state.leak && state.temp < 60 && state.batteryWh > 100,
+        payload_door: state.doorOpen,
+        area_clear: state.speed < 1.8
+      },
+      inSite
+    };
+  }
+
+  function canDrop() {
+    if (state.dropCountdown !== null || state.inhibited || !state.armed) return false;
+    const { values, inSite } = evaluateInterlocks();
+    return inSite && state.payloadLeft > 0 && Object.values(values).every(Boolean);
+  }
+
+  function requestDrop() {
+    if (!canDrop()) {
+      const { values } = evaluateInterlocks();
+      const failed = INTERLOCKS.filter(([k]) => !values[k]).map(([k]) => k.toUpperCase());
+      setResult(`DENIED: ${failed.join(", ") || "conditions not met"}. Zero release energy.`, "bad");
+      logEvent("bad", "GATE", `Drop denied: ${failed.join(", ") || "conditions"}. Zero energy.`);
+      return;
+    }
+    state.dropCountdown = 2;
+    logEvent("warn", "GATE", "Drop package: crew-authorized countdown 2 s.");
+    updateDom(true);
+  }
+
+  function attemptRelease() {
+    state.dropCountdown = null;
+    const { values } = evaluateInterlocks();
+    const failed = INTERLOCKS.filter(([k]) => !values[k]).map(([k]) => k.toUpperCase());
+    if (failed.length) {
+      setResult(`DENIED: ${failed.join(", ")}. Zero release energy.`, "bad");
+      logEvent("bad", "GATE", `Release denied: ${failed.join(", ")}.`);
+      return;
+    }
+    const cell = state.cells[state.activeCell];
+    cell.used = true;
+    state.payloadLeft -= 1;
+    state.released += 1;
+    state.latch = `0x${(1 << state.activeCell).toString(16).toUpperCase()}`;
+    const next = state.cells.findIndex((c) => c.loaded && !c.used);
+    if (next >= 0) state.activeCell = next;
+    state.armed = false;
+    state.falling = { x: state.x, depth: state.depth, v: 0.5 };
+    setResult(`RELEASED ${cell.id}. Latch ${state.latch}. Inventory ${state.payloadLeft}. New crew cycle required.`, "ok");
+    logEvent("ok", "GATE", `Release ${state.released}: ${cell.id} released at ${fmt(state.x, 0)} m track, latch ${state.latch}.`);
+    updateDom(true);
+  }
+
+  // -- history and charts ---------------------------------------------------
+  function sampleHistory() {
+    state.history.push({ depth: state.depth, batt: state.batteryWh / BATTERY_WH * 100 });
+    if (state.history.length > 120) state.history.shift();
+  }
+
+  function polyline(values, min, max) {
+    if (!values.length) return "";
+    const span = Math.max(1e-6, max - min);
+    return values.map((v, i) => `${(i / Math.max(1, values.length - 1) * 100).toFixed(2)},${(28 - (v - min) / span * 26).toFixed(2)}`).join(" ");
+  }
+
+  function updateCharts() {
+    const h = state.history;
+    const depth = h.map((p) => p.depth);
+    const batt = h.map((p) => p.batt);
+    $("#ch-depth").innerHTML = depth.length ? `<polyline points="${polyline(depth, 0, WORLD.depthMax)}" fill="none" stroke="#5aa9e6" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
+    $("#ch-batt").innerHTML = batt.length ? `<polyline points="${polyline(batt, 0, 100)}" fill="none" stroke="#4fc26b" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
+    $("#ch-depth-now").textContent = `${fmt(state.depth, 1)} m`;
+    $("#ch-batt-now").textContent = `${Math.round(state.batteryWh / BATTERY_WH * 100)}%`;
+    $("#chart-count").textContent = `${h.length} samples`;
+  }
+
+  // -- DOM ------------------------------------------------------------------
+  function updateDom(force) {
+    if (!state) return;
+    $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    $("#chip-mode").innerHTML = `MODE <b>${state.mode}</b>`;
+    $("#chip-depth").innerHTML = `DEPTH <b>${fmt(state.depth, 1)} m</b>`;
+    const battPct = state.batteryWh / BATTERY_WH * 100;
+    $("#chip-batt").innerHTML = `BATTERY <b>${Math.round(battPct)}%</b>`;
+    $("#chip-batt").className = `chip ${battPct < 20 ? "chip-danger" : battPct < 40 ? "chip-amber" : "chip-success"}`;
+    $("#chip-clock").textContent = `T+${mmss(state.t)}`;
+    $("#scene-phase").textContent = state.phase;
+    $("#hud-depth").textContent = fmt(state.depth, 1);
+    $("#hud-rate").textContent = fmt(state.rate, 1);
+    $("#hud-spd").textContent = fmt(state.speed, 1);
+    $("#hud-mode").textContent = state.mode;
+    $("#hud-batt").textContent = String(Math.round(battPct));
+    $("#hud-swarm").textContent = state.dvlOk ? "AUV-01" : "AUV-01 · DVL LOST";
+    $("#throttle-bar").style.width = `${Math.abs(state.throttle) * 100}%`;
+    $("#throttle-text").textContent = `${Math.round(state.throttle * 100)}%`;
+    $("#t-set").innerHTML = `${fmt(state.depthCmd, 0)} <small>m</small>`;
+    $("#t-depth").innerHTML = `${fmt(state.depth, 1)} <small>m</small>`;
+    $("#t-error").innerHTML = `${fmt(state.depthCmd - state.depth, 1)} <small>m</small>`;
+    $("#t-rate").innerHTML = `${fmt(state.rate, 1)} <small>m/s</small>`;
+    $("#t-vthr").innerHTML = `${Math.round(state.throttle * 100)} <small>%</small>`;
+    $("#t-floor").innerHTML = `${fmt(seabed(state.x), 0)} <small>m</small>`;
+    $("#depth-set").textContent = `${fmt(state.depthCmd, 0)} m`;
+    $("#e-batt").innerHTML = `${Math.round(battPct)} <small>%</small>`;
+    $("#e-volt").innerHTML = `${fmt(state.voltage, 1)} <small>V</small>`;
+    $("#e-curr").innerHTML = `${fmt(120 + Math.abs(state.throttle) * 880 + state.speed * 60, 0)} <small>A</small>`;
+    $("#e-load").innerHTML = `${fmt(120 + Math.abs(state.throttle) * 880 + state.speed * 60, 0)} <small>W</small>`;
+    $("#e-temp").innerHTML = `${fmt(state.temp, 0)} <small>°C</small>`;
+    const endurance = (120 + Math.abs(state.throttle) * 880 + state.speed * 60) > 0 ? state.batteryWh / (120 + Math.abs(state.throttle) * 880 + state.speed * 60) : 0;
+    $("#e-end").innerHTML = `${fmt(endurance, 1)} <small>h</small>`;
+    $("#energy-chip").textContent = `${fmt(state.batteryWh, 0)} Wh`;
+    $("#thr-grid").innerHTML = state.thrust.map((c, i) => `
+      <div class="thr ${state.failed[i] ? "failed" : ""}">
+        <div class="row"><span>${i < 4 ? "H" : "V"}${(i % 4) + 1}</span><span>${Math.round(c * 100)}%</span></div>
+        <div class="track"><i style="width:${Math.abs(c) * 100}%"></i></div>
+      </div>`).join("");
+    $("#thr-summary").textContent = `${Math.round(state.thrust.reduce((a, c) => a + Math.abs(c), 0) / 8 * 100)} % avg`;
+    const p = evaluateInterlocks();
+    $("#interlocks").innerHTML = INTERLOCKS.map(([k, label]) => `<div class="ilock ${p.values[k] ? "pass" : "fail"}" aria-label="${label} ${p.values[k] ? "pass" : "fail"}"><span class="dot"></span>${label}</div>`).join("");
+    $("#cells").innerHTML = state.cells.map((c, i) => `<div class="cell ${c.loaded ? "loaded" : ""} ${c.used ? "used" : ""} ${i === state.activeCell ? "active" : ""}">${c.id}</div>`).join("");
+    $("#gate-chip").textContent = state.dropCountdown !== null ? "COUNTDOWN" : state.armed ? "ARMED" : "SAFE";
+    $("#btn-drop").disabled = !canDrop();
+    $("#btn-arm").textContent = state.armed ? "Disarm / close" : "Arm / bay";
+    $("#btn-arm").classList.toggle("btn-primary", state.armed);
+    if (force && state.lastResult) {
+      const el = $("#gate-result");
+      el.textContent = state.lastResult;
+      el.className = `pg-result ${state.lastResultKind}`;
+    }
+    if (state.dropCountdown !== null) {
+      el_countdown();
+    }
+  }
+
+  function el_countdown() {
+    const el = $("#gate-result");
+    el.textContent = `DROP ${fmt(state.dropCountdown, 1)} s · inhibit available`;
+    el.className = "pg-result";
+  }
+
+  // -- rendering ------------------------------------------------------------
+  const view = { w: 0, h: 0 };
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    view.w = rect.width;
+    view.h = rect.height;
+  }
+
+  const px = (x) => (x / WORLD.x1) * view.w;
+  const py = (depth) => 18 + (depth / WORLD.depthMax) * (view.h - 34);
+
+  function draw() {
+    if (!state || !view.w) return;
+    const w = view.w;
+    const h = view.h;
+    ctx.clearRect(0, 0, w, h);
+    const water = ctx.createLinearGradient(0, 0, 0, h);
+    water.addColorStop(0, "#0a2a3d");
+    water.addColorStop(0.4, "#08202f");
+    water.addColorStop(1, "#04121c");
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 0, w, h);
+
+    // light rays
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    for (let i = 0; i < 6; i += 1) {
+      const x = (i + 0.5) * w / 6 + Math.sin(state.t * 0.2 + i) * 20;
+      ctx.fillStyle = "#9fd8e8";
+      ctx.beginPath();
+      ctx.moveTo(x, 0); ctx.lineTo(x + 60, 0); ctx.lineTo(x + 140, h); ctx.lineTo(x - 20, h);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    // surface
+    ctx.strokeStyle = "rgba(159,216,232,.7)";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 6) {
+      const y = 14 + Math.sin(x / 28 + state.t * 1.6) * 3;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // support vessel
+    drawShip(px(SUPPORT.x), 14);
+
+    // depth scale
+    ctx.save();
+    ctx.fillStyle = "rgba(125,152,168,.6)";
+    ctx.font = "9px ui-monospace, Menlo, monospace";
+    for (let d = 0; d <= WORLD.depthMax; d += 25) {
+      const y = py(d);
+      ctx.strokeStyle = "rgba(125,152,168,.18)";
+      ctx.beginPath(); ctx.moveTo(w - 46, y); ctx.lineTo(w - 9, y); ctx.stroke();
+      ctx.fillText(String(d).padStart(3, "0"), w - 44, y + 3);
+    }
+    ctx.restore();
+
+    // seabed
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    for (let x = 0; x <= WORLD.x1; x += 20) ctx.lineTo(px(x), py(seabed(x)));
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(90,70,40,.42)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(245,179,80,.35)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let x = 0; x <= WORLD.x1; x += 20) {
+      const X = px(x), Y = py(seabed(x));
+      if (x === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+    }
+    ctx.stroke();
+
+    // site marker
+    const sx = px(SITE.x);
+    const sy = py(seabed(SITE.x));
+    ctx.save();
+    ctx.strokeStyle = "rgba(245,179,80,.75)";
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.arc(sx, sy, SITE.r / WORLD.x1 * w, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#f5b350";
+    ctx.font = "9px ui-monospace, Menlo, monospace";
+    ctx.fillText("SITE-A", sx - 14, sy - 6);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - 14); ctx.stroke();
+    ctx.restore();
+
+    // sonar cone
+    const ax = px(state.x);
+    const ay = py(state.depth);
+    ctx.save();
+    const cone = ctx.createLinearGradient(ax, ay, ax + 180, ay + 60);
+    cone.addColorStop(0, "rgba(55,208,196,.16)");
+    cone.addColorStop(1, "rgba(55,208,196,0)");
+    ctx.fillStyle = cone;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax + 190, ay - 30);
+    ctx.lineTo(ax + 190, ay + 80);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // falling payload
+    if (state.falling) {
+      ctx.fillStyle = "#f5b350";
+      ctx.fillRect(px(state.falling.x) - 3, py(state.falling.depth) - 3, 6, 6);
+    }
+
+    drawAuv(ax, ay);
+
+    // ascent line
+    if (state.ascentCmd) {
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = "rgba(226,87,76,.7)";
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, py(0)); ctx.stroke();
+      ctx.restore();
+    }
+
+    // bubbles
+    ctx.fillStyle = "rgba(159,216,232,.35)";
+    for (let i = 0; i < 14; i += 1) {
+      const bx = (i * 137 + state.t * 20 * (1 + i % 3)) % w;
+      const by = (h - ((state.t * (14 + i % 5) * 6 + i * 90) % h));
+      ctx.beginPath(); ctx.arc(bx, by, 1.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function drawShip(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(219,233,242,.18)";
+    ctx.strokeStyle = "rgba(219,233,242,.7)";
+    ctx.beginPath();
+    ctx.moveTo(-38, 0); ctx.lineTo(38, 0); ctx.lineTo(26, 10); ctx.lineTo(-26, 10); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(90,169,230,.5)";
+    ctx.fillRect(-12, -12, 24, 12);
+    ctx.fillStyle = "rgba(125,152,168,.9)";
+    ctx.font = "8px ui-monospace, Menlo, monospace";
+    ctx.fillText("SUPPORT VESSEL", -30, 22);
+    ctx.restore();
+  }
+
+  function drawAuv(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(55,208,196,.22)";
+    ctx.strokeStyle = "#37d0c4";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 26, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-26, 0); ctx.lineTo(-34, -6); ctx.lineTo(-34, 6); ctx.closePath();
+    ctx.fillStyle = "#37d0c4";
+    ctx.fill();
+    ctx.fillStyle = "rgba(55,208,196,.35)";
+    ctx.beginPath(); ctx.ellipse(0, -6, 12, 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#dbe9f2";
+    ctx.font = "9px ui-monospace, Menlo, monospace";
+    ctx.fillText("AUV-01", 10, -12);
+    if (state.leak) {
+      ctx.fillStyle = "#e2574c";
+      ctx.font = "bold 11px ui-monospace, Menlo, monospace";
+      ctx.fillText("LEAK", -14, -14);
+    }
+    ctx.restore();
+  }
+
+  // -- actions --------------------------------------------------------------
+  function bind() {
+    $("#btn-run").addEventListener("click", () => {
+      state.running = !state.running;
+      $("#btn-run").textContent = state.running ? "Pause" : "Resume";
+      $("#btn-run").setAttribute("aria-pressed", String(state.running));
+    });
+    $("#btn-reset").addEventListener("click", () => resetState(state.scenario));
+    $$("[data-scenario]").forEach((b) => b.addEventListener("click", () => resetState(b.dataset.scenario)));
+    $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      state.mode = b.dataset.mode;
+      if (state.mode === "ASCEND") state.ascentCmd = true;
+      logEvent("info", "MODE", `Mode set to ${state.mode}.`);
+      updateDom(true);
+    }));
+    $("#btn-launch").addEventListener("click", () => {
+      if (state.phase !== "SURFACE") return;
+      state.depthCmd = 40;
+      logEvent("ok", "MISSION", "Launch: descending to 40 m under depth control.");
+    });
+    $("#btn-recover").addEventListener("click", () => {
+      state.ascentCmd = true;
+      logEvent("warn", "MISSION", "Recover commanded: ascending to the surface.");
+      updateDom(true);
+    });
+    $("#btn-depth-down").addEventListener("click", () => { state.depthCmd = clamp(state.depthCmd - 5, 5, 100); updateDom(true); });
+    $("#btn-depth-up").addEventListener("click", () => { state.depthCmd = clamp(state.depthCmd + 5, 5, 100); updateDom(true); });
+    $("#btn-leak").addEventListener("click", () => {
+      state.leak = true;
+      logEvent("bad", "FAULT", "Leak fault injected in a dry compartment.");
+    });
+    $("#btn-dvl").addEventListener("click", () => {
+      state.dvlOk = !state.dvlOk;
+      logEvent(state.dvlOk ? "ok" : "warn", "NAV", state.dvlOk ? "DVL restored." : "DVL loss: navigation uncertainty growing, site verification invalid.");
+      updateDom(true);
+    });
+    $("#btn-overdepth").addEventListener("click", () => {
+      state.depthCmd = 118;
+      logEvent("warn", "FAULT", "Over-depth setpoint injected: independent limit at 110 m.");
+      updateDom(true);
+    });
+    $("#btn-lowbatt").addEventListener("click", () => {
+      state.batteryWh = BATTERY_WH * 0.18;
+      logEvent("warn", "FAULT", "Low battery state injected (18 %).");
+      updateDom(true);
+    });
+    $("#btn-arm").addEventListener("click", () => {
+      state.armed = !state.armed;
+      state.doorOpen = state.armed;
+      logEvent("info", "PAYLOAD", state.armed ? "Payload armed, bay open (crew action)." : "Payload disarmed, bay closed.");
+      updateDom(true);
+    });
+    $("#btn-drop").addEventListener("click", requestDrop);
+    $("#btn-inhibit").addEventListener("click", () => {
+      state.inhibited = !state.inhibited;
+      state.dropCountdown = null;
+      logEvent(state.inhibited ? "bad" : "info", "PAYLOAD", state.inhibited ? "Release inhibited by crew." : "Release inhibit cleared.");
+      updateDom(true);
+    });
+    $("#btn-clear-log").addEventListener("click", () => { state.events = []; $("#log").innerHTML = ""; });
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "w", "s"].includes(e.key)) e.preventDefault();
+      if (e.repeat) return;
+      if (e.key === "ArrowUp" || e.key === "w") keys.up = true;
+      if (e.key === "ArrowDown" || e.key === "s") keys.down = true;
+      if (e.key === " ") { e.preventDefault(); $("#btn-run").click(); }
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowUp" || e.key === "w") keys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s") keys.down = false;
+    });
+    window.addEventListener("resize", resize);
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (!state) return;
+    const dtReal = lastTime ? Math.min(0.2, (now - lastTime) / 1000) : 0;
+    lastTime = now;
+    if (state.running) {
+      acc += dtReal;
+      let steps = 0;
+      while (acc >= 0.05 && steps < 8) { step(0.05); acc -= 0.05; steps += 1; }
+    }
+    draw();
+  }
+
+  function init() {
+    bind();
+    resize();
+    resetState();
+    requestAnimationFrame(frame);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

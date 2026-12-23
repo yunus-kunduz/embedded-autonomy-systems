@@ -1,0 +1,6 @@
+row_id,layer,source,item,expected,observed,status,detail
+SIL-P5-01,SIL,05-embedded-control/firmware/reports/host_verification.md,host build,PASS,PASS,PASS,C11 host build with -Wall -Wextra -Werror -pedantic
+SIL-P5-02,SIL,05-embedded-control/firmware/reports/host_verification.md,executed checks,57,57,PASS,host firmware checks reported by the verification run
+SIL-P5-03,SIL,05-embedded-control/firmware/reports/host_verification.md,check failures,0,0,PASS,host firmware failures reported by the verification run
+SIL-P5-04,SIL,05-embedded-control/firmware/reports/host_verification.md,UBsan,active,active,PASS,-fsanitize=undefined -fno-sanitize-recover=all active in the host build
+SIL-P5-05,SIL,05-embedded-control/firmware/reports/host_verification.md,target build,BLOCKED_NOT_EXECUTED,BLOCKED_NOT_EXECUTED,BLOCKED_NOT_EXECUTED,no STM32 toolchain or hardware; no target execution is claimed

@@ -1,0 +1,350 @@
+{
+  "schema": "p9-auv-verification-results/1.0",
+  "module": "09-verification-and-validation",
+  "project": "industrial-survey-auv",
+  "seed": 20261223,
+  "mil_sources": [
+    {
+      "source_module": "P3",
+      "source_file": "03-mechanical-and-hydrodynamics/data/p3_results.json",
+      "sha256": "2afa8726a4d65b927d4925393234581ebd0a0afc1a9ce0f8128c1183ee6e8238"
+    },
+    {
+      "source_module": "P4",
+      "source_file": "04-power-and-energy/data/p4_results.json",
+      "sha256": "4df8e0b919d7e722d6cb36ff9ee30e2b3d134939c137b323d92d1688c1d1bbb5"
+    },
+    {
+      "source_module": "P6",
+      "source_file": "06-navigation-and-fusion/data/p6_results.json",
+      "sha256": "df93fbdd74f43a796bd0ac1f6a17e6847ad28cf937db3554f0925444ded8ae8b"
+    },
+    {
+      "source_module": "P7",
+      "source_file": "07-guidance-and-control/data/p7_results.json",
+      "sha256": "9612dcafbcb9f939cf4027c8f92d42e035e1f3f694cfc34d787c558138b90968"
+    }
+  ],
+  "mil": {
+    "rows": 17,
+    "passed": 17,
+    "by_module": {
+      "P3": {
+        "rows": 7,
+        "passed": 7
+      },
+      "P4": {
+        "rows": 4,
+        "passed": 4
+      },
+      "P6": {
+        "rows": 2,
+        "passed": 2
+      },
+      "P7": {
+        "rows": 4,
+        "passed": 4
+      }
+    },
+    "sources_unchanged_during_run": true
+  },
+  "sil": {
+    "rows": 5,
+    "host_checks": 57,
+    "host_failures": 0,
+    "host_build": "PASS",
+    "ubsan_active": true,
+    "target_build": "BLOCKED_NOT_EXECUTED"
+  },
+  "monte_carlo": {
+    "seed": 20261223,
+    "trials": 500,
+    "dt_s": 5.0,
+    "mission_path_length_m": 21600.0,
+    "power_model": {
+      "non_propulsion_w": 171.90625,
+      "propulsion_coefficient_w_per_mps3": 28.472222,
+      "basis": "P4 268 W average minus P3 96.094 W cruise propulsion; P3 0.5*rho*CdA/eta"
+    },
+    "counts": {
+      "MISSION_COMPLETE": 182,
+      "SAFE_ABORT_ENERGY": 159,
+      "SAFE_ABORT_NAV": 145,
+      "SAFE_ABORT_LEAK": 14,
+      "SAFE_ABORT_MANEUVER": 0,
+      "UNSAFE": 0
+    },
+    "fractions": {
+      "MISSION_COMPLETE": 0.364,
+      "SAFE_ABORT_ENERGY": 0.318,
+      "SAFE_ABORT_NAV": 0.29,
+      "SAFE_ABORT_LEAK": 0.028,
+      "SAFE_ABORT_MANEUVER": 0.0,
+      "UNSAFE": 0.0
+    },
+    "outcomes_documented": [
+      "MISSION_COMPLETE",
+      "SAFE_ABORT_ENERGY",
+      "SAFE_ABORT_NAV",
+      "SAFE_ABORT_LEAK",
+      "SAFE_ABORT_MANEUVER",
+      "UNSAFE"
+    ],
+    "all_trials_documented": true,
+    "unsafe_upper_bound_95": 0.006,
+    "unsafe_upper_bound_basis": "Rule of three: 0 events in N trials gives a 95 % upper bound near 3/N; this is a screening bound, not a reliability or safety proof.",
+    "payload_releases": 342,
+    "trials_with_warning": 382,
+    "digest": "08de8e2df6f6f892e688decdc6974c71a443cbe0d9edfbbf39a516cf0d28b985"
+  },
+  "requirement_coverage": {
+    "total": 54,
+    "covered": 54,
+    "by_type": {
+      "SYS": {
+        "expected": 24,
+        "parsed": 24,
+        "covered": 24
+      },
+      "SWR": {
+        "expected": 18,
+        "parsed": 18,
+        "covered": 18
+      },
+      "SAF": {
+        "expected": 12,
+        "parsed": 12,
+        "covered": 12
+      }
+    },
+    "closure": "OPEN"
+  },
+  "test_cards": {
+    "total": 18,
+    "host": 9,
+    "physical": 9,
+    "physical_categories": [
+      "HYDROSTATIC_PRESSURE",
+      "LEAK",
+      "POOL",
+      "SEA_TRIAL",
+      "EMC",
+      "BATTERY_ABUSE",
+      "VIBRATION",
+      "HIL",
+      "LAUNCH_RECOVERY"
+    ],
+    "physical_results": [
+      "NOT_EXECUTED"
+    ]
+  },
+  "boundary_checks": [
+    {
+      "id": "P9-BND-01",
+      "name": "Single payload gate path is preserved",
+      "passes": true,
+      "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; interlocks 10; latch True"
+    },
+    {
+      "id": "P9-BND-02",
+      "name": "Zero physical execution is claimed",
+      "passes": true,
+      "detail": "9 physical cards NOT_EXECUTED; 9 physical scenario rows; executed physical rows 0"
+    },
+    {
+      "id": "P9-BND-03",
+      "name": "No certification or seaworthiness claim is made",
+      "passes": true,
+      "detail": "3 prose documents scanned; un-negated claim lines 0"
+    },
+    {
+      "id": "P9-BND-04",
+      "name": "All physical cards are NOT_EXECUTED with blank execution records",
+      "passes": true,
+      "detail": "9 physical cards; blank execution fields True; result NOT_EXECUTED True"
+    },
+    {
+      "id": "P9-BND-05",
+      "name": "Every SYS, SWR and SAF requirement maps to at least one card",
+      "passes": true,
+      "detail": "SYS 24/24, SWR 18/18, SAF 12/12; uncovered 0; closure OPEN True"
+    },
+    {
+      "id": "P9-BND-06",
+      "name": "No second release path or hidden actuator exists",
+      "passes": true,
+      "detail": "other firmware release references []; adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; SM-PAY-001 count 1; interlocks 10; released_count increments 1"
+    },
+    {
+      "id": "P9-BND-07",
+      "name": "Civil survey scope tokens are clean",
+      "passes": true,
+      "detail": "10 documents scanned; forbidden identifier hits 0"
+    },
+    {
+      "id": "P9-BND-08",
+      "name": "Release manifest is all-false",
+      "passes": true,
+      "detail": "5 manifest entries; released flags [False, False, False, False, False]"
+    },
+    {
+      "id": "P9-BND-09",
+      "name": "Every card has a procedure section",
+      "passes": true,
+      "detail": "18 cards; missing sections 0"
+    },
+    {
+      "id": "P9-BND-10",
+      "name": "Every Monte Carlo trial ends in a documented safe outcome",
+      "passes": true,
+      "detail": "500 trials counted; unsafe 0; undocumented []"
+    },
+    {
+      "id": "P9-BND-11",
+      "name": "MIL wrappers preserve the original check IDs and all pass",
+      "passes": true,
+      "detail": "17 wrappers; unique IDs True; wrappers pass 17; source checks pass 17"
+    },
+    {
+      "id": "P9-BND-12",
+      "name": "SIL row set matches the host verification report",
+      "passes": true,
+      "detail": "host PASS; checks 57; failures 0; UBsan active; target BLOCKED_NOT_EXECUTED"
+    }
+  ],
+  "release_manifest": [
+    {
+      "item": "payload_release_authority",
+      "released": false
+    },
+    {
+      "item": "physical_test_execution",
+      "released": false
+    },
+    {
+      "item": "certification_claim",
+      "released": false
+    },
+    {
+      "item": "seaworthiness_claim",
+      "released": false
+    },
+    {
+      "item": "operational_release",
+      "released": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "P9-BND-01",
+      "name": "Single payload gate path is preserved",
+      "passes": true,
+      "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; interlocks 10; latch True"
+    },
+    {
+      "id": "P9-BND-02",
+      "name": "Zero physical execution is claimed",
+      "passes": true,
+      "detail": "9 physical cards NOT_EXECUTED; 9 physical scenario rows; executed physical rows 0"
+    },
+    {
+      "id": "P9-BND-03",
+      "name": "No certification or seaworthiness claim is made",
+      "passes": true,
+      "detail": "3 prose documents scanned; un-negated claim lines 0"
+    },
+    {
+      "id": "P9-BND-04",
+      "name": "All physical cards are NOT_EXECUTED with blank execution records",
+      "passes": true,
+      "detail": "9 physical cards; blank execution fields True; result NOT_EXECUTED True"
+    },
+    {
+      "id": "P9-BND-05",
+      "name": "Every SYS, SWR and SAF requirement maps to at least one card",
+      "passes": true,
+      "detail": "SYS 24/24, SWR 18/18, SAF 12/12; uncovered 0; closure OPEN True"
+    },
+    {
+      "id": "P9-BND-06",
+      "name": "No second release path or hidden actuator exists",
+      "passes": true,
+      "detail": "other firmware release references []; adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; SM-PAY-001 count 1; interlocks 10; released_count increments 1"
+    },
+    {
+      "id": "P9-BND-07",
+      "name": "Civil survey scope tokens are clean",
+      "passes": true,
+      "detail": "10 documents scanned; forbidden identifier hits 0"
+    },
+    {
+      "id": "P9-BND-08",
+      "name": "Release manifest is all-false",
+      "passes": true,
+      "detail": "5 manifest entries; released flags [False, False, False, False, False]"
+    },
+    {
+      "id": "P9-BND-09",
+      "name": "Every card has a procedure section",
+      "passes": true,
+      "detail": "18 cards; missing sections 0"
+    },
+    {
+      "id": "P9-BND-10",
+      "name": "Every Monte Carlo trial ends in a documented safe outcome",
+      "passes": true,
+      "detail": "500 trials counted; unsafe 0; undocumented []"
+    },
+    {
+      "id": "P9-BND-11",
+      "name": "MIL wrappers preserve the original check IDs and all pass",
+      "passes": true,
+      "detail": "17 wrappers; unique IDs True; wrappers pass 17; source checks pass 17"
+    },
+    {
+      "id": "P9-BND-12",
+      "name": "SIL row set matches the host verification report",
+      "passes": true,
+      "detail": "host PASS; checks 57; failures 0; UBsan active; target BLOCKED_NOT_EXECUTED"
+    },
+    {
+      "id": "P9-MIL-01",
+      "name": "All MIL wrappers pass against the committed phase matrices",
+      "passes": true,
+      "detail": "17/17 wrappers pass"
+    },
+    {
+      "id": "P9-MC-01",
+      "name": "Every Monte Carlo trial ends in a documented safe outcome",
+      "passes": true,
+      "detail": "unsafe 0 of 500 trials"
+    },
+    {
+      "id": "P9-MC-02",
+      "name": "Monte Carlo repeats are bit-identical (seeded, no wall clock)",
+      "passes": true,
+      "detail": "sha256(trials) 08de8e2df6f6f892 vs 08de8e2df6f6f892"
+    }
+  ],
+  "summary": {
+    "status": "PASS_WITH_PHYSICAL_EVIDENCE_OPEN",
+    "mil_rows": 17,
+    "mil_passed": 17,
+    "sil_rows": 5,
+    "mc_trials": 500,
+    "mc_mission_complete": 182,
+    "mc_safe_abort": 318,
+    "mc_unsafe": 0,
+    "requirements_total": 54,
+    "requirements_covered": 54,
+    "requirement_closure": "OPEN",
+    "cards_total": 18,
+    "cards_host": 9,
+    "cards_physical": 9,
+    "boundary_checks": 12,
+    "boundary_passed": 12,
+    "checks_total": 15,
+    "checks_passed": 15,
+    "physical_evidence": "NONE"
+  }
+}

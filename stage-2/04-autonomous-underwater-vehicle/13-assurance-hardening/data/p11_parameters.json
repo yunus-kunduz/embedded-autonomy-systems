@@ -1,0 +1,271 @@
+{
+  "schema": "p11-auv-assurance-hardening-parameters/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/13-assurance-hardening",
+  "project": "industrial-survey-auv",
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey",
+    "design_depth_m": 100.0,
+    "depth_limit_m": 110.0,
+    "mission_duration_h": 4.0
+  },
+  "assurance_policy": {
+    "level": "HOST_REFERENCE_ASSURANCE_ONLY",
+    "certification_claimed": false,
+    "seaworthiness_claimed": false,
+    "release_authorized": false,
+    "external_evidence_status": "NONE",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false
+  },
+  "input_files": {
+    "system_requirements": "01-requirements/system-requirements/system_requirements.md",
+    "software_requirements": "01-requirements/software-requirements/software_requirements.md",
+    "safety_requirements": "01-requirements/safety-requirements/safety_requirements.md",
+    "p9_coverage": "09-verification-and-validation/data/p9_requirement_coverage.csv",
+    "p9_test_cards": "09-verification-and-validation/data/p9_test_cards.csv",
+    "p9_results": "09-verification-and-validation/data/p9_results.json",
+    "p10_threat_model": "10-safety-and-security/data/p10_threat_model.csv",
+    "p10_compliance_roadmap": "10-safety-and-security/data/p10_compliance_roadmap.csv",
+    "p10_release_checklist": "10-safety-and-security/data/p10_release_checklist.csv",
+    "p10_results": "10-safety-and-security/data/p10_results.json",
+    "state_machines": "02-architecture/state-machines/state_machines.json",
+    "host_verification_report": "05-embedded-control/firmware/reports/host_verification.md",
+    "swarm_adapter": "08-mission-and-swarm/swarm/auv_link.py",
+    "mission_manager": "08-mission-and-swarm/mission/mission_manager.py",
+    "firmware_root": "05-embedded-control/firmware"
+  },
+  "expected": {
+    "requirements": {"SYS": 24, "SWR": 18, "SAF": 12},
+    "p10_threats": 18,
+    "p10_compliance_items": 21,
+    "p9_physical_cards": 9,
+    "artifact_phases": 11,
+    "update_cases": 6,
+    "boundary_checks": 10,
+    "sbom_hardware": 7,
+    "sbom_tools": 5
+  },
+  "artifact_index": {
+    "phases": [
+      "00-program-management",
+      "01-requirements",
+      "02-architecture",
+      "03-mechanical-and-hydrodynamics",
+      "04-power-and-energy",
+      "05-embedded-control",
+      "06-navigation-and-fusion",
+      "07-guidance-and-control",
+      "08-mission-and-swarm",
+      "09-verification-and-validation",
+      "10-safety-and-security"
+    ],
+    "extensions": [".md", ".json", ".csv", ".py", ".c", ".h", ".txt"],
+    "named_files": ["Makefile"],
+    "excluded_parts": ["__pycache__", ".mypy_cache", ".pytest_cache"]
+  },
+  "sbom": {
+    "supplier_qualified": false,
+    "production_bom": false,
+    "vulnerability_scan": false,
+    "firmware_globs": ["src/*.c", "include/*.h", "tests/*.c", "Makefile", "scripts/*.py"],
+    "analysis_generators": [
+      "03-mechanical-and-hydrodynamics/analysis/run_p3_analysis.py",
+      "04-power-and-energy/analysis/run_p4_analysis.py",
+      "06-navigation-and-fusion/analysis/run_p6_analysis.py",
+      "07-guidance-and-control/analysis/run_p7_analysis.py",
+      "09-verification-and-validation/analysis/run_p9_analysis.py",
+      "10-safety-and-security/analysis/run_p10_analysis.py"
+    ],
+    "runtime_software": [
+      "08-mission-and-swarm/swarm/auv_link.py",
+      "08-mission-and-swarm/mission/mission_manager.py",
+      "08-mission-and-swarm/crew-station/operator_station.py"
+    ],
+    "tools": [
+      {
+        "name": "python3",
+        "role": "analysis runtime",
+        "supplier": "Python Software Foundation",
+        "version_policy": "3.10 or newer",
+        "note": "Standard library only for every phase analysis."
+      },
+      {
+        "name": "mypy",
+        "role": "static type checker",
+        "supplier": "mypy project",
+        "version_policy": "strict mode against the phase scripts",
+        "note": "Development tool; not part of the delivered vehicle software."
+      },
+      {
+        "name": "ruff",
+        "role": "linter and formatter",
+        "supplier": "Astral",
+        "version_policy": "project configuration, line length 100",
+        "note": "Development tool; not part of the delivered vehicle software."
+      },
+      {
+        "name": "gcc/cc",
+        "role": "host C compiler for firmware checks",
+        "supplier": "GNU project",
+        "version_policy": "C11 with UBSan for the host build",
+        "note": "Host verification only; no STM32 target toolchain is installed."
+      },
+      {
+        "name": "make",
+        "role": "build driver",
+        "supplier": "GNU project",
+        "version_policy": "any POSIX make",
+        "note": "Drives the firmware host checks."
+      }
+    ],
+    "hardware": [
+      {
+        "name": "STM32H7 class microcontroller",
+        "role": "real-time controller (depth, heading, allocation, payload gate)",
+        "supplier": "TBD",
+        "note": "Placeholder part class; no hardware exists."
+      },
+      {
+        "name": "STM32G4 class safety MCU",
+        "role": "independent safety controller (leak, depth limit, ascent, motor enable)",
+        "supplier": "TBD",
+        "note": "Placeholder part class; no hardware exists."
+      },
+      {
+        "name": "Jetson Orin NX class mission computer",
+        "role": "advisory mission computer and operator interface",
+        "supplier": "TBD",
+        "note": "Placeholder part class; advisory authority only."
+      },
+      {
+        "name": "Doppler velocity log (DVL)",
+        "role": "bottom-track velocity aiding",
+        "supplier": "TBD",
+        "note": "Placeholder sensor; no unit selected or calibrated."
+      },
+      {
+        "name": "Inertial measurement unit (IMU)",
+        "role": "attitude and angular rate source",
+        "supplier": "TBD",
+        "note": "Placeholder sensor; no unit selected or calibrated."
+      },
+      {
+        "name": "Pressure/depth sensor",
+        "role": "depth measurement with a second independent sensor on the safety MCU",
+        "supplier": "TBD",
+        "note": "Placeholder sensor; no unit selected or calibrated."
+      },
+      {
+        "name": "48 V 40 Ah Li-ion battery pack class",
+        "role": "main energy storage",
+        "supplier": "TBD",
+        "note": "Placeholder pack class; no cells selected and no abuse test exists."
+      }
+    ]
+  },
+  "secure_update": {
+    "algorithm": "HMAC-SHA256 reference stand-in",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "installed_version": 7,
+    "payload_template": "auv-reference-firmware-payload-v{version}",
+    "tamper_suffix": "#tampered",
+    "key_derivation": "sha256 of the reference key label; these are stand-in keys, not secrets",
+    "keys": [
+      {"key_id": "KEY-A", "label": "p11-reference-key-a", "revoked": false},
+      {"key_id": "KEY-B", "label": "p11-reference-key-b", "revoked": false},
+      {"key_id": "KEY-C", "label": "p11-reference-key-c", "revoked": true}
+    ],
+    "envelopes": [
+      {
+        "envelope_id": "ENV-01",
+        "case": "valid",
+        "key_id": "KEY-A",
+        "firmware_version": 8,
+        "signed_payload": "reference",
+        "delivered_payload": "reference",
+        "mac_mode": "valid",
+        "expected_decision": "ACCEPTED",
+        "expected_reason": "NONE"
+      },
+      {
+        "envelope_id": "ENV-02",
+        "case": "rollback",
+        "key_id": "KEY-A",
+        "firmware_version": 6,
+        "signed_payload": "reference",
+        "delivered_payload": "reference",
+        "mac_mode": "valid",
+        "expected_decision": "REJECTED",
+        "expected_reason": "ROLLBACK"
+      },
+      {
+        "envelope_id": "ENV-03",
+        "case": "tampered_payload",
+        "key_id": "KEY-A",
+        "firmware_version": 8,
+        "signed_payload": "reference",
+        "delivered_payload": "tampered",
+        "mac_mode": "valid",
+        "expected_decision": "REJECTED",
+        "expected_reason": "PAYLOAD_INTEGRITY"
+      },
+      {
+        "envelope_id": "ENV-04",
+        "case": "bad_signature",
+        "key_id": "KEY-A",
+        "firmware_version": 8,
+        "signed_payload": "reference",
+        "delivered_payload": "reference",
+        "mac_mode": "corrupted",
+        "expected_decision": "REJECTED",
+        "expected_reason": "BAD_SIGNATURE"
+      },
+      {
+        "envelope_id": "ENV-05",
+        "case": "unsigned",
+        "key_id": "KEY-A",
+        "firmware_version": 8,
+        "signed_payload": "reference",
+        "delivered_payload": "reference",
+        "mac_mode": "missing",
+        "expected_decision": "REJECTED",
+        "expected_reason": "UNSIGNED"
+      },
+      {
+        "envelope_id": "ENV-06",
+        "case": "revoked_key",
+        "key_id": "KEY-C",
+        "firmware_version": 8,
+        "signed_payload": "reference",
+        "delivered_payload": "reference",
+        "mac_mode": "valid",
+        "expected_decision": "REJECTED",
+        "expected_reason": "REVOKED_KEY"
+      }
+    ]
+  },
+  "boundary": {
+    "payload_gate": {
+      "firmware_root": "05-embedded-control/firmware",
+      "mission_manager": "08-mission-and-swarm/mission/mission_manager.py",
+      "swarm_adapter": "08-mission-and-swarm/swarm/auv_link.py",
+      "state_machines": "02-architecture/state-machines/state_machines.json",
+      "expected_interlocks": 10,
+      "expected_release_authority": "NONE_LOCAL_SINGLE_GATE_ONLY"
+    },
+    "claim_tokens": [
+      "certified",
+      "certification",
+      "seaworthy",
+      "seaworthiness",
+      "class approval",
+      "operational release",
+      "release authorized",
+      "released for operation"
+    ],
+    "negation_markers": ["no ", "not ", "never", "without", "none", "cannot"],
+    "external_evidence_expected": "NONE"
+  }
+}

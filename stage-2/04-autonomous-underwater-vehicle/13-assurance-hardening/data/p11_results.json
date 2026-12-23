@@ -1,0 +1,364 @@
+{
+  "schema": "p11-auv-assurance-hardening-results/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/13-assurance-hardening",
+  "project": "industrial-survey-auv",
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey"
+  },
+  "assurance": {
+    "level": "HOST_REFERENCE_ASSURANCE_ONLY",
+    "certification_claimed": false,
+    "seaworthiness_claimed": false,
+    "release_authorized": false,
+    "external_evidence_status": "NONE",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false
+  },
+  "status": "PASS_WITH_EXTERNAL_EVIDENCE_OPEN",
+  "inputs": {
+    "parameters_sha256": "e9b514002bb8052f3ae777054f799384689c122223ca71dc8b6cf5ee125b92e0",
+    "p9_coverage_sha256": "d98715f28755f4835c9b44dd0be8aa391706a2822a64927bedd397086de0e2c4",
+    "p9_test_cards_sha256": "36bcbc950fdf39806531acadac05411f15b531a34a7d934f409a1c8018a87967",
+    "p10_threat_model_sha256": "059bb7a44e92db8287dc2e1566978b6d969b7580388ab7684032b1886cda1af6",
+    "p10_compliance_roadmap_sha256": "09616b53b51523f548f6de6e29cc0a8858b4a3dcad81a110c133059fa2ab3519"
+  },
+  "traceability": {
+    "total": 54,
+    "traced_host_reference": 36,
+    "justified_physical_only": 18,
+    "unexplained": 0,
+    "by_type": {
+      "SYS": {
+        "total": 24,
+        "traced_host_reference": 16,
+        "justified_physical_only": 8,
+        "unexplained": 0
+      },
+      "SWR": {
+        "total": 18,
+        "traced_host_reference": 10,
+        "justified_physical_only": 8,
+        "unexplained": 0
+      },
+      "SAF": {
+        "total": 12,
+        "traced_host_reference": 10,
+        "justified_physical_only": 2,
+        "unexplained": 0
+      }
+    },
+    "closure": "OPEN"
+  },
+  "sbom": {
+    "components": 35,
+    "firmware_sources": 14,
+    "analysis_generators": 6,
+    "runtime_software": 3,
+    "tools": 5,
+    "hardware_placeholders": 7,
+    "file_components_hashed": 23,
+    "components_without_hash": 12,
+    "supplier_qualified": false,
+    "production_bom": false,
+    "vulnerability_scan": false
+  },
+  "update_verification": {
+    "algorithm": "HMAC-SHA256 reference stand-in",
+    "crypto_validation": false,
+    "hardware_secure_boot_verified": false,
+    "installed_version": 7,
+    "envelopes": 6,
+    "accepted": 1,
+    "rejected": 5,
+    "cases": {
+      "valid": "NONE",
+      "rollback": "ROLLBACK",
+      "tampered_payload": "PAYLOAD_INTEGRITY",
+      "bad_signature": "BAD_SIGNATURE",
+      "unsigned": "UNSIGNED",
+      "revoked_key": "REVOKED_KEY"
+    },
+    "limitations": "Reference HMAC-SHA256 verifier only: this is not validated cryptography and no hardware secure boot exists. A production design needs a vetted crypto library, a secure key store, hardware root of trust and an accredited validation."
+  },
+  "artifact_index": {
+    "phases": 11,
+    "entries": 92,
+    "bytes": 1216874,
+    "phase_digests": [
+      {
+        "phase": "00-program-management",
+        "files": 4,
+        "bytes": 9859,
+        "digest": "c9bde5e3405b13ce9b9be74f517182122b0131f0fd07e76a33ee4a1da72618a0"
+      },
+      {
+        "phase": "01-requirements",
+        "files": 6,
+        "bytes": 17591,
+        "digest": "dbe121bb63dc77cf039ea017ea239f8ff395e0915d1991f6c995d2d0a71b714e"
+      },
+      {
+        "phase": "02-architecture",
+        "files": 8,
+        "bytes": 20288,
+        "digest": "269385b759de723c50daf2baa9a469cabf7272390a670bdebe47d9b2134e3902"
+      },
+      {
+        "phase": "03-mechanical-and-hydrodynamics",
+        "files": 7,
+        "bytes": 102678,
+        "digest": "b9e102acec841a09722abb8c308e0b3c06a75cad405783dd07e059f38a276597"
+      },
+      {
+        "phase": "04-power-and-energy",
+        "files": 8,
+        "bytes": 111672,
+        "digest": "c8f057a64b4ff46de16021541bad8c4767f39e34e6162f11ed7ffc285e4a0b90"
+      },
+      {
+        "phase": "05-embedded-control",
+        "files": 15,
+        "bytes": 24891,
+        "digest": "2ca5a368f27816cf2e710b953476cd5ba9898b1c3ecb3945eaf3bf3ab4f7683b"
+      },
+      {
+        "phase": "06-navigation-and-fusion",
+        "files": 7,
+        "bytes": 118190,
+        "digest": "409d3ecc8ae15271b0bff460ff27d0373730fedbac7168ab5942dbde428622e2"
+      },
+      {
+        "phase": "07-guidance-and-control",
+        "files": 8,
+        "bytes": 341867,
+        "digest": "895b8645b9dd13f28d16ca2855e2b35c9caf21021caabe99aaf5194562c726da"
+      },
+      {
+        "phase": "08-mission-and-swarm",
+        "files": 6,
+        "bytes": 22458,
+        "digest": "3499602d85bd60067c153696512c21f4926a7bf8db3bd20f350dc097679c75a0"
+      },
+      {
+        "phase": "09-verification-and-validation",
+        "files": 12,
+        "bytes": 201107,
+        "digest": "61988d73cdd792bd373c2a4cf8ac4e17cf0895696ecaa41ea54b46d0421cf8bf"
+      },
+      {
+        "phase": "10-safety-and-security",
+        "files": 11,
+        "bytes": 246273,
+        "digest": "1280bb1814f13faae5f41c419f2eb01a65c97f43d9494c1a913156472d4579cf"
+      }
+    ]
+  },
+  "boundary_checks": [
+    {
+      "id": "P11-BND-01",
+      "name": "Single payload gate path is preserved",
+      "passes": true,
+      "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; interlocks 10; latch True"
+    },
+    {
+      "id": "P11-BND-02",
+      "name": "No second release path exists",
+      "passes": true,
+      "detail": "other firmware release references []; adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; SM-PAY-001 count 1; released_count increments 1"
+    },
+    {
+      "id": "P11-BND-03",
+      "name": "Civil survey scope is preserved",
+      "passes": true,
+      "detail": "35 SBOM components scanned; scope declaration civil/unarmed True; forbidden component hits 0"
+    },
+    {
+      "id": "P11-BND-04",
+      "name": "No certification or seaworthiness claim is made",
+      "passes": true,
+      "detail": "1 prose document scanned; un-negated claim lines 0"
+    },
+    {
+      "id": "P11-BND-05",
+      "name": "Release remains not authorized",
+      "passes": true,
+      "detail": "P10 release decision NOT_AUTHORIZED; blocking checklist items 13 of 17; P11 release_authorized false"
+    },
+    {
+      "id": "P11-BND-06",
+      "name": "Physical execution is NOT_EXECUTED",
+      "passes": true,
+      "detail": "9 physical cards NOT_EXECUTED; blank execution records True; P9 physical results ['NOT_EXECUTED']"
+    },
+    {
+      "id": "P11-BND-07",
+      "name": "External evidence status is NONE",
+      "passes": true,
+      "detail": "P10 external evidence NONE; P9 physical evidence NONE; P11 campaign evidence NONE"
+    },
+    {
+      "id": "P11-BND-08",
+      "name": "Cryptographic validation is not claimed",
+      "passes": true,
+      "detail": "crypto_validation False; hardware_secure_boot_verified False; the verifier is an HMAC-SHA256 stand-in"
+    },
+    {
+      "id": "P11-BND-09",
+      "name": "One payload state machine exists",
+      "passes": true,
+      "detail": "SM-PAY-001 occurrences in the state-machine baseline: 1"
+    },
+    {
+      "id": "P11-BND-10",
+      "name": "Zero forbidden identifiers in generated artifacts",
+      "passes": true,
+      "detail": "6 generated artifacts scanned; forbidden identifier hits 0"
+    }
+  ],
+  "provenance": {
+    "path": "data/p11_provenance.json",
+    "deterministic": true,
+    "inputs_hashed": 28,
+    "outputs_hashed": 7,
+    "timestamps": false
+  },
+  "checks": [
+    {
+      "id": "P11-BND-01",
+      "name": "Single payload gate path is preserved",
+      "passes": true,
+      "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; interlocks 10; latch True"
+    },
+    {
+      "id": "P11-BND-02",
+      "name": "No second release path exists",
+      "passes": true,
+      "detail": "other firmware release references []; adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; SM-PAY-001 count 1; released_count increments 1"
+    },
+    {
+      "id": "P11-BND-03",
+      "name": "Civil survey scope is preserved",
+      "passes": true,
+      "detail": "35 SBOM components scanned; scope declaration civil/unarmed True; forbidden component hits 0"
+    },
+    {
+      "id": "P11-BND-04",
+      "name": "No certification or seaworthiness claim is made",
+      "passes": true,
+      "detail": "1 prose document scanned; un-negated claim lines 0"
+    },
+    {
+      "id": "P11-BND-05",
+      "name": "Release remains not authorized",
+      "passes": true,
+      "detail": "P10 release decision NOT_AUTHORIZED; blocking checklist items 13 of 17; P11 release_authorized false"
+    },
+    {
+      "id": "P11-BND-06",
+      "name": "Physical execution is NOT_EXECUTED",
+      "passes": true,
+      "detail": "9 physical cards NOT_EXECUTED; blank execution records True; P9 physical results ['NOT_EXECUTED']"
+    },
+    {
+      "id": "P11-BND-07",
+      "name": "External evidence status is NONE",
+      "passes": true,
+      "detail": "P10 external evidence NONE; P9 physical evidence NONE; P11 campaign evidence NONE"
+    },
+    {
+      "id": "P11-BND-08",
+      "name": "Cryptographic validation is not claimed",
+      "passes": true,
+      "detail": "crypto_validation False; hardware_secure_boot_verified False; the verifier is an HMAC-SHA256 stand-in"
+    },
+    {
+      "id": "P11-BND-09",
+      "name": "One payload state machine exists",
+      "passes": true,
+      "detail": "SM-PAY-001 occurrences in the state-machine baseline: 1"
+    },
+    {
+      "id": "P11-BND-10",
+      "name": "Zero forbidden identifiers in generated artifacts",
+      "passes": true,
+      "detail": "6 generated artifacts scanned; forbidden identifier hits 0"
+    },
+    {
+      "id": "P11-DET-01",
+      "name": "Generated artifacts contain no wall-clock date or time tokens",
+      "passes": true,
+      "detail": "8 generated artifacts scanned; date/time token hits 0"
+    },
+    {
+      "id": "P11-IDX-01",
+      "name": "Artifact index covers all eleven phases with distinct per-phase digests",
+      "passes": true,
+      "detail": "11 phases; 92 files; 11 distinct digests"
+    },
+    {
+      "id": "P11-PRV-01",
+      "name": "Provenance hashes parameters, script, inputs and outputs",
+      "passes": true,
+      "detail": "28 input files hashed; 7 outputs hashed; date/time tokens 0"
+    },
+    {
+      "id": "P11-SBOM-01",
+      "name": "Reference SBOM has the expected hardware, tools and file hashes",
+      "passes": true,
+      "detail": "35 components; hardware 7; tools 5; hashed files 23"
+    },
+    {
+      "id": "P11-SBOM-02",
+      "name": "SBOM qualification, production and vulnerability flags are false",
+      "passes": true,
+      "detail": "supplier_qualified=false, production_bom=false, vulnerability_scan=false"
+    },
+    {
+      "id": "P11-TRC-01",
+      "name": "Every requirement has a disposition and none is unexplained",
+      "passes": true,
+      "detail": "54 requirements audited; traced 36; physical-only 18; unexplained 0"
+    },
+    {
+      "id": "P11-TRC-02",
+      "name": "Physical-only dispositions reference NOT_EXECUTED physical cards",
+      "passes": true,
+      "detail": "18 physical-only requirements reference 7 of 9 physical cards"
+    },
+    {
+      "id": "P11-UPD-01",
+      "name": "All six update envelopes match their expected decision and reason",
+      "passes": true,
+      "detail": "1 accepted, 5 rejected; cases {'valid': 'NONE', 'rollback': 'ROLLBACK', 'tampered_payload': 'PAYLOAD_INTEGRITY', 'bad_signature': 'BAD_SIGNATURE', 'unsigned': 'UNSIGNED', 'revoked_key': 'REVOKED_KEY'}"
+    },
+    {
+      "id": "P11-UPD-02",
+      "name": "Crypto validation and hardware secure boot are not claimed",
+      "passes": true,
+      "detail": "crypto_validation=false, hardware_secure_boot_verified=false"
+    }
+  ],
+  "summary": {
+    "status": "PASS_WITH_EXTERNAL_EVIDENCE_OPEN",
+    "traceability_total": 54,
+    "traceability_traced_host_reference": 36,
+    "traceability_physical_only": 18,
+    "traceability_unexplained": 0,
+    "sbom_components": 35,
+    "sbom_hardware_components": 7,
+    "sbom_file_components_hashed": 23,
+    "update_envelopes": 6,
+    "update_accepted": 1,
+    "update_rejected": 5,
+    "crypto_validation": false,
+    "artifact_index_entries": 92,
+    "artifact_index_phases": 11,
+    "boundary_checks": 10,
+    "boundary_passed": 10,
+    "checks_total": 19,
+    "checks_passed": 19,
+    "external_evidence": "NONE",
+    "release_authorized": false
+  }
+}

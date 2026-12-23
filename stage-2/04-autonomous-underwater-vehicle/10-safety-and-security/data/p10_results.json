@@ -1,0 +1,2214 @@
+{
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey",
+    "operating_depth_m": 100.0,
+    "depth_limit_m": 110.0,
+    "mission_duration_h": 4.0
+  },
+  "assurance": {
+    "level": "HOST_REFERENCE_ASSURANCE_ONLY",
+    "certification_claimed": false,
+    "seaworthiness_claimed": false,
+    "release_authorized": false,
+    "external_evidence_status": "NONE",
+    "basis": "Host-reference FMEA, FTA, STRIDE and compliance-roadmap work only. No test, trial, audit, certification, class approval or penetration test exists."
+  },
+  "saf_requirements": [
+    {
+      "id": "SAF-001",
+      "requirement": "The vehicle shall not descend below 110 m; at the limit it shall stop descent and command ascent.",
+      "category": "DEPTH",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-002",
+      "requirement": "A leak in any dry compartment shall disable thrusters, lock the payload and command emergency ascent.",
+      "category": "LEAK",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-003",
+      "requirement": "Battery over-temperature shall disconnect the pack and inhibit propulsion.",
+      "category": "THERMAL",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-004",
+      "requirement": "A motor-enable line controlled by the safety MCU shall be required for any thruster output.",
+      "category": "ENABLE",
+      "verification": "I, T"
+    },
+    {
+      "id": "SAF-005",
+      "requirement": "Emergency ascent shall be available with the mission computer and the real-time controller both failed.",
+      "category": "ASCENT",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-006",
+      "requirement": "Payload release shall be impossible without arm state, all interlocks and operator approval.",
+      "category": "PAYLOAD",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-007",
+      "requirement": "A used payload cell shall latch out and shall not re-arm without a service action.",
+      "category": "PAYLOAD",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-008",
+      "requirement": "The safety MCU watchdog shall force a safe state within 100 ms of a missed heartbeat.",
+      "category": "WATCHDOG",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-009",
+      "requirement": "Loss of the swarm link shall never command a payload release; the vehicle surfaces and beacons.",
+      "category": "COMM",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-010",
+      "requirement": "Invalid navigation shall suspend mission tasks that depend on position and shall notify the operator.",
+      "category": "NAV",
+      "verification": "A, T"
+    },
+    {
+      "id": "SAF-011",
+      "requirement": "Exactly one payload release path shall exist; no second path or hidden actuator is permitted.",
+      "category": "PAYLOAD",
+      "verification": "I, A"
+    },
+    {
+      "id": "SAF-012",
+      "requirement": "The operator shall be able to inhibit payload release and command emergency ascent at any time.",
+      "category": "AUTHORITY",
+      "verification": "I, T"
+    }
+  ],
+  "fmea": {
+    "columns": [
+      "id",
+      "subsystem",
+      "failure_mode",
+      "effect",
+      "severity",
+      "occurrence",
+      "detection",
+      "rpn",
+      "mitigation",
+      "residual_severity",
+      "residual_occurrence",
+      "residual_detection",
+      "residual_rpn",
+      "residual_band",
+      "requirement_id",
+      "external_validation_required"
+    ],
+    "rows": [
+      {
+        "id": "FMEA-01",
+        "subsystem": "03-pressure-sealing",
+        "failure_mode": "Hull leak: sea water ingress into a dry compartment through a shell weld, frame crack or fitting",
+        "failure_mode_key": "hull_leak",
+        "effect": "Flooding, loss of buoyancy and electronics, loss of vehicle",
+        "severity": 10,
+        "occurrence": 3,
+        "detection": 5,
+        "rpn": 150,
+        "mitigation": "Dual leak sensors per dry compartment, safety MCU hard inhibit (thrusters safe, payload locked, ascent), pressure-tolerant battery compartment, preserved positive buoyancy",
+        "residual_severity": 10,
+        "residual_occurrence": 2,
+        "residual_detection": 6,
+        "residual_rpn": 120,
+        "residual_band": "HIGH",
+        "requirement_id": "SAF-002",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-02",
+        "subsystem": "03-pressure-sealing",
+        "failure_mode": "End-cap seal: O-ring extrusion, contamination or groove damage at the end-cap interface",
+        "failure_mode_key": "end_cap_seal",
+        "effect": "Slow water ingress at depth, corrosion, intermittent electronics faults",
+        "severity": 9,
+        "occurrence": 3,
+        "detection": 5,
+        "rpn": 135,
+        "mitigation": "Double O-ring end cap with face-seal backup, leak sensor, hydrostatic test before any wet operation",
+        "residual_severity": 9,
+        "residual_occurrence": 2,
+        "residual_detection": 3,
+        "residual_rpn": 54,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-002",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-03",
+        "subsystem": "03-pressure-sealing",
+        "failure_mode": "Penetrator seal: cable or connector penetrator leaks or pulls out under pressure",
+        "failure_mode_key": "penetrator_seal",
+        "effect": "Sea water into the electronics bay, short circuit, loss of control",
+        "severity": 9,
+        "occurrence": 4,
+        "detection": 5,
+        "rpn": 180,
+        "mitigation": "Pressure-rated penetrators, controlled torque procedure, strain relief, leak sensor, isolation monitor",
+        "residual_severity": 9,
+        "residual_occurrence": 3,
+        "residual_detection": 4,
+        "residual_rpn": 108,
+        "residual_band": "HIGH",
+        "requirement_id": "SAF-002",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-04",
+        "subsystem": "08-navigation",
+        "failure_mode": "Pressure-sensor divergence: the two depth sensors disagree or one drifts",
+        "failure_mode_key": "pressure_sensor_divergence",
+        "effect": "Wrong depth estimate, over-depth not detected, unsafe ascent or descent",
+        "severity": 8,
+        "occurrence": 3,
+        "detection": 5,
+        "rpn": 120,
+        "mitigation": "Two independent sensors with a disagreement limit, safety MCU own depth sensor, disagreement suspends the mission and commands ascent",
+        "residual_severity": 8,
+        "residual_occurrence": 2,
+        "residual_detection": 3,
+        "residual_rpn": 48,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-001",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-05",
+        "subsystem": "09-guidance-control",
+        "failure_mode": "Over-depth excursion: depth control fails to arrest descent (allocation saturation, wrong sign, stuck command)",
+        "failure_mode_key": "over_depth_excursion",
+        "effect": "Vehicle passes the 110 m limit, hull stress, seabed collision",
+        "severity": 9,
+        "occurrence": 2,
+        "detection": 4,
+        "rpn": 72,
+        "mitigation": "Independent depth comparator in the safety MCU, stop descent and command ascent at the limit, rate limiter, geofence",
+        "residual_severity": 9,
+        "residual_occurrence": 1,
+        "residual_detection": 2,
+        "residual_rpn": 18,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-001",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-06",
+        "subsystem": "05-power",
+        "failure_mode": "Battery over-temperature: cell temperature exceeds the BMS limit",
+        "failure_mode_key": "battery_over_temperature",
+        "effect": "Capacity loss, cell venting, fire risk",
+        "severity": 9,
+        "occurrence": 3,
+        "detection": 3,
+        "rpn": 81,
+        "mitigation": "Cell NTC sensors, BMS trip opens the main contactor and inhibits propulsion, thermal spread barriers",
+        "residual_severity": 9,
+        "residual_occurrence": 2,
+        "residual_detection": 2,
+        "residual_rpn": 36,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-003",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-07",
+        "subsystem": "05-power",
+        "failure_mode": "Thermal runaway: one cell runs away and propagates into the pack",
+        "failure_mode_key": "thermal_runaway",
+        "effect": "Pack fire, toxic gas, loss of vehicle",
+        "severity": 10,
+        "occurrence": 3,
+        "detection": 8,
+        "rpn": 240,
+        "mitigation": "Cell-level fusing, pack vent path, thermal barriers, BMS isolation trip, sealed battery compartment",
+        "residual_severity": 10,
+        "residual_occurrence": 2,
+        "residual_detection": 6,
+        "residual_rpn": 120,
+        "residual_band": "HIGH",
+        "requirement_id": "SAF-003",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-08",
+        "subsystem": "05-power",
+        "failure_mode": "Contactor weld: the main contactor stays closed after a trip command",
+        "failure_mode_key": "contactor_weld",
+        "effect": "The pack cannot be isolated, thruster power remains available",
+        "severity": 8,
+        "occurrence": 2,
+        "detection": 4,
+        "rpn": 64,
+        "mitigation": "Weld detection from bus voltage with the contactor commanded open, close inhibited, precharge check, main fuse as backup",
+        "residual_severity": 8,
+        "residual_occurrence": 1,
+        "residual_detection": 3,
+        "residual_rpn": 24,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-003",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-09",
+        "subsystem": "05-power",
+        "failure_mode": "Isolation fault: loss of isolation between the 48 V bus and the hull or sea water",
+        "failure_mode_key": "isolation_fault",
+        "effect": "Electrolytic corrosion, electrical hazard, leak current",
+        "severity": 7,
+        "occurrence": 4,
+        "detection": 5,
+        "rpn": 140,
+        "mitigation": "Isolation monitor, BMS trip, double insulation, isolated DC-DC converters",
+        "residual_severity": 7,
+        "residual_occurrence": 3,
+        "residual_detection": 4,
+        "residual_rpn": 84,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-003",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-10",
+        "subsystem": "04-propulsion",
+        "failure_mode": "Thruster stuck on: a thruster keeps its last command after a software or ESC fault",
+        "failure_mode_key": "thruster_stuck_on",
+        "effect": "Uncommanded motion, depth or heading loss, ascent blocked",
+        "severity": 8,
+        "occurrence": 3,
+        "detection": 4,
+        "rpn": 96,
+        "mitigation": "Motor-enable line owned by the safety MCU, per-thruster current sensing, allocation fault detection, de-energized safe state",
+        "residual_severity": 8,
+        "residual_occurrence": 2,
+        "residual_detection": 3,
+        "residual_rpn": 48,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-004",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-11",
+        "subsystem": "04-propulsion",
+        "failure_mode": "Thruster loss: one thruster or its channel becomes unavailable",
+        "failure_mode_key": "thruster_loss",
+        "effect": "Degraded control, yaw or heave excursion",
+        "severity": 6,
+        "occurrence": 4,
+        "detection": 4,
+        "rpn": 96,
+        "mitigation": "Eight-thruster allocation with reallocation after a loss, fault matrix, mission abort when controllability is lost",
+        "residual_severity": 6,
+        "residual_occurrence": 3,
+        "residual_detection": 3,
+        "residual_rpn": 54,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-004",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-12",
+        "subsystem": "04-propulsion",
+        "failure_mode": "ESC failure: ESC short circuit or over-current failure",
+        "failure_mode_key": "esc_failure",
+        "effect": "Thruster full on or dead, 48 V transient, fuse trip",
+        "severity": 8,
+        "occurrence": 3,
+        "detection": 5,
+        "rpn": 120,
+        "mitigation": "ESC over-current protection, per-channel fuse, enable gating, isolation of the failed channel",
+        "residual_severity": 8,
+        "residual_occurrence": 2,
+        "residual_detection": 4,
+        "residual_rpn": 64,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-004",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-13",
+        "subsystem": "08-navigation",
+        "failure_mode": "DVL loss: DVL dropout or invalid bottom lock",
+        "failure_mode_key": "dvl_loss",
+        "effect": "Velocity drift, navigation divergence, mission risk",
+        "severity": 6,
+        "occurrence": 5,
+        "detection": 3,
+        "rpn": 90,
+        "mitigation": "ESKF DVL rejection, dead-reckoning warning, mission suspend when the error bound grows",
+        "residual_severity": 6,
+        "residual_occurrence": 4,
+        "residual_detection": 2,
+        "residual_rpn": 48,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-010",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-14",
+        "subsystem": "08-navigation",
+        "failure_mode": "IMU failure: IMU bias, scale fault or loss of output",
+        "failure_mode_key": "imu_failure",
+        "effect": "Attitude error, control instability",
+        "severity": 7,
+        "occurrence": 3,
+        "detection": 3,
+        "rpn": 63,
+        "mitigation": "Dual IMU cross-check, ESKF, independent depth and heading fallback for control, mission abort",
+        "residual_severity": 7,
+        "residual_occurrence": 2,
+        "residual_detection": 2,
+        "residual_rpn": 28,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-010",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-15",
+        "subsystem": "08-navigation",
+        "failure_mode": "Magnetometer error: magnetic disturbance or hard-iron error in heading",
+        "failure_mode_key": "magnetometer_error",
+        "effect": "Heading error, wrong track, collision risk",
+        "severity": 5,
+        "occurrence": 5,
+        "detection": 6,
+        "rpn": 150,
+        "mitigation": "Heading cross-check against gyro and DVL track, calibration procedure, invalid heading notifies the operator",
+        "residual_severity": 5,
+        "residual_occurrence": 4,
+        "residual_detection": 4,
+        "residual_rpn": 80,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-010",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-16",
+        "subsystem": "12-safety-verification",
+        "failure_mode": "Watchdog failure: the safety MCU watchdog does not reset or does not force the safe state",
+        "failure_mode_key": "watchdog_failure",
+        "effect": "No safe state on a hung controller, thrusters or payload left enabled",
+        "severity": 9,
+        "occurrence": 2,
+        "detection": 5,
+        "rpn": 90,
+        "mitigation": "External hardware watchdog, motor-enable pull-down, spring-closed payload lock, watchdog self-test at boot",
+        "residual_severity": 9,
+        "residual_occurrence": 1,
+        "residual_detection": 3,
+        "residual_rpn": 27,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-008",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-17",
+        "subsystem": "10-autonomy",
+        "failure_mode": "Mission-computer crash: the mission computer hangs or reboots",
+        "failure_mode_key": "mission_computer_crash",
+        "effect": "Mission stops, no operator UI, payload proposal lost",
+        "severity": 6,
+        "occurrence": 4,
+        "detection": 2,
+        "rpn": 48,
+        "mitigation": "Heartbeat and watchdog on the real-time controller, autonomous hold or ascent, payload gate needs RT-controller authority",
+        "residual_severity": 6,
+        "residual_occurrence": 3,
+        "residual_detection": 2,
+        "residual_rpn": 36,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-008",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-18",
+        "subsystem": "06-electronics",
+        "failure_mode": "Payload driver short: release driver MOSFET or wiring short",
+        "failure_mode_key": "payload_driver_short",
+        "effect": "Release actuator energized without a command",
+        "severity": 8,
+        "occurrence": 2,
+        "detection": 5,
+        "rpn": 80,
+        "mitigation": "Arm relay in series, current-limited driver, short detection, fuse, release feedback monitor",
+        "residual_severity": 8,
+        "residual_occurrence": 1,
+        "residual_detection": 3,
+        "residual_rpn": 24,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-006",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-19",
+        "subsystem": "07-embedded-software",
+        "failure_mode": "Unintended payload release: release commanded or executed without a valid armed, interlocked and approved state",
+        "failure_mode_key": "unintended_payload_release",
+        "effect": "Loss of payload, buoyancy change, injury at the surface",
+        "severity": 9,
+        "occurrence": 3,
+        "detection": 6,
+        "rpn": 162,
+        "mitigation": "Single fail-closed gate with physical arm state, ten interlocks, operator approval, used-cell latch; FTA has no order-1 cut set",
+        "residual_severity": 9,
+        "residual_occurrence": 1,
+        "residual_detection": 4,
+        "residual_rpn": 36,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-011",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-20",
+        "subsystem": "07-embedded-software",
+        "failure_mode": "Payload no-release: a valid release request is rejected or the actuator does not move",
+        "failure_mode_key": "payload_no_release",
+        "effect": "Payload not deployed, operator may attempt an unsafe workaround",
+        "severity": 7,
+        "occurrence": 3,
+        "detection": 4,
+        "rpn": 84,
+        "mitigation": "Release feedback, retry policy with a fresh interlock evaluation, explicit fault state, no bypass procedure",
+        "residual_severity": 7,
+        "residual_occurrence": 2,
+        "residual_detection": 3,
+        "residual_rpn": 42,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-006",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-21",
+        "subsystem": "11-communication",
+        "failure_mode": "Acoustic link loss: modem loses the link or is jammed",
+        "failure_mode_key": "acoustic_link_loss",
+        "effect": "No operator contact, no task updates",
+        "severity": 6,
+        "occurrence": 5,
+        "detection": 3,
+        "rpn": 90,
+        "mitigation": "Lost-link plan SURFACE and beacon (ADR-0002), autonomous mission limit, no payload release on link loss",
+        "residual_severity": 6,
+        "residual_occurrence": 4,
+        "residual_detection": 2,
+        "residual_rpn": 48,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-009",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-22",
+        "subsystem": "11-communication",
+        "failure_mode": "RF loss: surface RF or Wi-Fi link unavailable",
+        "failure_mode_key": "rf_loss",
+        "effect": "No surface control, recovery delay",
+        "severity": 5,
+        "occurrence": 5,
+        "detection": 2,
+        "rpn": 50,
+        "mitigation": "Beacon, autonomous surface hold, visual and IR aid, recovery procedure",
+        "residual_severity": 5,
+        "residual_occurrence": 4,
+        "residual_detection": 2,
+        "residual_rpn": 40,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-009",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-23",
+        "subsystem": "12-safety-verification",
+        "failure_mode": "Ascent actuator failure: emergency ascent actuator or valve does not operate",
+        "failure_mode_key": "ascent_actuator_failure",
+        "effect": "Vehicle cannot be commanded to the surface",
+        "severity": 9,
+        "occurrence": 3,
+        "detection": 6,
+        "rpn": 162,
+        "mitigation": "Redundant ascent means (vertical thrusters, ballast drop), spring-return valve, independent backup battery, manual command",
+        "residual_severity": 9,
+        "residual_occurrence": 2,
+        "residual_detection": 6,
+        "residual_rpn": 108,
+        "residual_band": "HIGH",
+        "requirement_id": "SAF-005",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-24",
+        "subsystem": "01-mechanical",
+        "failure_mode": "Ballast stuck: drop-weight or ballast release mechanism jams",
+        "failure_mode_key": "ballast_stuck",
+        "effect": "Cannot become positively buoyant on command",
+        "severity": 8,
+        "occurrence": 2,
+        "detection": 5,
+        "rpn": 80,
+        "mitigation": "Two-stage release, thruster ascent alternative, positive residual buoyancy, pre-mission inspection",
+        "residual_severity": 8,
+        "residual_occurrence": 2,
+        "residual_detection": 4,
+        "residual_rpn": 64,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-005",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-25",
+        "subsystem": "08-navigation",
+        "failure_mode": "Navigation divergence: the ESKF estimate diverges beyond its bounds",
+        "failure_mode_key": "navigation_divergence",
+        "effect": "Wrong depth or position, geofence violation",
+        "severity": 8,
+        "occurrence": 4,
+        "detection": 4,
+        "rpn": 128,
+        "mitigation": "NIS monitoring, innovation gates, divergence detector suspends position-dependent tasks and notifies the operator (SAF-010), ascent",
+        "residual_severity": 8,
+        "residual_occurrence": 3,
+        "residual_detection": 3,
+        "residual_rpn": 72,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-010",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-26",
+        "subsystem": "07-embedded-software",
+        "failure_mode": "Payload latch failure: a used payload cell re-arms without a service action",
+        "failure_mode_key": "payload_latch_failure",
+        "effect": "Second release with a spent mechanism or no payload",
+        "severity": 7,
+        "occurrence": 2,
+        "detection": 4,
+        "rpn": 56,
+        "mitigation": "One-shot latch with a hardware state, service tool required for reset, release counter",
+        "residual_severity": 7,
+        "residual_occurrence": 1,
+        "residual_detection": 3,
+        "residual_rpn": 21,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-007",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-27",
+        "subsystem": "02-hydrodynamics",
+        "failure_mode": "Buoyancy or drag imbalance: trim anomaly prevents depth hold and efficient ascent",
+        "failure_mode_key": "buoyancy_drag_imbalance",
+        "effect": "Depth excursion, energy waste, unable to climb against a vertical current",
+        "severity": 7,
+        "occurrence": 3,
+        "detection": 4,
+        "rpn": 84,
+        "mitigation": "Pre-mission trim check, depth-loop authority limit, ascent power reserve, current limit in the CONOPS",
+        "residual_severity": 7,
+        "residual_occurrence": 2,
+        "residual_detection": 3,
+        "residual_rpn": 42,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-001",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-28",
+        "subsystem": "07-embedded-software",
+        "failure_mode": "Payload gate interlock evaluation error: an interlock reads true when it is false (stuck sensor, software defect)",
+        "failure_mode_key": "interlock_evaluation_error",
+        "effect": "Release with a false interlock",
+        "severity": 8,
+        "occurrence": 2,
+        "detection": 4,
+        "rpn": 64,
+        "mitigation": "Diverse interlock sources, plausibility cross-checks, independent hardware arm relay, gate self-test",
+        "residual_severity": 8,
+        "residual_occurrence": 1,
+        "residual_detection": 3,
+        "residual_rpn": 24,
+        "residual_band": "LOW",
+        "requirement_id": "SAF-006",
+        "external_validation_required": true
+      },
+      {
+        "id": "FMEA-29",
+        "subsystem": "11-communication",
+        "failure_mode": "Operator command rejected: an operator inhibit or emergency ascent command is not accepted",
+        "failure_mode_key": "operator_command_rejected",
+        "effect": "Operator cannot stop a release or force ascent",
+        "severity": 8,
+        "occurrence": 3,
+        "detection": 5,
+        "rpn": 120,
+        "mitigation": "Inhibit and ascent commands always accepted, independent path through the safety MCU, command authentication, local inhibit on link loss",
+        "residual_severity": 8,
+        "residual_occurrence": 2,
+        "residual_detection": 4,
+        "residual_rpn": 64,
+        "residual_band": "MEDIUM",
+        "requirement_id": "SAF-012",
+        "external_validation_required": true
+      }
+    ],
+    "summary": {
+      "rows": 29,
+      "subsystems": 12,
+      "requirements": 12,
+      "initial_band_counts": {
+        "LOW": 0,
+        "MEDIUM": 17,
+        "HIGH": 11,
+        "CRITICAL": 1
+      },
+      "residual_band_counts": {
+        "LOW": 11,
+        "MEDIUM": 14,
+        "HIGH": 4,
+        "CRITICAL": 0
+      },
+      "initial_critical": 1,
+      "residual_high": 4,
+      "residual_critical": 0,
+      "max_initial_rpn": 240,
+      "max_residual_rpn": 120,
+      "external_validation_required": 29
+    },
+    "coverage": {
+      "by_requirement": {
+        "SAF-001": [
+          "FMEA-04",
+          "FMEA-05",
+          "FMEA-27"
+        ],
+        "SAF-002": [
+          "FMEA-01",
+          "FMEA-02",
+          "FMEA-03"
+        ],
+        "SAF-003": [
+          "FMEA-06",
+          "FMEA-07",
+          "FMEA-08",
+          "FMEA-09"
+        ],
+        "SAF-004": [
+          "FMEA-10",
+          "FMEA-11",
+          "FMEA-12"
+        ],
+        "SAF-005": [
+          "FMEA-23",
+          "FMEA-24"
+        ],
+        "SAF-006": [
+          "FMEA-18",
+          "FMEA-20",
+          "FMEA-28"
+        ],
+        "SAF-007": [
+          "FMEA-26"
+        ],
+        "SAF-008": [
+          "FMEA-16",
+          "FMEA-17"
+        ],
+        "SAF-009": [
+          "FMEA-21",
+          "FMEA-22"
+        ],
+        "SAF-010": [
+          "FMEA-13",
+          "FMEA-14",
+          "FMEA-15",
+          "FMEA-25"
+        ],
+        "SAF-011": [
+          "FMEA-19"
+        ],
+        "SAF-012": [
+          "FMEA-29"
+        ]
+      },
+      "by_subsystem": {
+        "01-mechanical": [
+          "FMEA-24"
+        ],
+        "02-hydrodynamics": [
+          "FMEA-27"
+        ],
+        "03-pressure-sealing": [
+          "FMEA-01",
+          "FMEA-02",
+          "FMEA-03"
+        ],
+        "04-propulsion": [
+          "FMEA-10",
+          "FMEA-11",
+          "FMEA-12"
+        ],
+        "05-power": [
+          "FMEA-06",
+          "FMEA-07",
+          "FMEA-08",
+          "FMEA-09"
+        ],
+        "06-electronics": [
+          "FMEA-18"
+        ],
+        "07-embedded-software": [
+          "FMEA-19",
+          "FMEA-20",
+          "FMEA-26",
+          "FMEA-28"
+        ],
+        "08-navigation": [
+          "FMEA-04",
+          "FMEA-13",
+          "FMEA-14",
+          "FMEA-15",
+          "FMEA-25"
+        ],
+        "09-guidance-control": [
+          "FMEA-05"
+        ],
+        "10-autonomy": [
+          "FMEA-17"
+        ],
+        "11-communication": [
+          "FMEA-21",
+          "FMEA-22",
+          "FMEA-29"
+        ],
+        "12-safety-verification": [
+          "FMEA-16",
+          "FMEA-23"
+        ]
+      }
+    }
+  },
+  "fta": {
+    "exposure_h": 4.0,
+    "prob_basis": "Preliminary engineering estimates for illustration of the boolean model only. They are not from a reliability database, field data or a supplier and are not validated.",
+    "events": [
+      {
+        "id": "PE-01",
+        "name": "SPURIOUS_SW_RELEASE",
+        "description": "Spurious release request from mission or real-time software",
+        "rate_per_hour": 0.0001,
+        "exposure_h": 4.0,
+        "probability": 0.000399920011,
+        "external_validation_required": true
+      },
+      {
+        "id": "PE-02",
+        "name": "SPOOFED_REMOTE_CMD",
+        "description": "Spoofed or replayed remote release command accepted",
+        "rate_per_hour": 5e-05,
+        "exposure_h": 4.0,
+        "probability": 0.000199980001,
+        "external_validation_required": true
+      },
+      {
+        "id": "PE-03",
+        "name": "DRIVER_SHORT_UPSTREAM",
+        "description": "Release driver short upstream of the gate switch",
+        "rate_per_hour": 2e-05,
+        "exposure_h": 4.0,
+        "probability": 7.99968e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "PE-04",
+        "name": "ARM_STATE_BYPASS",
+        "description": "Physical arm state bypassed (jumper, connector fault, assembly error)",
+        "rate_per_hour": 1e-05,
+        "exposure_h": 4.0,
+        "probability": 3.99992e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "PE-05",
+        "name": "INTERLOCK_EVAL_STUCK",
+        "description": "Interlock evaluation stuck true (software defect or stuck-valid sensor)",
+        "rate_per_hour": 5e-05,
+        "exposure_h": 4.0,
+        "probability": 0.000199980001,
+        "external_validation_required": true
+      },
+      {
+        "id": "PE-06",
+        "name": "GATE_SWITCH_WELD",
+        "description": "Gate relay or MOSFET welded closed",
+        "rate_per_hour": 2e-05,
+        "exposure_h": 4.0,
+        "probability": 7.99968e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "PE-07",
+        "name": "GATE_POWER_RAIL_FAULT",
+        "description": "Gate power rail fault energizes the release output",
+        "rate_per_hour": 1e-05,
+        "exposure_h": 4.0,
+        "probability": 3.99992e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-01",
+        "name": "SAFETY_MCU_FAIL",
+        "description": "Safety MCU fails to command ascent",
+        "rate_per_hour": 2e-05,
+        "exposure_h": 4.0,
+        "probability": 7.99968e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-02",
+        "name": "DEPTH_SENSE_FAIL",
+        "description": "Over-depth comparator fails to trigger ascent",
+        "rate_per_hour": 3e-05,
+        "exposure_h": 4.0,
+        "probability": 0.0001199928,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-03",
+        "name": "ASC_VALVE_STUCK",
+        "description": "Ascent valve or actuator stuck closed",
+        "rate_per_hour": 2e-05,
+        "exposure_h": 4.0,
+        "probability": 7.99968e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-04",
+        "name": "BALLAST_STUCK",
+        "description": "Ballast drop mechanism stuck",
+        "rate_per_hour": 2e-05,
+        "exposure_h": 4.0,
+        "probability": 7.99968e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-05",
+        "name": "ASC_THRUSTER_FAIL",
+        "description": "Vertical thruster or its ESC unavailable for ascent",
+        "rate_per_hour": 5e-05,
+        "exposure_h": 4.0,
+        "probability": 0.000199980001,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-06",
+        "name": "BACKUP_BATTERY_EMPTY",
+        "description": "Backup ascent battery depleted or disconnected",
+        "rate_per_hour": 1e-05,
+        "exposure_h": 4.0,
+        "probability": 3.99992e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-07",
+        "name": "PASSIVE_BUOYANCY_LOST",
+        "description": "Positive buoyancy lost (flooding or added mass)",
+        "rate_per_hour": 1e-05,
+        "exposure_h": 4.0,
+        "probability": 3.99992e-05,
+        "external_validation_required": true
+      },
+      {
+        "id": "AE-08",
+        "name": "ASC_POWER_PATH_FAIL",
+        "description": "Ascent power distribution open circuit",
+        "rate_per_hour": 2e-05,
+        "exposure_h": 4.0,
+        "probability": 7.99968e-05,
+        "external_validation_required": true
+      }
+    ],
+    "trees": [
+      {
+        "id": "FTA-01",
+        "top_id": "TOP-PAYLOAD",
+        "top_event": "unintended payload release",
+        "expression": "(PE-01 | PE-02 | PE-03) & (PE-04 | PE-05 | PE-06 | PE-07)",
+        "description": "The single fail-closed gate needs both a release demand and a loss of gate integrity. The release demand side is software, remote command or an upstream driver short; the integrity side is arm-state bypass, stuck interlock evaluation, a welded gate switch or a gate power fault. A hypothetical second release path is deliberately not a basic event: it is forbidden by architecture and is checked by boundary checks BND-01 and BND-02.",
+        "basic_events": [
+          "PE-01",
+          "PE-02",
+          "PE-03",
+          "PE-04",
+          "PE-05",
+          "PE-06",
+          "PE-07"
+        ],
+        "event_count": 7,
+        "minimal_cut_sets": [
+          {
+            "basic_events": [
+              "PE-01",
+              "PE-05"
+            ],
+            "order": 2,
+            "probability": 7.997600426609769e-08,
+            "rank": 1
+          },
+          {
+            "basic_events": [
+              "PE-02",
+              "PE-05"
+            ],
+            "order": 2,
+            "probability": 3.99920009332488e-08,
+            "rank": 2
+          },
+          {
+            "basic_events": [
+              "PE-01",
+              "PE-06"
+            ],
+            "order": 2,
+            "probability": 3.199232114332622e-08,
+            "rank": 3
+          },
+          {
+            "basic_events": [
+              "PE-02",
+              "PE-06"
+            ],
+            "order": 2,
+            "probability": 1.5997760187714937e-08,
+            "rank": 4
+          },
+          {
+            "basic_events": [
+              "PE-03",
+              "PE-05"
+            ],
+            "order": 2,
+            "probability": 1.5997760187714937e-08,
+            "rank": 5
+          },
+          {
+            "basic_events": [
+              "PE-01",
+              "PE-04"
+            ],
+            "order": 2,
+            "probability": 1.5996480494866503e-08,
+            "rank": 6
+          },
+          {
+            "basic_events": [
+              "PE-01",
+              "PE-07"
+            ],
+            "order": 2,
+            "probability": 1.5996480494866503e-08,
+            "rank": 7
+          },
+          {
+            "basic_events": [
+              "PE-02",
+              "PE-04"
+            ],
+            "order": 2,
+            "probability": 7.999040071455324e-09,
+            "rank": 8
+          },
+          {
+            "basic_events": [
+              "PE-02",
+              "PE-07"
+            ],
+            "order": 2,
+            "probability": 7.999040071455324e-09,
+            "rank": 9
+          },
+          {
+            "basic_events": [
+              "PE-03",
+              "PE-06"
+            ],
+            "order": 2,
+            "probability": 6.3994880238878395e-09,
+            "rank": 10
+          },
+          {
+            "basic_events": [
+              "PE-03",
+              "PE-04"
+            ],
+            "order": 2,
+            "probability": 3.1998080068225502e-09,
+            "rank": 11
+          },
+          {
+            "basic_events": [
+              "PE-03",
+              "PE-07"
+            ],
+            "order": 2,
+            "probability": 3.1998080068225502e-09,
+            "rank": 12
+          }
+        ],
+        "cut_set_count": 12,
+        "order_1_cut_sets": [],
+        "order_1_count": 0,
+        "min_order": 2,
+        "max_order": 2,
+        "top_event_probability": 2.4467274312638756e-07,
+        "rare_event_approximation": 2.447459918882792e-07,
+        "required_order_1_zero": true
+      },
+      {
+        "id": "FTA-02",
+        "top_id": "TOP-ASCENT",
+        "top_event": "loss of emergency ascent",
+        "expression": "(AE-01 | AE-02 | AE-06 | AE-08 | (AE-03 & AE-04 & AE-05)) & AE-07",
+        "description": "Complete loss of ascent requires passive buoyancy to be lost AND commanded ascent to be unavailable. Commanded ascent is unavailable when the command source fails (safety MCU, depth comparator, backup battery or power path) or all active ascent means fail together (valve, ballast and thruster).",
+        "basic_events": [
+          "AE-01",
+          "AE-02",
+          "AE-03",
+          "AE-04",
+          "AE-05",
+          "AE-06",
+          "AE-07",
+          "AE-08"
+        ],
+        "event_count": 8,
+        "minimal_cut_sets": [
+          {
+            "basic_events": [
+              "AE-02",
+              "AE-07"
+            ],
+            "order": 2,
+            "probability": 4.7996160185539366e-09,
+            "rank": 1
+          },
+          {
+            "basic_events": [
+              "AE-01",
+              "AE-07"
+            ],
+            "order": 2,
+            "probability": 3.1998080068225502e-09,
+            "rank": 2
+          },
+          {
+            "basic_events": [
+              "AE-07",
+              "AE-08"
+            ],
+            "order": 2,
+            "probability": 3.1998080068225502e-09,
+            "rank": 3
+          },
+          {
+            "basic_events": [
+              "AE-06",
+              "AE-07"
+            ],
+            "order": 2,
+            "probability": 1.5999360014905393e-09,
+            "rank": 4
+          },
+          {
+            "basic_events": [
+              "AE-03",
+              "AE-04",
+              "AE-05",
+              "AE-07"
+            ],
+            "order": 4,
+            "probability": 5.118976113987727e-17,
+            "rank": 5
+          }
+        ],
+        "cut_set_count": 5,
+        "order_1_cut_sets": [],
+        "order_1_count": 0,
+        "min_order": 2,
+        "max_order": 4,
+        "top_event_probability": 1.2797696313961587e-08,
+        "rare_event_approximation": 1.2799168084879337e-08,
+        "required_order_1_zero": false
+      }
+    ]
+  },
+  "stride": {
+    "columns": [
+      "id",
+      "stride_category",
+      "threat",
+      "asset",
+      "attack_vector",
+      "initial_band",
+      "mitigation",
+      "residual_band",
+      "external_validation_required",
+      "related_requirement"
+    ],
+    "rows": [
+      {
+        "id": "STR-01",
+        "stride_category": "Spoofing",
+        "threat": "Spoofed acoustic command injected as an operator or authority message",
+        "asset": "Acoustic command link",
+        "attack_vector": "Forged modem frame from a surface or submerged transmitter",
+        "initial_band": "HIGH",
+        "mitigation": "Command authentication with MAC and monotonic counter, only inhibit and ascent accepted from an unauthenticated link, no payload release over the link",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-009"
+      },
+      {
+        "id": "STR-02",
+        "stride_category": "Tampering",
+        "threat": "Replay of a recorded acoustic message",
+        "asset": "Acoustic command link",
+        "attack_vector": "Capture and retransmit a valid frame",
+        "initial_band": "HIGH",
+        "mitigation": "Monotonic sequence number, nonce and freshness window; replayed frames rejected",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-009"
+      },
+      {
+        "id": "STR-03",
+        "stride_category": "Tampering",
+        "threat": "Tampered firmware image flashed to the real-time controller or safety MCU",
+        "asset": "Controller firmware",
+        "attack_vector": "Debug port or update channel with an unsigned image",
+        "initial_band": "CRITICAL",
+        "mitigation": "Secure boot, signed images and rollback protection (planned, not implemented)",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-006"
+      },
+      {
+        "id": "STR-04",
+        "stride_category": "Information disclosure",
+        "threat": "Key extraction from the vehicle",
+        "asset": "Cryptographic keys",
+        "attack_vector": "Flash dump, debug port or side channel after physical access",
+        "initial_band": "HIGH",
+        "mitigation": "Keys in a secure element, production fusing, no keys in logs or filesystem",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-006"
+      },
+      {
+        "id": "STR-05",
+        "stride_category": "Tampering",
+        "threat": "Log tampering to hide a release or a fault",
+        "asset": "Mission log",
+        "attack_vector": "Modify or delete records on the storage medium",
+        "initial_band": "MEDIUM",
+        "mitigation": "Hash-chained append-only log, offboard copy at recovery",
+        "residual_band": "MEDIUM",
+        "external_validation_required": false,
+        "related_requirement": "SAF-011"
+      },
+      {
+        "id": "STR-06",
+        "stride_category": "Denial of service",
+        "threat": "Acoustic jamming or link flooding",
+        "asset": "Acoustic link",
+        "attack_vector": "Broadband noise or frame flood",
+        "initial_band": "HIGH",
+        "mitigation": "Lost-link plan SURFACE and beacon, no release authority on the link, local autonomy",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-009"
+      },
+      {
+        "id": "STR-07",
+        "stride_category": "Elevation of privilege",
+        "threat": "Debug interface abuse (SWD, UART, JTAG)",
+        "asset": "Payload gate and motor enable",
+        "attack_vector": "Attach to an open debug port and patch state",
+        "initial_band": "HIGH",
+        "mitigation": "Production lock and fusing, debug disabled in released builds, controlled service procedure",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-006"
+      },
+      {
+        "id": "STR-08",
+        "stride_category": "Tampering",
+        "threat": "Supply-chain tampering of a COTS module",
+        "asset": "BMS, modem, mission computer",
+        "attack_vector": "Counterfeit or modified module delivered by a supplier",
+        "initial_band": "HIGH",
+        "mitigation": "Provenance records, incoming inspection, firmware hash verification, trusted vendors",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-008"
+      },
+      {
+        "id": "STR-09",
+        "stride_category": "Elevation of privilege",
+        "threat": "Payload gate bypass attempt from the mission computer",
+        "asset": "Payload gate",
+        "attack_vector": "Malicious process on the mission computer tries to drive the release",
+        "initial_band": "MEDIUM",
+        "mitigation": "Mission computer is advisory only, the gate lives in the real-time controller with a hardware arm relay, no direct actuator bus access",
+        "residual_band": "LOW",
+        "external_validation_required": false,
+        "related_requirement": "SAF-011"
+      },
+      {
+        "id": "STR-10",
+        "stride_category": "Spoofing",
+        "threat": "Sensor spoofing of pressure, DVL, IMU or magnetometer",
+        "asset": "Navigation input",
+        "attack_vector": "Inject or physically disturb sensor signals",
+        "initial_band": "HIGH",
+        "mitigation": "Plausibility limits, dual sensors, NIS gates, safety MCU own depth sensor, divergence suspends the mission and ascends",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-010"
+      },
+      {
+        "id": "STR-11",
+        "stride_category": "Elevation of privilege",
+        "threat": "Mission-computer compromise",
+        "asset": "Mission computer",
+        "attack_vector": "Malicious sonar file, USB media or network service",
+        "initial_band": "HIGH",
+        "mitigation": "Advisory authority only, no thruster or release authority, watchdog, network segmentation",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-008"
+      },
+      {
+        "id": "STR-12",
+        "stride_category": "Spoofing",
+        "threat": "Surface RF or Wi-Fi spoofing",
+        "asset": "Surface link",
+        "attack_vector": "Rogue access point or forged operator station",
+        "initial_band": "MEDIUM",
+        "mitigation": "Pairing, TLS, operator confirmation of critical commands",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-009"
+      },
+      {
+        "id": "STR-13",
+        "stride_category": "Elevation of privilege",
+        "threat": "Ground-station compromise",
+        "asset": "Operator station",
+        "attack_vector": "Malware or stolen credentials on the industrial PC",
+        "initial_band": "HIGH",
+        "mitigation": "Hardened OS, signed updates, least privilege, offline mission files",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-012"
+      },
+      {
+        "id": "STR-14",
+        "stride_category": "Tampering",
+        "threat": "CAN bus injection (BMS or status spoofing)",
+        "asset": "CAN FD internal bus",
+        "attack_vector": "Compromised node or physical tap sends forged frames",
+        "initial_band": "MEDIUM",
+        "mitigation": "Gateway filters, plausibility checks, per-node timeouts, safety MCU independent sensors",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-003"
+      },
+      {
+        "id": "STR-15",
+        "stride_category": "Denial of service",
+        "threat": "CAN bus flood",
+        "asset": "Control network",
+        "attack_vector": "High-rate frame injection",
+        "initial_band": "MEDIUM",
+        "mitigation": "Bus-off detection, failsafe ascent, priority for safety frames",
+        "residual_band": "MEDIUM",
+        "external_validation_required": false,
+        "related_requirement": "SAF-008"
+      },
+      {
+        "id": "STR-16",
+        "stride_category": "Elevation of privilege",
+        "threat": "Physical access to the vehicle (open hull, swap boards)",
+        "asset": "All vehicle assets",
+        "attack_vector": "Access during transport, storage or maintenance",
+        "initial_band": "HIGH",
+        "mitigation": "Tamper-evident seals, serialized boards, service procedure, post-service test",
+        "residual_band": "HIGH",
+        "external_validation_required": true,
+        "related_requirement": "SAF-011"
+      },
+      {
+        "id": "STR-17",
+        "stride_category": "Information disclosure",
+        "threat": "Credentials in configuration or log bundles",
+        "asset": "Operator and vehicle credentials",
+        "attack_vector": "Read a shared log or configuration archive",
+        "initial_band": "MEDIUM",
+        "mitigation": "No secrets in logs, redaction, secret scanning in CI",
+        "residual_band": "LOW",
+        "external_validation_required": false,
+        "related_requirement": "SAF-012"
+      },
+      {
+        "id": "STR-18",
+        "stride_category": "Repudiation",
+        "threat": "Payload release without an attributable record",
+        "asset": "Release audit trail",
+        "attack_vector": "Delete or forge the command record",
+        "initial_band": "MEDIUM",
+        "mitigation": "Signed command log, operator approval record, release counter",
+        "residual_band": "MEDIUM",
+        "external_validation_required": true,
+        "related_requirement": "SAF-006"
+      }
+    ],
+    "summary": {
+      "threats": 18,
+      "categories": [
+        "Denial of service",
+        "Elevation of privilege",
+        "Information disclosure",
+        "Repudiation",
+        "Spoofing",
+        "Tampering"
+      ],
+      "initial_band_counts": {
+        "LOW": 0,
+        "MEDIUM": 7,
+        "HIGH": 10,
+        "CRITICAL": 1
+      },
+      "residual_band_counts": {
+        "LOW": 2,
+        "MEDIUM": 9,
+        "HIGH": 7,
+        "CRITICAL": 0
+      },
+      "residual_high": 7,
+      "residual_critical": 0,
+      "external_validation_required": 14
+    }
+  },
+  "compliance": {
+    "columns": [
+      "id",
+      "standard",
+      "area",
+      "applicability",
+      "status",
+      "evidence",
+      "external_gap",
+      "certification_claim",
+      "next_action",
+      "priority"
+    ],
+    "rows": [
+      {
+        "id": "CMP-01",
+        "standard": "ABS Rules for Underwater Vehicles (Section 19/20)",
+        "area": "AUV design, building, verification, launch and recovery",
+        "applicability": "Design reference only; no class society engagement exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Engage ABS for a design appraisal plan after the design is frozen.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-02",
+        "standard": "ISO 20682:2026",
+        "area": "AUV digital mission risk and dependability",
+        "applicability": "Scope reference for mission functions; no assessment performed.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Map mission functions to the standard in P12 with an independent assessor.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-03",
+        "standard": "ISO 25451:2026",
+        "area": "Seabed mapping with unmanned marine vehicles",
+        "applicability": "Survey-mission reference; no survey product exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Define the survey data-quality acceptance and validate it on a trial survey.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-04",
+        "standard": "IEC 61508",
+        "area": "Functional safety lifecycle",
+        "applicability": "SIL target not selected; no safety lifecycle assessment.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Perform a hazard and risk assessment, select a SIL target and commission an independent assessment.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-05",
+        "standard": "IEC 62443",
+        "area": "Industrial cyber security",
+        "applicability": "P10 reference; no security level target or assessment.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Define zones and conduits, select an SL-T and perform an IEC 62443 gap assessment.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-06",
+        "standard": "IEC 62619",
+        "area": "Battery safety for industrial Li-ion",
+        "applicability": "Battery qualification is external; no abuse test exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Run cell and pack abuse and propagation tests in an accredited laboratory.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-07",
+        "standard": "IEC 62133-2",
+        "area": "Portable Li-ion safety",
+        "applicability": "Cell-level safety reference; no test report exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Obtain the cell test reports from the supplier and verify the pack design against them.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-08",
+        "standard": "UN 38.3",
+        "area": "Battery transport",
+        "applicability": "Transport test is external and required before shipping the pack.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Commission the UN 38.3 test series and prepare the transport documents.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-09",
+        "standard": "IEC 60068 series",
+        "area": "Temperature, shock, vibration, salt mist and humidity",
+        "applicability": "Environmental test methods for an external laboratory.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Define the environmental envelope and test plan, then book a qualified laboratory.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-10",
+        "standard": "IEC 61000-4-2/3/4/5/6",
+        "area": "EMC immunity",
+        "applicability": "EMC testing is external; no measurement exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Prepare the EMC test plan with the selected limits and book a test house.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-11",
+        "standard": "IEC 60529",
+        "area": "IP ratings and ingress protection",
+        "applicability": "IP68 does not alone prove 100 m depth capability.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Run an IP test plus a depth-rated pressure and leak test.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-12",
+        "standard": "IPC-6012 / IPC-A-610",
+        "area": "PCB fabrication and assembly",
+        "applicability": "Manufacturing reference; no bare board or assembly classification exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Define the IPC class for the boards and audit the fabrication and assembly house.",
+        "priority": "P3"
+      },
+      {
+        "id": "CMP-13",
+        "standard": "ISO 9001",
+        "area": "Quality management",
+        "applicability": "Organisational reference; no certified quality system is claimed.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Assess the quality system against ISO 9001 before a production decision.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-14",
+        "standard": "COLREG 1972",
+        "area": "Collision avoidance on the surface",
+        "applicability": "Applies to surface operations; no procedure or trial exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Write the surface operations procedure and validate it in a trial.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-15",
+        "standard": "Limanlar Yonetmeligi (Turkiye)",
+        "area": "Seabed and underwater works permits",
+        "applicability": "Permit engagement is external; no permit exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Engage the port authority for the relevant survey areas.",
+        "priority": "P1"
+      },
+      {
+        "id": "CMP-16",
+        "standard": "ISO 12100",
+        "area": "Machinery risk assessment",
+        "applicability": "Recovery and handling equipment reference; no assessment exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Perform the risk assessment for lifting, recovery and handling equipment.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-17",
+        "standard": "ISO 13849-1",
+        "area": "Safety-related control system performance level",
+        "applicability": "PL claim needs architecture and diagnostic coverage evidence.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Derive the required PL from the risk assessment and verify the safety-path architecture.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-18",
+        "standard": "IEC 60812",
+        "area": "FMEA method",
+        "applicability": "FMEA is executed at host-reference level only; no conformity assessment.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Independent review of the FMEA against the standard.",
+        "priority": "P3"
+      },
+      {
+        "id": "CMP-19",
+        "standard": "IEC 61025",
+        "area": "FTA method",
+        "applicability": "FTA is executed at host-reference level only; no conformity assessment.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Independent review of the fault trees against the standard.",
+        "priority": "P3"
+      },
+      {
+        "id": "CMP-20",
+        "standard": "IEC 60533 / IEC 60945",
+        "area": "Marine EMC",
+        "applicability": "Applicable at sea; no marine EMC test exists.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Include marine EMC limits in the test plan.",
+        "priority": "P2"
+      },
+      {
+        "id": "CMP-21",
+        "standard": "ISO 31000 / ISO 10007",
+        "area": "Risk management and configuration",
+        "applicability": "Organisational reference; the risk register and configuration baseline are local only.",
+        "status": "NOT_EXECUTED",
+        "evidence": "NONE",
+        "external_gap": true,
+        "certification_claim": false,
+        "next_action": "Audit the local risk and configuration process against the standards.",
+        "priority": "P3"
+      }
+    ],
+    "summary": {
+      "items": 21,
+      "not_executed": 21,
+      "external_gap": 21,
+      "certification_claims": 0,
+      "standards": [
+        "ABS Rules for Underwater Vehicles (Section 19/20)",
+        "ISO 20682:2026",
+        "ISO 25451:2026",
+        "IEC 61508",
+        "IEC 62443",
+        "IEC 62619",
+        "IEC 62133-2",
+        "UN 38.3",
+        "IEC 60068 series",
+        "IEC 61000-4-2/3/4/5/6",
+        "IEC 60529",
+        "IPC-6012 / IPC-A-610",
+        "ISO 9001",
+        "COLREG 1972",
+        "Limanlar Yonetmeligi (Turkiye)",
+        "ISO 12100",
+        "ISO 13849-1",
+        "IEC 60812",
+        "IEC 61025",
+        "IEC 60533 / IEC 60945",
+        "ISO 31000 / ISO 10007"
+      ],
+      "priorities": {
+        "P1": 9,
+        "P2": 8,
+        "P3": 4
+      }
+    }
+  },
+  "release": {
+    "columns": [
+      "id",
+      "item",
+      "category",
+      "status",
+      "evidence",
+      "blocking",
+      "note"
+    ],
+    "checklist": [
+      {
+        "id": "RC-01",
+        "item": "FMEA across the 12 subsystems with every SAF requirement covered",
+        "category": "Safety analysis",
+        "status": "PASS_HOST_REFERENCE",
+        "evidence": "data/p10_fmea.csv",
+        "blocking": false,
+        "note": "Host-reference analysis only; ratings are engineering judgement."
+      },
+      {
+        "id": "RC-02",
+        "item": "FTA with two top events and exact minimal cut sets; payload tree has no order-1 cut set",
+        "category": "Safety analysis",
+        "status": "PASS_HOST_REFERENCE",
+        "evidence": "data/p10_fta_summary.csv",
+        "blocking": false,
+        "note": "Boolean model and enumeration only; no field data."
+      },
+      {
+        "id": "RC-03",
+        "item": "STRIDE threat model with a residual band for every threat",
+        "category": "Security analysis",
+        "status": "PASS_HOST_REFERENCE",
+        "evidence": "data/p10_threat_model.csv",
+        "blocking": false,
+        "note": "Bands are engineering judgement."
+      },
+      {
+        "id": "RC-04",
+        "item": "Residual HIGH threats dispositioned",
+        "category": "Security analysis",
+        "status": "LIMITATION",
+        "evidence": "Host mitigations only; penetration test and crypto validation pending.",
+        "blocking": true,
+        "note": "Residual HIGH threats remain, so release cannot be authorized."
+      },
+      {
+        "id": "RC-05",
+        "item": "Standards compliance roadmap recorded",
+        "category": "Compliance",
+        "status": "PASS_HOST_REFERENCE",
+        "evidence": "data/p10_compliance_roadmap.csv",
+        "blocking": false,
+        "note": "Every item is NOT_EXECUTED; this is a plan, not compliance."
+      },
+      {
+        "id": "RC-06",
+        "item": "Pressure-hull hydrostatic test at 1.5x design pressure",
+        "category": "Structure",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "Chamber test required before any wet operation."
+      },
+      {
+        "id": "RC-07",
+        "item": "Sealing and penetrator leak test at depth",
+        "category": "Sealing",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "No leak test exists."
+      },
+      {
+        "id": "RC-08",
+        "item": "Battery abuse and thermal-propagation test (IEC 62619)",
+        "category": "Battery",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "Thermal runaway residual risk stays HIGH until tested."
+      },
+      {
+        "id": "RC-09",
+        "item": "EMC immunity and emission test (IEC 61000-4-x)",
+        "category": "EMC",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "No EMC measurement exists."
+      },
+      {
+        "id": "RC-10",
+        "item": "Payload release end-to-end test with every interlock",
+        "category": "Payload",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "The single-path claim needs a hardware test."
+      },
+      {
+        "id": "RC-11",
+        "item": "Emergency ascent physical test (pool and deep water)",
+        "category": "Ascent",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "Ascent has never been physically demonstrated."
+      },
+      {
+        "id": "RC-12",
+        "item": "Acoustic link authentication and penetration test",
+        "category": "Security",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "Underwater crypto is not validated."
+      },
+      {
+        "id": "RC-13",
+        "item": "Secure boot and signed firmware update implemented",
+        "category": "Security",
+        "status": "BLOCKED",
+        "evidence": "Not implemented",
+        "blocking": true,
+        "note": "Firmware integrity mitigation is planned only."
+      },
+      {
+        "id": "RC-14",
+        "item": "Independent penetration test of vehicle and ground station",
+        "category": "Security",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "No red-team result exists."
+      },
+      {
+        "id": "RC-15",
+        "item": "Sea trial and recovery drill",
+        "category": "Operations",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "No pool or sea trial exists."
+      },
+      {
+        "id": "RC-16",
+        "item": "Class society or certification engagement (ABS)",
+        "category": "Compliance",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "No class approval exists or is claimed."
+      },
+      {
+        "id": "RC-17",
+        "item": "Operating permit (Limanlar Yonetmeligi)",
+        "category": "Regulatory",
+        "status": "EXTERNAL",
+        "evidence": "NONE",
+        "blocking": true,
+        "note": "No permit exists."
+      }
+    ],
+    "decision": "NOT_AUTHORIZED",
+    "authorized": false,
+    "basis": "Blocking checklist items remain open and external evidence is NONE.",
+    "blocking_items": [
+      "RC-04",
+      "RC-06",
+      "RC-07",
+      "RC-08",
+      "RC-09",
+      "RC-10",
+      "RC-11",
+      "RC-12",
+      "RC-13",
+      "RC-14",
+      "RC-15",
+      "RC-16",
+      "RC-17"
+    ],
+    "passing_items": [
+      "RC-01",
+      "RC-02",
+      "RC-03",
+      "RC-05"
+    ],
+    "summary": {
+      "total": 17,
+      "pass_host_reference": 4,
+      "limitation": 1,
+      "external": 11,
+      "blocked": 1,
+      "blocking": 13
+    }
+  },
+  "schema": "p10-auv-safety-security-results/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/10-safety-and-security",
+  "status": "PASS_WITH_LIMITATION",
+  "inputs": {
+    "parameters_sha256": "2f881749ab4b0dc4a01a0b9848b451aa451c97fcad0da8a723df52d7895961b9",
+    "safety_requirements_sha256": "f818d734efc1824576ced9b5359d8038aea4bb3b76f605f66e6cde70e59d7cd7",
+    "safety_requirements_source": "01-requirements/safety-requirements/safety_requirements.md"
+  },
+  "boundary_checks": [
+    {
+      "id": "BND-01",
+      "name": "Exactly one payload release path is declared",
+      "passes": true,
+      "required": true,
+      "detail": "1 path(s): PG-1: single fail-closed payload gate in the real-time controller, hardware arm relay in series, release actuator isolated by the gate"
+    },
+    {
+      "id": "BND-02",
+      "name": "No second release path or hidden actuator exists",
+      "passes": true,
+      "required": true,
+      "detail": "hidden actuators 0; second-path basic events: none"
+    },
+    {
+      "id": "BND-03",
+      "name": "No certification or seaworthiness claim appears affirmatively",
+      "passes": true,
+      "required": true,
+      "detail": "0 affirmative occurrences across 7 artifacts"
+    },
+    {
+      "id": "BND-04",
+      "name": "Release is not authorized",
+      "passes": true,
+      "required": true,
+      "detail": "authorized False; decision NOT_AUTHORIZED"
+    },
+    {
+      "id": "BND-05",
+      "name": "Every SAF requirement appears in the generated FMEA artifact",
+      "passes": true,
+      "required": true,
+      "detail": "12/12 in p10_fmea.csv; missing: none"
+    },
+    {
+      "id": "BND-06",
+      "name": "Every threat in the generated artifact has a residual band",
+      "passes": true,
+      "required": true,
+      "detail": "18 threats; without a valid band: none"
+    },
+    {
+      "id": "BND-07",
+      "name": "Civil scope tokens are clean",
+      "passes": true,
+      "required": true,
+      "detail": "0 affirmative occurrences across 7 artifacts"
+    },
+    {
+      "id": "BND-08",
+      "name": "External evidence is NONE",
+      "passes": true,
+      "required": true,
+      "detail": "external evidence NONE; compliance items with evidence: none"
+    }
+  ],
+  "checks": [
+    {
+      "id": "CHK-01",
+      "name": "SAF requirements parsed from the requirements baseline",
+      "passes": true,
+      "required": true,
+      "detail": "12 SAF requirements: SAF-001, SAF-002, SAF-003, SAF-004, SAF-005, SAF-006, SAF-007, SAF-008, SAF-009, SAF-010, SAF-011, SAF-012"
+    },
+    {
+      "id": "CHK-02",
+      "name": "FMEA has at least 22 failure modes",
+      "passes": true,
+      "required": true,
+      "detail": "29 failure modes >= 22"
+    },
+    {
+      "id": "CHK-03",
+      "name": "Every SAF requirement is covered by at least one FMEA row",
+      "passes": true,
+      "required": true,
+      "detail": "12/12 covered; missing: none"
+    },
+    {
+      "id": "CHK-04",
+      "name": "Every FMEA requirement mapping is a parsed SAF ID",
+      "passes": true,
+      "required": true,
+      "detail": "unknown: none"
+    },
+    {
+      "id": "CHK-05",
+      "name": "FMEA uses the 12-subsystem taxonomy and covers every subsystem",
+      "passes": true,
+      "required": true,
+      "detail": "12/12 subsystems used; unknown: none; missing: none"
+    },
+    {
+      "id": "CHK-06",
+      "name": "FMEA covers the required failure-mode set",
+      "passes": true,
+      "required": true,
+      "detail": "25/25 required keys; missing: none"
+    },
+    {
+      "id": "CHK-07",
+      "name": "Initial and residual ratings are within 1..10",
+      "passes": true,
+      "required": true,
+      "detail": "29 rows x 6 ratings"
+    },
+    {
+      "id": "CHK-08",
+      "name": "RPN and residual RPN arithmetic is correct",
+      "passes": true,
+      "required": true,
+      "detail": "29/29 rows recomputed"
+    },
+    {
+      "id": "CHK-09",
+      "name": "Every mitigation reduces the RPN",
+      "passes": true,
+      "required": true,
+      "detail": "not reduced: none"
+    },
+    {
+      "id": "CHK-10",
+      "name": "No residual RPN is in the CRITICAL band",
+      "passes": true,
+      "required": true,
+      "detail": "max residual RPN 120; critical rows: none"
+    },
+    {
+      "id": "CHK-11",
+      "name": "At least two FTA top events are analysed",
+      "passes": true,
+      "required": true,
+      "detail": "2 trees: FTA-01, FTA-02"
+    },
+    {
+      "id": "CHK-12",
+      "name": "Every reported cut set is valid and minimal",
+      "passes": true,
+      "required": true,
+      "detail": "17/17 cut sets re-verified"
+    },
+    {
+      "id": "CHK-13",
+      "name": "Payload fault tree has zero order-1 cut sets",
+      "passes": true,
+      "required": true,
+      "detail": "1 protected tree(s); order-1 cut sets: 0"
+    },
+    {
+      "id": "CHK-14",
+      "name": "STRIDE model has at least 14 threats",
+      "passes": true,
+      "required": true,
+      "detail": "18 threats >= 14"
+    },
+    {
+      "id": "CHK-15",
+      "name": "At least four threats retain a residual HIGH band",
+      "passes": true,
+      "required": true,
+      "detail": "7 residual HIGH: STR-01, STR-02, STR-03, STR-04, STR-07, STR-10, STR-16"
+    },
+    {
+      "id": "CHK-16",
+      "name": "Every threat has valid initial and residual bands",
+      "passes": true,
+      "required": true,
+      "detail": "invalid: none"
+    },
+    {
+      "id": "CHK-17",
+      "name": "Compliance roadmap has at least 18 items",
+      "passes": true,
+      "required": true,
+      "detail": "21 items >= 18"
+    },
+    {
+      "id": "CHK-18",
+      "name": "Every compliance item is NOT_EXECUTED with an external gap and no claim",
+      "passes": true,
+      "required": true,
+      "detail": "non-conforming: none"
+    },
+    {
+      "id": "CHK-19",
+      "name": "Release checklist has at least 10 items",
+      "passes": true,
+      "required": true,
+      "detail": "17 items >= 10"
+    },
+    {
+      "id": "CHK-20",
+      "name": "Release is not authorized",
+      "passes": true,
+      "required": true,
+      "detail": "decision NOT_AUTHORIZED; authorized False"
+    },
+    {
+      "id": "CHK-21",
+      "name": "FTA probabilities are finite and within [0, 1]",
+      "passes": true,
+      "required": true,
+      "detail": "2 trees"
+    },
+    {
+      "id": "CHK-22",
+      "name": "Residual band matches the residual RPN",
+      "passes": true,
+      "required": true,
+      "detail": "mismatch: none"
+    },
+    {
+      "id": "BND-01",
+      "name": "Exactly one payload release path is declared",
+      "passes": true,
+      "required": true,
+      "detail": "1 path(s): PG-1: single fail-closed payload gate in the real-time controller, hardware arm relay in series, release actuator isolated by the gate"
+    },
+    {
+      "id": "BND-02",
+      "name": "No second release path or hidden actuator exists",
+      "passes": true,
+      "required": true,
+      "detail": "hidden actuators 0; second-path basic events: none"
+    },
+    {
+      "id": "BND-03",
+      "name": "No certification or seaworthiness claim appears affirmatively",
+      "passes": true,
+      "required": true,
+      "detail": "0 affirmative occurrences across 7 artifacts"
+    },
+    {
+      "id": "BND-04",
+      "name": "Release is not authorized",
+      "passes": true,
+      "required": true,
+      "detail": "authorized False; decision NOT_AUTHORIZED"
+    },
+    {
+      "id": "BND-05",
+      "name": "Every SAF requirement appears in the generated FMEA artifact",
+      "passes": true,
+      "required": true,
+      "detail": "12/12 in p10_fmea.csv; missing: none"
+    },
+    {
+      "id": "BND-06",
+      "name": "Every threat in the generated artifact has a residual band",
+      "passes": true,
+      "required": true,
+      "detail": "18 threats; without a valid band: none"
+    },
+    {
+      "id": "BND-07",
+      "name": "Civil scope tokens are clean",
+      "passes": true,
+      "required": true,
+      "detail": "0 affirmative occurrences across 7 artifacts"
+    },
+    {
+      "id": "BND-08",
+      "name": "External evidence is NONE",
+      "passes": true,
+      "required": true,
+      "detail": "external evidence NONE; compliance items with evidence: none"
+    }
+  ],
+  "summary": {
+    "status": "PASS_WITH_LIMITATION",
+    "overall_pass": true,
+    "checks_total": 30,
+    "checks_passed": 30,
+    "required_checks_failed": [],
+    "boundary_checks_total": 8,
+    "boundary_checks_passed": 8,
+    "fmea_rows": 29,
+    "fmea_residual_high": 4,
+    "fta_trees": 2,
+    "fta_cut_sets": 17,
+    "fta_order_1_cut_sets": 0,
+    "stride_threats": 18,
+    "stride_residual_high": 7,
+    "compliance_items": 21,
+    "release_items": 17,
+    "release_blocking": 13,
+    "release_decision": "NOT_AUTHORIZED"
+  },
+  "limitations": [
+    "Host-reference assurance only: no certification, class approval, seaworthiness or operational release is claimed.",
+    "FMEA ratings and FTA rates are engineering judgement without field data.",
+    "Threat bands are engineering judgement; no penetration test exists.",
+    "No pressure, thermal, EMC, HIL, pool or sea test exists."
+  ]
+}

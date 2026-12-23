@@ -17,6 +17,8 @@ projects under [`stage-1/`](stage-1/README.md) and two integrated vehicle progra
 
 **Crewed swarm mission simulator:** [embedded-autonomy-systems/simulator/aircraft](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/aircraft/) — crew authority modes, per-aircraft swarm AI, defensive threat screening, cockpit and systems views, base selection and the single fail-closed payload gate with 11 interlocks (host simulation only).
 
+**AUV mission simulator:** [embedded-autonomy-systems/simulator/auv](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/auv/) — depth cascade, 8-thruster set, energy budget, leak safety and the single fail-closed payload gate (host simulation only).
+
 > **Safety and scope**
 >
 > These projects are research/education prototypes, not certified or operational weapon

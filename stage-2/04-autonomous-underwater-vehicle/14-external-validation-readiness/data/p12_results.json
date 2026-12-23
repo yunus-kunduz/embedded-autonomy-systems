@@ -1,0 +1,301 @@
+{
+  "schema": "p12-auv-external-validation-readiness-results/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/14-external-validation-readiness",
+  "project": "industrial-survey-auv",
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey"
+  },
+  "readiness": {
+    "level": "EXTERNAL_VALIDATION_PLANNED_ONLY",
+    "certification_claimed": false,
+    "seaworthiness_claimed": false,
+    "release_authorized": false,
+    "external_evidence_status": "NONE",
+    "prr_recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED"
+  },
+  "status": "READINESS_PLANNED_EXTERNAL_EXECUTION_REQUIRED",
+  "inputs": {
+    "parameters_sha256": "ec6c438db644ca859d5e9d262e464739d536060c51c0e98df601c1d966aa82e9",
+    "p9_test_cards_sha256": "36bcbc950fdf39806531acadac05411f15b531a34a7d934f409a1c8018a87967",
+    "p10_threat_model_sha256": "059bb7a44e92db8287dc2e1566978b6d969b7580388ab7684032b1886cda1af6",
+    "p10_compliance_roadmap_sha256": "09616b53b51523f548f6de6e29cc0a8858b4a3dcad81a110c133059fa2ab3519"
+  },
+  "campaigns": {
+    "total": 21,
+    "executed": 0,
+    "planned_not_executed": 21,
+    "by_category": {
+      "HYDROSTATIC_PRESSURE": 2,
+      "LEAK": 1,
+      "POOL": 2,
+      "SEA_TRIAL": 2,
+      "EMC": 2,
+      "BATTERY_ABUSE": 2,
+      "VIBRATION": 2,
+      "HIL": 2,
+      "LAUNCH_RECOVERY": 1,
+      "CRYPTO_VALIDATION": 1,
+      "SUPPLIER_AUDIT": 1,
+      "AUTHORITY_CONTACT": 1,
+      "INSURANCE_SURVEY": 1,
+      "HUMAN_FACTORS": 1
+    },
+    "p9_physical_cards_covered": 9,
+    "evidence": "NONE"
+  },
+  "toolchain": {
+    "items": 11,
+    "qualified": 0,
+    "statuses": [
+      "NOT_AVAILABLE",
+      "NOT_INSTALLED",
+      "NOT_QUALIFIED",
+      "NOT_STARTED"
+    ]
+  },
+  "security": {
+    "actions": 22,
+    "threats_covered": 18,
+    "residual_high_covered": 7,
+    "implemented": 0
+  },
+  "regulatory": {
+    "items": 29,
+    "p10_compliance_items_covered": 21,
+    "completed": 0
+  },
+  "gates": {
+    "total": 10,
+    "blocked_external": 10,
+    "passed": 0,
+    "campaigns_executed": 0,
+    "actions_closed": 0
+  },
+  "boundary_checks": [
+    {
+      "id": "P12-BND-01",
+      "name": "All nine P9 physical cards are covered once",
+      "passes": true,
+      "detail": "9 card campaigns reference 9 distinct cards of 9 physical cards"
+    },
+    {
+      "id": "P12-BND-02",
+      "name": "Zero campaigns are executed",
+      "passes": true,
+      "detail": "21 campaigns; executed 0; evidence rows 0"
+    },
+    {
+      "id": "P12-BND-03",
+      "name": "All readiness gates are blocked externally",
+      "passes": true,
+      "detail": "10 gates; passed 0; every gate requires campaigns and actions with 0 executed and 0 closed"
+    },
+    {
+      "id": "P12-BND-04",
+      "name": "PRR is not ready and release is not authorized",
+      "passes": true,
+      "detail": "PRR recommendation PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED; release_authorized False"
+    },
+    {
+      "id": "P12-BND-05",
+      "name": "No certification or seaworthiness claim is made",
+      "passes": true,
+      "detail": "7 prose documents scanned; un-negated claim lines 0"
+    },
+    {
+      "id": "P12-BND-06",
+      "name": "Single payload path is preserved",
+      "passes": true,
+      "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; SM-PAY-001 count 1"
+    },
+    {
+      "id": "P12-BND-07",
+      "name": "Release authority is local-gate-only",
+      "passes": true,
+      "detail": "adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; mission manager release authority references 0; expected NONE_LOCAL_SINGLE_GATE_ONLY"
+    },
+    {
+      "id": "P12-BND-08",
+      "name": "All 18 STRIDE threats are covered",
+      "passes": true,
+      "detail": "18 threat actions cover 18 P10 threats"
+    },
+    {
+      "id": "P12-BND-09",
+      "name": "All 21 P10 compliance items are covered",
+      "passes": true,
+      "detail": "21 tracker rows cover 21 P10 items"
+    },
+    {
+      "id": "P12-BND-10",
+      "name": "Toolchain plan is non-empty",
+      "passes": true,
+      "detail": "11 toolchain items (minimum 10)"
+    },
+    {
+      "id": "P12-BND-11",
+      "name": "Zero forbidden identifiers in generated artifacts",
+      "passes": true,
+      "detail": "7 generated artifacts scanned; forbidden identifier hits 0"
+    },
+    {
+      "id": "P12-BND-12",
+      "name": "External evidence status is NONE",
+      "passes": true,
+      "detail": "policy NONE; campaign evidence NONE; gate evidence NONE"
+    }
+  ],
+  "provenance": {
+    "path": "data/p12_provenance.json",
+    "deterministic": true,
+    "inputs_hashed": 22,
+    "outputs_hashed": 7,
+    "timestamps": false
+  },
+  "checks": [
+    {
+      "id": "P12-BND-01",
+      "name": "All nine P9 physical cards are covered once",
+      "passes": true,
+      "detail": "9 card campaigns reference 9 distinct cards of 9 physical cards"
+    },
+    {
+      "id": "P12-BND-02",
+      "name": "Zero campaigns are executed",
+      "passes": true,
+      "detail": "21 campaigns; executed 0; evidence rows 0"
+    },
+    {
+      "id": "P12-BND-03",
+      "name": "All readiness gates are blocked externally",
+      "passes": true,
+      "detail": "10 gates; passed 0; every gate requires campaigns and actions with 0 executed and 0 closed"
+    },
+    {
+      "id": "P12-BND-04",
+      "name": "PRR is not ready and release is not authorized",
+      "passes": true,
+      "detail": "PRR recommendation PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED; release_authorized False"
+    },
+    {
+      "id": "P12-BND-05",
+      "name": "No certification or seaworthiness claim is made",
+      "passes": true,
+      "detail": "7 prose documents scanned; un-negated claim lines 0"
+    },
+    {
+      "id": "P12-BND-06",
+      "name": "Single payload path is preserved",
+      "passes": true,
+      "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; SM-PAY-001 count 1"
+    },
+    {
+      "id": "P12-BND-07",
+      "name": "Release authority is local-gate-only",
+      "passes": true,
+      "detail": "adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; mission manager release authority references 0; expected NONE_LOCAL_SINGLE_GATE_ONLY"
+    },
+    {
+      "id": "P12-BND-08",
+      "name": "All 18 STRIDE threats are covered",
+      "passes": true,
+      "detail": "18 threat actions cover 18 P10 threats"
+    },
+    {
+      "id": "P12-BND-09",
+      "name": "All 21 P10 compliance items are covered",
+      "passes": true,
+      "detail": "21 tracker rows cover 21 P10 items"
+    },
+    {
+      "id": "P12-BND-10",
+      "name": "Toolchain plan is non-empty",
+      "passes": true,
+      "detail": "11 toolchain items (minimum 10)"
+    },
+    {
+      "id": "P12-BND-11",
+      "name": "Zero forbidden identifiers in generated artifacts",
+      "passes": true,
+      "detail": "7 generated artifacts scanned; forbidden identifier hits 0"
+    },
+    {
+      "id": "P12-BND-12",
+      "name": "External evidence status is NONE",
+      "passes": true,
+      "detail": "policy NONE; campaign evidence NONE; gate evidence NONE"
+    },
+    {
+      "id": "P12-CAM-01",
+      "name": "Campaign plan has at least the minimum number of campaigns",
+      "passes": true,
+      "detail": "21 campaigns (minimum 18) across 14 categories"
+    },
+    {
+      "id": "P12-CAM-02",
+      "name": "Every campaign has a facility, TBD article, procedure, pass/abort criteria and blocking reason",
+      "passes": true,
+      "detail": "21 campaigns complete"
+    },
+    {
+      "id": "P12-DET-01",
+      "name": "Generated artifacts contain no wall-clock date or time tokens",
+      "passes": true,
+      "detail": "8 generated artifacts scanned; date/time token hits 0"
+    },
+    {
+      "id": "P12-GAT-01",
+      "name": "Every campaign and gate action is linked to a readiness gate",
+      "passes": true,
+      "detail": "21 campaigns and 62 actions linked; gate campaign refs 21; gate action refs 44"
+    },
+    {
+      "id": "P12-PRV-01",
+      "name": "Provenance hashes parameters, script, inputs and outputs",
+      "passes": true,
+      "detail": "22 input files hashed; 7 outputs hashed; date/time tokens 0"
+    },
+    {
+      "id": "P12-REG-01",
+      "name": "Regulatory tracker has 29 items with 0 completed",
+      "passes": true,
+      "detail": "29 rows; completed 0"
+    },
+    {
+      "id": "P12-SEC-01",
+      "name": "Security roadmap covers 18 threats plus 4 actions with 0 implemented",
+      "passes": true,
+      "detail": "22 rows; residual HIGH 7; implemented 0"
+    },
+    {
+      "id": "P12-TCL-01",
+      "name": "Every toolchain item has a qualification basis and none is qualified",
+      "passes": true,
+      "detail": "11 items; qualified 0"
+    }
+  ],
+  "summary": {
+    "status": "READINESS_PLANNED_EXTERNAL_EXECUTION_REQUIRED",
+    "prr_recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED",
+    "release_authorized": false,
+    "campaigns_total": 21,
+    "campaigns_executed": 0,
+    "toolchain_items": 11,
+    "security_actions": 22,
+    "security_threats_covered": 18,
+    "security_residual_high_covered": 7,
+    "security_implemented": 0,
+    "regulatory_items": 29,
+    "regulatory_p10_items_covered": 21,
+    "regulatory_completed": 0,
+    "gates_total": 10,
+    "gates_blocked": 10,
+    "gates_passed": 0,
+    "boundary_checks": 12,
+    "boundary_passed": 12,
+    "checks_total": 20,
+    "checks_passed": 20,
+    "external_evidence": "NONE"
+  }
+}

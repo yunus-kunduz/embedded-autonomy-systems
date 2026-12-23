@@ -1,0 +1,173 @@
+{
+  "schema": "p12-auv-provenance/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/14-external-validation-readiness",
+  "generator": {
+    "path": "analysis/run_p12_analysis.py",
+    "sha256": "e6c25d912d260b91d8798f4c07529a31b7194b436829a888f3ccb852a86f2b64"
+  },
+  "parameters": {
+    "path": "data/p12_parameters.json",
+    "sha256": "ec6c438db644ca859d5e9d262e464739d536060c51c0e98df601c1d966aa82e9"
+  },
+  "inputs": [
+    {
+      "path": "09-verification-and-validation/data/p9_test_cards.csv",
+      "sha256": "36bcbc950fdf39806531acadac05411f15b531a34a7d934f409a1c8018a87967",
+      "size_bytes": 10514
+    },
+    {
+      "path": "09-verification-and-validation/data/p9_results.json",
+      "sha256": "706c89c87ec1820dd0bc60c1f0ee19889f8c65a54fa399f97d29498ce0ffea8f",
+      "size_bytes": 10188
+    },
+    {
+      "path": "10-safety-and-security/data/p10_threat_model.csv",
+      "sha256": "059bb7a44e92db8287dc2e1566978b6d969b7580388ab7684032b1886cda1af6",
+      "size_bytes": 4533
+    },
+    {
+      "path": "10-safety-and-security/data/p10_compliance_roadmap.csv",
+      "sha256": "09616b53b51523f548f6de6e29cc0a8858b4a3dcad81a110c133059fa2ab3519",
+      "size_bytes": 4699
+    },
+    {
+      "path": "10-safety-and-security/data/p10_release_checklist.csv",
+      "sha256": "aeea3136f06dc5b5d282906b6bbb210875dca5e7052cffbe41426c6451b66eed",
+      "size_bytes": 2446
+    },
+    {
+      "path": "10-safety-and-security/data/p10_results.json",
+      "sha256": "66d979d610a1ba1cab7ebb36c0b07b93f62fec0b3a107bc59da2d343378d1046",
+      "size_bytes": 75663
+    },
+    {
+      "path": "02-architecture/state-machines/state_machines.json",
+      "sha256": "2d3d408de9ee8cc8c587dcd73191f0181acee8631c09ca7f584f5626aa22e575",
+      "size_bytes": 4069
+    },
+    {
+      "path": "08-mission-and-swarm/swarm/auv_link.py",
+      "sha256": "bca99286dabc0077de02c519150be5a4059bc318447958f4d99ed953de1f744d",
+      "size_bytes": 4125
+    },
+    {
+      "path": "08-mission-and-swarm/mission/mission_manager.py",
+      "sha256": "0d01da25524121c62bff888178dd14614c8f2ddd842857297e4c56e84c86c8e7",
+      "size_bytes": 2982
+    },
+    {
+      "path": "10-safety-and-security/data/p10_fmea.csv",
+      "sha256": "b083b2dfc037195a8bf24fe5b7b1072efd4d782e06f8b6b73285a76ba83d8981",
+      "size_bytes": 8947
+    },
+    {
+      "path": "05-embedded-control/firmware/include/auv_types.h",
+      "sha256": "000a70fecbf6dc7a8b432788c2700a598f239db3d6d994a21cecdbd98ae2c832",
+      "size_bytes": 1135
+    },
+    {
+      "path": "05-embedded-control/firmware/include/depth_control.h",
+      "sha256": "d0c99225ce5e826db67c2c06836a01415c6150c9fc66031648e1b24a3c6ea4a1",
+      "size_bytes": 615
+    },
+    {
+      "path": "05-embedded-control/firmware/include/leak_safety.h",
+      "sha256": "cdcf2af8a49d7584042f9b712b85f6886391c3f7d45295c70d07204ed8e1c5b7",
+      "size_bytes": 621
+    },
+    {
+      "path": "05-embedded-control/firmware/include/payload_gate.h",
+      "sha256": "b11f0d4139498b1e82e78a069034df58dc50f086ac307a17ad63bd42714f0d15",
+      "size_bytes": 1044
+    },
+    {
+      "path": "05-embedded-control/firmware/include/thruster_alloc.h",
+      "sha256": "eb825ddfdad36d050b859596818ceb5949467d000c76ae549d08557ca39f72c8",
+      "size_bytes": 703
+    },
+    {
+      "path": "05-embedded-control/firmware/include/watchdog.h",
+      "sha256": "6ec40bde3c422fbfbfd6ef80d323b9cc6284bfd0e622130e661402bd0f23f2af",
+      "size_bytes": 375
+    },
+    {
+      "path": "05-embedded-control/firmware/src/depth_control.c",
+      "sha256": "0bef5c37a4a8d464dbfeca64d68b791eba0e67b61c80cef64e9a146d0cfd1624",
+      "size_bytes": 2160
+    },
+    {
+      "path": "05-embedded-control/firmware/src/leak_safety.c",
+      "sha256": "7eea8a30275c8ccb2bcc589a0983749d2ef6c8f556ffd314609330cd49f6261b",
+      "size_bytes": 1999
+    },
+    {
+      "path": "05-embedded-control/firmware/src/payload_gate.c",
+      "sha256": "d3bdd91873d38fe5d1f59dad945b6c74ccdefd7889cda2b5d1617f20de266843",
+      "size_bytes": 1515
+    },
+    {
+      "path": "05-embedded-control/firmware/src/thruster_alloc.c",
+      "sha256": "fbe88cec34fba7fceb8e61e88fb9ee3b834be207e17326cef1b703172cb8f7c8",
+      "size_bytes": 2380
+    },
+    {
+      "path": "05-embedded-control/firmware/src/watchdog.c",
+      "sha256": "02e607b758be855d76207acd6a7e5b2e1f203699d64855ef5e101a0ddf85cc3d",
+      "size_bytes": 642
+    },
+    {
+      "path": "05-embedded-control/firmware/tests/test_main.c",
+      "sha256": "75bec6a791dc5a0fdb85cb9d92d401209aaab39afca8182b961dabb1e52be5c6",
+      "size_bytes": 6832
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/p12_campaign_plan.csv",
+      "sha256": "919cdc7ccc6410b8a4498c3deefd5320b93360faf0930d4d66caf7455fd85bf8",
+      "size_bytes": 13361
+    },
+    {
+      "path": "data/p12_toolchain_plan.csv",
+      "sha256": "15b289890f1eccdf15a3bdbb6b937f304580fe8b9899593f4ef56bfcdcd1f331",
+      "size_bytes": 2443
+    },
+    {
+      "path": "data/p12_security_roadmap.csv",
+      "sha256": "193105013a5ae72dc6eb49dd74aa7627de66b01c9b28beb49f03eb3b2978e004",
+      "size_bytes": 4800
+    },
+    {
+      "path": "data/p12_regulatory_tracker.csv",
+      "sha256": "022f8f912eb7baa404bca443468fee33212243179ba6aeb106d51d483e9d302a",
+      "size_bytes": 5377
+    },
+    {
+      "path": "data/p12_readiness_gates.csv",
+      "sha256": "a605a315000856ae88bba0e87b8ccac2d16a309192966c8ee8261fe0df58e171",
+      "size_bytes": 1263
+    },
+    {
+      "path": "readiness/p12_prr_input.md",
+      "sha256": "2c0360d632376c3f56916d3819239188f686593275c13a666d6a9baed83ec0f6",
+      "size_bytes": 3147
+    },
+    {
+      "path": "verification/p12_readiness_report.md",
+      "sha256": "5c44a732d285546238216e8e8311c88a839e9feee405b3cbcf11cf244aed6257",
+      "size_bytes": 3802
+    },
+    {
+      "path": "data/p12_results.json",
+      "sha256": "9c87ce6dfd942852836dd1abbc55e85f4d30ba5312894b09993bda274e9d9d6f",
+      "size_bytes": 9458
+    }
+  ],
+  "deterministic": true,
+  "no_timestamps": true,
+  "notes": [
+    "Hashes are SHA-256 over the exact file bytes.",
+    "The provenance record excludes itself from its output list.",
+    "Every campaign is planned only; no external evidence exists."
+  ]
+}

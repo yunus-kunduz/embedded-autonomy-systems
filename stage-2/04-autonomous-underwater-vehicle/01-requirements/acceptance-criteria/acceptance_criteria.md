@@ -10,14 +10,14 @@
 | P2 | Architecture, ICD, state machines and standards baseline consistent | Architecture docs | Complete (host-reference) |
 | P3 | Pressure SF ≥ 1.5, buckling SF ≥ 2.0, buoyancy and drag reproduce the reference values | `03-.../verification/p3_report.md` | Host-reference analysis |
 | P4 | Nominal 4 h energy closes with reserve; counter-current limitation recorded; peak current and cable drop computed | `04-.../verification/p4_report.md` | Host-reference analysis |
-| P5 | Host firmware build and tests pass; target build recorded honestly | Firmware report | Planned |
+| P5 | Host firmware build and tests pass; target build recorded honestly | Firmware report | Complete - 57 checks / 0 failures, target BLOCKED |
 | P6 | Navigation error < 0.5 % of distance with DVL; dropout limitation recorded | `06-.../verification/p6_report.md` | Host-reference simulation |
 | P7 | Depth steady-state ±0.10 m; heading ±2° in the reference scenario | `07-.../verification/p7_report.md` | Host-reference simulation |
-| P8 | Swarm adapter validates against the shared contract; mission state machine complete | `08-mission-and-swarm/tests` | In progress |
-| P9 | Every test card has pass/abort criteria; physical cards `NOT_EXECUTED` | Test cards | Planned |
-| P10 | FMEA/FTA/STRIDE and safety case with residual risks explicit | Safety report | Planned |
-| P11 | Assurance package reproducible with limitations | Assurance report | Planned |
-| P12 | External actions planned and traceable; 0 executed | Readiness report | Planned |
+| P8 | Swarm adapter validates against the shared contract; mission state machine complete | `08-mission-and-swarm/tests` | Complete - 21 tests |
+| P9 | Every test card has pass/abort criteria; physical cards `NOT_EXECUTED` | Test cards | Complete - host reference, 9 physical NOT_EXECUTED |
+| P10 | FMEA/FTA/STRIDE and safety case with residual risks explicit | Safety report | Complete - host-reference assurance |
+| P11 | Assurance package reproducible with limitations | Assurance report | Complete - host-reference assurance |
+| P12 | External actions planned and traceable; 0 executed | Readiness report | Complete - planning reference, PRR NOT_READY |
 
 ## System acceptance (from the preliminary design)
 

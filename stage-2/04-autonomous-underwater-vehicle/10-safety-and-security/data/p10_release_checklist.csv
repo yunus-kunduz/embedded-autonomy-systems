@@ -1,0 +1,18 @@
+id,item,category,status,evidence,blocking,note
+RC-01,FMEA across the 12 subsystems with every SAF requirement covered,Safety analysis,PASS_HOST_REFERENCE,data/p10_fmea.csv,False,Host-reference analysis only; ratings are engineering judgement.
+RC-02,FTA with two top events and exact minimal cut sets; payload tree has no order-1 cut set,Safety analysis,PASS_HOST_REFERENCE,data/p10_fta_summary.csv,False,Boolean model and enumeration only; no field data.
+RC-03,STRIDE threat model with a residual band for every threat,Security analysis,PASS_HOST_REFERENCE,data/p10_threat_model.csv,False,Bands are engineering judgement.
+RC-04,Residual HIGH threats dispositioned,Security analysis,LIMITATION,Host mitigations only; penetration test and crypto validation pending.,True,"Residual HIGH threats remain, so release cannot be authorized."
+RC-05,Standards compliance roadmap recorded,Compliance,PASS_HOST_REFERENCE,data/p10_compliance_roadmap.csv,False,"Every item is NOT_EXECUTED; this is a plan, not compliance."
+RC-06,Pressure-hull hydrostatic test at 1.5x design pressure,Structure,EXTERNAL,NONE,True,Chamber test required before any wet operation.
+RC-07,Sealing and penetrator leak test at depth,Sealing,EXTERNAL,NONE,True,No leak test exists.
+RC-08,Battery abuse and thermal-propagation test (IEC 62619),Battery,EXTERNAL,NONE,True,Thermal runaway residual risk stays HIGH until tested.
+RC-09,EMC immunity and emission test (IEC 61000-4-x),EMC,EXTERNAL,NONE,True,No EMC measurement exists.
+RC-10,Payload release end-to-end test with every interlock,Payload,EXTERNAL,NONE,True,The single-path claim needs a hardware test.
+RC-11,Emergency ascent physical test (pool and deep water),Ascent,EXTERNAL,NONE,True,Ascent has never been physically demonstrated.
+RC-12,Acoustic link authentication and penetration test,Security,EXTERNAL,NONE,True,Underwater crypto is not validated.
+RC-13,Secure boot and signed firmware update implemented,Security,BLOCKED,Not implemented,True,Firmware integrity mitigation is planned only.
+RC-14,Independent penetration test of vehicle and ground station,Security,EXTERNAL,NONE,True,No red-team result exists.
+RC-15,Sea trial and recovery drill,Operations,EXTERNAL,NONE,True,No pool or sea trial exists.
+RC-16,Class society or certification engagement (ABS),Compliance,EXTERNAL,NONE,True,No class approval exists or is claimed.
+RC-17,Operating permit (Limanlar Yonetmeligi),Regulatory,EXTERNAL,NONE,True,No permit exists.

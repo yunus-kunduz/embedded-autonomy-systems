@@ -80,6 +80,16 @@ FORBIDDEN_IDENTIFIER_RE = re.compile(
     re.IGNORECASE,
 )
 TEXT_SUFFIXES = {".md", ".py", ".json", ".csv", ".c", ".h", ".txt"}
+PHASE_RESULTS: tuple[str, ...] = (
+    "03-mechanical-and-hydrodynamics/data/p3_results.json",
+    "04-power-and-energy/data/p4_results.json",
+    "06-navigation-and-fusion/data/p6_results.json",
+    "07-guidance-and-control/data/p7_results.json",
+    "09-verification-and-validation/data/p9_results.json",
+    "10-safety-and-security/data/p10_results.json",
+    "13-assurance-hardening/data/p11_results.json",
+    "14-external-validation-readiness/data/p12_results.json",
+)
 
 
 def _ids(text: str, pattern: re.Pattern[str]) -> list[str]:
@@ -207,6 +217,20 @@ def validate(project_root: Path) -> list[str]:
     adapter = (project_root / "08-mission-and-swarm/swarm/auv_link.py").read_text(encoding="utf-8")
     if "UNDERWATER_VEHICLE" not in adapter or "SURFACE" not in adapter:
         errors.append("swarm adapter: missing underwater role or surface lost-link plan")
+
+    for relative in PHASE_RESULTS:
+        path = project_root / relative
+        if not path.is_file():
+            errors.append(f"missing phase results: {relative}")
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        checks = doc.get("checks")
+        if not isinstance(checks, list) or not checks:
+            errors.append(f"{relative}: no checks list")
+            continue
+        failed = [str(check.get("id")) for check in checks if not check.get("passes")]
+        if failed:
+            errors.append(f"{relative}: failed checks {failed}")
 
     _scan_forbidden(project_root, errors)
     return errors

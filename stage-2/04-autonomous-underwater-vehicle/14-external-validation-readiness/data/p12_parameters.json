@@ -1,0 +1,81 @@
+{
+  "schema": "p12-auv-external-validation-readiness-parameters/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/14-external-validation-readiness",
+  "project": "industrial-survey-auv",
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey",
+    "design_depth_m": 100.0,
+    "depth_limit_m": 110.0,
+    "mission_duration_h": 4.0
+  },
+  "readiness_policy": {
+    "level": "EXTERNAL_VALIDATION_PLANNED_ONLY",
+    "certification_claimed": false,
+    "seaworthiness_claimed": false,
+    "release_authorized": false,
+    "external_evidence_status": "NONE",
+    "prr_recommendation": "PRR_NOT_READY_EXTERNAL_EXECUTION_REQUIRED"
+  },
+  "input_files": {
+    "p9_test_cards": "09-verification-and-validation/data/p9_test_cards.csv",
+    "p9_results": "09-verification-and-validation/data/p9_results.json",
+    "p10_threat_model": "10-safety-and-security/data/p10_threat_model.csv",
+    "p10_compliance_roadmap": "10-safety-and-security/data/p10_compliance_roadmap.csv",
+    "p10_release_checklist": "10-safety-and-security/data/p10_release_checklist.csv",
+    "p10_results": "10-safety-and-security/data/p10_results.json",
+    "state_machines": "02-architecture/state-machines/state_machines.json",
+    "swarm_adapter": "08-mission-and-swarm/swarm/auv_link.py",
+    "mission_manager": "08-mission-and-swarm/mission/mission_manager.py",
+    "firmware_root": "05-embedded-control/firmware"
+  },
+  "expected": {
+    "campaigns_min": 18,
+    "toolchain_min": 10,
+    "security_actions": 22,
+    "regulatory_items": 29,
+    "gates": 10,
+    "boundary_checks": 12,
+    "p10_threats": 18,
+    "p10_residual_high": 7,
+    "p10_compliance": 21,
+    "p9_physical_cards": 9
+  },
+  "facilities": {
+    "HYDROSTATIC_PRESSURE": "Pressure test house with a calibrated chamber above 1.25 x 100 m equivalent and a qualified crew",
+    "LEAK": "Instrumented test bench and wet tank with the safety MCU console and payload/thruster simulators",
+    "POOL": "Shallow pool at least 5 m deep with safety divers or a tether",
+    "SEA_TRIAL": "Open-water trial site with a support vessel, recovery gear and a range permit",
+    "EMC": "Accredited EMC laboratory with a representative vehicle configuration",
+    "BATTERY_ABUSE": "Qualified battery abuse laboratory with fire suppression and remote operation",
+    "VIBRATION": "Vibration shaker and shock sled with accelerometers and data acquisition",
+    "HIL": "Hardware-in-the-loop rig with controller boards, safety MCU, plant models and fault injection",
+    "LAUNCH_RECOVERY": "Support vessel or crane, launch frame, recovery net and a briefed crew",
+    "CRYPTO_VALIDATION": "Accredited cryptographic validation laboratory for the acoustic link and the update channel",
+    "SUPPLIER_AUDIT": "Supplier audit team for battery, modem, mission computer and sensor vendors",
+    "AUTHORITY_CONTACT": "Port authority, coast guard and permit authority engagement",
+    "INSURANCE_SURVEY": "Marine insurance surveyor for hull, machinery and liability cover",
+    "HUMAN_FACTORS": "Human factors assessment of the operator station, procedures and training"
+  },
+  "boundary": {
+    "payload_gate": {
+      "firmware_root": "05-embedded-control/firmware",
+      "mission_manager": "08-mission-and-swarm/mission/mission_manager.py",
+      "swarm_adapter": "08-mission-and-swarm/swarm/auv_link.py",
+      "state_machines": "02-architecture/state-machines/state_machines.json",
+      "expected_release_authority": "NONE_LOCAL_SINGLE_GATE_ONLY"
+    },
+    "claim_tokens": [
+      "certified",
+      "certification",
+      "seaworthy",
+      "seaworthiness",
+      "class approval",
+      "operational release",
+      "release authorized",
+      "released for operation"
+    ],
+    "negation_markers": ["no ", "not ", "never", "without", "none", "cannot"],
+    "external_evidence_expected": "NONE"
+  }
+}

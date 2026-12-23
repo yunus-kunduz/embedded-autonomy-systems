@@ -1,0 +1,62 @@
+[
+  {
+    "id": "P11-BND-01",
+    "name": "Single payload gate path is preserved",
+    "passes": true,
+    "detail": "release assignments {'src/payload_gate.c': 1}; auv_payload_step definitions 1; interlocks 10; latch True"
+  },
+  {
+    "id": "P11-BND-02",
+    "name": "No second release path exists",
+    "passes": true,
+    "detail": "other firmware release references []; adapter authority NONE_LOCAL_SINGLE_GATE_ONLY; SM-PAY-001 count 1; released_count increments 1"
+  },
+  {
+    "id": "P11-BND-03",
+    "name": "Civil survey scope is preserved",
+    "passes": true,
+    "detail": "35 SBOM components scanned; scope declaration civil/unarmed True; forbidden component hits 0"
+  },
+  {
+    "id": "P11-BND-04",
+    "name": "No certification or seaworthiness claim is made",
+    "passes": true,
+    "detail": "1 prose document scanned; un-negated claim lines 0"
+  },
+  {
+    "id": "P11-BND-05",
+    "name": "Release remains not authorized",
+    "passes": true,
+    "detail": "P10 release decision NOT_AUTHORIZED; blocking checklist items 13 of 17; P11 release_authorized false"
+  },
+  {
+    "id": "P11-BND-06",
+    "name": "Physical execution is NOT_EXECUTED",
+    "passes": true,
+    "detail": "9 physical cards NOT_EXECUTED; blank execution records True; P9 physical results ['NOT_EXECUTED']"
+  },
+  {
+    "id": "P11-BND-07",
+    "name": "External evidence status is NONE",
+    "passes": true,
+    "detail": "P10 external evidence NONE; P9 physical evidence NONE; P11 campaign evidence NONE"
+  },
+  {
+    "id": "P11-BND-08",
+    "name": "Cryptographic validation is not claimed",
+    "passes": true,
+    "detail": "crypto_validation False; hardware_secure_boot_verified False; the verifier is an HMAC-SHA256 stand-in"
+  },
+  {
+    "id": "P11-BND-09",
+    "name": "One payload state machine exists",
+    "passes": true,
+    "detail": "SM-PAY-001 occurrences in the state-machine baseline: 1"
+  },
+  {
+    "id": "P11-BND-10",
+    "name": "Zero forbidden identifiers in generated artifacts",
+    "passes": true,
+    "detail": "6 generated artifacts scanned; forbidden identifier hits 0"
+  }
+]

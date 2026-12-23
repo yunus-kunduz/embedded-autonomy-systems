@@ -1,0 +1,171 @@
+{
+  "schema": "p9-auv-verification-parameters/1.0",
+  "module": "stage-2/04-autonomous-underwater-vehicle/09-verification-and-validation",
+  "project": "industrial-survey-auv",
+  "seed": 20261223,
+  "vehicle": {
+    "name": "Industrial survey AUV",
+    "scope": "civil unarmed industrial survey",
+    "design_depth_m": 100.0,
+    "safety_ascent_depth_m": 110.0,
+    "mission_duration_h": 4.0,
+    "bus_voltage_nominal_v": 48.0
+  },
+  "mil": {
+    "access": "read-only",
+    "sources": {
+      "P3": "03-mechanical-and-hydrodynamics/data/p3_results.json",
+      "P4": "04-power-and-energy/data/p4_results.json",
+      "P6": "06-navigation-and-fusion/data/p6_results.json",
+      "P7": "07-guidance-and-control/data/p7_results.json"
+    },
+    "expected_source_checks": {
+      "P3": 17,
+      "P4": 18,
+      "P6": 11,
+      "P7": 14
+    }
+  },
+  "sil": {
+    "source": "05-embedded-control/firmware/reports/host_verification.md",
+    "expected": {
+      "host_build": "PASS",
+      "checks": 57,
+      "failures": 0,
+      "ubsan_active": true,
+      "target_build": "BLOCKED_NOT_EXECUTED"
+    }
+  },
+  "monte_carlo": {
+    "basis": "Reduced-order 2-D kinematic mission screening with P3/P4/P6-derived power, dropout and ascent-energy terms. Not a reliability or safety proof.",
+    "seed": 20261223,
+    "trials": 500,
+    "dt_s": 5.0,
+    "mission_speed_mps": 1.5,
+    "survey_lines": 20,
+    "line_spacing_m": 40.0,
+    "line_length_m": 1042.0,
+    "current_range_mps": [0.0, 0.6],
+    "dvl_dropout_range_s": [0.0, 60.0],
+    "dvl_dropout_start_fraction_range": [0.2, 0.6],
+    "initial_usable_energy_range_wh": [1000.0, 1300.0],
+    "initial_usable_energy_basis": "Centred on the P4 usable pack energy of 1231.36 Wh.",
+    "leak_probability": 0.02,
+    "leak_time_fraction_range": [0.1, 0.9],
+    "nav_error_bound_m": 1.0,
+    "nav_error_bound_basis": "DVL-aided error floor used by the reduced-order model; P6 measured 2.125 m final error over 453.5 m.",
+    "nav_relax_tau_s": 60.0,
+    "nav_warn_m": 2.0,
+    "nav_abort_m": 5.0,
+    "nav_abort_basis": "Hard position-validity limit for position-dependent survey tasks (SAF-010 policy).",
+    "payload_distance_fraction": 0.8,
+    "payload_site_tolerance_m": 5.0,
+    "abort_floor_wh": 20.0,
+    "abort_floor_basis": "Mission-manager reserve floor above the P4 emergency-ascent held energy of 2.894 Wh.",
+    "max_through_water_speed_mps": 2.5,
+    "outcomes_documented": [
+      "MISSION_COMPLETE",
+      "SAFE_ABORT_ENERGY",
+      "SAFE_ABORT_NAV",
+      "SAFE_ABORT_LEAK",
+      "SAFE_ABORT_MANEUVER",
+      "UNSAFE"
+    ]
+  },
+  "requirement_sources": {
+    "SYS": "01-requirements/system-requirements/system_requirements.md",
+    "SWR": "01-requirements/software-requirements/software_requirements.md",
+    "SAF": "01-requirements/safety-requirements/safety_requirements.md"
+  },
+  "requirement_mapping": {
+    "SYS-HUL-001": ["TC-HOST-P3-PRESSURE", "TC-PHYS-HYDROSTATIC_PRESSURE"],
+    "SYS-HUL-002": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-LEAK"],
+    "SYS-HUL-003": ["TC-PHYS-HYDROSTATIC_PRESSURE", "TC-PHYS-LAUNCH_RECOVERY"],
+    "SYS-HUL-004": ["TC-PHYS-HYDROSTATIC_PRESSURE", "TC-PHYS-VIBRATION"],
+    "SYS-PRP-001": ["TC-HOST-P3-DRAG", "TC-PHYS-POOL"],
+    "SYS-PRP-002": ["TC-HOST-P7-ALLOCATION", "TC-PHYS-VIBRATION"],
+    "SYS-PRP-003": ["TC-HOST-P7-CONTROL", "TC-PHYS-HIL"],
+    "SYS-PWR-001": ["TC-HOST-P4-ENERGY", "TC-PHYS-BATTERY_ABUSE"],
+    "SYS-PWR-002": ["TC-HOST-P4-ENERGY", "TC-PHYS-SEA_TRIAL"],
+    "SYS-PWR-003": ["TC-HOST-P4-BMS", "TC-PHYS-BATTERY_ABUSE"],
+    "SYS-NAV-001": ["TC-HOST-P6-ESKF", "TC-PHYS-SEA_TRIAL"],
+    "SYS-NAV-002": ["TC-HOST-P6-ESKF", "TC-PHYS-SEA_TRIAL"],
+    "SYS-NAV-003": ["TC-HOST-P6-DROPOUT", "TC-PHYS-SEA_TRIAL"],
+    "SYS-CTL-001": ["TC-HOST-P7-CONTROL", "TC-PHYS-POOL"],
+    "SYS-CTL-002": ["TC-HOST-P7-CONTROL", "TC-PHYS-POOL"],
+    "SYS-SWM-001": ["TC-PHYS-SEA_TRIAL"],
+    "SYS-SWM-002": ["TC-PHYS-SEA_TRIAL"],
+    "SYS-SWM-003": ["TC-PHYS-SEA_TRIAL"],
+    "SYS-COM-001": ["TC-PHYS-SEA_TRIAL", "TC-PHYS-EMC"],
+    "SYS-COM-002": ["TC-PHYS-SEA_TRIAL", "TC-PHYS-EMC"],
+    "SYS-PAY-001": ["TC-PHYS-POOL", "TC-PHYS-LAUNCH_RECOVERY"],
+    "SYS-PAY-002": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SYS-SAF-001": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-POOL", "TC-PHYS-HIL"],
+    "SYS-SAF-002": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SWR-ARC-001": ["TC-PHYS-HIL"],
+    "SWR-ARC-002": ["TC-HOST-P7-CONTROL"],
+    "SWR-ARC-003": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SWR-CTL-001": ["TC-HOST-P7-CONTROL"],
+    "SWR-CTL-002": ["TC-HOST-P7-CONTROL"],
+    "SWR-CTL-003": ["TC-HOST-P7-ALLOCATION"],
+    "SWR-NAV-001": ["TC-HOST-P6-ESKF"],
+    "SWR-NAV-002": ["TC-HOST-P6-DROPOUT"],
+    "SWR-NAV-003": ["TC-HOST-P6-DROPOUT"],
+    "SWR-SWM-001": ["TC-PHYS-SEA_TRIAL"],
+    "SWR-SWM-002": ["TC-PHYS-SEA_TRIAL"],
+    "SWR-SWM-003": ["TC-PHYS-SEA_TRIAL"],
+    "SWR-PAY-001": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SWR-PAY-002": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SWR-SEC-001": ["TC-PHYS-EMC", "TC-PHYS-SEA_TRIAL"],
+    "SWR-SEC-002": ["TC-PHYS-EMC", "TC-PHYS-HIL"],
+    "SWR-LOG-001": ["TC-PHYS-HIL", "TC-PHYS-SEA_TRIAL"],
+    "SWR-LOG-002": ["TC-PHYS-HIL"],
+    "SAF-001": ["TC-HOST-P7-CONTROL", "TC-PHYS-POOL"],
+    "SAF-002": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-LEAK"],
+    "SAF-003": ["TC-HOST-P4-BMS", "TC-PHYS-BATTERY_ABUSE"],
+    "SAF-004": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SAF-005": ["TC-PHYS-HIL", "TC-PHYS-POOL"],
+    "SAF-006": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SAF-007": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SAF-008": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SAF-009": ["TC-PHYS-SEA_TRIAL"],
+    "SAF-010": ["TC-HOST-P6-DROPOUT", "TC-PHYS-SEA_TRIAL"],
+    "SAF-011": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-HIL"],
+    "SAF-012": ["TC-HOST-P5-FIRMWARE", "TC-PHYS-POOL"]
+  },
+  "payload_gate": {
+    "firmware_root": "05-embedded-control/firmware",
+    "mission_manager": "08-mission-and-swarm/mission/mission_manager.py",
+    "swarm_adapter": "08-mission-and-swarm/swarm/auv_link.py",
+    "state_machines": "02-architecture/state-machines/state_machines.json",
+    "expected_release_authority": "NONE_LOCAL_SINGLE_GATE_ONLY",
+    "expected_interlocks": 10
+  },
+  "release_manifest": [
+    {
+      "item": "payload_release_authority",
+      "released": false,
+      "note": "Only the on-board single payload gate can energize release; P9 holds no release authority."
+    },
+    {
+      "item": "physical_test_execution",
+      "released": false,
+      "note": "No pressure-chamber, leak, pool, sea-trial, EMC, battery-abuse, vibration, HIL or launch/recovery execution."
+    },
+    {
+      "item": "certification_claim",
+      "released": false,
+      "note": "No certification or class approval is claimed."
+    },
+    {
+      "item": "seaworthiness_claim",
+      "released": false,
+      "note": "No seaworthiness or airworthiness is claimed."
+    },
+    {
+      "item": "operational_release",
+      "released": false,
+      "note": "The vehicle is not released for operational use."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+id,source,area,action,external_party,priority,status,completed
+REG-01,CMP-01,"ABS Rules for Underwater Vehicles (Section 19/20) - AUV design, building, verification, launch and recovery",Engage ABS for a design appraisal plan after the design is frozen.,TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-02,CMP-02,ISO 20682:2026 - AUV digital mission risk and dependability,Map mission functions to the standard in P12 with an independent assessor.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-03,CMP-03,ISO 25451:2026 - Seabed mapping with unmanned marine vehicles,Define the survey data-quality acceptance and validate it on a trial survey.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-04,CMP-04,IEC 61508 - Functional safety lifecycle,"Perform a hazard and risk assessment, select a SIL target and commission an independent assessment.",TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-05,CMP-05,IEC 62443 - Industrial cyber security,"Define zones and conduits, select an SL-T and perform an IEC 62443 gap assessment.",TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-06,CMP-06,IEC 62619 - Battery safety for industrial Li-ion,Run cell and pack abuse and propagation tests in an accredited laboratory.,TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-07,CMP-07,IEC 62133-2 - Portable Li-ion safety,Obtain the cell test reports from the supplier and verify the pack design against them.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-08,CMP-08,UN 38.3 - Battery transport,Commission the UN 38.3 test series and prepare the transport documents.,TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-09,CMP-09,"IEC 60068 series - Temperature, shock, vibration, salt mist and humidity","Define the environmental envelope and test plan, then book a qualified laboratory.",TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-10,CMP-10,IEC 61000-4-2/3/4/5/6 - EMC immunity,Prepare the EMC test plan with the selected limits and book a test house.,TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-11,CMP-11,IEC 60529 - IP ratings and ingress protection,Run an IP test plus a depth-rated pressure and leak test.,TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-12,CMP-12,IPC-6012 / IPC-A-610 - PCB fabrication and assembly,Define the IPC class for the boards and audit the fabrication and assembly house.,TBD - accredited body or laboratory,P3,NOT_STARTED,false
+REG-13,CMP-13,ISO 9001 - Quality management,Assess the quality system against ISO 9001 before a production decision.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-14,CMP-14,COLREG 1972 - Collision avoidance on the surface,Write the surface operations procedure and validate it in a trial.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-15,CMP-15,Limanlar Yonetmeligi (Turkiye) - Seabed and underwater works permits,Engage the port authority for the relevant survey areas.,TBD - accredited body or laboratory,P1,NOT_STARTED,false
+REG-16,CMP-16,ISO 12100 - Machinery risk assessment,"Perform the risk assessment for lifting, recovery and handling equipment.",TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-17,CMP-17,ISO 13849-1 - Safety-related control system performance level,Derive the required PL from the risk assessment and verify the safety-path architecture.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-18,CMP-18,IEC 60812 - FMEA method,Independent review of the FMEA against the standard.,TBD - accredited body or laboratory,P3,NOT_STARTED,false
+REG-19,CMP-19,IEC 61025 - FTA method,Independent review of the fault trees against the standard.,TBD - accredited body or laboratory,P3,NOT_STARTED,false
+REG-20,CMP-20,IEC 60533 / IEC 60945 - Marine EMC,Include marine EMC limits in the test plan.,TBD - accredited body or laboratory,P2,NOT_STARTED,false
+REG-21,CMP-21,ISO 31000 / ISO 10007 - Risk management and configuration,Audit the local risk and configuration process against the standards.,TBD - accredited body or laboratory,P3,NOT_STARTED,false
+REG-22,ACTION-PARTNER,Commercial partnership,Engage a survey operator as the commercial partner and agree the acceptance process.,Survey operator,P1,NOT_STARTED,false
+REG-23,ACTION-INSURANCE-HM,Insurance (hull and machinery),Obtain hull and machinery insurance for the vehicle and support equipment.,Marine insurer,P1,NOT_STARTED,false
+REG-24,ACTION-INSURANCE-LIABILITY,Insurance (liability),Obtain third-party and product liability cover.,Marine insurer,P1,NOT_STARTED,false
+REG-25,ACTION-AUTHORITY-PERMIT,Authority (permit),Apply for the seabed and underwater works permit.,Port authority,P1,NOT_STARTED,false
+REG-26,ACTION-AUTHORITY-TRAFFIC,Authority (traffic),Coordinate with the coast guard and the surface traffic authority for the trial areas.,Coast guard,P1,NOT_STARTED,false
+REG-27,ACTION-LEGAL,Legal review,"Legal review of liability, data protection and export classification of the survey payload.",Legal counsel,P2,NOT_STARTED,false
+REG-28,ACTION-OPERATIONS,Operations,Write and validate the surface operations procedure against COLREG 1972.,Operations manager,P2,NOT_STARTED,false
+REG-29,ACTION-INDEPENDENT-REVIEW,Independent review,"Commission an independent review of the safety case, FMEA, FTA and STRIDE model.",Independent reviewer,P2,NOT_STARTED,false

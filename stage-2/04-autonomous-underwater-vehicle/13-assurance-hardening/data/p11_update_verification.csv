@@ -1,0 +1,7 @@
+envelope_id,case,key_id,key_revoked,firmware_version,installed_version,mac_present,mac_valid,payload_intact,expected_decision,expected_reason,actual_decision,actual_reason,passes
+ENV-01,valid,KEY-A,false,8,7,true,true,true,ACCEPTED,NONE,ACCEPTED,NONE,true
+ENV-02,rollback,KEY-A,false,6,7,true,true,true,REJECTED,ROLLBACK,REJECTED,ROLLBACK,true
+ENV-03,tampered_payload,KEY-A,false,8,7,true,true,false,REJECTED,PAYLOAD_INTEGRITY,REJECTED,PAYLOAD_INTEGRITY,true
+ENV-04,bad_signature,KEY-A,false,8,7,true,false,true,REJECTED,BAD_SIGNATURE,REJECTED,BAD_SIGNATURE,true
+ENV-05,unsigned,KEY-A,false,8,7,false,false,true,REJECTED,UNSIGNED,REJECTED,UNSIGNED,true
+ENV-06,revoked_key,KEY-C,true,8,7,true,true,true,REJECTED,REVOKED_KEY,REJECTED,REVOKED_KEY,true
