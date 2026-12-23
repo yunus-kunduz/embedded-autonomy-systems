@@ -15,6 +15,8 @@ projects under [`stage-1/`](stage-1/README.md) and two integrated vehicle progra
 
 **Hexapod placement simulator:** [embedded-autonomy-systems/simulator/robot](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/robot/) — terrain-adaptive gait, static-margin monitoring and the fail-closed placement gate (host simulation only).
 
+**Crewed swarm mission simulator:** [embedded-autonomy-systems/simulator/aircraft](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/aircraft/) — crew authority modes, swarm coordination and the single fail-closed payload gate with 11 interlocks (host simulation only).
+
 > **Safety and scope**
 >
 > These projects are research/education prototypes, not certified or operational weapon

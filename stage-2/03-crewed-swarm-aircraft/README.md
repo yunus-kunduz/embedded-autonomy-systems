@@ -4,6 +4,8 @@ Stage 2 / Project 03 is a single industrial product baseline for an **unarmed, c
 
 The product targets infrastructure and boundary inspection, mapping, environmental survey, search-and-rescue support, communication relay, and disaster-relief logistics. It is **not a weapon system**, and it carries **no explosive, incendiary, or pyrotechnic payload** and no hidden injury-causing debris.
 
+**Interactive reference:** [Crewed Swarm Mission Simulator](../../docs/simulator/aircraft/) — host-simulation crew authority modes, swarm coordination and the single fail-closed payload gate with 11 interlocks; no real aircraft control.
+
 - **Crew:** at least one pilot-in-command on the flight deck; a mission operator station supports a second crew member.
 - **Control:** crewed manual, augmented, human-in-the-loop (HITL), human-on-the-loop (HOTL), and autonomous contingency modes with always-visible authority.
 - **Swarm:** coordination node for Stage 2 / Project 01 uncrewed aircraft over an authenticated civil datalink; task allocation is advisory to the crew.

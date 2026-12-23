@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive host-reference mission simulator for the Stage 2 / Project 03 crewed swarm aircraft: crew authority modes, swarm coordination, geofenced payload release through a single fail-closed gate with 11 interlocks. Simulation only.">
+<title>Crewed Swarm Aircraft Mission Simulator</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #060b12;
+    --panel: #0b1620;
+    --panel-2: #0f1e2b;
+    --line: #17303f;
+    --line-2: #22475c;
+    --text: #dbe9f2;
+    --muted: #7d98a8;
+    --accent: #37d0c4;
+    --accent-dim: rgba(55, 208, 196, .18);
+    --amber: #f5b350;
+    --danger: #e2574c;
+    --success: #4fc26b;
+    --info: #5aa9e6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(55, 208, 196, .07), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(90, 169, 230, .06), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3 { font-weight: 600; margin: 0; }
+  h1 { font-size: 15px; letter-spacing: .14em; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: var(--mono); }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(15, 30, 43, .92), rgba(11, 22, 32, .92));
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(6px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 42px; height: 42px; flex: none; }
+  .brand .sub { color: var(--muted); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .topbar-spacer { flex: 1; }
+  .status-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px;
+    font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(15, 30, 43, .6);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+  .chip-accent { border-color: rgba(55, 208, 196, .45); color: var(--accent); }
+  .chip-amber { border-color: rgba(245, 179, 80, .45); color: var(--amber); }
+  .chip-danger { border-color: rgba(226, 87, 76, .45); color: var(--danger); }
+  .chip-success { border-color: rgba(79, 194, 107, .45); color: var(--success); }
+  .topbar-actions { display: flex; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--text); cursor: pointer;
+    font-size: 12px; letter-spacing: .03em; transition: border-color .15s, background .15s, opacity .15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn-primary { border-color: rgba(55, 208, 196, .5); background: var(--accent-dim); color: var(--accent); }
+  .btn-danger { border-color: rgba(226, 87, 76, .5); background: rgba(226, 87, 76, .12); color: var(--danger); }
+  .btn-amber { border-color: rgba(245, 179, 80, .5); background: rgba(245, 179, 80, .1); color: var(--amber); }
+  .btn-sm { padding: 4px 9px; font-size: 11px; }
+  .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+  /* ---------- honesty bar ---------- */
+  .honesty-bar {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    padding: 7px 18px; border-bottom: 1px solid var(--line);
+    background: rgba(245, 179, 80, .06); color: var(--amber);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .02em;
+  }
+  .honesty-bar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex: none; }
+
+  /* ---------- layout ---------- */
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(330px, 1fr);
+    gap: 14px; padding: 14px 18px 0; align-items: start;
+  }
+  .lower {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 14px; padding: 14px 18px 20px;
+  }
+  @media (max-width: 1150px) { .layout, .lower { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(15, 30, 43, .65), rgba(11, 22, 32, .65));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    min-width: 0;
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+  }
+  .panel-head .spacer { flex: 1; }
+  .panel-body { padding: 12px 14px; }
+  .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* ---------- map ---------- */
+  .canvas-wrap { position: relative; padding: 10px; }
+  canvas#map { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #08131d; cursor: crosshair; }
+  .hud {
+    position: absolute; inset: 22px; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hud-row { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .hud-box {
+    background: rgba(6, 11, 18, .72); border: 1px solid var(--line-2); border-radius: 8px;
+    padding: 6px 9px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+    display: flex; gap: 14px; flex-wrap: wrap; backdrop-filter: blur(2px);
+  }
+  .hud-box .kv { display: flex; gap: 5px; align-items: baseline; }
+  .hud-box .kv b { color: var(--text); font-size: 13px; }
+  .hud-box .kv span.unit { font-size: 10px; color: var(--muted); }
+  .hud-mode { font-weight: 700; letter-spacing: .1em; }
+  .hud-mode.hitl { color: var(--accent); }
+  .hud-mode.hotl { color: var(--success); }
+  .hud-mode.manual { color: var(--amber); }
+  .hud-mode.contingency { color: var(--danger); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+  .scenario-bar { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 10px 10px; }
+  .scenario-bar .btn { flex: 0 1 auto; }
+
+  /* ---------- telemetry ---------- */
+  .telemetry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tile {
+    border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px;
+    background: rgba(6, 11, 18, .45); min-width: 0;
+  }
+  .tile .label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .tile .value { font-family: var(--mono); font-size: 15px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .value small { font-size: 9px; color: var(--muted); }
+  .tile.warn { border-color: rgba(245, 179, 80, .55); }
+  .tile.warn .value { color: var(--amber); }
+  .tile.bad { border-color: rgba(226, 87, 76, .6); }
+  .tile.bad .value { color: var(--danger); }
+
+  /* ---------- authority ---------- */
+  .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .mode-btn {
+    text-align: left; padding: 8px 9px; border-radius: 8px;
+    border: 1px solid var(--line); background: rgba(6, 11, 18, .4);
+    display: flex; flex-direction: column; gap: 2px; cursor: pointer;
+  }
+  .mode-btn small { color: var(--muted); font-size: 10px; }
+  .mode-btn:hover { border-color: var(--line-2); }
+  .mode-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-dim); }
+  .mode-btn[aria-pressed="true"] strong { color: var(--accent); }
+  .authority-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 9px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* ---------- swarm ---------- */
+  .swarm-row {
+    display: grid; grid-template-columns: 58px 1fr auto; gap: 8px; align-items: center;
+    padding: 7px 0; border-bottom: 1px dashed var(--line);
+  }
+  .swarm-row:last-child { border-bottom: 0; }
+  .swarm-id { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+  .swarm-meta { font-size: 11px; color: var(--muted); }
+  .task-select { display: flex; gap: 4px; flex-wrap: wrap; }
+  .task-select button { padding: 2px 6px; font-size: 10px; border-radius: 5px; }
+
+  /* ---------- payload gate ---------- */
+  .pg-top { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .pg-state { font-family: var(--mono); font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pg-state .badge { border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+  .pg-state .badge.ok { border-color: rgba(79, 194, 107, .5); color: var(--success); }
+  .pg-state .badge.bad { border-color: rgba(226, 87, 76, .55); color: var(--danger); }
+  .pg-state .badge.warn { border-color: rgba(245, 179, 80, .5); color: var(--amber); }
+  .interlocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+  @media (max-width: 720px) { .interlocks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ilock {
+    display: flex; align-items: center; gap: 6px; padding: 4px 7px; border-radius: 6px;
+    border: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+    background: rgba(6, 11, 18, .4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ilock .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); flex: none; }
+  .ilock.pass { border-color: rgba(79, 194, 107, .35); color: var(--text); }
+  .ilock.pass .dot { background: var(--success); box-shadow: 0 0 6px rgba(79, 194, 107, .6); }
+  .ilock.fail { border-color: rgba(226, 87, 76, .45); color: var(--danger); }
+  .ilock.fail .dot { background: var(--danger); }
+  .ilock.pending { border-color: rgba(245, 179, 80, .35); color: var(--amber); }
+  .ilock.pending .dot { background: var(--amber); }
+  .pg-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 11px; align-items: center; }
+  .pg-countdown { font-family: var(--mono); font-size: 12px; color: var(--amber); margin-left: auto; }
+  .pg-result { font-family: var(--mono); font-size: 11px; margin-top: 8px; color: var(--muted); min-height: 16px; }
+  .pg-result.bad { color: var(--danger); }
+  .pg-result.ok { color: var(--success); }
+  .cells { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; }
+  .cell {
+    width: 34px; height: 24px; border-radius: 5px; border: 1px solid var(--line-2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 9.5px; color: var(--muted); background: rgba(6, 11, 18, .4);
+  }
+  .cell.loaded { border-color: rgba(55, 208, 196, .45); color: var(--accent); }
+  .cell.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+  .cell.used { border-color: rgba(226, 87, 76, .4); color: var(--danger); text-decoration: line-through; }
+
+  /* ---------- log ---------- */
+  .log { max-height: 330px; overflow-y: auto; font-family: var(--mono); font-size: 11px; }
+  .log-row { display: grid; grid-template-columns: 62px 70px 1fr; gap: 8px; padding: 4px 2px; border-bottom: 1px dashed rgba(23, 48, 63, .8); align-items: baseline; }
+  .log-row .t { color: var(--muted); }
+  .log-row .tag { font-size: 9.5px; letter-spacing: .05em; color: var(--info); }
+  .log-row .tag.ok { color: var(--success); }
+  .log-row .tag.warn { color: var(--amber); }
+  .log-row .tag.bad { color: var(--danger); }
+  .log-row .msg { color: var(--text); }
+  .log-row:first-child { background: rgba(55, 208, 196, .04); }
+
+  footer { padding: 0 18px 22px; color: var(--muted); font-size: 11px; }
+  footer .mono { color: var(--line-2); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="Crewed swarm aircraft mark" fill="none">
+      <circle cx="24" cy="24" r="21" stroke="#22475c" stroke-width="1.2"/>
+      <path d="M24 8 L27 21 L40 24 L27 27 L24 40 L21 27 L8 24 L21 21 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="3" fill="#37d0c4"/>
+    </svg>
+    <div>
+      <h1>CREWED SWARM AIRCRAFT</h1>
+      <div class="sub">Mission Simulator · Stage 2 / Project 03</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="status-strip">
+    <span class="chip"><b>SIM</b> host reference</span>
+    <span class="chip chip-accent" id="chip-mode">MODE <b>HITL</b></span>
+    <span class="chip" id="chip-link">LINK <b>98%</b></span>
+    <span class="chip" id="chip-clock">T+00:00</span>
+    <a class="chip" href="../">← Simulator index</a>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-primary" id="btn-run" aria-pressed="true">Pause</button>
+    <button class="btn" id="btn-reset">Reset</button>
+  </div>
+</header>
+
+<div class="honesty-bar">
+  <span class="dot"></span>
+  <span>Host-reference simulation only · Not flight evidence · No certification or airworthiness claim · Payload gate is a single fail-closed reference path</span>
+</div>
+
+<main class="layout">
+  <section class="panel" aria-labelledby="map-title">
+    <div class="panel-head">
+      <h2 id="map-title">Mission map</h2>
+      <span class="spacer"></span>
+      <div class="legend">
+        <span><i style="background:#37d0c4"></i>CS-01 crewed</span>
+        <span><i style="background:#5aa9e6"></i>swarm</span>
+        <span><i style="background:#f5b350"></i>site / route</span>
+        <span><i style="background:#e2574c"></i>conflict</span>
+      </div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="map" aria-label="Top-down mission map with the crewed aircraft, swarm, route, geofence and payload release site"></canvas>
+      <div class="hud">
+        <div class="hud-row">
+          <div class="hud-box">
+            <span class="kv"><span class="unit">MODE</span><b class="hud-mode hitl" id="hud-mode">HITL</b></span>
+            <span class="kv"><span class="unit">AUTH</span><b id="hud-auth">CREW</b></span>
+          </div>
+          <div class="hud-box">
+            <span class="kv"><span class="unit">SPD</span><b id="hud-spd">72</b><span class="unit">m/s</span></span>
+            <span class="kv"><span class="unit">ALT</span><b id="hud-alt">1200</b><span class="unit">m</span></span>
+            <span class="kv"><span class="unit">HDG</span><b id="hud-hdg">090</b><span class="unit">°</span></span>
+          </div>
+        </div>
+        <div class="hud-row">
+          <div class="hud-box">
+            <span class="kv"><span class="unit">SEP</span><b id="hud-sep">--</b><span class="unit">m</span></span>
+            <span class="kv"><span class="unit">CG</span><b id="hud-cg">10.44</b><span class="unit">m</span></span>
+            <span class="kv"><span class="unit">FUEL</span><b id="hud-fuel">4900</b><span class="unit">kg</span></span>
+          </div>
+          <div class="hud-box">
+            <span class="kv"><span class="unit">GNSS</span><b id="hud-gnss">OK</b></span>
+            <span class="kv"><span class="unit">PAYLOAD</span><b id="hud-payload">6</b></span>
+            <span class="kv"><span class="unit">GATE</span><b id="hud-gate">SAFE</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scenario-bar" role="group" aria-label="Scenarios">
+      <button class="btn btn-sm" data-scenario="patrol" aria-pressed="true">Patrol</button>
+      <button class="btn btn-sm" data-scenario="sar">SAR supply drop</button>
+      <button class="btn btn-sm" data-scenario="lost_link">Lost link</button>
+      <button class="btn btn-sm" data-scenario="spoof">GNSS spoof</button>
+      <button class="btn btn-sm" data-scenario="interlock">Interlock negative</button>
+      <button class="btn btn-sm" data-scenario="takeover">Crew takeover</button>
+    </div>
+  </section>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="telem-title">
+      <div class="panel-head"><h2 id="telem-title">Flight telemetry</h2></div>
+      <div class="panel-body">
+        <div class="telemetry-grid">
+          <div class="tile"><div class="label">Airspeed</div><div class="value" id="t-spd">72 <small>m/s</small></div></div>
+          <div class="tile"><div class="label">Altitude</div><div class="value" id="t-alt">1200 <small>m</small></div></div>
+          <div class="tile"><div class="label">Heading</div><div class="value" id="t-hdg">090°</div></div>
+          <div class="tile"><div class="label">Link</div><div class="value" id="t-link">98%</div></div>
+          <div class="tile"><div class="label">Min sep</div><div class="value" id="t-sep">-- <small>m</small></div></div>
+          <div class="tile"><div class="label">CG</div><div class="value" id="t-cg">10.44 <small>m</small></div></div>
+          <div class="tile"><div class="label">Mass</div><div class="value" id="t-mass">26000 <small>kg</small></div></div>
+          <div class="tile"><div class="label">Fuel</div><div class="value" id="t-fuel">4900 <small>kg</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="auth-title">
+      <div class="panel-head"><h2 id="auth-title">Crew authority</h2></div>
+      <div class="panel-body">
+        <div class="mode-grid" role="group" aria-label="Authority mode">
+          <button class="mode-btn" data-mode="CREWED_DIRECT" aria-pressed="false"><strong>CREWED DIRECT</strong><small>PIC flies; autonomy off</small></button>
+          <button class="mode-btn" data-mode="AUGMENTED" aria-pressed="false"><strong>AUGMENTED</strong><small>Flight-director cues</small></button>
+          <button class="mode-btn" data-mode="HITL" aria-pressed="true"><strong>HITL</strong><small>Listed actions need approval</small></button>
+          <button class="mode-btn" data-mode="HOTL" aria-pressed="false"><strong>HOTL</strong><small>Executes; crew may intervene</small></button>
+          <button class="mode-btn" data-mode="CONTINGENCY" aria-pressed="false"><strong>CONTINGENCY</strong><small>RTB / descent with override</small></button>
+        </div>
+        <div class="authority-line">
+          <span>AUTHORITY VISIBLE: <b id="auth-visible">CREW</b></span>
+          <span>·</span>
+          <span>TAKEOVER <b id="auth-takeover">--</b></span>
+          <button class="btn btn-sm btn-amber" id="btn-takeover">Take manual control</button>
+        </div>
+        <div class="authority-line">
+          <span>APPROVAL: two-step · 30 s window · expiry = DENY</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="swarm-title">
+      <div class="panel-head"><h2 id="swarm-title">Swarm coordination</h2><span class="spacer"></span><span class="chip" id="swarm-summary">3 nodes</span></div>
+      <div class="panel-body" id="swarm-list"></div>
+    </section>
+  </div>
+</main>
+
+<div class="lower">
+  <section class="panel" aria-labelledby="pg-title">
+    <div class="panel-head">
+      <h2 id="pg-title">Payload gate · single fail-closed path</h2>
+      <span class="spacer"></span>
+      <span class="chip" id="pg-state-chip">STATE <b>SAFE</b></span>
+    </div>
+    <div class="panel-body">
+      <div class="pg-top">
+        <div class="pg-state">
+          <span class="badge" id="pg-arm">SAFE/ARM: SAFE</span>
+          <span class="badge" id="pg-auth">AUTHORITY: HITL</span>
+          <span class="badge" id="pg-latch">LATCH: --</span>
+        </div>
+        <div class="cells" id="cells" aria-label="Payload cells"></div>
+      </div>
+      <div class="interlocks" id="interlocks" aria-label="Release interlocks"></div>
+      <div class="pg-actions">
+        <button class="btn btn-amber btn-sm" id="btn-bay">Bay door: CLOSED</button>
+        <button class="btn btn-primary btn-sm" id="btn-request">Request release</button>
+        <button class="btn btn-primary btn-sm" id="btn-approve" disabled>Approve (step 2)</button>
+        <button class="btn btn-danger btn-sm" id="btn-inhibit">Inhibit</button>
+        <span class="pg-countdown" id="pg-countdown"></span>
+      </div>
+      <div class="pg-result" id="pg-result">Gate idle. Payload release requires surveyed site, two-step crew approval and all 11 interlocks.</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="log-title">
+    <div class="panel-head"><h2 id="log-title">Event log</h2><span class="spacer"></span><button class="btn btn-sm" id="btn-clear-log">Clear</button></div>
+    <div class="panel-body">
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span class="mono">CS-01 · Stage 2 / Project 03</span> · Host-reference kinematic simulation of a crewed swarm coordination node with a single fail-closed payload gate. Simplified physics, no real datalink, no hardware, no HIL, no flight test. Crewed aircraft authority is always visible; the swarm has no release authority.
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  // -------------------------------------------------------------------------
+  // Constants and helpers
+  // -------------------------------------------------------------------------
+  const WORLD = { w: 4000, h: 2600 };
+  const GEOFENCE = { x0: 220, y0: 220, x1: 3780, y1: 2380 };
+  const SITE = { id: "SITE-A", x: 3050, y: 1050, r: 280, verified: true };
+  const BASE = { x: 430, y: 2250 };
+  const ROUTE = [
+    { x: 500, y: 2050, name: "WP-1" },
+    { x: 1150, y: 1600, name: "WP-2" },
+    { x: 2050, y: 1250, name: "WP-3" },
+    { x: 3150, y: 1000, name: "WP-4" },
+    { x: 3400, y: 1750, name: "WP-5" },
+    { x: 2350, y: 2100, name: "WP-6" },
+    { x: 1150, y: 2200, name: "WP-7" }
+  ];
+  const RELAY = { x: 2250, y: 760 };
+  const MAPPING = { x: 1750, y: 1820 };
+  const HOME = { x: 380, y: 1950 };
+  const INTERLOCKS = [
+    ["crew_approval", "CREW APPROVAL"],
+    ["site_friendly", "SITE FRIENDLY"],
+    ["envelope", "ENVELOPE"],
+    ["inventory_lock", "INVENTORY LOCK"],
+    ["mass_cg", "MASS / CG"],
+    ["authority", "AUTHORITY"],
+    ["link", "LINK"],
+    ["health", "HEALTH"],
+    ["bay_door", "BAY DOOR"],
+    ["area_clear", "AREA CLEAR"],
+    ["countdown", "COUNTDOWN"]
+  ];
+  const CELLS = 8;
+  const SEED = 3403;
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const wrapAngle = (a) => {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  };
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const fmt = (v, d) => Number(v).toFixed(d === undefined ? 1 : d);
+  const mmss = (t) => {
+    const m = Math.floor(t / 60);
+    const s = Math.floor(t % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
+  const deg = (rad) => ((rad * 180 / Math.PI) % 360 + 360) % 360;
+  function mulberry32(seed) {
+    return function () {
+      let t = (seed += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // State
+  // -------------------------------------------------------------------------
+  const canvas = $("#map");
+  const ctx = canvas.getContext("2d");
+  let state = null;
+  let raf = 0;
+  let lastTime = 0;
+  let acc = 0;
+  const keys = { left: false, right: false, up: false, down: false };
+  const terrain = (() => {
+    const rnd = mulberry32(SEED);
+    const blobs = [];
+    for (let i = 0; i < 14; i += 1) {
+      blobs.push({
+        x: rnd() * WORLD.w,
+        y: rnd() * WORLD.h,
+        rx: 140 + rnd() * 420,
+        ry: 90 + rnd() * 260,
+        rot: rnd() * Math.PI,
+        tone: rnd()
+      });
+    }
+    return blobs;
+  })();
+
+  function makeDrones() {
+    return [
+      { id: "SW-01", x: HOME.x + 120, y: HOME.y - 60, task: "INSPECT", hdg: 0 },
+      { id: "SW-02", x: HOME.x + 60, y: HOME.y + 90, task: "RELAY", hdg: 0 },
+      { id: "SW-03", x: HOME.x - 40, y: HOME.y - 40, task: "MAP", hdg: 0 }
+    ];
+  }
+
+  function makeCells() {
+    return Array.from({ length: CELLS }, (_, i) => ({
+      id: `C${i + 1}`,
+      loaded: i < 6,
+      used: false
+    }));
+  }
+
+  function resetState(scenario) {
+    const cells = makeCells();
+    state = {
+      scenario,
+      running: true,
+      t: 0,
+      tick: 0,
+      mode: "HITL",
+      wptIndex: 0,
+      trail: [],
+      keys: keys,
+      ac: {
+        x: 700,
+        y: 1950,
+        hdg: -0.35,
+        speed: 72,
+        speedCmd: 72,
+        turnCmd: 0,
+        alt: 1200,
+        fuel: 4900,
+        mass: 26000,
+        cg: 10.44
+      },
+      drones: makeDrones(),
+      swarmDetached: false,
+      link: 0.98,
+      linkLossTimer: 0,
+      gnssQuality: 1,
+      gnssError: 3,
+      health: 1,
+      minSep: 999,
+      conflict: false,
+      conflictTimer: 0,
+      cells,
+      activeCell: 0,
+      payloadRemaining: cells.filter((c) => c.loaded).length,
+      bayOpen: false,
+      areaClearTimer: 0,
+      requested: false,
+      approved: false,
+      approvalTimer: 0,
+      releaseCountdown: null,
+      faultLocked: false,
+      lastLatch: "--",
+      lastResult: "",
+      lastResultKind: "",
+      takeoverMs: null,
+      takeoverModel: null,
+      events: [],
+      releaseCount: 0,
+      forceInterlockNegative: scenario === "interlock",
+      scenarioClock: 0
+    };
+    if (scenario === "interlock") {
+      state.mode = "HITL";
+      state.ac.x = SITE.x + 40;
+      state.ac.y = SITE.y + 30;
+      state.ac.hdg = 1.2;
+      state.bayOpen = false;
+      state.link = 0.2;
+      state.health = 0.55;
+    }
+    if (scenario === "sar") {
+      state.ac.x = SITE.x - 500;
+      state.ac.y = SITE.y + 250;
+      state.ac.hdg = Math.atan2(SITE.y - state.ac.y, SITE.x - state.ac.x);
+      state.bayOpen = true;
+    }
+    if (scenario === "lost_link") {
+      state.ac.x = 1500;
+      state.ac.y = 1400;
+    }
+    if (scenario === "spoof") {
+      state.ac.x = SITE.x - 420;
+      state.ac.y = SITE.y + 180;
+    }
+    if (scenario === "takeover") {
+      state.mode = "HOTL";
+    }
+    state.events = [];
+    logEvent("info", "SIM", `Scenario loaded: ${scenario}. Host-reference kinematic model, no physical evidence.`);
+    logEvent("info", "AUTH", `Authority ${state.mode}; two-step approval, 30 s window, deny on expiry.`);
+    refreshScenarioButtons();
+    updateDom(true);
+  }
+
+  // -------------------------------------------------------------------------
+  // Event log
+  // -------------------------------------------------------------------------
+  function logEvent(kind, tag, msg) {
+    if (!state) return;
+    state.events.unshift({ t: state.t, kind, tag, msg });
+    if (state.events.length > 160) state.events.pop();
+    renderLog();
+  }
+
+  function renderLog() {
+    const log = $("#log");
+    if (!state) return;
+    log.innerHTML = state.events.slice(0, 90).map((e) => {
+      const cls = e.kind === "ok" ? "ok" : e.kind === "warn" ? "warn" : e.kind === "bad" ? "bad" : "";
+      return `<div class="log-row"><span class="t">T+${mmss(e.t)}</span><span class="tag ${cls}">${e.tag}</span><span class="msg">${e.msg}</span></div>`;
+    }).join("");
+  }
+
+  // -------------------------------------------------------------------------
+  // Simulation step
+  // -------------------------------------------------------------------------
+  function step(dt) {
+    state.t += dt;
+    state.scenarioClock += dt;
+    stepScenario(dt);
+    stepAircraft(dt);
+    stepSwarm(dt);
+    stepSensors(dt);
+    stepPayload(dt);
+    state.trail.push({ x: state.ac.x, y: state.ac.y });
+    if (state.trail.length > 420) state.trail.shift();
+    state.tick += 1;
+    if (state.tick % 5 === 0) updateDom(false);
+  }
+
+  function stepScenario(dt) {
+    const s = state.scenario;
+    if (s === "lost_link") {
+      if (state.scenarioClock > 5 && state.link > 0) {
+        state.link = Math.max(0, state.link - dt * 0.25);
+        if (state.link === 0 && !state.linkAnnounced) {
+          state.linkAnnounced = true;
+          logEvent("warn", "LINK", "Command-and-control link lost. Swarm released to its own lost-link plan.");
+          logEvent("warn", "SWARM", "Swarm detached; crewed aircraft retains independent authority.");
+        }
+      }
+      if (state.link < 0.2 && state.mode !== "CONTINGENCY") {
+        state.linkLossTimer += dt;
+        if (state.linkLossTimer > 6) {
+          setMode("CONTINGENCY", true);
+          logEvent("bad", "AUTO", "Deterministic contingency: return to base. Crew override available.");
+        }
+      }
+    } else if (s === "spoof") {
+      if (state.scenarioClock > 4) {
+        state.gnssQuality = Math.max(0.15, state.gnssQuality - dt * 0.12);
+        state.gnssError = Math.min(35, state.gnssError + dt * 4);
+        if (!state.spoofAnnounced && state.gnssError > 12) {
+          state.spoofAnnounced = true;
+          logEvent("warn", "GNSS", "Position innovation rising: integrity alert. Site verification not trusted while uncertainty is high.");
+        }
+      }
+    } else if (s === "takeover" && state.scenarioClock > 2 && !state.takeoverPrompted) {
+      state.takeoverPrompted = true;
+      logEvent("warn", "CREW", "Autopilot mismatch injected. Take manual control to measure takeover latency.");
+    }
+  }
+
+  function stepAircraft(dt) {
+    const ac = state.ac;
+    if (state.mode === "CREWED_DIRECT") {
+      ac.turnCmd = (keys.left ? -1 : 0) + (keys.right ? 1 : 0);
+      ac.speedCmd = clamp(ac.speedCmd + (keys.up ? 18 : keys.down ? -18 : 0) * dt, 42, 105);
+    } else if (state.mode === "CONTINGENCY") {
+      const desired = Math.atan2(BASE.y - ac.y, BASE.x - ac.x);
+      ac.turnCmd = clamp(wrapAngle(desired - ac.hdg) * 2.2, -1, 1);
+      ac.speedCmd = 84;
+    } else {
+      let wp = ROUTE[state.wptIndex];
+      if (state.scenario === "sar" || state.scenario === "spoof") wp = SITE;
+      let desired;
+      if (wp === SITE && dist(ac, SITE) < SITE.r * 0.7) {
+        desired = Math.atan2(SITE.y - ac.y, SITE.x - ac.x) + Math.PI / 2;
+        ac.speedCmd = 62;
+      } else {
+        desired = Math.atan2(wp.y - ac.y, wp.x - ac.x);
+        ac.speedCmd = 74;
+      }
+      ac.turnCmd = clamp(wrapAngle(desired - ac.hdg) * 2.0, -1, 1);
+      if (wp !== SITE && dist(ac, wp) < 55) {
+        state.wptIndex = (state.wptIndex + 1) % ROUTE.length;
+      }
+    }
+    const maxTurn = state.mode === "CREWED_DIRECT" ? 0.55 : 0.32;
+    ac.hdg = wrapAngle(ac.hdg + ac.turnCmd * maxTurn * dt);
+    ac.speed = clamp(ac.speed + clamp(ac.speedCmd - ac.speed, -6 * dt, 6 * dt), 40, 110);
+    ac.x += Math.cos(ac.hdg) * ac.speed * dt;
+    ac.y += Math.sin(ac.hdg) * ac.speed * dt;
+    ac.alt = 1200 + Math.sin(state.t * 0.12) * 25;
+    ac.fuel = Math.max(0, ac.fuel - ac.speed * 0.0004 * dt);
+    const outside = ac.x < GEOFENCE.x0 || ac.x > GEOFENCE.x1 || ac.y < GEOFENCE.y0 || ac.y > GEOFENCE.y1;
+    if (outside && !state.geofenceWarned) {
+      state.geofenceWarned = true;
+      logEvent("bad", "GEOFENCE", "Predicted geofence breach: containment over mission, RTB is prioritized.");
+    }
+    if (!outside) state.geofenceWarned = false;
+    if (outside) {
+      const desired = Math.atan2(BASE.y - ac.y, BASE.x - ac.x);
+      ac.hdg = wrapAngle(ac.hdg + clamp(wrapAngle(desired - ac.hdg), -1, 1) * 0.5 * dt);
+    }
+    ac.x = clamp(ac.x, 40, WORLD.w - 40);
+    ac.y = clamp(ac.y, 40, WORLD.h - 40);
+  }
+
+  function steerDrone(drone, target, speed, dt) {
+    const desired = Math.atan2(target.y - drone.y, target.x - drone.x);
+    drone.hdg = wrapAngle(drone.hdg + clamp(wrapAngle(desired - drone.hdg), -1, 1) * 1.2 * dt);
+    const d = dist(drone, target);
+    const v = d < 30 ? 0 : speed;
+    drone.x += Math.cos(drone.hdg) * v * dt;
+    drone.y += Math.sin(drone.hdg) * v * dt;
+  }
+
+  function stepSwarm(dt) {
+    const ac = state.ac;
+    const offsets = [
+      { x: -90, y: -70 },
+      { x: -90, y: 70 },
+      { x: -180, y: 0 }
+    ];
+    state.drones.forEach((d, i) => {
+      let target;
+      if (state.swarmDetached) target = HOME;
+      else if (d.task === "RELAY") target = RELAY;
+      else if (d.task === "MAP") target = MAPPING;
+      else target = { x: ac.x + offsets[i].x, y: ac.y + offsets[i].y };
+      steerDrone(d, target, 62, dt);
+    });
+    let min = Infinity;
+    const nodes = [ac, ...state.drones];
+    for (let i = 0; i < nodes.length; i += 1) {
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        min = Math.min(min, dist(nodes[i], nodes[j]));
+      }
+    }
+    state.minSep = min;
+    state.conflict = min < 50;
+    if (state.conflict) {
+      state.conflictTimer += dt;
+      if (state.conflictTimer > 3 && !state.conflictAnnounced) {
+        state.conflictAnnounced = true;
+        logEvent("bad", "SEP", `Separation conflict: ${fmt(min, 0)} m below the 50 m limit. Break-safe advised.`);
+      }
+    } else {
+      state.conflictTimer = 0;
+      state.conflictAnnounced = false;
+    }
+  }
+
+  function stepSensors(dt) {
+    if (state.scenario === "interlock") {
+      state.link = 0.2;
+      state.health = Math.min(state.health, 0.4);
+    } else if (state.scenario !== "lost_link") {
+      state.link = clamp(0.98 + Math.sin(state.t * 0.5) * 0.01, 0, 1);
+    }
+    if (state.scenario !== "spoof") {
+      state.gnssError = 3;
+      state.gnssQuality = 1;
+    }
+    state.health = clamp(state.health - (state.conflict ? dt * 0.02 : 0), 0, 1);
+  }
+
+  function evaluateInterlocks() {
+    const ac = state.ac;
+    const inSite = dist(ac, SITE) <= SITE.r;
+    const cell = state.cells[state.activeCell];
+    const siteOk = inSite && SITE.verified && state.gnssError < 20 && !state.swarmDetached;
+    const values = {
+      crew_approval: state.requested && state.approved,
+      site_friendly: siteOk,
+      envelope: ac.speed >= 50 && ac.speed <= 90 && ac.alt >= 400 && ac.alt <= 2500,
+      inventory_lock: Boolean(cell && cell.loaded && !cell.used),
+      mass_cg: ac.cg >= 9.8 && ac.cg <= 12.0,
+      authority: state.mode === "HITL" || state.mode === "HOTL",
+      link: state.link >= 0.5,
+      health: state.health > 0.5,
+      bay_door: state.bayOpen,
+      area_clear: state.areaClearTimer >= 2,
+      countdown: state.releaseCountdown !== null && state.releaseCountdown <= 0
+    };
+    const reasons = {
+      crew_approval: "APPROVAL",
+      site_friendly: inSite ? "SITE" : "OUTSIDE_SITE",
+      envelope: "ENVELOPE",
+      inventory_lock: "INVENTORY",
+      mass_cg: "MASS_CG",
+      authority: "AUTHORITY",
+      link: "LINK",
+      health: "HEALTH",
+      bay_door: "BAY",
+      area_clear: "AREA",
+      countdown: "COUNTDOWN"
+    };
+    return { values, reasons, inSite };
+  }
+
+  function stepPayload(dt) {
+    const ac = state.ac;
+    state.payloadState = evaluateInterlocks();
+    const inSite = dist(ac, SITE) <= SITE.r;
+    const dronesNear = state.drones.some((d) => dist(d, SITE) < 90);
+    if (inSite && !dronesNear && ac.speed < 90) state.areaClearTimer += dt;
+    else state.areaClearTimer = 0;
+
+    if (state.requested && !state.approved) {
+      state.approvalTimer -= dt;
+      if (state.approvalTimer <= 0) {
+        state.requested = false;
+        state.approvalTimer = 0;
+        setResult("DENIED: approval window expired (default DENY). No energy applied.", "bad");
+        logEvent("bad", "GATE", "Two-step approval expired: release denied by default, zero energy.");
+        updateDom(true);
+      }
+    }
+    if (state.releaseCountdown !== null) {
+      state.releaseCountdown -= dt;
+      if (state.releaseCountdown <= 0) {
+        attemptRelease();
+      }
+    }
+  }
+
+  function attemptRelease() {
+    const { values, reasons } = evaluateInterlocks();
+    const failed = INTERLOCKS.filter(([key]) => !values[key]).map(([key]) => reasons[key]);
+    state.releaseCountdown = null;
+    if (failed.length === 0) {
+      doRelease();
+    } else {
+      setResult(`DENIED: ${failed.join(", ")}. Zero release energy.`, "bad");
+      logEvent("bad", "GATE", `Release denied: ${failed.join(", ")}. Zero energy, latch unchanged.`);
+      state.approved = false;
+      state.requested = false;
+    }
+    updateDom(true);
+  }
+
+  function doRelease() {
+    const cell = state.cells[state.activeCell];
+    if (!cell || !cell.loaded || cell.used) return;
+    cell.used = true;
+    state.payloadRemaining -= 1;
+    state.releaseCount++;
+    state.lastLatch = `0x${(1 << state.activeCell).toString(16).padStart(2, "0").toUpperCase()}`;
+    state.ac.mass -= 250;
+    state.ac.cg = clamp(state.ac.cg - 0.025, 9.8, 12.0);
+    const next = state.cells.findIndex((c) => c.loaded && !c.used);
+    state.activeCell = next >= 0 ? next : state.activeCell;
+    state.requested = false;
+    state.approved = false;
+    state.approvalTimer = 0;
+    setResult(`RELEASED one payload from ${cell.id}. Latch ${state.lastLatch}. Inventory ${state.payloadRemaining}. New approval required for the next release.`, "ok");
+    logEvent("ok", "GATE", `Release ${state.releaseCount}: ${cell.id} released, latch ${state.lastLatch}, mass ${state.ac.mass} kg, CG ${fmt(state.ac.cg, 2)} m.`);
+    if (state.payloadRemaining === 0) {
+      state.faultLocked = true;
+      logEvent("warn", "GATE", "Inventory empty: gate locked out until a new configuration and approval cycle.");
+    }
+  }
+
+  function setResult(text, kind) {
+    state.lastResult = text;
+    state.lastResultKind = kind || "";
+    const el = $("#pg-result");
+    el.textContent = text;
+    el.className = `pg-result ${kind || ""}`;
+  }
+
+  function setMode(mode, automatic) {
+    const previous = state.mode;
+    state.mode = mode;
+    if (mode === "CREWED_DIRECT" && previous !== "CREWED_DIRECT") {
+      const load = state.conflict ? 0.13 : 0.05;
+      state.takeoverModel = clamp(0.18 + load + (previous === "HOTL" ? 0.02 : 0), 0, 1);
+      state.takeoverMs = performance.now();
+      logEvent("warn", "AUTH", `Crew takeover: authority transferred to PIC. Modelled latency ${fmt(state.takeoverModel, 2)} s (budget 0.30 s).`);
+    } else if (!automatic && mode !== "CREWED_DIRECT") {
+      logEvent("info", "AUTH", `Authority mode set to ${mode}. Crew remains in authority.`);
+    }
+    updateDom(true);
+  }
+
+  // -------------------------------------------------------------------------
+  // DOM updates
+  // -------------------------------------------------------------------------
+  function modeClass(mode) {
+    if (mode === "HITL") return "hitl";
+    if (mode === "HOTL") return "hotl";
+    if (mode === "CONTINGENCY") return "contingency";
+    return "manual";
+  }
+
+  function updateDom(force) {
+    if (!state) return;
+    const ac = state.ac;
+    const p = state.payloadState || evaluateInterlocks();
+    const inSite = dist(ac, SITE) <= SITE.r;
+    $("#chip-clock").textContent = `T+${mmss(state.t)}`;
+    const modeChip = $("#chip-mode");
+    modeChip.innerHTML = `MODE <b>${state.mode}</b>`;
+    modeChip.className = `chip ${state.mode === "HITL" ? "chip-accent" : state.mode === "HOTL" ? "chip-success" : state.mode === "CONTINGENCY" ? "chip-danger" : "chip-amber"}`;
+    const linkChip = $("#chip-link");
+    linkChip.innerHTML = `LINK <b>${Math.round(state.link * 100)}%</b>`;
+    linkChip.className = `chip ${state.link < 0.2 ? "chip-danger" : state.link < 0.5 ? "chip-amber" : ""}`;
+
+    $("#hud-mode").textContent = state.mode;
+    $("#hud-mode").className = `hud-mode ${modeClass(state.mode)}`;
+    $("#hud-auth").textContent = state.mode === "CREWED_DIRECT" ? "PIC" : "CREW";
+    $("#hud-spd").textContent = fmt(ac.speed, 0);
+    $("#hud-alt").textContent = fmt(ac.alt, 0);
+    $("#hud-hdg").textContent = String(Math.round(deg(ac.hdg))).padStart(3, "0");
+    $("#hud-sep").textContent = fmt(state.minSep, 0);
+    $("#hud-cg").textContent = fmt(ac.cg, 2);
+    $("#hud-fuel").textContent = fmt(ac.fuel, 0);
+    $("#hud-gnss").textContent = state.gnssError > 20 ? "ALERT" : "OK";
+    $("#hud-payload").textContent = String(state.payloadRemaining);
+    $("#hud-gate").textContent = state.approved ? "ARMED" : state.requested ? "PENDING" : "SAFE";
+
+    const setTile = (id, value) => { $(id).innerHTML = value; };
+    setTile("#t-spd", `${fmt(ac.speed, 0)} <small>m/s</small>`);
+    setTile("#t-alt", `${fmt(ac.alt, 0)} <small>m</small>`);
+    setTile("#t-hdg", `${String(Math.round(deg(ac.hdg))).padStart(3, "0")}°`);
+    setTile("#t-link", `${Math.round(state.link * 100)}%`);
+    setTile("#t-sep", `${fmt(state.minSep, 0)} <small>m</small>`);
+    setTile("#t-cg", `${fmt(ac.cg, 2)} <small>m</small>`);
+    setTile("#t-mass", `${fmt(ac.mass, 0)} <small>kg</small>`);
+    setTile("#t-fuel", `${fmt(ac.fuel, 0)} <small>kg</small>`);
+    const sepTile = $("#t-sep").closest(".tile");
+    sepTile.className = `tile ${state.conflict ? "bad" : ""}`;
+    const linkTile = $("#t-link").closest(".tile");
+    linkTile.className = `tile ${state.link < 0.2 ? "bad" : state.link < 0.5 ? "warn" : ""}`;
+
+    $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    $("#auth-visible").textContent = state.mode === "CREWED_DIRECT" ? "PIC" : "CREW";
+    $("#auth-takeover").textContent = state.takeoverModel === null ? "--" : `${fmt(state.takeoverModel, 2)} s`;
+
+    renderSwarm();
+    renderPayload(force);
+  }
+
+  function renderSwarm() {
+    const list = $("#swarm-list");
+    const tasks = ["INSPECT", "RELAY", "MAP", "DROP"];
+    list.innerHTML = state.drones.map((d) => `
+      <div class="swarm-row">
+        <span class="swarm-id">${d.id}</span>
+        <div>
+          <div>${d.task} ${state.swarmDetached ? '<span class="chip chip-danger">detached</span>' : ""}</div>
+          <div class="swarm-meta">pos ${fmt(d.x, 0)}, ${fmt(d.y, 0)} m · link ${Math.round(state.link * 100)}%</div>
+        </div>
+        <div class="task-select" role="group" aria-label="Task for ${d.id}">
+          ${tasks.map((t) => `<button class="btn" data-drone="${d.id}" data-task="${t}" aria-pressed="${d.task === t}">${t[0]}</button>`).join("")}
+        </div>
+      </div>`).join("");
+    const delegation = state.payloadRemaining > 3 ? "UNCREWED sufficient" : "CREWED insufficient";
+    $("#swarm-summary").textContent = `${state.drones.length} nodes · ${delegation}`;
+    list.querySelectorAll("[data-drone]").forEach((b) => b.addEventListener("click", () => {
+      const drone = state.drones.find((d) => d.id === b.dataset.drone);
+      if (drone) {
+        drone.task = b.dataset.task;
+        logEvent("info", "SWARM", `${drone.id} task assigned: ${drone.task}. Release authority remains with the crew.`);
+        updateDom(true);
+      }
+    }));
+  }
+
+  function renderPayload(force) {
+    const p = state.payloadState || evaluateInterlocks();
+    const box = $("#interlocks");
+    box.innerHTML = INTERLOCKS.map(([key, label]) => {
+      const pass = p.values[key];
+      const pending = !pass && (key === "crew_approval" || key === "countdown") && (state.requested || state.releaseCountdown !== null);
+      const cls = pass ? "pass" : pending ? "pending" : "fail";
+      return `<div class="ilock ${cls}" title="${label}"><span class="dot"></span>${label}</div>`;
+    }).join("");
+    $("#cells").innerHTML = state.cells.map((c, i) => {
+      const cls = ["cell", c.loaded ? "loaded" : "", c.used ? "used" : "", i === state.activeCell ? "active" : ""].join(" ");
+      return `<div class="${cls}" title="Cell ${c.id}">${c.id}</div>`;
+    }).join("");
+    $("#pg-arm").textContent = `SAFE/ARM: ${state.approved ? "ARMED" : state.requested ? "ARM REQUESTED" : "SAFE"}`;
+    $("#pg-arm").className = `badge ${state.approved ? "warn" : ""}`;
+    $("#pg-auth").textContent = `AUTHORITY: ${state.mode}`;
+    $("#pg-latch").textContent = `LATCH: ${state.lastLatch}`;
+    const chip = $("#pg-state-chip");
+    chip.innerHTML = `STATE <b>${state.releaseCountdown !== null ? "COUNTDOWN" : state.approved ? "ARMED" : state.requested ? "AWAIT APPROVAL" : "SAFE"}</b>`;
+    $("#btn-request").disabled = state.requested || state.releaseCountdown !== null || state.payloadRemaining === 0;
+    $("#btn-approve").disabled = !state.requested || state.approved || state.releaseCountdown !== null;
+    $("#btn-bay").textContent = `Bay door: ${state.bayOpen ? "OPEN" : "CLOSED"}`;
+    $("#btn-bay").classList.toggle("btn-primary", state.bayOpen);
+    $("#pg-countdown").textContent = state.releaseCountdown !== null ? `RELEASE ${state.releaseCountdown.toFixed(1)} s` : state.requested && !state.approved ? `APPROVAL ${state.approvalTimer.toFixed(1)} s` : "";
+    if (force && state.lastResult) {
+      const el = $("#pg-result");
+      el.textContent = state.lastResult;
+      el.className = `pg-result ${state.lastResultKind}`;
+    }
+  }
+
+  function refreshScenarioButtons() {
+    $$("[data-scenario]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scenario === state.scenario)));
+  }
+
+  // -------------------------------------------------------------------------
+  // Rendering
+  // -------------------------------------------------------------------------
+  let view = { scale: 1, ox: 0, oy: 0, w: 0, h: 0 };
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(320, Math.round(rect.width * dpr));
+    canvas.height = Math.max(180, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = rect.width;
+    const h = rect.height;
+    const scale = Math.min(w / WORLD.w, h / WORLD.h) * 0.96;
+    view = { scale, ox: (w - WORLD.w * scale) / 2, oy: (h - WORLD.h * scale) / 2, w, h };
+  }
+
+  const sx = (x) => view.ox + x * view.scale;
+  const sy = (y) => view.oy + y * view.scale;
+
+  function draw() {
+    if (!state) return;
+    const { w, h } = view;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#08131d";
+    ctx.fillRect(0, 0, w, h);
+    drawTerrain();
+    drawGeofence();
+    drawRoute();
+    drawSite();
+    drawTrail();
+    drawDrones();
+    drawAircraft();
+    drawCompass();
+    drawScale();
+  }
+
+  function drawTerrain() {
+    for (const b of terrain) {
+      ctx.save();
+      ctx.translate(sx(b.x), sy(b.y));
+      ctx.rotate(b.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, b.rx * view.scale, b.ry * view.scale, 0, 0, Math.PI * 2);
+      ctx.fillStyle = b.tone > 0.5 ? "rgba(55,208,196,.022)" : "rgba(90,169,230,.022)";
+      ctx.fill();
+      ctx.strokeStyle = b.tone > 0.5 ? "rgba(55,208,196,.05)" : "rgba(90,169,230,.05)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.strokeStyle = "rgba(34,71,92,.32)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= WORLD.w; x += 500) {
+      ctx.beginPath(); ctx.moveTo(sx(x), sy(0)); ctx.lineTo(sx(x), sy(WORLD.h)); ctx.stroke();
+    }
+    for (let y = 0; y <= WORLD.h; y += 500) {
+      ctx.beginPath(); ctx.moveTo(sx(0), sy(y)); ctx.lineTo(sx(WORLD.w), sy(y)); ctx.stroke();
+    }
+  }
+
+  function drawGeofence() {
+    ctx.save();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = "rgba(90,169,230,.42)";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(sx(GEOFENCE.x0), sy(GEOFENCE.y0), (GEOFENCE.x1 - GEOFENCE.x0) * view.scale, (GEOFENCE.y1 - GEOFENCE.y0) * view.scale);
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(90,169,230,.5)";
+    ctx.font = "10px ui-monospace, Menlo, monospace";
+    ctx.fillText("OPERATING GEOFENCE", sx(GEOFENCE.x0) + 8, sy(GEOFENCE.y0) + 14);
+    ctx.restore();
+  }
+
+  function drawRoute() {
+    ctx.save();
+    ctx.strokeStyle = "rgba(245,179,80,.4)";
+    ctx.setLineDash([5, 7]);
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ROUTE.forEach((p, i) => { if (i === 0) ctx.moveTo(sx(p.x), sy(p.y)); else ctx.lineTo(sx(p.x), sy(p.y)); });
+    ctx.closePath();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ROUTE.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(sx(p.x), sy(p.y), 4, 0, Math.PI * 2);
+      ctx.fillStyle = i === state.wptIndex ? "#f5b350" : "rgba(245,179,80,.45)";
+      ctx.fill();
+      ctx.fillStyle = "rgba(245,179,80,.6)";
+      ctx.font = "9px ui-monospace, Menlo, monospace";
+      ctx.fillText(p.name, sx(p.x) + 7, sy(p.y) + 3);
+    });
+    ctx.restore();
+  }
+
+  function drawSite() {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(sx(SITE.x), sy(SITE.y), SITE.r * view.scale, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(245,179,80,.06)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(245,179,80,.55)";
+    ctx.setLineDash([4, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "rgba(245,179,80,.8)";
+    ctx.beginPath();
+    ctx.moveTo(sx(SITE.x) - 7, sy(SITE.y)); ctx.lineTo(sx(SITE.x) + 7, sy(SITE.y));
+    ctx.moveTo(sx(SITE.x), sy(SITE.y) - 7); ctx.lineTo(sx(SITE.x), sy(SITE.y) + 7);
+    ctx.stroke();
+    ctx.fillStyle = "#f5b350";
+    ctx.font = "10px ui-monospace, Menlo, monospace";
+    ctx.fillText(`${SITE.id} · friendly surveyed site`, sx(SITE.x) + 10, sy(SITE.y) - 8);
+    ctx.restore();
+  }
+
+  function drawTrail() {
+    if (state.trail.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = "rgba(55,208,196,.28)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    state.trail.forEach((p, i) => { if (i === 0) ctx.moveTo(sx(p.x), sy(p.y)); else ctx.lineTo(sx(p.x), sy(p.y)); });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawDrones() {
+    state.drones.forEach((d) => {
+      ctx.save();
+      ctx.translate(sx(d.x), sy(d.y));
+      ctx.rotate(d.hdg);
+      ctx.beginPath();
+      ctx.moveTo(8, 0); ctx.lineTo(-5, -5); ctx.lineTo(-2, 0); ctx.lineTo(-5, 5);
+      ctx.closePath();
+      ctx.fillStyle = "#5aa9e6";
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "rgba(125,152,168,.85)";
+      ctx.font = "9px ui-monospace, Menlo, monospace";
+      ctx.fillText(d.id, sx(d.x) + 9, sy(d.y) - 7);
+    });
+  }
+
+  function drawAircraft() {
+    const ac = state.ac;
+    ctx.save();
+    ctx.translate(sx(ac.x), sy(ac.y));
+    ctx.rotate(ac.hdg);
+    // blended wing-body reference icon
+    ctx.beginPath();
+    ctx.moveTo(20, 0);
+    ctx.lineTo(2, -5);
+    ctx.lineTo(-4, -13);
+    ctx.lineTo(-11, -15);
+    ctx.lineTo(-7, -5);
+    ctx.lineTo(-14, -2);
+    ctx.lineTo(-14, 2);
+    ctx.lineTo(-7, 5);
+    ctx.lineTo(-11, 15);
+    ctx.lineTo(-4, 13);
+    ctx.lineTo(2, 5);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(55,208,196,.25)";
+    ctx.strokeStyle = "#37d0c4";
+    ctx.lineWidth = 1.4;
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#37d0c4";
+    ctx.font = "10px ui-monospace, Menlo, monospace";
+    ctx.fillText("CS-01", sx(ac.x) + 14, sy(ac.y) + 16);
+    // nearest separation line
+    let nearest = null;
+    let best = Infinity;
+    state.drones.forEach((d) => { const dd = dist(ac, d); if (dd < best) { best = dd; nearest = d; } });
+    if (nearest) {
+      ctx.save();
+      ctx.strokeStyle = best < 50 ? "rgba(226,87,76,.8)" : "rgba(125,152,168,.35)";
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(sx(ac.x), sy(ac.y));
+      ctx.lineTo(sx(nearest.x), sy(nearest.y));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = best < 50 ? "#e2574c" : "rgba(125,152,168,.8)";
+      ctx.font = "9px ui-monospace, Menlo, monospace";
+      ctx.fillText(`${fmt(best, 0)} m`, (sx(ac.x) + sx(nearest.x)) / 2 + 4, (sy(ac.y) + sy(nearest.y)) / 2 - 4);
+      ctx.restore();
+    }
+  }
+
+  function drawCompass() {
+    const cx = view.w - 44;
+    const cy = 44;
+    ctx.save();
+    ctx.strokeStyle = "rgba(34,71,92,.9)";
+    ctx.fillStyle = "rgba(6,11,18,.6)";
+    ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#7d98a8";
+    ctx.font = "10px ui-monospace, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("N", cx, cy - 12);
+    ctx.fillText("S", cx, cy + 17);
+    ctx.fillText("E", cx + 15, cy + 4);
+    ctx.fillText("W", cx - 15, cy + 4);
+    const hdg = state.ac.hdg;
+    ctx.strokeStyle = "#37d0c4";
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.sin(hdg) * 18, cy - Math.cos(hdg) * 18);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawScale() {
+    const meters = 500;
+    const px = meters * view.scale;
+    const x = 20;
+    const y = view.h - 26;
+    ctx.save();
+    ctx.strokeStyle = "rgba(125,152,168,.7)";
+    ctx.fillStyle = "rgba(125,152,168,.85)";
+    ctx.font = "9px ui-monospace, Menlo, monospace";
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + px, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y - 3); ctx.lineTo(x, y + 3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + px, y - 3); ctx.lineTo(x + px, y + 3); ctx.stroke();
+    ctx.fillText("500 m", x + px / 2 - 14, y - 6);
+    ctx.restore();
+  }
+
+  // -------------------------------------------------------------------------
+  // Actions
+  // -------------------------------------------------------------------------
+  function requestRelease() {
+    if (state.requested || state.releaseCountdown !== null) return;
+    state.requested = true;
+    state.approved = false;
+    state.approvalTimer = 30;
+    setResult("Step 1 recorded: release requested by mission operator. Step 2 (PIC approval) required within 30 s; expiry denies.", "");
+    logEvent("warn", "GATE", "Release requested: two-step approval started, 30 s window, default DENY on expiry.");
+    updateDom(true);
+  }
+
+  function approveRelease() {
+    if (!state.requested || state.approved) return;
+    state.approved = true;
+    state.releaseCountdown = 3;
+    setResult("Step 2 recorded: PIC approved. Release countdown started; interlocks are evaluated at zero.", "");
+    logEvent("warn", "GATE", "PIC approval: release countdown 3 s. Interlocks evaluated at release.");
+    updateDom(true);
+  }
+
+  function inhibitRelease() {
+    const wasActive = state.requested || state.approved || state.releaseCountdown !== null;
+    state.requested = false;
+    state.approved = false;
+    state.releaseCountdown = null;
+    state.approvalTimer = 0;
+    if (wasActive) {
+      setResult("INHIBITED by crew. No release energy.", "bad");
+      logEvent("bad", "GATE", "Release inhibited by crew: no energy, approval cleared.");
+    }
+    updateDom(true);
+  }
+
+  function toggleBay() {
+    state.bayOpen = !state.bayOpen;
+    logEvent("info", "GATE", `Bay door ${state.bayOpen ? "opened" : "closed"}.`);
+    updateDom(true);
+  }
+
+  // -------------------------------------------------------------------------
+  // Loop
+  // -------------------------------------------------------------------------
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (!state) return;
+    const dtReal = lastTime ? Math.min(0.2, (now - lastTime) / 1000) : 0;
+    lastTime = now;
+    if (state.running) {
+      acc += dtReal;
+      const dtFixed = 0.1;
+      let steps = 0;
+      while (acc >= dtFixed && steps < 6) {
+        step(dtFixed);
+        acc -= dtFixed;
+        steps += 1;
+      }
+    }
+    draw();
+  }
+
+  // -------------------------------------------------------------------------
+  // Wiring
+  // -------------------------------------------------------------------------
+  function bind() {
+    $("#btn-run").addEventListener("click", () => {
+      state.running = !state.running;
+      $("#btn-run").textContent = state.running ? "Pause" : "Resume";
+      $("#btn-run").setAttribute("aria-pressed", String(state.running));
+    });
+    $("#btn-reset").addEventListener("click", () => resetState(state.scenario));
+    $$("[data-scenario]").forEach((b) => b.addEventListener("click", () => resetState(b.dataset.scenario)));
+    $$("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode, false)));
+    $("#btn-takeover").addEventListener("click", () => setMode("CREWED_DIRECT", false));
+    $("#btn-request").addEventListener("click", requestRelease);
+    $("#btn-approve").addEventListener("click", approveRelease);
+    $("#btn-inhibit").addEventListener("click", inhibitRelease);
+    $("#btn-bay").addEventListener("click", toggleBay);
+    $("#btn-clear-log").addEventListener("click", () => { state.events = []; renderLog(); });
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "d", "w", "s"].includes(e.key)) e.preventDefault();
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
+      if (e.key === "ArrowUp" || e.key === "w") keys.up = true;
+      if (e.key === "ArrowDown" || e.key === "s") keys.down = true;
+      if (e.key === " ") { e.preventDefault(); $("#btn-run").click(); }
+      if (e.key === "r" || e.key === "R") resetState(state.scenario);
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+      if (e.key === "ArrowUp" || e.key === "w") keys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s") keys.down = false;
+    });
+    window.addEventListener("resize", resizeCanvas);
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left - view.ox) / view.scale;
+      const y = (e.clientY - rect.top - view.oy) / view.scale;
+      if (state.mode === "CREWED_DIRECT") {
+        state.ac.hdg = Math.atan2(y - state.ac.y, x - state.ac.x);
+        logEvent("info", "PIC", "Manual heading command from map click.");
+      }
+    });
+  }
+
+  function init() {
+    bind();
+    resizeCanvas();
+    resetState("patrol");
+    requestAnimationFrame(frame);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
