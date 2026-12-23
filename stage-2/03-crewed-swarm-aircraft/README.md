@@ -4,7 +4,7 @@ Stage 2 / Project 03 is a single industrial product baseline for an **unarmed, c
 
 The product targets infrastructure and boundary inspection, mapping, environmental survey, search-and-rescue support, communication relay, and disaster-relief logistics. It is **not a weapon system**, and it carries **no explosive, incendiary, or pyrotechnic payload** and no hidden injury-causing debris.
 
-**Interactive reference:** [Crewed Swarm Mission Simulator](../../docs/simulator/aircraft/) — host-simulation crew authority modes, per-aircraft swarm AI, defensive threat screening, cockpit and systems views, base selection and the single fail-closed payload gate with 11 interlocks; no real aircraft control.
+**Interactive reference:** [Crewed Swarm Mission Simulator](../../docs/simulator/aircraft/) — host-simulation crew authority modes, per-aircraft swarm AI, drone-carried defensive counter-objects, detailed tailless blended wing-body general arrangement with CNC manufacturing data, cockpit and systems views, base selection and the single fail-closed payload gate with 11 interlocks; no real aircraft control.
 
 **Swarm interoperability:** coordination node of the shared [swarm-core](../swarm-core/) contract; the crewed-brain adapter is [`crewed_brain.py`](08-mission-autonomy-and-crew-station/swarm/crewed_brain.py). See the [swarm ICD](../swarm-core/docs/swarm-icd.md).
 

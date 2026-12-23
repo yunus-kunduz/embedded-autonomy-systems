@@ -76,6 +76,10 @@ Task kinds: `INSPECT MAP RELAY PAYLOAD_DROP HANDOFF RETURN_HOME SCREEN`. Authori
 - The brain detects lost links independently and records them; it never assumes a member is following.
 - On link restoration the member resumes normal operation; the plan is cleared.
 
+## 7.1 Defensive threat priority (simulator reference)
+
+When an inbound threat is declared, every autonomous member suspends its current task and either intercepts the threat or screens the brain. Counter-objects are carried by uncrewed members first; the crewed node is the last resort. The reference simulator demonstrates this behaviour. It is a defensive simulation only: the civil vehicle baseline carries no effector, and the single payload gate remains the only release path.
+
 ## 8. Task allocation
 
 Deterministic scoring over capable members: proximity (500 m scale), link quality, energy and payload availability, tie-broken by member ID. The brain is never allocated a release task. Payload delegation proposes `UNCREWED` when an uncrewed member has enough payload, otherwise `CREWED`; the crew always approves.
