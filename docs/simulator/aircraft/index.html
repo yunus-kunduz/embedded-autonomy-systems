@@ -95,6 +95,25 @@
   }
   .honesty-bar .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); flex: none; }
 
+  /* ---------- command bar ---------- */
+  .command-bar {
+    display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+    padding: 10px 18px; border-bottom: 1px solid var(--line);
+    background: rgba(11, 22, 32, .72);
+  }
+  .cmd-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cmd-label {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); margin-right: 2px;
+  }
+  .quick-hint {
+    padding: 6px 18px; border-bottom: 1px solid var(--line);
+    background: rgba(55, 208, 196, .05);
+    font-size: 11.5px; color: var(--muted);
+  }
+  .quick-hint b { color: var(--text); }
+  .quick-hint .hint-keys { margin-left: 10px; font-family: var(--mono); font-size: 10px; color: var(--line-2); }
+
   /* ---------- layout ---------- */
   .layout {
     display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(340px, 1fr);
@@ -279,6 +298,7 @@
   .pg-result { font-family: var(--mono); font-size: 11px; margin-top: 8px; color: var(--muted); min-height: 16px; }
   .pg-result.bad { color: var(--danger); }
   .pg-result.ok { color: var(--success); }
+  .pg-note { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 5px; opacity: .85; }
   .cells { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; }
   .cell {
     width: 34px; height: 24px; border-radius: 5px; border: 1px solid var(--line-2);
@@ -326,6 +346,43 @@
 
   footer { padding: 0 18px 22px; color: var(--muted); font-size: 11px; }
   footer .mono { color: var(--line-2); }
+
+  /* ---------- help modal ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(3, 7, 11, .72);
+    display: flex; align-items: center; justify-content: center; z-index: 50; padding: 18px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal {
+    width: min(660px, 100%); max-height: 85vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+  }
+  .modal-head h2 { color: var(--text); font-size: 14px; letter-spacing: .06em; }
+  .modal-body { padding: 14px 16px; font-size: 12.5px; color: var(--muted); }
+  .modal-body h3 { margin: 12px 0 4px; color: var(--accent); font-size: 11px; letter-spacing: .1em; }
+  .modal-body ul { margin: 4px 0; padding-left: 18px; }
+  .modal-body li { margin: 3px 0; }
+  .modal-body p { margin: 6px 0; }
+  .modal-body kbd {
+    font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-2);
+    border-radius: 4px; padding: 0 4px; background: var(--panel-2); color: var(--text);
+  }
+
+  /* ---------- compact breakpoints ---------- */
+  @media (max-width: 720px) {
+    .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .topbar { padding: 8px 12px; gap: 8px; }
+    .brand .sub { display: none; }
+    .command-bar { padding: 8px 12px; gap: 10px; }
+    .quick-hint { padding: 6px 12px; font-size: 11px; }
+    .quick-hint .hint-keys { display: block; margin-left: 0; margin-top: 3px; }
+    .layout, .lower { padding-left: 12px; padding-right: 12px; }
+    .gauge-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -343,13 +400,15 @@
   </div>
   <div class="topbar-spacer"></div>
   <div class="status-strip">
-    <span class="chip"><b>SIM</b> host reference</span>
+    <span class="chip chip-amber"><b>SIMULATION ONLY</b></span>
     <span class="chip chip-accent" id="chip-mode">MODE <b>AUTONOMOUS</b></span>
     <span class="chip" id="chip-phase">PHASE <b>GROUND</b></span>
     <span class="chip" id="chip-link">LINK <b>98%</b></span>
     <span class="chip" id="chip-threat">THREAT <b>NONE</b></span>
     <span class="chip" id="chip-clock">T+00:00</span>
-    <a class="chip" href="../">← Simulator index</a>
+    <a class="chip" href="../">← Hybrid-VTOL sim</a>
+    <a class="chip" href="../robot/">Hexapod sim →</a>
+    <button class="chip" id="helpBtn" type="button" aria-haspopup="dialog" title="Help and shortcuts">?</button>
   </div>
   <div class="topbar-actions">
     <button class="btn btn-primary" id="btn-run" aria-pressed="true">Pause</button>
@@ -360,6 +419,41 @@
 <div class="honesty-bar">
   <span class="dot"></span>
   <span>Host-reference simulation only · Not flight evidence · No certification or airworthiness claim · Single fail-closed payload gate · Threat scenarios are defensive only (no weapon, effector, targeting or engagement function)</span>
+</div>
+
+<div class="command-bar" role="toolbar" aria-label="Primary controls">
+  <div class="cmd-group">
+    <span class="cmd-label">Launch / recover</span>
+    <button class="btn btn-sm" data-base="AIRPORT" aria-pressed="true">Airport</button>
+    <button class="btn btn-sm" data-base="CARRIER" aria-pressed="false">Carrier</button>
+    <button class="btn btn-primary" id="btn-launch">Launch</button>
+    <button class="btn" id="btn-rtb">Return to base</button>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Mode</span>
+    <button class="btn btn-sm" data-mode="AUTONOMOUS" aria-pressed="true" title="Autonomous mission; crew supervises">AUTO</button>
+    <button class="btn btn-sm" data-mode="MANUAL" aria-pressed="false" title="Direct control: arrow keys for throttle and bank">MANUAL</button>
+    <button class="btn btn-sm" data-mode="HITL" aria-pressed="false" title="Human in the loop: listed actions require crew approval">HITL</button>
+    <button class="btn btn-sm" data-mode="HOTL" aria-pressed="false" title="Human on the loop: executes within the envelope, crew may intervene">HOTL</button>
+    <button class="btn btn-sm" data-mode="CONTINGENCY" aria-pressed="false" title="Autonomous contingency: return to base with crew override">CONTINGENCY</button>
+    <button class="btn btn-sm btn-amber" id="btn-takeover">Take manual control</button>
+    <span class="chip">AUTHORITY <b id="auth-visible">CREW</b></span>
+    <span class="chip">TAKEOVER <b id="auth-takeover">--</b></span>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Threat</span>
+    <button class="btn btn-sm btn-danger" id="btn-missile">Simulate missile</button>
+    <button class="btn btn-sm btn-amber" id="btn-evade">Defensive maneuver</button>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Payload</span>
+    <button class="btn btn-sm btn-amber" id="btn-bay-quick">Bay: closed</button>
+    <button class="btn btn-sm btn-primary" id="btn-drop-quick" disabled>Drop package</button>
+  </div>
+</div>
+<div class="quick-hint">
+  <b>Quick start:</b> pick Airport or Carrier → <b>Launch</b> → fly the route or add stops → at SITE-A open the bay and press <b>Drop package</b> → <b>Return to base</b>.
+  <span class="hint-keys">↑/↓ throttle · ←/→ bank (auto-enters MANUAL) · Space pause · R reset</span>
 </div>
 
 <main class="layout">
@@ -487,28 +581,8 @@
           <div class="tile"><div class="label">GNSS err</div><div class="value" id="t-gnss">3 <small>m</small></div></div>
           <div class="tile"><div class="label">Load</div><div class="value" id="t-g">1.0 <small>g</small></div></div>
           <div class="tile"><div class="label">Threat TTI</div><div class="value" id="t-tti">--</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="auth-title">
-      <div class="panel-head"><h2 id="auth-title">Crew authority</h2></div>
-      <div class="panel-body">
-        <div class="mode-grid" role="group" aria-label="Authority mode">
-          <button class="mode-btn" data-mode="AUTONOMOUS" aria-pressed="true"><strong>AUTONOMOUS</strong><small>Swarm mission, crew supervises</small></button>
-          <button class="mode-btn" data-mode="MANUAL" aria-pressed="false"><strong>MANUAL</strong><small>PIC flies, throttle &amp; bank</small></button>
-          <button class="mode-btn" data-mode="HITL" aria-pressed="false"><strong>HITL</strong><small>Listed actions need approval</small></button>
-          <button class="mode-btn" data-mode="HOTL" aria-pressed="false"><strong>HOTL</strong><small>Executes; crew may intervene</small></button>
-          <button class="mode-btn" data-mode="CONTINGENCY" aria-pressed="false"><strong>CONTINGENCY</strong><small>RTB / descent with override</small></button>
-        </div>
-        <div class="authority-line">
-          <span>AUTHORITY VISIBLE: <b id="auth-visible">CREW</b></span>
-          <span>·</span>
-          <span>TAKEOVER <b id="auth-takeover">--</b></span>
-          <button class="btn btn-sm btn-amber" id="btn-takeover">Take manual control</button>
-        </div>
-        <div class="authority-line">
-          <span>PAYLOAD APPROVAL: crew authority · expiry = DENY · swarm has no release authority</span>
+          <div class="tile"><div class="label">Base dist</div><div class="value" id="t-base">-- <small>km</small></div></div>
+          <div class="tile"><div class="label">Position</div><div class="value" id="t-pos">--</div></div>
         </div>
       </div>
     </section>
@@ -530,10 +604,7 @@
         <div class="threat-line" style="margin-top:6px">
           <span>ESCORT <b id="threat-escort">SW-01</b></span>
           <span>DECOY <b id="threat-decoy">READY</b></span>
-        </div>
-        <div class="threat-actions">
-          <button class="btn btn-sm btn-danger" id="btn-missile">Simulate inbound missile</button>
-          <button class="btn btn-sm btn-amber" id="btn-evade">Defensive maneuver</button>
+          <span>EVASION <b id="threat-evade">--</b></span>
         </div>
       </div>
     </section>
@@ -564,6 +635,7 @@
         <span class="pg-countdown" id="pg-countdown"></span>
       </div>
       <div class="pg-result" id="pg-result">Gate idle. Payload release requires a surveyed friendly site, crew authority and all 11 interlocks.</div>
+      <div class="pg-note">Host-reference simplification: bay-open acts as the arm proxy in this simulator; the P5 C gate remains the release authority.</div>
     </div>
   </section>
 
@@ -597,14 +669,6 @@
     <div class="panel-head"><h2 id="plan-title">Mission plan &amp; options</h2><span class="spacer"></span><span class="chip" id="plan-base">BASE: AIRPORT</span></div>
     <div class="panel-body">
       <div class="options-row">
-        <span class="group-label">Base</span>
-        <button class="btn btn-sm" data-base="AIRPORT" aria-pressed="true">Airport</button>
-        <button class="btn btn-sm" data-base="CARRIER" aria-pressed="false">Aircraft carrier</button>
-        <span class="spacer" style="flex:1"></span>
-        <button class="btn btn-sm btn-primary" id="btn-launch">Launch</button>
-        <button class="btn btn-sm" id="btn-rtb">Return to base</button>
-      </div>
-      <div class="options-row">
         <span class="group-label">Stops</span>
         <button class="btn btn-sm" id="btn-add-wp" aria-pressed="false">Add stop (click map)</button>
         <button class="btn btn-sm" id="btn-clear-wp">Clear stops</button>
@@ -632,6 +696,39 @@
 <footer>
   <span class="mono">CS-01 · Stage 2 / Project 03</span> · Host-reference kinematic simulation of a crewed swarm coordination node with a single fail-closed payload gate. Simplified physics, no real datalink, no hardware, no HIL, no flight test. Crewed aircraft authority is always visible; the swarm has no release authority. Threat scenarios are defensive simulations only: no weapon, effector, targeting or engagement function is modelled, and the escort performs a simulated decoy maneuver.
 </footer>
+
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <h2 id="helpTitle">Simulator help</h2>
+      <button class="btn btn-sm" id="helpClose">Close</button>
+    </div>
+    <div class="modal-body">
+      <h3>Flight</h3>
+      <ul>
+        <li><kbd>↑</kbd>/<kbd>↓</kbd> throttle, <kbd>←</kbd>/<kbd>→</kbd> bank. Any arrow key instantly hands authority to the PIC (MANUAL).</li>
+        <li><kbd>Space</kbd> pause/resume, <kbd>R</kbd> reset, map click in MANUAL commands a heading.</li>
+        <li>Pick Airport or Carrier and press Launch. The carrier shows an angled deck and a catapult-assisted shot.</li>
+      </ul>
+      <h3>Modes</h3>
+      <ul>
+        <li>AUTO follows the stops; MANUAL is direct control; HITL/HOTL set the payload approval policy; CONTINGENCY executes RTB with crew override.</li>
+      </ul>
+      <h3>Payload gate</h3>
+      <ul>
+        <li>Inside SITE-A, open the bay and press Drop package. Release requires all 11 interlocks; a used cell latches out.</li>
+        <li>The swarm never has release authority. Hand-off drones may block AREA CLEAR; move them away.</li>
+      </ul>
+      <h3>Threat</h3>
+      <ul>
+        <li>Simulate missile starts a defensive inbound track. Every autonomous aircraft suspends its task and either intercepts or screens the brain. A defensive maneuver adds evasion to the terminal miss-distance model.</li>
+        <li>Defensive simulation only: no weapon, targeting or engagement function is modelled.</li>
+      </ul>
+      <h3>Honesty</h3>
+      <p>Host-reference simulation only. No flight, HIL, bench or certification evidence is claimed. No certification or airworthiness claim is made.</p>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -674,6 +771,7 @@
   ];
   const CELLS = 8;
   const SEED = 3403;
+  let selectedCompId = "FCU";
   const MAX_ACCEL = 3.6;       // m/s^2 at full throttle (simplified)
   const DRAG_K = 2.55e-4;      // quadratic drag coefficient
   const MASS_EMPTY = 26000;
@@ -696,6 +794,7 @@
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   };
   const deg = (rad) => ((rad * 180 / Math.PI) % 360 + 360) % 360;
+  const compHdg = (rad) => (deg(rad) + 90) % 360;
   function mulberry32(seed) {
     return function () {
       let t = (seed += 0x6D2B79F5);
@@ -807,15 +906,17 @@
   }
 
   function resetState(scenario) {
-    const b = BASE_TYPES.AIRPORT;
+    const prevBase = state ? state.baseType : "AIRPORT";
+    const b = BASE_TYPES[prevBase];
     const cells = makeCells();
+    Object.keys(keys).forEach((k) => { keys[k] = false; });
     state = {
       scenario,
       running: true,
       t: 0,
       tick: 0,
       mode: "AUTONOMOUS",
-      baseType: "AIRPORT",
+      baseType: prevBase,
       phase: "GROUND",
       throttle: 0,
       throttleCmd: 0,
@@ -832,7 +933,7 @@
       },
       drones: makeDrones(),
       swarmDetached: false,
-      missile: { active: false, x: 0, y: 0, hdg: 0, speed: 260, target: "BRAIN", targetId: "", range: 0, tti: 0, decoyed: false, defeatedAt: null },
+      missile: { active: false, x: 0, y: 0, hdg: 0, speed: 260, target: "BRAIN", targetId: "", range: 0, tti: 0, decoyed: false, defeatedAt: null, terminalEvaluated: false, missDistance: 0, missed: false },
       link: 0.98,
       linkLossTimer: 0,
       gnssQuality: 1,
@@ -845,6 +946,7 @@
       activeCell: 0,
       payloadRemaining: cells.filter((c) => c.loaded).length,
       bayOpen: false,
+      inhibited: false,
       areaClearTimer: 0,
       dropCountdown: null,
       faultLocked: false,
@@ -904,8 +1006,15 @@
     refreshScenarioButtons();
     refreshBaseButtons();
     renderWaypoints();
+    syncRunButton();
     updateDom(true);
+    selectComponent(selectedCompId);
     if (scenario === "missile") spawnMissile();
+  }
+
+  function syncRunButton() {
+    $("#btn-run").textContent = state.running ? "Pause" : "Resume";
+    $("#btn-run").setAttribute("aria-pressed", String(state.running));
   }
 
   // -------------------------------------------------------------------------
@@ -954,6 +1063,7 @@
         state.link = Math.max(0, state.link - dt * 0.25);
         if (state.link === 0 && !state.linkAnnounced) {
           state.linkAnnounced = true;
+          state.swarmDetached = true;
           logEvent("warn", "LINK", "Command-and-control link lost. Swarm released to its own lost-link plan.");
           logEvent("warn", "SWARM", "Each autonomous aircraft now executes its own lost-link decision; the brain aircraft retains crew authority.");
         }
@@ -1002,13 +1112,18 @@
     if (manual) {
       state.throttleCmd = clamp(state.throttleCmd + ((keys.up ? 1 : 0) - (keys.down ? 1 : 0)) * 0.55 * dt, 0, 1);
     } else if (state.rtb || state.mode === "CONTINGENCY") {
-      state.throttleCmd = 0.78;
+      const dBase = dist(ac, b);
+      state.throttleCmd = dBase < 1400
+        ? clamp((DRAG_K * ac.speed * ac.speed + (55 - ac.speed) * 0.4) / MAX_ACCEL, 0, 1)
+        : 0.72;
     } else {
-      const targetSpeed = state.phase === "TAKEOFF_ROLL" ? 90 : 75;
+      const nearSite = dist(ac, SITE) < 700;
+      const targetSpeed = state.phase === "TAKEOFF_ROLL" ? 90 : nearSite ? 58 : 68;
       state.throttleCmd = clamp((DRAG_K * ac.speed * ac.speed + (targetSpeed - ac.speed) * 0.2) / MAX_ACCEL, 0, 1);
     }
     state.throttle = clamp(state.throttle + (state.throttleCmd - state.throttle) * 1.5 * dt, 0, 1);
-    const accel = state.throttle * MAX_ACCEL - DRAG_K * ac.speed * ac.speed - (state.phase === "TAKEOFF_ROLL" ? 0 : 0.15);
+    const fuelScale = ac.fuel > 0 ? 1 : 0;
+    const accel = state.throttle * MAX_ACCEL * fuelScale - DRAG_K * ac.speed * ac.speed - (state.phase === "TAKEOFF_ROLL" ? 0 : 0.15);
     ac.speed = clamp(ac.speed + accel * dt, 0, 128);
 
     let desired;
@@ -1016,21 +1131,37 @@
       desired = Math.atan2(b.y - ac.y, b.x - ac.x);
     } else if (state.phase === "TAKEOFF_ROLL") {
       desired = b.hdg;
-    } else if ((state.scenario === "sar" || state.scenario === "spoof") && state.payloadRemaining > 0 && dist(ac, SITE) < SITE.r * 0.7) {
-      desired = Math.atan2(SITE.y - ac.y, SITE.x - ac.x) + Math.PI / 2;
     } else {
-      const tp = targetPoint();
-      desired = Math.atan2(tp.y - ac.y, tp.x - ac.x);
+      const siteMission = (state.scenario === "sar" || state.scenario === "spoof") && state.payloadRemaining > 0 && !state.rtb;
+      if (siteMission && dist(ac, SITE) < SITE.r * 0.9) {
+        desired = ac.hdg; // fly straight through the surveyed site
+      } else if (siteMission) {
+        desired = Math.atan2(SITE.y - ac.y, SITE.x - ac.x);
+      } else {
+        const tp = targetPoint();
+        desired = Math.atan2(tp.y - ac.y, tp.x - ac.x);
+      }
     }
 
     if (manual) {
       const bankTarget = ((keys.right ? 1 : 0) - (keys.left ? 1 : 0)) * 0.62;
       ac.bank = lerp(ac.bank, bankTarget, 1 - Math.exp(-2.4 * dt));
     } else {
-      const bankTarget = clamp(wrapAngle(desired - ac.hdg) * 1.5, -0.62, 0.62);
+      const err = wrapAngle(desired - ac.hdg);
+      const bankTarget = Math.abs(err) < 0.03 ? 0 : clamp(err * 0.9, -0.85, 0.85);
       ac.bank = lerp(ac.bank, bankTarget, 1 - Math.exp(-2.2 * dt));
     }
-    const turnRate = clamp(9.81 * Math.tan(ac.bank) / Math.max(ac.speed, 30), -0.55, 0.55);
+    if (state.evadeTimer > 0) {
+      ac.bank = lerp(ac.bank, 0.72, 1 - Math.exp(-3.2 * dt));
+    }
+    let turnRate;
+    if (state.rtb || state.mode === "CONTINGENCY") {
+      // Simplified approach autopilot: bounded heading capture to the recovery base.
+      const err = wrapAngle(Math.atan2(b.y - ac.y, b.x - ac.x) - ac.hdg);
+      turnRate = clamp(err * 1.2, -0.4, 0.4);
+    } else {
+      turnRate = clamp(9.81 * Math.tan(ac.bank) / Math.max(ac.speed, 30), -0.55, 0.55);
+    }
     ac.hdg = wrapAngle(ac.hdg + turnRate * dt);
     ac.gLoad = 1 / Math.max(0.35, Math.cos(ac.bank));
 
@@ -1055,25 +1186,41 @@
 
     if (!state.rtb && state.phase === "AIRBORNE" && state.waypoints.length) {
       const tp = targetPoint();
-      if (dist(ac, tp) < 80 && tp !== SITE && tp !== b) {
-        state.wpIndex = (state.wpIndex + 1) % state.waypoints.length;
+      if (tp !== SITE && tp !== b) {
+        const dWp = dist(ac, tp);
+        const bearingToWp = Math.atan2(tp.y - ac.y, tp.x - ac.x);
+        const passed = Math.abs(wrapAngle(bearingToWp - ac.hdg)) > Math.PI / 2;
+        if (dWp < 480 && (dWp < 170 || passed)) {
+          state.wpIndex = (state.wpIndex + 1) % state.waypoints.length;
+        }
       }
     }
-    if (state.rtb && state.phase === "AIRBORNE" && dist(ac, b) < 260 && ac.speed < 78) {
+    if ((state.rtb || state.mode === "CONTINGENCY") && state.phase === "AIRBORNE" && dist(ac, b) < 350 && ac.speed < 85) {
       state.phase = "LANDED";
       state.rtb = false;
       ac.speed = 0;
       ac.alt = 0;
+      ac.vs = 0;
+      ac.pitch = 0;
       ac.bank = 0;
       state.throttleCmd = 0;
       logEvent("ok", "FLIGHT", `Landed at ${b.label}. Mission summary: ${state.releaseCount} release(s), ${state.payloadRemaining} payload(s) remaining.`);
     }
 
     ac.fuel = Math.max(0, ac.fuel - (0.02 + 0.00025 * ac.speed * ac.speed) * dt * 4);
+    if (ac.fuel < 800 && !state.fuelWarned) {
+      state.fuelWarned = true;
+      logEvent("warn", "FUEL", "Fuel below 800 kg: reserve warning, return to base advised.");
+    }
+    if (ac.fuel <= 0 && !state.fuelOut) {
+      state.fuelOut = true;
+      logEvent("bad", "FUEL", "Fuel exhausted: thrust unavailable, glide and land.");
+    }
     const outside = ac.x < GEOFENCE.x0 || ac.x > GEOFENCE.x1 || ac.y < GEOFENCE.y0 || ac.y > GEOFENCE.y1;
     if (outside && !state.geofenceWarned) {
       state.geofenceWarned = true;
-      logEvent("bad", "GEOFENCE", "Predicted geofence breach: containment over mission, RTB is prioritized.");
+      state.rtb = true;
+      logEvent("bad", "GEOFENCE", "Geofence breach: containment over mission. Return to base commanded.");
     }
     if (!outside) state.geofenceWarned = false;
     if (ac.speed < 50 && state.phase === "AIRBORNE" && !state.stallAnnounced) {
@@ -1099,18 +1246,22 @@
         decision = "AI: lost link → own return-home plan; brain handover not required";
       } else {
         d.status = d.decoy ? "ACTIVE" : "DECOY_SPENT";
-        if (d.task === "ESCORT") {
-          if (m.active && m.targetId === d.id) {
-        target = { x: d.x + (d.x - ac.x) * 2, y: d.y + (d.y - ac.y) * 2 };
-        decision = "AI: decoying threat away from brain · autonomous divert";
-      } else if (m.active && !m.decoyed) {
-            const threatBearing = Math.atan2(m.y - ac.y, m.x - ac.x);
-            target = { x: ac.x + Math.cos(threatBearing) * 190, y: ac.y + Math.sin(threatBearing) * 190 };
-            decision = `AI: screening threat ${String(Math.round(deg(threatBearing))).padStart(3, "0")}° · range ${fmt(m.range, 0)} m · keep brain clear`;
+        const screeners = state.drones
+          .filter((x) => x.decoy && x.status === "ACTIVE")
+          .sort((a, b) => dist(a, m) - dist(b, m));
+        const primaryId = m.active && screeners[0] ? screeners[0].id : "";
+        if (m.active && d.decoy && d.status === "ACTIVE") {
+          if (d.id === primaryId) {
+            target = { x: m.x + Math.cos(m.hdg) * 130, y: m.y + Math.sin(m.hdg) * 130 };
+            decision = `AI: THREAT PRIORITY · intercept missile ${fmt(m.range, 0)} m · ${d.task} suspended`;
           } else {
-            target = { x: ac.x + Math.cos(brainHdg) * 180, y: ac.y + Math.sin(brainHdg) * 180 };
-            decision = `AI: forward screen · brain ${String(Math.round(deg(brainHdg))).padStart(3, "0")}° · formation hold`;
+            const threatBearing = Math.atan2(m.y - ac.y, m.x - ac.x);
+            target = { x: ac.x + Math.cos(threatBearing) * 260, y: ac.y + Math.sin(threatBearing) * 260 };
+            decision = `AI: THREAT PRIORITY · screen brain · ${d.task} suspended`;
           }
+        } else if (d.task === "ESCORT") {
+          target = { x: ac.x + Math.cos(brainHdg) * 180, y: ac.y + Math.sin(brainHdg) * 180 };
+          decision = `AI: forward screen · brain ${String(Math.round(compHdg(brainHdg))).padStart(3, "0")}° · formation hold`;
         } else if (d.task === "RELAY") {
           const relay = { x: RELAY.x, y: RELAY.y };
           if (dist(relay, brain) > 800) relay.x = lerp(relay.x, brain.x - 500, 0.3);
@@ -1122,18 +1273,18 @@
           decision = `AI: survey pattern · quality ${Math.round(state.gnssQuality * 100)}% · separation ${fmt(dist(d, brain), 0)} m`;
         } else if (d.task === "INSPECT") {
           target = { x: ac.x + Math.cos(brainHdg + 0.8) * 220, y: ac.y + Math.sin(brainHdg + 0.8) * 220 };
-          decision = `AI: inspect corridor · brain heading ${String(Math.round(deg(brainHdg))).padStart(3, "0")}°`;
+          decision = `AI: inspect corridor · brain heading ${String(Math.round(compHdg(brainHdg))).padStart(3, "0")}°`;
         } else {
           target = SITE;
-          decision = `AI: proceed to surveyed site · clearance ${fmt(dist(d, SITE), 0)} m`;
+          decision = `AI: payload hand-off station · no release authority · clearance ${fmt(dist(d, SITE), 0)} m`;
         }
-        if (dist(d, brain) < 60) {
+        if (!(m.active && d.decoy) && dist(d, brain) < 60) {
           target = { x: d.x + (d.x - ac.x) * 2, y: d.y + (d.y - ac.y) * 2 };
           decision = "AI: yield · minimum separation with brain";
         }
       }
       d.ai = decision;
-      steerDrone(d, target, 64, dt);
+      steerDrone(d, target, m.active && d.decoy ? 88 : 64, dt);
     });
 
     let min = Infinity;
@@ -1168,23 +1319,33 @@
 
   function spawnMissile() {
     if (state.missile.active) return;
+    if (state.phase === "GROUND" || state.phase === "LANDED") {
+      logEvent("warn", "THREAT", "Threat simulation requires an airborne aircraft. Launch first.");
+      return;
+    }
     const ac = state.ac;
     const bearing = ac.hdg + Math.PI * 0.8;
     const start = 2300;
+    const startX = clamp(ac.x + Math.cos(bearing) * start, 120, WORLD.w - 120);
+    const startY = clamp(ac.y + Math.sin(bearing) * start, 120, WORLD.h - 120);
+    const startRange = dist({ x: startX, y: startY }, ac);
     state.missile = {
       active: true,
-      x: ac.x + Math.cos(bearing) * start,
-      y: ac.y + Math.sin(bearing) * start,
-      hdg: bearing + Math.PI,
+      x: startX,
+      y: startY,
+      hdg: Math.atan2(ac.y - startY, ac.x - startX),
       speed: 250,
       target: "BRAIN",
       targetId: "",
-      range: start,
-      tti: start / 250,
+      range: startRange,
+      tti: startRange / 250,
       decoyed: false,
-      defeatedAt: null
+      defeatedAt: null,
+      terminalEvaluated: false,
+      missDistance: 0,
+      missed: false
     };
-    logEvent("bad", "THREAT", `Simulated inbound missile track ${String(Math.round(deg(bearing))).padStart(3, "0")}° at ${fmt(start, 0)} m. Defensive only: escort screening available.`);
+    logEvent("bad", "THREAT", `Simulated inbound missile track ${String(Math.round(compHdg(bearing))).padStart(3, "0")}° at ${fmt(startRange, 0)} m. Defensive only: autonomous escort screening available.`);
   }
 
   function stepMissile(dt) {
@@ -1193,14 +1354,33 @@
     const target = m.target === "BRAIN" ? state.ac : state.drones.find((d) => d.id === m.targetId) || state.ac;
     m.range = dist(m, target);
     m.tti = m.range / m.speed;
+    m.speed = state.evadeTimer > 0 ? 215 : 250;
+    if (m.target === "BRAIN" && m.range < 150 && !m.terminalEvaluated) {
+      m.terminalEvaluated = true;
+      const screened = state.drones.some((d) => d.decoy && dist(d, m) < 500);
+      const evading = state.evadeTimer > 0;
+      m.missDistance = (evading ? 45 : 0) + (screened ? 45 : 0) + (state.ac.speed > 70 ? 10 : 0);
+      if (m.missDistance >= 45) {
+        m.missed = true;
+        logEvent("ok", "THREAT", `Terminal threat defeated (modelled): miss distance ${m.missDistance} m from evasion and drone screening.`);
+      } else {
+        logEvent("bad", "THREAT", `Terminal threat: modelled miss distance ${m.missDistance} m is insufficient. Evade or let the swarm intercept earlier.`);
+      }
+    }
     if (m.range < 16) {
       m.active = false;
       if (m.target === "BRAIN") {
-        state.hit = true;
-        state.ac.health = 0.35;
-        state.health = 0.35;
-        setMode("CONTINGENCY", true);
-        logEvent("bad", "THREAT", "Simulated impact on the brain aircraft: mission abort, emergency RTB. No physical damage is modelled.");
+        if (m.missed) {
+          m.defeatedAt = state.t;
+          logEvent("ok", "THREAT", "Missile missed after terminal evasion. Brain aircraft survived.");
+        } else {
+          state.hit = true;
+          state.ac.health = 0.35;
+          state.health = 0.35;
+          m.defeatedAt = state.t;
+          setMode("CONTINGENCY", true);
+          logEvent("bad", "THREAT", "Simulated impact on the brain aircraft: mission abort, emergency RTB. No physical damage is modelled.");
+        }
       } else {
         const drone = state.drones.find((d) => d.id === m.targetId);
         if (drone) { drone.decoy = false; drone.status = "DECOY_SPENT"; }
@@ -1210,8 +1390,11 @@
       return;
     }
     if (!m.decoyed) {
-      const escort = state.drones.find((d) => d.task === "ESCORT" && d.decoy && d.status === "ACTIVE");
-      if (escort && dist(escort, m) < 320) {
+      const candidates = state.drones
+        .filter((d) => d.decoy && d.status === "ACTIVE")
+        .sort((a, b) => dist(a, m) - dist(b, m));
+      const escort = candidates[0];
+      if (escort && dist(escort, m) < 380) {
         m.decoyed = true;
         m.target = "DRONE";
         m.targetId = escort.id;
@@ -1222,6 +1405,9 @@
     m.hdg = wrapAngle(m.hdg + clamp(wrapAngle(desired - m.hdg), -1, 1) * 1.8 * dt);
     m.x += Math.cos(m.hdg) * m.speed * dt;
     m.y += Math.sin(m.hdg) * m.speed * dt;
+    const liveTarget = m.target === "BRAIN" ? state.ac : state.drones.find((d) => d.id === m.targetId) || state.ac;
+    m.range = dist(m, liveTarget);
+    m.tti = m.range / m.speed;
   }
 
   function stepSensors(dt) {
@@ -1244,7 +1430,7 @@
     const cell = state.cells[state.activeCell];
     const siteOk = inSite && SITE.verified && state.gnssError < 20 && !state.swarmDetached;
     const values = {
-      crew_approval: state.mode === "HITL" || state.mode === "HOTL" || state.mode === "AUTONOMOUS",
+      crew_approval: (state.mode === "HITL" || state.mode === "HOTL" || state.mode === "AUTONOMOUS") && !state.inhibited,
       site_friendly: siteOk,
       envelope: ac.speed >= 50 && ac.speed <= 90 && ac.alt >= 400 && ac.alt <= 2500,
       inventory_lock: Boolean(cell && cell.loaded && !cell.used),
@@ -1265,6 +1451,7 @@
   }
 
   function canDrop() {
+    if (state.dropCountdown !== null || state.inhibited || state.faultLocked) return false;
     const { values, inSite } = evaluateInterlocks();
     return inSite && state.payloadRemaining > 0 && INTERLOCKS.every(([k]) => k === "countdown" || values[k]);
   }
@@ -1283,6 +1470,11 @@
   }
 
   function requestDrop() {
+    if (state.inhibited) {
+      setResult("DENIED: release inhibit is ON. Clear it from the crew panel first.", "bad");
+      logEvent("bad", "GATE", "Drop request denied: crew inhibit is latched on.");
+      return;
+    }
     if (!canDrop()) {
       const { values, reasons } = evaluateInterlocks();
       const failed = INTERLOCKS.filter(([k]) => k !== "countdown" && !values[k]).map(([k]) => reasons[k]);
@@ -1329,9 +1521,13 @@
   function inhibitRelease() {
     const wasActive = state.dropCountdown !== null;
     state.dropCountdown = null;
-    if (wasActive) {
-      setResult("INHIBITED by crew. No release energy.", "bad");
+    state.inhibited = !state.inhibited;
+    if (state.inhibited) {
+      setResult(wasActive ? "INHIBITED by crew: countdown cancelled, no release energy." : "Release inhibited by crew. No release energy.", "bad");
       logEvent("bad", "GATE", "Release inhibited by crew: no energy, countdown cleared.");
+    } else {
+      setResult("Inhibit cleared by crew. Release still requires every interlock.", "");
+      logEvent("info", "GATE", "Release inhibit cleared by crew.");
     }
     updateDom(true);
   }
@@ -1444,7 +1640,7 @@
     $("#hud-phase").textContent = state.phase;
     $("#hud-spd").textContent = fmt(ac.speed, 0);
     $("#hud-alt").textContent = fmt(ac.alt, 0);
-    $("#hud-hdg").textContent = String(Math.round(deg(ac.hdg))).padStart(3, "0");
+    $("#hud-hdg").textContent = String(Math.round(compHdg(ac.hdg))).padStart(3, "0");
     $("#hud-thr").textContent = fmt(state.throttle * 100, 0);
     $("#hud-sep").textContent = fmt(state.minSep, 0);
     $("#hud-cg").textContent = fmt(ac.cg, 2);
@@ -1455,7 +1651,7 @@
 
     setTile("#t-spd", `${fmt(ac.speed, 0)} <small>m/s</small>`, ac.speed < 50 && state.phase === "AIRBORNE" ? "bad" : "");
     setTile("#t-alt", `${fmt(ac.alt, 0)} <small>m</small>`, "");
-    setTile("#t-hdg", `${String(Math.round(deg(ac.hdg))).padStart(3, "0")}°`, "");
+    setTile("#t-hdg", `${String(Math.round(compHdg(ac.hdg))).padStart(3, "0")}°`, "");
     setTile("#t-vs", `${fmt(ac.vs, 1)} <small>m/s</small>`, "");
     setTile("#t-thr", `${fmt(state.throttle * 100, 0)}%`, "");
     setTile("#t-bank", `${(ac.bank * 180 / Math.PI).toFixed(0)}°`, Math.abs(ac.bank) > 0.55 ? "warn" : "");
@@ -1465,38 +1661,45 @@
     setTile("#t-mass", `${fmt(ac.mass, 0)} <small>kg</small>`, "");
     setTile("#t-fuel", `${fmt(ac.fuel, 0)} <small>kg</small>`, "");
     setTile("#t-gnss", `${fmt(state.gnssError, 0)} <small>m</small>`, state.gnssError > 20 ? "bad" : "");
-    setTile("#t-g", `${fmt(ac.gLoad, 1)} <small>g</small>`, ac.gLoad > 2.5 ? "warn" : "");
+    setTile("#t-g", `${fmt(ac.gLoad, 1)} <small>g</small>`, ac.gLoad > 1.5 ? "warn" : "");
     setTile("#t-tti", m.active ? `${fmt(m.tti, 1)} <small>s</small>` : "--", m.active ? "bad" : "");
+    setTile("#t-base", `${fmt(dist(ac, base()) / 1000, 1)} <small>km</small>`, "");
+    setTile("#t-pos", `${fmt(ac.x, 0)}, ${fmt(ac.y, 0)}`, "");
     $("#telem-phase").textContent = state.phase;
+    $("#btn-launch").disabled = !(state.phase === "GROUND" || state.phase === "LANDED");
+    $("#btn-rtb").disabled = state.phase !== "AIRBORNE";
+    $("#btn-rtb").textContent = state.rtb ? "Cancel RTB" : "Return to base";
 
     $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
     $("#auth-visible").textContent = state.mode === "MANUAL" ? "PIC" : "CREW";
     $("#auth-takeover").textContent = state.takeoverModel === null ? "--" : `${fmt(state.takeoverModel, 2)} s`;
 
     renderSwarm();
+    updateWpHighlight();
     renderThreat();
     renderPayload(force);
     updateGauges();
     updateSystemsStatus();
   }
 
-  function renderSwarm() {
+  const SWARM_TASKS = ["ESCORT", "RELAY", "MAP", "INSPECT", "HANDOFF"];
+
+  function ensureSwarmRows() {
     const list = $("#swarm-list");
+    if (list.dataset.ready === "1") return;
     list.innerHTML = state.drones.map((d) => `
-      <div class="swarm-row">
+      <div class="swarm-row" data-row="${d.id}">
         <div class="swarm-top">
           <span class="swarm-id">${d.id}</span>
-          <span class="chip ${d.status === "ACTIVE" ? "chip-success" : d.status === "LOST_LINK" ? "chip-danger" : "chip-amber"}">${d.status}</span>
-          <span class="chip ${d.decoy ? "" : "chip-amber"}">DECOY ${d.decoy ? "READY" : "SPENT"}</span>
+          <span class="chip chip-status">ACTIVE</span>
+          <span class="chip chip-decoy">DECOY READY</span>
         </div>
-        <div class="swarm-ai">${d.ai}</div>
-        <div class="swarm-meta">pos ${fmt(d.x, 0)}, ${fmt(d.y, 0)} m · brain ${fmt(dist(d, state.ac), 0)} m · hdg ${String(Math.round(deg(d.hdg))).padStart(3, "0")}°</div>
+        <div class="swarm-ai"><span class="swarm-ai-text">AI: boot</span></div>
+        <div class="swarm-meta swarm-meta-text"></div>
         <div class="task-select" role="group" aria-label="Task for ${d.id}">
-          ${["ESCORT", "RELAY", "MAP", "INSPECT", "DROP"].map((t) => `<button class="btn" data-drone="${d.id}" data-task="${t}" aria-pressed="${d.task === t}">${t}</button>`).join("")}
+          ${SWARM_TASKS.map((t) => `<button class="btn" data-drone="${d.id}" data-task="${t}" aria-pressed="false">${t}</button>`).join("")}
         </div>
       </div>`).join("");
-    const delegation = state.payloadRemaining > 3 ? "UNCREWED sufficient" : "CREWED insufficient";
-    $("#swarm-summary").textContent = `${state.drones.length} nodes · ${delegation}`;
     list.querySelectorAll("[data-drone]").forEach((b) => b.addEventListener("click", () => {
       const drone = state.drones.find((d) => d.id === b.dataset.drone);
       if (drone) {
@@ -1505,28 +1708,55 @@
         updateDom(true);
       }
     }));
+    list.dataset.ready = "1";
+  }
+
+  function renderSwarm() {
+    ensureSwarmRows();
+    state.drones.forEach((d) => {
+      const row = document.querySelector(`#swarm-list [data-row="${d.id}"]`);
+      if (!row) return;
+      row.querySelector(".swarm-ai-text").textContent = d.ai;
+      row.querySelector(".swarm-meta-text").textContent = `pos ${fmt(d.x, 0)}, ${fmt(d.y, 0)} m · brain ${fmt(dist(d, state.ac), 0)} m · hdg ${String(Math.round(compHdg(d.hdg))).padStart(3, "0")}°`;
+      const statusChip = row.querySelector(".chip-status");
+      statusChip.textContent = d.status;
+      statusChip.className = `chip chip-status ${d.status === "ACTIVE" ? "chip-success" : d.status === "LOST_LINK" ? "chip-danger" : "chip-amber"}`;
+      const decoyChip = row.querySelector(".chip-decoy");
+      decoyChip.textContent = `DECOY ${d.decoy ? "READY" : "SPENT"}`;
+      decoyChip.className = `chip chip-decoy ${d.decoy ? "" : "chip-amber"}`;
+      row.querySelectorAll("[data-task]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.task === d.task)));
+    });
+    const delegation = state.payloadRemaining > 3 ? "UNCREWED sufficient" : "CREWED insufficient";
+    $("#swarm-summary").textContent = `${state.drones.length} nodes · ${delegation}`;
   }
 
   function renderThreat() {
     const m = state.missile;
-    const escort = state.drones.find((d) => d.task === "ESCORT");
+    const available = state.drones.filter((d) => d.decoy).sort((a, b) => dist(a, m) - dist(b, m));
+    const escort = m.active && available.length ? available[0] : state.drones.find((d) => d.task === "ESCORT");
     $("#threat-chip").textContent = m.active ? "INBOUND" : state.hit ? "IMPACT" : "CLEAR";
     $("#threat-range").textContent = m.active ? fmt(m.range, 0) : "--";
     $("#threat-tti").textContent = m.active ? fmt(m.tti, 1) : "--";
-    $("#threat-bearing").textContent = m.active ? String(Math.round(deg(Math.atan2(m.y - state.ac.y, m.x - state.ac.x)))).padStart(3, "0") : "--";
+    $("#threat-bearing").textContent = m.active ? String(Math.round(compHdg(Math.atan2(m.y - state.ac.y, m.x - state.ac.x)))).padStart(3, "0") : "--";
     $("#threat-target").textContent = m.active ? (m.decoyed ? m.targetId : "BRAIN") : "--";
     $("#threat-escort").textContent = escort ? escort.id : "NONE";
     $("#threat-decoy").textContent = escort ? (escort.decoy ? "READY" : "SPENT") : "N/A";
+    $("#threat-evade").textContent = state.evadeTimer > 0 ? `ACTIVE ${fmt(state.evadeTimer, 1)} s` : "--";
     $("#btn-missile").disabled = m.active;
+    $("#btn-evade").disabled = !m.active;
   }
 
   function renderPayload(force) {
     const p = state.payloadState || evaluateInterlocks();
+    const blockingDrone = state.drones.find((d) => dist(d, SITE) < 90);
     $("#interlocks").innerHTML = INTERLOCKS.map(([key, label]) => {
       const pass = p.values[key];
       const pending = !pass && (key === "countdown") && state.dropCountdown !== null;
       const cls = pass ? "pass" : pending ? "pending" : "fail";
-      return `<div class="ilock ${cls}" title="${label}"><span class="dot"></span>${label}</div>`;
+      const title = key === "area_clear" && !pass && blockingDrone
+        ? `${label}: blocked by ${blockingDrone.id} near the site`
+        : `${label} ${pass ? "pass" : "fail"}`;
+      return `<div class="ilock ${cls}" title="${title}" aria-label="${title}"><span class="dot"></span>${label}</div>`;
     }).join("");
     $("#cells").innerHTML = state.cells.map((c, i) => {
       const cls = ["cell", c.loaded ? "loaded" : "", c.used ? "used" : "", i === state.activeCell ? "active" : ""].join(" ");
@@ -1540,6 +1770,11 @@
     $("#btn-drop").disabled = !canDrop();
     $("#btn-bay").textContent = `Bay door: ${state.bayOpen ? "OPEN" : "CLOSED"}`;
     $("#btn-bay").classList.toggle("btn-primary", state.bayOpen);
+    $("#btn-inhibit").textContent = `Inhibit: ${state.inhibited ? "ON" : "OFF"}`;
+    $("#btn-inhibit").classList.toggle("btn-primary", state.inhibited);
+    $("#btn-bay-quick").textContent = `Bay: ${state.bayOpen ? "open" : "closed"}`;
+    $("#btn-bay-quick").classList.toggle("btn-primary", state.bayOpen);
+    $("#btn-drop-quick").disabled = !canDrop();
     $("#pg-countdown").textContent = state.dropCountdown !== null ? `DROP ${state.dropCountdown.toFixed(1)} s` : "";
     if (force && state.lastResult) {
       const el = $("#pg-result");
@@ -1558,9 +1793,9 @@
     };
     set("#g-spd", ac.speed, 130, fmt(ac.speed, 0), "m/s", ac.speed < 50 && state.phase === "AIRBORNE" ? "bad" : "");
     set("#g-thr", state.throttle, 1, fmt(state.throttle * 100, 0), "%", "");
-    set("#g-bank", Math.abs(ac.bank), 0.7, fmt(deg(ac.bank), 0), "°", Math.abs(ac.bank) > 0.55 ? "warn" : "");
+    set("#g-bank", Math.abs(ac.bank), 0.7, (ac.bank * 180 / Math.PI).toFixed(0), "°", Math.abs(ac.bank) > 0.55 ? "warn" : "");
     set("#g-vs", Math.abs(ac.vs), 8, fmt(ac.vs, 1), "m/s", "");
-    set("#g-g", ac.gLoad, 4, fmt(ac.gLoad, 1), "g", ac.gLoad > 2.5 ? "warn" : "");
+    set("#g-g", ac.gLoad, 4, fmt(ac.gLoad, 1), "g", ac.gLoad > 1.5 ? "warn" : "");
     set("#g-fuel", ac.fuel, 4900, fmt(ac.fuel, 0), "kg", ac.fuel < 800 ? "warn" : "");
     $("#cockpit-fma").textContent = `${state.mode === "MANUAL" ? "MANUAL" : "A/THR"} · ${state.rtb ? "RTB" : "HDG HOLD"}`;
     $("#cockpit-stall").textContent = ac.speed < 50 && state.phase === "AIRBORNE" ? "LOW SPEED" : "CLEAR";
@@ -1624,6 +1859,7 @@
   function selectComponent(id) {
     const comp = COMPONENTS.find((c) => c.id === id);
     if (!comp) return;
+    selectedCompId = id;
     const status = componentState(comp);
     const detail = $("#component-detail");
     detail.innerHTML = `
@@ -1648,6 +1884,12 @@
       const status = componentState(comp);
       const dot = b.querySelector(".dot");
       if (dot) dot.className = `dot ${status === "ok" ? "" : status}`;
+    });
+  }
+
+  function updateWpHighlight() {
+    Array.from(document.querySelectorAll("#wp-list .wp-item")).forEach((el, i) => {
+      el.classList.toggle("active", i === state.wpIndex);
     });
   }
 
@@ -1953,7 +2195,7 @@
     if (m.defeatedAt !== null && state.t - m.defeatedAt < 3) {
       const age = state.t - m.defeatedAt;
       ctx.save();
-      ctx.strokeStyle = `rgba(79,194,107,${0.8 - age * 0.25})`;
+      ctx.strokeStyle = state.hit ? `rgba(226,87,76,${0.8 - age * 0.25})` : `rgba(79,194,107,${0.8 - age * 0.25})`;
       ctx.beginPath();
       ctx.arc(sx(m.x), sy(m.y), (12 + age * 40) * mapView.scale, 0, Math.PI * 2);
       ctx.stroke();
@@ -2026,7 +2268,8 @@
     ctx.strokeStyle = "#37d0c4";
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.sin(state.ac.hdg) * 18, cy - Math.cos(state.ac.hdg) * 18);
+    const compassRad = (compHdg(state.ac.hdg) * Math.PI) / 180;
+    ctx.lineTo(cx + Math.sin(compassRad) * 18, cy - Math.cos(compassRad) * 18);
     ctx.stroke();
     ctx.restore();
   }
@@ -2053,7 +2296,7 @@
   const cockpitView = { w: 0, h: 0 };
 
   function drawCockpit() {
-    if (!resizeCanvas(cockpitCanvas, cockpitView)) return;
+    if (cockpitView.w === 0 && !resizeCanvas(cockpitCanvas, cockpitView)) return;
     const w = cockpitView.w;
     const h = cockpitView.h;
     const ac = state.ac;
@@ -2107,7 +2350,7 @@
     cctx.restore();
 
     // heading tape
-    const hdg = deg(ac.hdg);
+    const hdg = compHdg(ac.hdg);
     cctx.save();
     cctx.fillStyle = "rgba(6,11,18,.55)";
     cctx.fillRect(cx - 110, 8, 220, 22);
@@ -2117,8 +2360,9 @@
     cctx.font = "11px ui-monospace, Menlo, monospace";
     cctx.textAlign = "center";
     for (let i = -3; i <= 3; i += 1) {
-      const val = (Math.round(hdg / 10) * 10 + i * 10 + 360) % 360;
-      const x = cx + i * 30 - ((hdg % 10) / 10) * 30;
+      const center = Math.round(hdg / 10) * 10;
+      const val = (center + i * 10 + 360) % 360;
+      const x = cx + ((center + i * 10 - hdg) / 10) * 30;
       cctx.fillText(String(val).padStart(3, "0"), x, 23);
     }
     cctx.fillStyle = "#37d0c4";
@@ -2213,15 +2457,24 @@
       state.phase = "TAKEOFF_ROLL";
       state.rtb = false;
       state.throttleCmd = 1;
-      state.throttle = 0.7;
+      state.throttle = 0.85;
       state.ac.alt = 0;
-      state.ac.speed = state.baseType === "CARRIER" ? 34 : 6;
-      logEvent("ok", "FLIGHT", `Take-off from ${b.label}. ${state.baseType === "CARRIER" ? "Catapult-assisted" : "Runway"} roll to ${b.vr} m/s.`);
+      state.ac.speed = state.baseType === "CARRIER" ? 56 : 6;
+      logEvent("ok", "FLIGHT", `Take-off from ${b.label}. ${state.baseType === "CARRIER" ? "Catapult-assisted shot" : "Runway"} roll to ${b.vr} m/s.`);
+      if (state.baseType === "CARRIER") {
+        logEvent("info", "BASE", "Carrier deck: angled deck, catapult track and island visible on the map.");
+      }
+      updateDom(true);
     });
     $("#btn-rtb").addEventListener("click", () => {
-      state.rtb = true;
-      state.mode = "AUTONOMOUS";
-      logEvent("warn", "FLIGHT", "Return to base commanded. Landing checks require low airspeed near the base.");
+      if (state.rtb) {
+        state.rtb = false;
+        logEvent("info", "FLIGHT", "Return to base cancelled. Resuming waypoint route.");
+      } else {
+        state.rtb = true;
+        state.mode = "AUTONOMOUS";
+        logEvent("warn", "FLIGHT", "Return to base commanded. Approach throttle reduces near the base for landing.");
+      }
       updateDom(true);
     });
     $("#btn-takeover").addEventListener("click", () => setMode("MANUAL", false));
@@ -2245,15 +2498,32 @@
     $("#btn-missile").addEventListener("click", spawnMissile);
     $("#btn-evade").addEventListener("click", () => {
       state.evadeTimer = 6;
-      state.ac.bank = state.ac.bank > 0 ? -0.6 : 0.6;
-      logEvent("warn", "CREW", "Defensive maneuver: break turn executed, crew authority retained.");
+      state.ac.bank = state.ac.bank > 0 ? -0.7 : 0.7;
+      logEvent("warn", "CREW", "Defensive maneuver: hard break turn, threat closure reduced. Crew authority retained.");
+      updateDom(true);
     });
     $("#btn-drop").addEventListener("click", requestDrop);
+    $("#btn-drop-quick").addEventListener("click", requestDrop);
     $("#btn-inhibit").addEventListener("click", inhibitRelease);
     $("#btn-bay").addEventListener("click", toggleBay);
+    $("#btn-bay-quick").addEventListener("click", toggleBay);
     $("#btn-clear-log").addEventListener("click", () => { state.events = []; renderLog(); });
+    $("#helpBtn").addEventListener("click", () => { $("#helpModal").hidden = false; });
+    $("#helpClose").addEventListener("click", () => { $("#helpModal").hidden = true; });
+    $("#helpModal").addEventListener("click", (e) => {
+      if (e.target === $("#helpModal")) $("#helpModal").hidden = true;
+    });
     window.addEventListener("keydown", (e) => {
-      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "d", "w", "s"].includes(e.key)) e.preventDefault();
+      if (e.key === "Escape") { $("#helpModal").hidden = true; return; }
+      const el = e.target;
+      const interactive = el && typeof el.closest === "function" && el.closest("input, textarea, select, button, a, [contenteditable='true']");
+      if (interactive || e.repeat) return;
+      const manualKey = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "d", "w", "s"].includes(e.key);
+      if (manualKey) e.preventDefault();
+      if (manualKey && state.mode !== "MANUAL" && state.mode !== "CONTINGENCY") {
+        setMode("MANUAL", false);
+        logEvent("warn", "AUTH", "Manual input detected: authority handed to the PIC.");
+      }
       if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
       if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
       if (e.key === "ArrowUp" || e.key === "w") keys.up = true;
@@ -2267,6 +2537,9 @@
       if (e.key === "ArrowUp" || e.key === "w") keys.up = false;
       if (e.key === "ArrowDown" || e.key === "s") keys.down = false;
     });
+    window.addEventListener("blur", () => {
+      Object.keys(keys).forEach((k) => { keys[k] = false; });
+    });
     window.addEventListener("resize", () => { resizeMap(); if (view === "cockpit") resizeCanvas(cockpitCanvas, cockpitView); });
     canvas.addEventListener("click", (e) => {
       const rect = canvas.getBoundingClientRect();
@@ -2274,9 +2547,11 @@
       const y = (e.clientY - rect.top - mapView.oy) / mapView.scale;
       if (state.addWp) {
         state.wpCounter += 1;
-        state.waypoints.push({ x, y, name: `STOP-${state.wpCounter}` });
+        const wx = clamp(x, GEOFENCE.x0, GEOFENCE.x1);
+        const wy = clamp(y, GEOFENCE.y0, GEOFENCE.y1);
+        state.waypoints.push({ x: wx, y: wy, name: `STOP-${state.wpCounter}` });
         renderWaypoints();
-        logEvent("info", "PLAN", `Stop added: STOP-${state.wpCounter} at ${fmt(x, 0)}, ${fmt(y, 0)} m.`);
+        logEvent("info", "PLAN", `Stop added: STOP-${state.wpCounter} at ${fmt(wx, 0)}, ${fmt(wy, 0)} m.`);
         return;
       }
       if (state.mode === "MANUAL") {
