@@ -1,0 +1,4 @@
+id,task,status,decoy,interceptors,alt,ai
+SW-01,ESCORT,ACTIVE,True,4,1200.0,AI: forward screen · brain 090° · slot 0 · formation hold
+SW-02,ESCORT,ACTIVE,True,4,1200.0,AI: forward screen · brain 090° · slot 1 · formation hold
+SW-03,ESCORT,ACTIVE,True,4,1200.0,AI: forward screen · brain 090° · slot 2 · formation hold

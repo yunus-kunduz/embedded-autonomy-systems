@@ -1,0 +1,7 @@
+message,direction,bytes,rate_hz,latency_budget_ms,bandwidth_bit_s
+CREW_COMMAND,Ground -> USV,48,10,150,3840
+TELEMETRY,USV -> Ground,96,10,150,7680
+SWARM_STATE,USV <-> Swarm,64,20,100,10240
+SWARM_TASK,USV -> Swarm,32,5,100,1280
+PAYLOAD_STATUS,USV <-> Swarm,24,5,100,960
+REMOTE_ID,USV -> Ground,32,1,500,256

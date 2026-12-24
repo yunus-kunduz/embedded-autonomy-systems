@@ -1,0 +1,4 @@
+mode,description,default_action,crew_required
+AUTO,Autonomous mission; crew supervises,continue within envelope,True
+MANUAL,Direct control: arrow keys for throttle and heading,manual flight,True
+RETURN_HOME,Autonomous return to home with crew override,return to base,True

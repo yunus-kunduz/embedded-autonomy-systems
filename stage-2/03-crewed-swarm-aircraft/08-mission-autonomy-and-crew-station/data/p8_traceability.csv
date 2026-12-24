@@ -11,3 +11,7 @@ TR-P8-09,payload_latch,08-mission-autonomy-and-crew-station/data/p8_payload_gate
 TR-P8-10,sbom,08-mission-autonomy-and-crew-station/data/p8_sbom.csv,SYS-SEC-001,SWR-PAY-004,SAF-001
 TR-P8-11,exit_checklist,08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md,SYS-OPS-002,SWR-ARC-001,SAF-008
 TR-P8-12,boundary_scan,08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001
+TR-P8-13,damage_model,08-mission-autonomy-and-crew-station/swarm/damage_model.py,SYS-SAF-001,SWR-SAF-001,SAF-001; SAF-002
+TR-P8-14,threat_model,08-mission-autonomy-and-crew-station/swarm/threat_model.py,SYS-SAF-002,SWR-SAF-002,SAF-003; SAF-004
+TR-P8-15,flight_phases,08-mission-autonomy-and-crew-station/swarm/flight_phases.py,SYS-FLT-001,SWR-FLT-001,SAF-005
+TR-P8-16,swarm_ai,08-mission-autonomy-and-crew-station/swarm/swarm_ai.py,SYS-SWM-004,SWR-MSN-005,SAF-006

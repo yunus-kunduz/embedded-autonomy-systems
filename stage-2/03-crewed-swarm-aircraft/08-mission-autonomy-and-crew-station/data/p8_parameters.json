@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "phase": "P8",
-  "revision": "P8-RevA",
-  "baseline_date": "2026-12-20",
+  "revision": "P8-RevB",
+  "baseline_date": "2026-12-23",
   "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
   "disposition": "P8_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
   "scope": {
@@ -35,6 +35,65 @@
     "datalink_crypto_reference_not_validated": true,
     "cockpit_critical_controls_physical": true
   },
+  "world": {
+    "w": 4000.0,
+    "h": 2600.0
+  },
+  "geofence": {
+    "x0": 220.0,
+    "y0": 220.0,
+    "x1": 3780.0,
+    "y1": 2380.0
+  },
+  "site_a": {
+    "id": "SITE-A",
+    "x": 3050.0,
+    "y": 1050.0,
+    "r": 280.0,
+    "verified": true
+  },
+  "home": {
+    "x": 380.0,
+    "y": 1950.0
+  },
+  "base_types": {
+    "AIRPORT": {
+      "x": 470.0,
+      "y": 2240.0,
+      "hdg": -0.12,
+      "label": "AIRPORT",
+      "runway": 950.0,
+      "width": 46.0,
+      "vr": 50.0
+    },
+    "CARRIER": {
+      "x": 420.0,
+      "y": 2200.0,
+      "hdg": 0.22,
+      "label": "CARRIER",
+      "runway": 640.0,
+      "width": 78.0,
+      "vr": 60.0
+    }
+  },
+  "route": [
+    {"x": 500.0, "y": 2050.0, "name": "WP-1"},
+    {"x": 1150.0, "y": 1600.0, "name": "WP-2"},
+    {"x": 2050.0, "y": 1250.0, "name": "WP-3"},
+    {"x": 3150.0, "y": 1000.0, "name": "WP-4"},
+    {"x": 3400.0, "y": 1750.0, "name": "WP-5"},
+    {"x": 2350.0, "y": 2100.0, "name": "WP-6"},
+    {"x": 1150.0, "y": 2200.0, "name": "WP-7"}
+  ],
+  "mass": {
+    "empty_kg": 26000.0,
+    "payload_kg": 250.0,
+    "fuel_total_kg": 4900.0
+  },
+  "cells": {
+    "count": 8,
+    "loaded": 6
+  },
   "swarm": {
     "member_count": 3,
     "crewed_members": 1,
@@ -42,6 +101,9 @@
     "min_separation_m": 50.0,
     "slot_spacing_m": 80.0,
     "max_closure_speed_m_s": 30.0,
+    "max_drones": 6,
+    "tasks": ["ESCORT", "RELAY", "MAP", "INSPECT", "HANDOFF"],
+    "drone_statuses": ["ACTIVE", "DAMAGED", "CRITICAL", "DOWN", "LOST_LINK"],
     "scenarios": [
       {
         "id": "SW-01",
@@ -83,6 +145,12 @@
       "crew_required": true
     },
     {
+      "mode": "MANUAL",
+      "description": "Direct control: arrow keys for throttle and bank",
+      "default_action": "manual flight",
+      "crew_required": true
+    },
+    {
       "mode": "HOTL",
       "description": "Autonomy executes; crew may intervene",
       "default_action": "continue within envelope",
@@ -101,10 +169,48 @@
       "crew_required": true
     }
   ],
+  "flight_phases": ["GROUND", "TAKEOFF_ROLL", "AIRBORNE", "LANDED", "FORCED_LANDING", "CRASHED"],
   "approval": {
     "countdown_s": 30,
     "two_step": true,
     "default_on_expiry": "DENY"
+  },
+  "payload_gate_countdown_s": 2.0,
+  "damage": {
+    "levels": ["NONE", "YELLOW", "RED"],
+    "damage_rank": {"NONE": 0, "YELLOW": 1, "RED": 2},
+    "impact_points_brain": [
+      {"point": "right wing", "critical": false},
+      {"point": "left wing", "critical": false},
+      {"point": "engine nacelle", "critical": true},
+      {"point": "cockpit", "critical": true},
+      {"point": "payload bay", "critical": false},
+      {"point": "aft fuselage", "critical": false}
+    ],
+    "impact_points_drone": [
+      {"point": "rotor", "critical": true},
+      {"point": "wing", "critical": false},
+      {"point": "battery bay", "critical": true},
+      {"point": "avionics", "critical": true},
+      {"point": "fuselage", "critical": false}
+    ],
+    "drone_status_map": {"NONE": "ACTIVE", "YELLOW": "DAMAGED", "RED": "CRITICAL"},
+    "forced_down_status": "DOWN"
+  },
+  "threat": {
+    "spawn_distance_m": 2300.0,
+    "missile_speed_normal": 250.0,
+    "missile_speed_evade": 215.0,
+    "terminal_range_m": 150.0,
+    "impact_range_m": 22.0,
+    "close_time_s": 1.5,
+    "decoy_envelope_m": 380.0,
+    "screen_range_m": 500.0,
+    "intercept_range_m": 45.0,
+    "interceptor_speed": 380.0,
+    "intercept_delay_s": 1.0,
+    "brain_interceptors": 2,
+    "drone_interceptors": 4
   },
   "datalink": [
     {
@@ -439,16 +545,54 @@
       "sys_ids": "SYS-SEC-001",
       "swr_ids": "SWR-PAY-004",
       "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P8-13",
+      "artifact": "damage_model",
+      "source_path": "08-mission-autonomy-and-crew-station/swarm/damage_model.py",
+      "sys_ids": "SYS-SAF-001",
+      "swr_ids": "SWR-SAF-001",
+      "saf_ids": "SAF-001; SAF-002"
+    },
+    {
+      "trace_id": "TR-P8-14",
+      "artifact": "threat_model",
+      "source_path": "08-mission-autonomy-and-crew-station/swarm/threat_model.py",
+      "sys_ids": "SYS-SAF-002",
+      "swr_ids": "SWR-SAF-002",
+      "saf_ids": "SAF-003; SAF-004"
+    },
+    {
+      "trace_id": "TR-P8-15",
+      "artifact": "flight_phases",
+      "source_path": "08-mission-autonomy-and-crew-station/swarm/flight_phases.py",
+      "sys_ids": "SYS-FLT-001",
+      "swr_ids": "SWR-FLT-001",
+      "saf_ids": "SAF-005"
+    },
+    {
+      "trace_id": "TR-P8-16",
+      "artifact": "swarm_ai",
+      "source_path": "08-mission-autonomy-and-crew-station/swarm/swarm_ai.py",
+      "sys_ids": "SYS-SWM-004",
+      "swr_ids": "SWR-MSN-005",
+      "saf_ids": "SAF-006"
     }
   ],
   "expected_counts": {
     "swarm_scenarios": 6,
     "payload_cases": 22,
-    "authority_modes": 4,
+    "authority_modes": 5,
     "datalink_messages": 6,
     "cockpit_controls": 12,
     "sbom_components": 10,
-    "traceability": 12,
-    "boundary_checks": 10
+    "traceability": 16,
+    "boundary_checks": 10,
+    "damage_levels": 3,
+    "impact_points_brain": 6,
+    "impact_points_drone": 5,
+    "flight_phases": 6,
+    "swarm_tasks": 5,
+    "drone_statuses": 5
   }
 }

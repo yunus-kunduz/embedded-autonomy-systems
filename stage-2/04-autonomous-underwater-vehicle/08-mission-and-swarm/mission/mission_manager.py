@@ -1,8 +1,12 @@
 """Project 04 mission state machine reference (SM-MIS-001).
 
-This is a host-reference decision model, not flight software. It enforces the
-mission sequence, the emergency path and the rule that a payload action is only
-possible in the payload-hold state under operator authority.
+Host-reference decision model mirroring the AUV simulator phases at
+docs/simulator/auv/index.html:
+
+Phases: SURFACE -> DIVING -> WORKING -> EMERGENCY.
+Global: any phase -> EMERGENCY on safety_ascent; any phase -> TERMINATED on
+operator_abort. A payload action is only possible in WORKING at the surveyed
+site under operator authority (enforced by the payload gate).
 """
 
 from __future__ import annotations
@@ -10,30 +14,18 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 STATES: tuple[str, ...] = (
-    "PRELAUNCH",
-    "DESCENT",
-    "TRANSIT",
-    "MISSION",
-    "PAYLOAD_HOLD",
-    "ASCENT",
     "SURFACE",
-    "RECOVERY",
+    "DIVING",
+    "WORKING",
     "EMERGENCY",
     "TERMINATED",
 )
 
 TRANSITIONS: dict[tuple[str, str], str] = {
-    ("PRELAUNCH", "DESCENT"): "launch_confirmed",
-    ("DESCENT", "TRANSIT"): "working_depth_reached",
-    ("TRANSIT", "MISSION"): "survey_start",
-    ("MISSION", "PAYLOAD_HOLD"): "site_reached_and_approved",
-    ("PAYLOAD_HOLD", "MISSION"): "payload_complete",
-    ("MISSION", "ASCENT"): "mission_complete_or_energy_limit",
-    ("ASCENT", "SURFACE"): "surface_reached",
-    ("SURFACE", "RECOVERY"): "support_vessel_ready",
-    ("RECOVERY", "TERMINATED"): "power_off",
+    ("SURFACE", "DIVING"): "launch_confirmed",
+    ("DIVING", "WORKING"): "working_depth_reached",
+    ("WORKING", "SURFACE"): "ascent_complete",
     ("EMERGENCY", "SURFACE"): "ascent_complete",
-    ("EMERGENCY", "TERMINATED"): "unrecoverable",
 }
 
 GLOBAL_TRANSITIONS: dict[str, str] = {
@@ -41,14 +33,12 @@ GLOBAL_TRANSITIONS: dict[str, str] = {
     "operator_abort": "TERMINATED",
 }
 
-ASCENT_CAPABLE: frozenset[str] = frozenset(
-    {"DESCENT", "TRANSIT", "MISSION", "PAYLOAD_HOLD", "ASCENT"}
-)
+ASCENT_CAPABLE: frozenset[str] = frozenset({"DIVING", "WORKING", "ASCENT", "EMERGENCY"})
 
 
 @dataclass
 class MissionManager:
-    state: str = "PRELAUNCH"
+    state: str = "SURFACE"
     history: list[tuple[str, str, str]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
@@ -73,7 +63,7 @@ class MissionManager:
         return local + sorted(GLOBAL_TRANSITIONS)
 
     def payload_action_allowed(self) -> bool:
-        return self.state == "PAYLOAD_HOLD"
+        return self.state == "WORKING"
 
     def ascent_available(self) -> bool:
         return self.state in ASCENT_CAPABLE or self.state == "EMERGENCY"

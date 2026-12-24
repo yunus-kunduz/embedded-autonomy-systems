@@ -10,12 +10,20 @@ from swarm_core.messages import MEMBER_ROLES, TASK_KINDS
 # Which roles can execute which task. The crewed brain is a coordinator only:
 # it never executes payload or survey tasks and it remains the release authority.
 TASK_CAPABILITY: dict[str, frozenset[str]] = {
-    "INSPECT": frozenset({"UNCREWED_AIRCRAFT", "UNDERWATER_VEHICLE"}),
-    "MAP": frozenset({"UNCREWED_AIRCRAFT", "UNDERWATER_VEHICLE", "RELAY_NODE"}),
-    "RELAY": frozenset({"UNCREWED_AIRCRAFT", "UNDERWATER_VEHICLE", "RELAY_NODE"}),
-    "PAYLOAD_DROP": frozenset({"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE"}),
-    "HANDOFF": frozenset({"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE"}),
-    "RETURN_HOME": frozenset({"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE"}),
+    "INSPECT": frozenset({"UNCREWED_AIRCRAFT", "UNDERWATER_VEHICLE", "SURFACE_VEHICLE"}),
+    "MAP": frozenset({"UNCREWED_AIRCRAFT", "UNDERWATER_VEHICLE", "RELAY_NODE", "SURFACE_VEHICLE"}),
+    "RELAY": frozenset(
+        {"UNCREWED_AIRCRAFT", "UNDERWATER_VEHICLE", "RELAY_NODE", "SURFACE_VEHICLE"}
+    ),
+    "PAYLOAD_DROP": frozenset(
+        {"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE", "SURFACE_VEHICLE"}
+    ),
+    "HANDOFF": frozenset(
+        {"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE", "SURFACE_VEHICLE"}
+    ),
+    "RETURN_HOME": frozenset(
+        {"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE", "SURFACE_VEHICLE"}
+    ),
     "SCREEN": frozenset({"UNCREWED_AIRCRAFT"}),
 }
 
@@ -109,7 +117,8 @@ def propose_payload_member(members: list[MemberCapability], payload_count: int) 
     uncrewed = [
         member
         for member in members
-        if member.role in {"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE"}
+        if member.role
+        in {"UNCREWED_AIRCRAFT", "GROUND_ROBOT", "UNDERWATER_VEHICLE", "SURFACE_VEHICLE"}
         and member.payload_available >= payload_count
         and member.link_quality >= MIN_LINK_QUALITY
         and member.energy_pct >= MIN_ENERGY_PCT

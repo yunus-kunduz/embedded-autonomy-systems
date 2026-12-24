@@ -15,6 +15,18 @@ All notable changes to the crewed swarm aircraft baseline are recorded here. The
 - **Verification:** `validate_readiness.py` PASS; 7 new tests (**109 total**); boundary 15/15 with 0 forbidden identifier hits, one payload-gate state machine and 0 external execution claims.
 - **Honesty boundary:** no external campaign, target build, HIL, bench, environmental, EMC, drop, flight, crypto-validation, penetration or certification test was executed. No certification, compliance or airworthiness claim is made.
 
+### Added — Simulator mirror (P8-RevB, aligned with docs/simulator/aircraft/index.html)
+
+- **damage_model.py:** shared `assess_impact` for crewed brain (CS-01) and drones; impact point (wing/engine/cockpit/payload/aft fuselage; drone rotor/battery/avionics), severity from speed + criticality, recovery probability from control/glide range/altitude; monotonic damage (RED never falls to YELLOW); drone statuses ACTIVE/DAMAGED/CRITICAL/DOWN/LOST_LINK; no cockpit ejection for drones.
+- **threat_model.py:** inbound missile from 2300 m, proximity fuse / terminal evaluation at < 150 m, impact at range < 22 m or closeTime > 1.5 s (no endless orbit); decoy screening; defensive interceptor defeat at < 45 m.
+- **payload_gate.py:** 11 interlocks (crew_approval, site_friendly, envelope, inventory_lock, mass_cg, authority, link, health, bay_door, area_clear, countdown), 2 s countdown, crew inhibit, 8 cells (6 loaded), one-hot latch (0x..), fail-closed deny with zero energy.
+- **flight_phases.py:** GROUND → TAKEOFF_ROLL → AIRBORNE → LANDED / FORCED_LANDING / CRASHED; RTB approach; fuel burn; geofence breach; stall warning; damage-driven descent.
+- **swarm_ai.py:** drone tasks ESCORT/RELAY/MAP/INSPECT/HANDOFF; 50 m minimum separation; RTB when recoverable, ditch when not; decoy screening diverts missile from brain.
+- **crewed_brain.py:** host-reference Python mirror integrating damage, threat, payload gate, flight phases and swarm AI; preserves all existing `gate_interlocks`/`issue_task`/`decide_payload`/`summary` API (7 tests pass).
+- **data/p8_parameters.json:** extended with world/geofence/site/home/base_types/route/mass/cells/damage/threat/swarm/flight_phases/swarm_ai blocks; authority modes now 5 (MANUAL added); traceability 16 entries.
+- **analysis/run_p8_analysis.py:** new damage/threat/flight/swarm_ai analysis sections; generates p8_damage_model.csv, p8_threat_model.csv, p8_flight_phases.csv, p8_swarm_ai.csv; boundary 10/10; overall PASS_HOST_REFERENCE.
+- **Verification:** `run_p8_analysis.py` PASS_HOST_REFERENCE; 7 crewed-brain tests pass; no certification or airworthiness claim.
+
 ## [P11] — 2026-12-20
 
 ### Added — P11 assurance hardening (host-reference)

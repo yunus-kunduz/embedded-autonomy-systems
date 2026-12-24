@@ -1,0 +1,11 @@
+component,version,license,source,supplier_qualified
+usv_firmware,P8-RevA,project,internal,False
+python_stdlib,3.10-3.12,PSF-2.0,system,False
+pytest,CI,MIT,CI,False
+ruff,CI,MIT,CI,False
+mypy,CI,MIT,CI,False
+stm32h7_mcu,TBD,hardware,supplier TBD,False
+jetson_or_imx8_soc,TBD,hardware,supplier TBD,False
+gps_rtk_receiver,TBD,hardware,supplier TBD,False
+secure_element,TBD,hardware,supplier TBD,False
+azimuthing_thruster,TBD,hardware,supplier TBD,False

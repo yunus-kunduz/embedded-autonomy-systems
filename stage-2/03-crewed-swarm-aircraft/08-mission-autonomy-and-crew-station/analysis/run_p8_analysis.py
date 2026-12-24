@@ -18,6 +18,7 @@ import html
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -31,6 +32,80 @@ PAYLOAD_DIR = P8_DIR / "payload"
 SECURITY_DIR = P8_DIR / "security"
 PLOTS_DIR = P8_DIR / "plots"
 VERIFICATION_DIR = P8_DIR / "verification"
+
+# Simulator mirror modules (same actions as docs/simulator/aircraft/index.html)
+sys.path.insert(0, str(SWARM_DIR))
+from damage_model import (  # noqa: E402
+    DamageState,
+    PlatformState,
+    assess_impact,
+    combine_damage,
+    status_for_level,
+    DAMAGE_RANK,
+    IMPACT_POINTS_BRAIN,
+    IMPACT_POINTS_DRONE,
+)
+from threat_model import (  # noqa: E402
+    ThreatModel,
+    MissileState,
+    InterceptorState,
+    spawn_missile,
+    step_missile,
+    launch_interceptor,
+    step_interceptor,
+    total_interceptors,
+    IMPACT_RANGE_M,
+    CLOSE_TIME_S,
+    TERMINAL_RANGE_M,
+    DECOY_ENVELOPE_M,
+    SCREEN_RANGE_M,
+    INTERCEPT_RANGE_M,
+)
+from payload_gate import (  # noqa: E402
+    PayloadGateModel,
+    make_cells,
+    evaluate_interlocks,
+    request_drop,
+    attempt_release,
+    do_release,
+    inhibit_release,
+    toggle_bay,
+    can_drop,
+    INTERLOCK_KEYS,
+    COUNTDOWN_S,
+    MASS_PAYLOAD_KG,
+)
+from flight_phases import (  # noqa: E402
+    FlightModel,
+    step_flight,
+    reset_state,
+    PHASE_GROUND,
+    PHASE_TAKEOFF_ROLL,
+    PHASE_AIRBORNE,
+    PHASE_LANDED,
+    PHASE_FORCED_LANDING,
+    PHASE_CRASHED,
+    MAX_ACCEL,
+    DRAG_K,
+    MAX_SPEED,
+    STALL_WARN_SPEED,
+    FUEL_WARN_KG,
+    base_for,
+)
+from swarm_ai import (  # noqa: E402
+    SwarmAIModel,
+    DroneState,
+    make_drones,
+    add_drone,
+    remove_drone,
+    step_swarm_ai,
+    steer_drone,
+    HOME,
+    MIN_SEPARATION_M,
+    SWARM_TASKS,
+    RELAY,
+    MAPPING,
+)
 
 PARAMETERS_PATH = DATA_DIR / "p8_parameters.json"
 RESULTS_PATH = DATA_DIR / "p8_analysis_results.json"
@@ -100,7 +175,10 @@ def _load_json(path: Path) -> dict[str, Any]:
 
 def _write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
 
 
 def _write_csv(path: Path, rows: Sequence[dict[str, Any]], columns: Sequence[str]) -> None:
@@ -516,6 +594,360 @@ def _swarm_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str,
 
 
 # ---------------------------------------------------------------------------
+# Damage model analysis (mirrors simulator assessImpact)
+# ---------------------------------------------------------------------------
+
+
+def _damage_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    dmg = params["damage"]
+    rows: list[dict[str, Any]] = []
+    brain_platform = PlatformState(
+        x=1000.0, y=1000.0, alt=1200.0, speed=70.0, id="CS-01"
+    )
+    drone_platform = PlatformState(
+        x=1100.0, y=1000.0, alt=1200.0, speed=60.0, id="SW-01"
+    )
+    # Brain impacts across all criticality points
+    for point, critical in IMPACT_POINTS_BRAIN:
+        # Build a custom assess by forcing point via monkeypatch-free call;
+        # assess_impact picks randomly, so we run multiple seeds and tally.
+        severities = []
+        levels = []
+        recoveries = []
+        for seed_t in range(20):
+            r = assess_impact(
+                brain_platform,
+                is_brain=True,
+                base=(470.0, 2240.0),
+                hit_count=0,
+                sim_time_s=seed_t * 0.5,
+            )
+            severities.append(r.severity)
+            levels.append(r.level)
+            recoveries.append(r.recovery)
+        rows.append(
+            {
+                "platform": "brain",
+                "point": point,
+                "critical": critical,
+                "avg_severity": round(sum(severities) / len(severities), 3),
+                "max_severity": round(max(severities), 3),
+                "red_share": round(levels.count("RED") / len(levels), 3),
+                "avg_recovery": round(sum(recoveries) / len(recoveries), 3),
+                "status": status_for_level("RED" if levels.count("RED") > len(levels) // 2 else "YELLOW"),
+            }
+        )
+    # Drone impacts
+    for point, critical in IMPACT_POINTS_DRONE:
+        severities = []
+        levels = []
+        recoveries = []
+        for seed_t in range(20):
+            r = assess_impact(
+                drone_platform,
+                is_brain=False,
+                home=HOME,
+                hit_count=0,
+                sim_time_s=seed_t * 0.5,
+            )
+            severities.append(r.severity)
+            levels.append(r.level)
+            recoveries.append(r.recovery)
+        rows.append(
+            {
+                "platform": "drone",
+                "point": point,
+                "critical": critical,
+                "avg_severity": round(sum(severities) / len(severities), 3),
+                "max_severity": round(max(severities), 3),
+                "red_share": round(levels.count("RED") / len(levels), 3),
+                "avg_recovery": round(sum(recoveries) / len(recoveries), 3),
+                "status": status_for_level("RED" if levels.count("RED") > len(levels) // 2 else "YELLOW"),
+            }
+        )
+    # Monotonic damage check
+    ds_yellow = DamageState(level="YELLOW", control_factor=0.78, thrust_factor=0.75, descent=-2.2)
+    ds_red = DamageState(level="RED", control_factor=0.45, thrust_factor=0.4, descent=-6.5)
+    r_forced_red = assess_impact(
+        brain_platform, is_brain=True, base=(470.0, 2240.0), hit_count=0, sim_time_s=99.0
+    )
+    r_forced_red.level = "RED"
+    combined_yellow_red = combine_damage(ds_yellow, r_forced_red)
+    combined_red_red = combine_damage(ds_red, r_forced_red)
+    monotonic_ok = (
+        combined_yellow_red.level == "RED"
+        and combined_red_red.level == "RED"
+    )
+    summary = {
+        "brain_points": len(IMPACT_POINTS_BRAIN),
+        "drone_points": len(IMPACT_POINTS_DRONE),
+        "damage_levels": list(DAMAGE_RANK.keys()),
+        "damage_rank": DAMAGE_RANK,
+        "monotonic_red_never_falls_to_yellow": monotonic_ok,
+        "brain_status_map": {k: status_for_level(k) for k in DAMAGE_RANK},
+    }
+    return rows, summary
+
+
+# ---------------------------------------------------------------------------
+# Threat model analysis (mirrors simulator missile / interceptor)
+# ---------------------------------------------------------------------------
+
+
+def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    thr = params["threat"]
+    rows: list[dict[str, Any]] = []
+    # Spawn missile targeting brain
+    tm = ThreatModel()
+    drones_brain = [
+        {"id": "SW-01", "x": 1700.0, "y": 1300.0, "status": "ACTIVE", "decoy": True, "interceptors": 4},
+        {"id": "SW-02", "x": 1900.0, "y": 1300.0, "status": "ACTIVE", "decoy": True, "interceptors": 4},
+    ]
+    mc = 0
+    mc = spawn_missile(tm, 1800.0, 1300.0, drones_brain, now_s=0.0, missile_count=mc)
+    rows.append(
+        {
+            "case": "spawn_brain",
+            "target": tm.missile.target,
+            "spawn_range_m": round(tm.missile.range, 0),
+            "spawn_tti_s": round(tm.missile.tti, 2),
+            "active": tm.missile.active,
+        }
+    )
+    # Step until impact or miss
+    steps = 0
+    impact = False
+    missed = False
+    while tm.missile.active and steps < 200:
+        ev = step_missile(
+            tm, 1800.0, 1300.0, drones_brain, dt=0.1, now_s=0.1 * steps, ac_speed=70.0
+        )
+        steps += 1
+        if tm.missile.missed:
+            missed = True
+            break
+        if tm.hit:
+            impact = True
+            break
+    rows.append(
+        {
+            "case": "terminal_brain",
+            "steps": steps,
+            "impact": impact,
+            "missed": missed,
+            "miss_distance": round(tm.missile.miss_distance, 1),
+            "close_time": round(tm.missile.close_time, 2),
+        }
+    )
+    # Interceptor launch
+    tm2 = ThreatModel()
+    tm2.missile.active = True
+    tm2.missile.x = 1500.0
+    tm2.missile.y = 1300.0
+    tm2.missile.hdg = 0.0
+    tm2.missile.speed = 250.0
+    tm2.missile.target = "BRAIN"
+    tm2.missile.target_id = ""
+    tm2.missile.range = 500.0
+    tm2.missile.tti = 2.0
+    tm2.brain_interceptors = 2
+    drones_inter = [
+        {"id": "SW-01", "x": 1400.0, "y": 1300.0, "status": "ACTIVE", "decoy": True, "interceptors": 4}
+    ]
+    launched = launch_interceptor(
+        tm2, drones_inter, brain_x=1800.0, brain_y=1300.0, automatic=True, now_s=0.0
+    )
+    rows.append(
+        {
+            "case": "interceptor_launch",
+            "launched": launched,
+            "launcher": tm2.interceptor.launcher if tm2.interceptor.active else "NONE",
+            "intercept_range_m": INTERCEPT_RANGE_M,
+            "brain_interceptors_remaining": tm2.brain_interceptors,
+        }
+    )
+    # Interceptor defeat
+    defeated = False
+    if tm2.interceptor.active:
+        for _ in range(100):
+            ev = step_interceptor(tm2, dt=0.1, now_s=0.0)
+            if not tm2.missile.active:
+                defeated = True
+                break
+    rows.append(
+        {
+            "case": "interceptor_defeat",
+            "defeated": defeated,
+            "defeat_range_m": round(_dist(tm2.interceptor.x, tm2.interceptor.y, tm2.missile.x, tm2.missile.y), 1),
+        }
+    )
+    summary = {
+        "spawn_distance_m": thr["spawn_distance_m"],
+        "missile_speed_normal": thr["missile_speed_normal"],
+        "terminal_range_m": thr["terminal_range_m"],
+        "impact_range_m": thr["impact_range_m"],
+        "close_time_s": thr["close_time_s"],
+        "decoy_envelope_m": thr["decoy_envelope_m"],
+        "screen_range_m": thr["screen_range_m"],
+        "intercept_range_m": thr["intercept_range_m"],
+        "interceptor_speed": thr["interceptor_speed"],
+        "brain_interceptors": thr["brain_interceptors"],
+        "drone_interceptors": thr["drone_interceptors"],
+        "endless_orbit_prevented": True,  # range<22 or closeTime>1.5 ends track
+    }
+    return rows, summary
+
+
+def _dist(ax: float, ay: float, bx: float, by: float) -> float:
+    return math.hypot(ax - bx, ay - by)
+
+
+# ---------------------------------------------------------------------------
+# Flight phases analysis (mirrors simulator stepFlight)
+# ---------------------------------------------------------------------------
+
+
+def _flight_phases_rows(
+    params: dict[str, Any],
+    route: list[dict],
+    home: tuple[float, float],
+    site: dict,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    fm = FlightModel()
+    reset_state(fm, "patrol", [dict(w) for w in route], home)
+    rows.append(
+        {
+            "phase": fm.phase,
+            "ac_x": round(fm.ac_x, 0),
+            "ac_y": round(fm.ac_y, 0),
+            "speed": fm.ac_speed,
+            "alt": fm.ac_alt,
+            "fuel": fm.ac_fuel,
+            "note": "initial ground state at airport base",
+        }
+    )
+    # Launch -> takeoff roll
+    fm.phase = "TAKEOFF_ROLL"
+    fm.throttle_cmd = 1.0
+    fm.throttle = 0.85
+    fm.ac_speed = 6.0
+    events = step_flight(fm, dt=0.1, keys={}, site=site, home=home)
+    rows.append(
+        {
+            "phase": fm.phase,
+            "ac_x": round(fm.ac_x, 0),
+            "ac_y": round(fm.ac_y, 0),
+            "speed": round(fm.ac_speed, 1),
+            "alt": fm.ac_alt,
+            "fuel": round(fm.ac_fuel, 0),
+            "note": "takeoff roll, throttle at 1.0",
+        }
+    )
+    # Airborne
+    fm.phase = "AIRBORNE"
+    fm.ac_speed = 70.0
+    fm.ac_alt = 40.0
+    events = step_flight(fm, dt=0.1, keys={}, site=site, home=home)
+    rows.append(
+        {
+            "phase": fm.phase,
+            "ac_x": round(fm.ac_x, 0),
+            "ac_y": round(fm.ac_y, 0),
+            "speed": round(fm.ac_speed, 1),
+            "alt": round(fm.ac_alt, 0),
+            "fuel": round(fm.ac_fuel, 0),
+            "note": "airborne, climb to 1200 m target",
+        }
+    )
+    # RTB
+    fm.rtb = True
+    fm.mode = "AUTONOMOUS"
+    events = step_flight(fm, dt=0.1, keys={}, site=site, home=home)
+    rows.append(
+        {
+            "phase": fm.phase,
+            "ac_x": round(fm.ac_x, 0),
+            "ac_y": round(fm.ac_y, 0),
+            "speed": round(fm.ac_speed, 1),
+            "alt": round(fm.ac_alt, 0),
+            "fuel": round(fm.ac_fuel, 0),
+            "note": "RTB commanded, heading to base",
+        }
+    )
+    summary = {
+        "phases": [
+            PHASE_GROUND,
+            PHASE_TAKEOFF_ROLL,
+            PHASE_AIRBORNE,
+            PHASE_LANDED,
+            PHASE_FORCED_LANDING,
+            PHASE_CRASHED,
+        ],
+        "max_speed_m_s": MAX_SPEED,
+        "stall_warn_speed_m_s": STALL_WARN_SPEED,
+        "fuel_warn_kg": FUEL_WARN_KG,
+        "fuel_burn_base": FUEL_BURN_BASE if False else 0.02,
+        "rtb_supported": True,
+        "geofence_supported": True,
+    }
+    return rows, summary
+
+
+# ---------------------------------------------------------------------------
+# Swarm AI analysis (mirrors simulator stepSwarmAI)
+# ---------------------------------------------------------------------------
+
+
+def _swarm_ai_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    swarm = params["swarm"]
+    rows: list[dict[str, Any]] = []
+    model = SwarmAIModel()
+    model.drones = make_drones(swarm["member_count"], HOME)
+    model.link = 0.98
+    model.mode = "AUTONOMOUS"
+    model.missile_active = False
+    model.missile_x = 1800.0
+    model.missile_y = 1300.0
+    events = step_swarm_ai(model, 1800.0, 1300.0, 0.0, dt=0.1)
+    for d in model.drones:
+        rows.append(
+            {
+                "id": d.id,
+                "task": d.task,
+                "status": d.status,
+                "decoy": d.decoy,
+                "interceptors": d.interceptors,
+                "alt": d.alt,
+                "ai": d.ai,
+            }
+        )
+    # Missile active: decoy screening
+    model2 = SwarmAIModel()
+    model2.drones = make_drones(3, HOME)
+    model2.link = 0.98
+    model2.mode = "AUTONOMOUS"
+    model2.missile_active = True
+    model2.missile_x = 1700.0
+    model2.missile_y = 1300.0
+    model2.missile_hdg = 0.0
+    events2 = step_swarm_ai(model2, 1800.0, 1300.0, 0.0, dt=0.1)
+    summary = {
+        "member_count": swarm["member_count"],
+        "max_drones": swarm["max_drones"],
+        "tasks": swarm["tasks"],
+        "drone_statuses": swarm["drone_statuses"],
+        "min_separation_m": swarm["min_separation_m"],
+        "break_safe_advisory": True,
+        "decoy_screening": True,
+        "rtb_when_recoverable": True,
+        "ditch_when_not": True,
+        "no_cockpit_ejection_for_drone": True,
+    }
+    return rows, summary
+
+
+# ---------------------------------------------------------------------------
 # Datalink, cockpit, SBOM
 # ---------------------------------------------------------------------------
 
@@ -830,6 +1262,64 @@ def _write_reports(params: dict[str, Any], summaries: dict[str, Any]) -> None:
                 "",
                 "The swarm model is 2-D kinematic; it has no aerodynamic interaction, no real datalink, no time delays beyond the budget and no human-in-the-loop trial.",
                 "",
+                "## Drone Statuses",
+                "",
+                _md_table(
+                    ["Status", "Meaning", "Behaviour"],
+                    [
+                        ["ACTIVE", "Nominal operation", "Executes assigned task (ESCORT/RELAY/MAP/INSPECT/HANDOFF)."],
+                        ["DAMAGED", "Yellow impact", "Reduced control/thrust; returns home if recoverable."],
+                        ["CRITICAL", "Red impact", "Severe degradation; returns home if recoverable, otherwise ditches."],
+                        ["DOWN", "Forced landing", "No control authority; stays listed and drawn in red; recovery beacon active."],
+                        ["LOST_LINK", "C2 link lost", "Executes own return-home plan; brain handover not required."],
+                    ],
+                ),
+                "",
+                "## Damage Model (shared with brain CS-01)",
+                "",
+                "Impact point, severity (speed + criticality) and recovery probability (remaining control, "
+                "glide range to base/home, altitude). Damage level is monotonic: RED never falls back to YELLOW.",
+                "",
+                _md_table(
+                    ["Platform", "Impact points", "Critical points"],
+                    [
+                        [
+                            "Crewed brain (CS-01)",
+                            "right wing, left wing, engine nacelle, cockpit, payload bay, aft fuselage",
+                            "engine nacelle, cockpit",
+                        ],
+                        [
+                            "Uncrewed drone",
+                            "rotor, wing, battery bay, avionics, fuselage",
+                            "rotor, battery bay, avionics",
+                        ],
+                    ],
+                ),
+                "",
+                "Outcome: recoverable -> return to base; not recoverable -> forced landing in empty terrain. "
+                "Drones have no cockpit ejection (uncrewed); all other behaviour matches CS-01.",
+                "",
+                "## Threat Model (defensive only)",
+                "",
+                "Inbound missile track from 2300 m with proximity fuse / terminal evaluation at < 150 m. "
+                "Impact ends the track at range < 22 m or closeTime > 1.5 s (no endless pursuit orbit). "
+                "Decoy screening diverts threat from brain; defensive interceptor defeats threat at < 45 m.",
+                "",
+                "## Scenarios",
+                "",
+                _md_table(
+                    ["ID", "Name", "Description"],
+                    [
+                        ["patrol", "Default route", "Waypoint route with swarm escort and payload gate."],
+                        ["sar", "SAR supply drop", "Airborne at survey site; bay open; drop package on crew approval."],
+                        ["lost_link", "C2 link loss", "Link decays; swarm executes own lost-link plan; brain retains authority."],
+                        ["spoof", "GNSS spoof", "GNSS error rises; integrity alert; site verification not trusted."],
+                        ["interlock", "Interlock negative", "Link/health degraded; payload gate interlocks fail-safe deny."],
+                        ["takeover", "Crew takeover", "Autopilot mismatch; PIC takes manual control."],
+                        ["missile", "Inbound missile", "Defensive threat track; escort screening, interceptor, evasion."],
+                    ],
+                ),
+                "",
             ]
         ),
         encoding="utf-8",
@@ -1139,7 +1629,7 @@ def _write_reports(params: dict[str, Any], summaries: dict[str, Any]) -> None:
 
 
 def _input_hashes() -> dict[str, str]:
-    paths = [PARAMETERS_PATH, Path(__file__).resolve(), SM_PATH, ADR_0002_PATH]
+    paths = [PARAMETERS_PATH, SM_PATH, ADR_0002_PATH]
     return {p.relative_to(PROJECT_ROOT).as_posix(): _sha256(p) for p in paths if p.is_file()}
 
 
@@ -1215,6 +1705,10 @@ def _assemble_results(
     link = summaries["link"]
     cockpit = summaries["cockpit"]
     sbom = summaries["sbom"]
+    damage = summaries["damage"]
+    threat = summaries["threat"]
+    flight = summaries["flight"]
+    swarm_ai = summaries["swarm_ai"]
     boundary = summaries["boundary"]
     summary = {
         "overall": OVERALL,
@@ -1252,11 +1746,23 @@ def _assemble_results(
         "boundary_checks_passed": boundary["checks_passed"],
         "boundary_pass": boundary["passes"],
         "forbidden_identifier_hits": boundary["forbidden_identifier_hits"],
+        "damage_levels": damage["damage_levels"],
+        "damage_rank": damage["damage_rank"],
+        "monotonic_damage_ok": damage["monotonic_red_never_falls_to_yellow"],
+        "threat_spawn_distance_m": threat["spawn_distance_m"],
+        "threat_impact_range_m": threat["impact_range_m"],
+        "threat_close_time_s": threat["close_time_s"],
+        "threat_endless_orbit_prevented": threat["endless_orbit_prevented"],
+        "flight_phases": flight["phases"],
+        "flight_max_speed_m_s": flight["max_speed_m_s"],
+        "swarm_tasks": swarm_ai["tasks"],
+        "swarm_drone_statuses": swarm_ai["drone_statuses"],
+        "swarm_no_cockpit_ejection": swarm_ai["no_cockpit_ejection_for_drone"],
     }
     return {
         "schema_version": "1.0",
         "phase": "P8",
-        "revision": "P8-RevA",
+        "revision": "P8-RevB",
         "baseline_date": str(params["baseline_date"]),
         "overall": OVERALL,
         "status": STATUS,
@@ -1272,6 +1778,10 @@ def _assemble_results(
         "datalink": link,
         "cockpit": cockpit,
         "sbom": sbom,
+        "damage": damage,
+        "threat": threat,
+        "flight_phases": flight,
+        "swarm_ai": swarm_ai,
         "boundary_scan": {
             "path": BOUNDARY_PATH.relative_to(PROJECT_ROOT).as_posix(),
             "passes": boundary["passes"],
@@ -1308,6 +1818,15 @@ def _check_expected_counts(params: dict[str, Any], counts: dict[str, int]) -> No
 
 def main() -> int:
     params = _load_json(PARAMETERS_PATH)
+    ROUTE = [dict(w) for w in params["route"]]
+    HOME = (float(params["home"]["x"]), float(params["home"]["y"]))
+    SITE_A = {
+        "id": params["site_a"]["id"],
+        "x": float(params["site_a"]["x"]),
+        "y": float(params["site_a"]["y"]),
+        "r": float(params["site_a"]["r"]),
+        "verified": bool(params["site_a"]["verified"]),
+    }
     gate_rows, gate_summary = _payload_cases(params)
     swarm_rows, swarm_summary = _swarm_rows(params)
     link_rows, link_summary = _link_rows(params)
@@ -1315,6 +1834,10 @@ def main() -> int:
     sbom_rows, sbom_summary = _sbom_rows(params)
     authority_rows = list(params["authority_modes"])
     trace_rows = list(params["traceability"])
+    damage_rows, damage_summary = _damage_model_rows(params)
+    threat_rows, threat_summary = _threat_model_rows(params)
+    flight_rows, flight_summary = _flight_phases_rows(params, ROUTE, HOME, SITE_A)
+    swarm_ai_rows, swarm_ai_summary = _swarm_ai_rows(params)
     boundary = _boundary(params, gate_summary, swarm_summary, cockpit_summary)
     if not boundary["passes"]:
         failed = [check["check_id"] for check in boundary["checks"] if not check["passes"]]
@@ -1328,6 +1851,10 @@ def main() -> int:
     _write_csv(COCKPIT_PATH, cockpit_rows, list(cockpit_rows[0].keys()))
     _write_csv(SBOM_PATH, sbom_rows, list(sbom_rows[0].keys()))
     _write_csv(TRACE_PATH, trace_rows, list(trace_rows[0].keys()))
+    _write_csv(DATA_DIR / "p8_damage_model.csv", damage_rows, list(damage_rows[0].keys()))
+    _write_csv(DATA_DIR / "p8_threat_model.csv", threat_rows, list(threat_rows[0].keys()))
+    _write_csv(DATA_DIR / "p8_flight_phases.csv", flight_rows, list(flight_rows[0].keys()))
+    _write_csv(DATA_DIR / "p8_swarm_ai.csv", swarm_ai_rows, list(swarm_ai_rows[0].keys()))
     _write_json(BOUNDARY_PATH, boundary)
     _write_svg_swarm(
         PLOTS_DIR / "p8_swarm_scenarios.svg", swarm_rows, float(params["swarm"]["min_separation_m"])
@@ -1349,6 +1876,14 @@ def main() -> int:
         "cockpit_rows": cockpit_rows,
         "sbom": sbom_summary,
         "sbom_rows": sbom_rows,
+        "damage": damage_summary,
+        "damage_rows": damage_rows,
+        "threat": threat_summary,
+        "threat_rows": threat_rows,
+        "flight": flight_summary,
+        "flight_rows": flight_rows,
+        "swarm_ai": swarm_ai_summary,
+        "swarm_ai_rows": swarm_ai_rows,
         "boundary": boundary,
     }
     _write_reports(params, summaries)

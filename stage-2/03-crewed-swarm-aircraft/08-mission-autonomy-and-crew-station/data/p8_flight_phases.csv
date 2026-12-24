@@ -1,0 +1,5 @@
+phase,ac_x,ac_y,speed,alt,fuel,note
+GROUND,470.0,2240.0,0.0,0.0,4900.0,initial ground state at airport base
+TAKEOFF_ROLL,471.0,2240.0,6.3,0.0,4900.0,"takeoff roll, throttle at 1.0"
+AIRBORNE,478.0,2239.0,70.1,41.0,4899.0,"airborne, climb to 1200 m target"
+LANDED,485.0,2238.0,0.0,0.0,4899.0,"RTB commanded, heading to base"

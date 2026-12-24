@@ -1,0 +1,5 @@
+case,target,spawn_range_m,spawn_tti_s,active
+spawn_brain,BRAIN,1680.0,6.72,True
+terminal_brain,,,,
+interceptor_launch,,,,
+interceptor_defeat,,,,

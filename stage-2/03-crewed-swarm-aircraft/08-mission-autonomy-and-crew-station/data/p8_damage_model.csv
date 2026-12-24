@@ -1,0 +1,12 @@
+platform,point,critical,avg_severity,max_severity,red_share,avg_recovery,status
+brain,right wing,False,0.519,0.863,0.5,0.486,DAMAGED
+brain,left wing,False,0.519,0.863,0.5,0.486,DAMAGED
+brain,engine nacelle,True,0.519,0.863,0.5,0.486,DAMAGED
+brain,cockpit,True,0.519,0.863,0.5,0.486,DAMAGED
+brain,payload bay,False,0.519,0.863,0.5,0.486,DAMAGED
+brain,aft fuselage,False,0.519,0.863,0.5,0.486,DAMAGED
+drone,rotor,True,0.527,0.845,0.6,0.45,CRITICAL
+drone,wing,False,0.527,0.845,0.6,0.45,CRITICAL
+drone,battery bay,True,0.527,0.845,0.6,0.45,CRITICAL
+drone,avionics,True,0.527,0.845,0.6,0.45,CRITICAL
+drone,fuselage,False,0.527,0.845,0.6,0.45,CRITICAL

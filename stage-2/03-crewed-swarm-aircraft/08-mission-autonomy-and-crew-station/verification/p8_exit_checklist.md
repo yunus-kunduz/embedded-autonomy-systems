@@ -7,7 +7,7 @@
 | 1 | Swarm scenarios | PASS |
 | 2 | Payload delegation requires crew | PASS |
 | 3 | Payload gate case matrix | PASS (22/22) |
-| 4 | Authority modes defined | PASS (4) |
+| 4 | Authority modes defined | PASS (5) |
 | 5 | Datalink budget | PASS (24.26 kbit/s) |
 | 6 | Crypto validated | OPEN - reference stand-in only |
 | 7 | Cockpit reach and critical physical controls | PASS |

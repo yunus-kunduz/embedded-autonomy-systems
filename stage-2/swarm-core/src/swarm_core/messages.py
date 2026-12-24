@@ -25,6 +25,7 @@ MEMBER_ROLES: tuple[str, ...] = (
     "UNCREWED_AIRCRAFT",
     "GROUND_ROBOT",
     "UNDERWATER_VEHICLE",
+    "SURFACE_VEHICLE",
     "RELAY_NODE",
 )
 TASK_KINDS: tuple[str, ...] = (

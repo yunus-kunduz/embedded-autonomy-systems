@@ -1,0 +1,86 @@
+{
+  "algorithms": {
+    "boundary": "Identifier scan of all P8 artefacts for forbidden tokens; release-authority and honesty-field checks.",
+    "payload_gate": "Python mirror of the single fail-closed gate: arm/request/step with 10 interlocks, one-hot cell pulse, confirmation timeout and latch-out."
+  },
+  "baseline_date": "2026-12-23",
+  "boundary": {
+    "bench_or_field_evidence": "NONE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "external_evidence": "NONE",
+    "operational_release_authorized": false,
+    "physical_execution": "NOT_EXECUTED",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "seaworthiness_claimed": false
+  },
+  "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
+  "hashes": {
+    "analysis_script": {
+      "path": "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
+      "sha256": "f73c5adad628a4cb006250a4cf7234858ea7aac8bdf227b59d55efcf12c5b1d0"
+    },
+    "inputs": [
+      {
+        "path": "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
+        "sha256": "f73c5adad628a4cb006250a4cf7234858ea7aac8bdf227b59d55efcf12c5b1d0"
+      },
+      {
+        "path": "data/p8_parameters.json",
+        "sha256": "f6d2d4e3d127d96ea6e7d1457284b51452b755ff5af5e96182b374654415be02"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "data/p8_payload_gate.csv",
+        "sha256": "93f590c18a730ad0a558561f0c153b922d5485b9a610d8fae2c7a4e47a65d5d8"
+      },
+      {
+        "path": "data/p8_authority_modes.csv",
+        "sha256": "9a9eb56d477c0520d6bb2eccc6dcf89b5c35a9c7c419f57edb47317bcaba0467"
+      },
+      {
+        "path": "data/p8_datalink_budget.csv",
+        "sha256": "c9fb5c5f116d98b594af79e59d9142a4dd076aa23bf3044f30d7ef4a29930ee6"
+      },
+      {
+        "path": "data/p8_sbom.csv",
+        "sha256": "fa744fc7110015aa8d0c3a04c62c9b5ce8afb44eb24b4b9b2a91c7de181ec386"
+      },
+      {
+        "path": "data/p8_traceability.csv",
+        "sha256": "fdc0d9d29bcaeeb73bd52a379091b6a504d0bed4db4509e2e3b419d9bf5bfe49"
+      },
+      {
+        "path": "data/p8_boundary_scan.json",
+        "sha256": "d365b8b1d6d9a40b4410c41d5b10a0e7369dc99398f90eb9eb75830df80c9b87"
+      },
+      {
+        "path": "08-mission-and-swarm/mission/mission_manager.md",
+        "sha256": "a6bd31f3f0614242dfdfb438252be004b5a99c94892af5c99954581842901f86"
+      },
+      {
+        "path": "08-mission-and-swarm/crew-station/operator_station.md",
+        "sha256": "a5a400d627fcae848b1c73430624e85e78d1a7f5f6f5ccb150168320f72f75bf"
+      },
+      {
+        "path": "08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md",
+        "sha256": "5e0a339296081e5726380f5dec156f4620e8fac0be259a58a3307a30e6f09192"
+      },
+      {
+        "path": "08-mission-autonomy-and-crew-station/README.md",
+        "sha256": "991d248a68ae6118b00a3aad68aa03accc14a4826bc0ccae91f4f5cd91636ac0"
+      },
+      {
+        "path": "data/p8_analysis_results.json",
+        "sha256": "5e386f7574781406ae3a2b1ac6477ec6c3b9976e11cd33268efffa98672f863f"
+      }
+    ],
+    "parameters": {
+      "path": "data/p8_parameters.json",
+      "sha256": "f6d2d4e3d127d96ea6e7d1457284b51452b755ff5af5e96182b374654415be02"
+    }
+  },
+  "phase": "P8",
+  "revision": "P8-RevA",
+  "schema_version": "1.0"
+}

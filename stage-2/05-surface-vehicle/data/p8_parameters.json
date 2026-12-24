@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "phase": "P8",
+  "revision": "P8-RevA",
+  "baseline_date": "2026-12-23",
+  "status": "HOST_REFERENCE_SIMULATION_ONLY_NOT_TESTED",
+  "disposition": "P8_HOST_REFERENCE_BASELINE_COMPLETE_WITH_OPEN_ACTIONS",
+  "scope": {
+    "project": "stage-2/05-surface-vehicle",
+    "phase": "P8",
+    "title": "USV mission autonomy, swarm, crew station and payload gate reference",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+    "single_release_gate": true,
+    "host_reference_only": true,
+    "physical_execution": "NOT_EXECUTED",
+    "external_evidence": "NONE",
+    "bench_or_field_evidence": "NONE",
+    "certification_claimed": false,
+    "airworthiness_claimed": false,
+    "seaworthiness_claimed": false,
+    "operational_release_authorized": false
+  },
+  "safety": {
+    "single_release_gate": true,
+    "no_second_release_path": true,
+    "no_excluded_functionality": true,
+    "crew_authority_preserved": true,
+    "swarm_no_release_authority": true,
+    "no_certification_or_seaworthiness_claim": true,
+    "no_operational_release_authorization": true,
+    "host_reference_only": true,
+    "physical_execution_not_executed": true,
+    "simulation_never_labelled_as_physical_evidence": true,
+    "payload_gate_fail_closed": true,
+    "crew_approval_required_for_release": true,
+    "datalink_crypto_reference_not_validated": true,
+    "collision_avoidance_reference": true
+  },
+  "world": {
+    "x1": 4000.0,
+    "y1": 2600.0
+  },
+  "site": {
+    "id": "SITE-A",
+    "x": 1250.0,
+    "y": 1050.0,
+    "r": 120.0
+  },
+  "support_vessel": {
+    "x": 170.0,
+    "y": 2200.0
+  },
+  "home": {
+    "x": 380.0,
+    "y": 1950.0
+  },
+  "mass": {
+    "fully_loaded_kg": 150.0,
+    "payload_kg": 15.0
+  },
+  "power": {
+    "bus_voltage_v": 48.0,
+    "battery_wh": 2400.0,
+    "thruster_w_each": 300.0,
+    "house_load_w": 120.0,
+    "sensor_load_w": 40.0
+  },
+  "performance": {
+    "max_speed_mps": 4.0,
+    "cruise_speed_mps": 2.5,
+    "station_keeping_speed_mps": 0.5,
+    "draft_m": 0.35,
+    "draft_with_appendages_m": 0.55,
+    "grounding_margin_m": 0.20
+  },
+  "swarm": {
+    "member_role": "SURFACE_VEHICLE",
+    "max_draft_m": 0.55,
+    "radio_speed_mps": 299792458.0,
+    "lost_link_action": "RETURN_HOME",
+    "tasks": ["ESCORT", "RELAY", "MAP", "INSPECT", "HANDOFF"],
+    "drone_statuses": ["ACTIVE", "DAMAGED", "CRITICAL", "DOWN", "LOST_LINK"]
+  },
+  "mission_phases": ["SURFACE", "TRANSIT", "WORKING", "EMERGENCY", "TERMINATED"],
+  "authority_modes": [
+    {
+      "mode": "AUTO",
+      "description": "Autonomous mission; crew supervises",
+      "default_action": "continue within envelope",
+      "crew_required": true
+    },
+    {
+      "mode": "MANUAL",
+      "description": "Direct control: arrow keys for throttle and heading",
+      "default_action": "manual flight",
+      "crew_required": true
+    },
+    {
+      "mode": "RETURN_HOME",
+      "description": "Autonomous return to home with crew override",
+      "default_action": "return to base",
+      "crew_required": true
+    }
+  ],
+  "approval": {
+    "countdown_s": 30,
+    "two_step": true,
+    "default_on_expiry": "DENY"
+  },
+  "payload_gate_countdown_s": 2.0,
+  "damage": {
+    "levels": ["NONE", "YELLOW", "RED"],
+    "damage_rank": {"NONE": 0, "YELLOW": 1, "RED": 2},
+    "drone_status_map": {"NONE": "ACTIVE", "YELLOW": "DAMAGED", "RED": "CRITICAL"}
+  },
+  "threat": {
+    "spawn_distance_m": 2300.0,
+    "terminal_range_m": 150.0,
+    "impact_range_m": 22.0,
+    "close_time_s": 1.5,
+    "intercept_range_m": 45.0
+  },
+  "datalink": [
+    {
+      "message": "CREW_COMMAND",
+      "direction": "Ground -> USV",
+      "bytes": 48,
+      "rate_hz": 10,
+      "latency_budget_ms": 150
+    },
+    {
+      "message": "TELEMETRY",
+      "direction": "USV -> Ground",
+      "bytes": 96,
+      "rate_hz": 10,
+      "latency_budget_ms": 150
+    },
+    {
+      "message": "SWARM_STATE",
+      "direction": "USV <-> Swarm",
+      "bytes": 64,
+      "rate_hz": 20,
+      "latency_budget_ms": 100
+    },
+    {
+      "message": "SWARM_TASK",
+      "direction": "USV -> Swarm",
+      "bytes": 32,
+      "rate_hz": 5,
+      "latency_budget_ms": 100
+    },
+    {
+      "message": "PAYLOAD_STATUS",
+      "direction": "USV <-> Swarm",
+      "bytes": 24,
+      "rate_hz": 5,
+      "latency_budget_ms": 100
+    },
+    {
+      "message": "REMOTE_ID",
+      "direction": "USV -> Ground",
+      "bytes": 32,
+      "rate_hz": 1,
+      "latency_budget_ms": 500
+    }
+  ],
+  "link": {
+    "duty_cycle_percent": 2.5,
+    "duty_limit_percent": 5.0,
+    "eirp_dbm": 18.0,
+    "eirp_limit_dbm": 20.0,
+    "crypto_status": "REFERENCE_AEAD_STANDIN_NOT_AES_GCM",
+    "crypto_validation": false,
+    "antijam": "reference frequency hopping only",
+    "range_target_m": 5000
+  },
+  "payload_gate": {
+    "cells": 2,
+    "interlocks": [
+      "operator_approval",
+      "site_surveyed",
+      "draft_envelope",
+      "inventory_cell",
+      "mass_cg",
+      "authority",
+      "link",
+      "health",
+      "bay_door",
+      "area_clear"
+    ],
+    "approval_window_s": 30,
+    "pulse_s": 1.0,
+    "confirmation_timeout_s": 2.0,
+    "target_cell": 0
+  },
+  "sbom": [
+    {
+      "component": "usv_firmware",
+      "version": "P8-RevA",
+      "license": "project",
+      "source": "internal",
+      "supplier_qualified": false
+    },
+    {
+      "component": "python_stdlib",
+      "version": "3.10-3.12",
+      "license": "PSF-2.0",
+      "source": "system",
+      "supplier_qualified": false
+    },
+    {
+      "component": "pytest",
+      "version": "CI",
+      "license": "MIT",
+      "source": "CI",
+      "supplier_qualified": false
+    },
+    {
+      "component": "ruff",
+      "version": "CI",
+      "license": "MIT",
+      "source": "CI",
+      "supplier_qualified": false
+    },
+    {
+      "component": "mypy",
+      "version": "CI",
+      "license": "MIT",
+      "source": "CI",
+      "supplier_qualified": false
+    },
+    {
+      "component": "stm32h7_mcu",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "jetson_or_imx8_soc",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "gps_rtk_receiver",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "secure_element",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    },
+    {
+      "component": "azimuthing_thruster",
+      "version": "TBD",
+      "license": "hardware",
+      "source": "supplier TBD",
+      "supplier_qualified": false
+    }
+  ],
+  "traceability": [
+    {
+      "trace_id": "TR-P8-01",
+      "artifact": "usv_dynamics",
+      "source_path": "08-mission-and-swarm/swarm/usv_dynamics.py",
+      "sys_ids": "SYS-SWM-001; SYS-SWM-002",
+      "swr_ids": "SWR-MSN-002; SWR-MSN-003",
+      "saf_ids": "SAF-005; SAF-014"
+    },
+    {
+      "trace_id": "TR-P8-02",
+      "artifact": "usv_energy",
+      "source_path": "08-mission-and-swarm/swarm/usv_energy.py",
+      "sys_ids": "SYS-PWR-001",
+      "swr_ids": "SWR-PWR-001",
+      "saf_ids": "SAF-005"
+    },
+    {
+      "trace_id": "TR-P8-03",
+      "artifact": "usv_safety",
+      "source_path": "08-mission-and-swarm/swarm/usv_safety.py",
+      "sys_ids": "SYS-SAF-001",
+      "swr_ids": "SWR-SAF-001",
+      "saf_ids": "SAF-001; SAF-002; SAF-003; SAF-004; SAF-005"
+    },
+    {
+      "trace_id": "TR-P8-04",
+      "artifact": "usv_payload_gate",
+      "source_path": "08-mission-and-swarm/swarm/usv_payload_gate.py",
+      "sys_ids": "SYS-PLT-005; SYS-PLT-008",
+      "swr_ids": "SWR-PAY-001; SWR-PAY-002",
+      "saf_ids": "SAF-001; SAF-002; SAF-003; SAF-004; SAF-005"
+    },
+    {
+      "trace_id": "TR-P8-05",
+      "artifact": "usv_sim",
+      "source_path": "08-mission-and-swarm/swarm/usv_sim.py",
+      "sys_ids": "SYS-FLT-001",
+      "swr_ids": "SWR-FLT-001",
+      "saf_ids": "SAF-005"
+    },
+    {
+      "trace_id": "TR-P8-06",
+      "artifact": "mission_manager",
+      "source_path": "08-mission-and-swarm/mission/mission_manager.py",
+      "sys_ids": "SYS-MSN-001",
+      "swr_ids": "SWR-MSN-001",
+      "saf_ids": "SAF-008"
+    },
+    {
+      "trace_id": "TR-P8-07",
+      "artifact": "usv_link",
+      "source_path": "08-mission-and-swarm/swarm/usv_link.py",
+      "sys_ids": "SYS-COM-001",
+      "swr_ids": "SWR-COM-001; SWR-COM-002",
+      "saf_ids": "SAF-014"
+    },
+    {
+      "trace_id": "TR-P8-08",
+      "artifact": "payload_gate",
+      "source_path": "08-mission-and-swarm/swarm/usv_payload_gate.py",
+      "sys_ids": "SYS-PLT-006",
+      "swr_ids": "SWR-PAY-003",
+      "saf_ids": "SAF-004"
+    },
+    {
+      "trace_id": "TR-P8-09",
+      "artifact": "sbom",
+      "source_path": "data/p8_sbom.csv",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    },
+    {
+      "trace_id": "TR-P8-10",
+      "artifact": "boundary_scan",
+      "source_path": "data/p8_boundary_scan.json",
+      "sys_ids": "SYS-SEC-001",
+      "swr_ids": "SWR-PAY-004",
+      "saf_ids": "SAF-001"
+    }
+  ],
+  "expected_counts": {
+    "payload_cases": 22,
+    "authority_modes": 3,
+    "datalink_messages": 6,
+    "sbom_components": 10,
+    "traceability": 10,
+    "boundary_checks": 10,
+    "damage_levels": 3,
+    "mission_phases": 4,
+    "swarm_tasks": 5,
+    "payload_gate_cells": 2,
+    "payload_gate_interlocks": 10
+  }
+}

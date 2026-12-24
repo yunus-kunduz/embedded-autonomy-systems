@@ -21,7 +21,7 @@ The project is civil and unarmed. The payload gate is the single fail-closed rel
 | :--- | :--- |
 | Swarm | 6 scenarios, min separation 50.0 m (limit 50.0 m), break-safe 1, crew approval required everywhere |
 | Payload gate | 22 cases, 22 PASS / 0 FAIL; negatives denied True |
-| Authority | 4 modes; two-step approval True; countdown 30 s; default DENY |
+| Authority | 5 modes; two-step approval True; countdown 30 s; default DENY |
 | Datalink | 6 messages, 24.26 kbit/s; duty True; EIRP True; crypto validation False |
 | Cockpit | 12 controls; max reach 650 mm; critical physical True |
 | SBOM | 10 components; supplier-qualified 0; reference only |

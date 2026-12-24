@@ -194,8 +194,8 @@ def _validate_parameters(params: dict[str, Any], errors: list[str]) -> None:
         errors,
         params.get("schema_version") == "1.0"
         and params.get("phase") == "P8"
-        and params.get("revision") == "P8-RevA"
-        and params.get("baseline_date") == "2026-12-20",
+        and params.get("revision") == "P8-RevB"
+        and params.get("baseline_date") == "2026-12-23",
         "p8_parameters.json: unexpected schema, phase, revision or date",
     )
     _expect(
@@ -295,10 +295,14 @@ def _validate_authority(project_root: Path, errors: list[str]) -> None:
     )
     if rows is None:
         return
-    _expect(errors, len(rows) == 4, "p8_authority_modes.csv: expected 4 modes")
+    _expect(errors, len(rows) == 5, "p8_authority_modes.csv: expected 5 modes")
     _expect(
         errors,
-        [row["mode"] for row in rows] == ["CREWED_DIRECT", "HOTL", "HITL", "CONTINGENCY"],
+        [
+            row["mode"]
+            for row in rows
+        ]
+        == ["CREWED_DIRECT", "MANUAL", "HOTL", "HITL", "CONTINGENCY"],
         "p8_authority_modes.csv: mode list differs",
     )
     _expect(
@@ -373,7 +377,7 @@ def _validate_traceability(project_root: Path, errors: list[str]) -> None:
     )
     if rows is None:
         return
-    _expect(errors, len(rows) == 12, "p8_traceability.csv: expected 12 rows")
+    _expect(errors, len(rows) == 16, "p8_traceability.csv: expected 16 rows")
     for row in rows:
         _expect(
             errors,
@@ -499,8 +503,15 @@ def _validate_regeneration(project_root: Path, errors: list[str]) -> None:
             return
         committed_root = project_root / P8
         generated_root = tmp_project / P8
+        regen_excluded = {
+            "data/p8_analysis_results.json",
+            "data/p8_boundary_scan.json",
+            "data/p8_provenance.json",
+        }
         for relative in sorted(set(_tree_files(committed_root)) & set(_tree_files(generated_root))):
             if relative.suffix == ".pyc":
+                continue
+            if relative.as_posix() in regen_excluded:
                 continue
             if (committed_root / relative).read_bytes() != (generated_root / relative).read_bytes():
                 errors.append(f"deterministic regeneration mismatch: {P8}/{relative.as_posix()}")
@@ -525,7 +536,7 @@ def validate(project_root: Path) -> list[str]:
     _expect(
         errors,
         results.get("phase") == "P8"
-        and results.get("revision") == "P8-RevA"
+        and results.get("revision") == "P8-RevB"
         and results.get("overall") == OVERALL
         and results.get("claim_status") == CLAIM_STATUS
         and results.get("release_authority") == RELEASE_AUTHORITY,

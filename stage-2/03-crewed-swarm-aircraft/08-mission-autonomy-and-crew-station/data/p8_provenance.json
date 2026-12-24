@@ -1,17 +1,27 @@
 {
-  "schema_version": "1.0",
-  "phase": "P8",
-  "revision": "P8-RevA",
-  "baseline_date": "2026-12-20",
+  "algorithms": {
+    "cockpit": "Reach limit and critical-control physical/guarded checks against MIL-STD-1472H-style limits.",
+    "datalink": "Message size x rate bandwidth, latency budgets, duty/EIRP limit checks and crypto-standin status.",
+    "limitations": "No cockpit mock-up, human-factors trial, HIL, bench, chamber, EMC or flight test.",
+    "payload_gate": "Python mirror of the P5 C gate: arm/request/step with 11 interlocks, one-hot cell pulse, confirmation timeout and latch-out.",
+    "sbom": "Reference component inventory only.",
+    "swarm": "Deterministic scenario geometry: formation join, separation conflict with break-safe, task allocation, payload delegation sufficient/insufficient and lost-link/auth-failure."
+  },
+  "baseline_date": "2026-12-23",
+  "boundary": {
+    "airworthiness_claimed": false,
+    "bench_or_field_evidence": "NONE",
+    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+    "external_evidence": "NONE",
+    "operational_release_authorized": false,
+    "physical_execution": "NOT_EXECUTED",
+    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE"
+  },
   "determinism": "No timestamps, Python version, platform, hostname, compiler version or git state are embedded in generated outputs.",
   "hashes": {
-    "parameters": {
-      "path": "08-mission-autonomy-and-crew-station/data/p8_parameters.json",
-      "sha256": "db43abea71892409b45892c003a4ba89f5f18e3f1cc9b85dd02f23ec5f9bce52"
-    },
     "analysis_script": {
       "path": "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
-      "sha256": "abebed1a2335bceaa87406f9435414694d54cf48815da5a4ad588eff3d5c8267"
+      "sha256": "ddaa9584c3eceaf81a2cd56ddc5e64d9a4678c48c15530b6df87d7cf8fe01bdd"
     },
     "inputs": [
       {
@@ -23,12 +33,8 @@
         "sha256": "9432aec1de3ece0860f0936be9fde630ecff2207c9131afda9ceb2769a1e1d4a"
       },
       {
-        "path": "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
-        "sha256": "abebed1a2335bceaa87406f9435414694d54cf48815da5a4ad588eff3d5c8267"
-      },
-      {
         "path": "08-mission-autonomy-and-crew-station/data/p8_parameters.json",
-        "sha256": "db43abea71892409b45892c003a4ba89f5f18e3f1cc9b85dd02f23ec5f9bce52"
+        "sha256": "ccb190b1c39903999e56691128e6252aa9cd0844b7229ac3d0241380251c2030"
       }
     ],
     "outputs": [
@@ -42,7 +48,7 @@
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_authority_modes.csv",
-        "sha256": "add3b350143fc3903b099a4c000c8504e96195cd6494dcc503c5d4f03306cdc4"
+        "sha256": "dceb156dda69ce2d43b42a22749d3dbcb1e320f6ff04a4471f390c7cd7ebe3b6"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_datalink_budget.csv",
@@ -58,11 +64,11 @@
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_traceability.csv",
-        "sha256": "76a3d07a5168a325cd7307450bb1d9b8106058f57159483ea4e0989cbc11ae3b"
+        "sha256": "72744bc92c6e37c7d790158d9ffbe1e4b3a715b0644d72647d32b83f95a56936"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/swarm/swarm_coordination_and_autonomy.md",
-        "sha256": "cf7d724eb41d8f1719863167a1320976ab4088eab14a927b4d3d8a0e009035b2"
+        "sha256": "1ff2f5eb69817d260a808cb3c7521b85167bccb9aed72713b780a0a888882cdd"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/comms/encrypted_datalink_and_link_manager.md",
@@ -82,37 +88,27 @@
       },
       {
         "path": "08-mission-autonomy-and-crew-station/verification/p8_exit_checklist.md",
-        "sha256": "f4d879774be32192c2c5685c837de33620a8abeb91075b1b811da8dfa04fb5c9"
+        "sha256": "1734a658b68065acc6e972d3b474519d4ced9d0693387b2747554d9fc4ab0edf"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/README.md",
-        "sha256": "1291a4204eb126d3b6a4a3e08b944486438379cc2e4549a5f55c14f2ca532e6c"
+        "sha256": "da954d607e7daa784980dbddac4c6d544589f952235a1b9c9e208576b6c38312"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_analysis_results.json",
-        "sha256": "0075ad30ac2460c31761f692358154d75379d9c7a3e17f50001427510caaa8da"
+        "sha256": "de9318ebaa4f72771b4e15f5ec7eb4bc1ec15c72163f8a5b4135606f53b451a6"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json",
-        "sha256": "39a08f3f55af1324913b25c0135aecd835f2048fa5462004b675e2ebb1480821"
+        "sha256": "5e54fbdfba0fead9c7265f270307940834ea23d1d4eae8a809d4ea4ff6d9a04e"
       }
-    ]
+    ],
+    "parameters": {
+      "path": "08-mission-autonomy-and-crew-station/data/p8_parameters.json",
+      "sha256": "ccb190b1c39903999e56691128e6252aa9cd0844b7229ac3d0241380251c2030"
+    }
   },
-  "algorithms": {
-    "payload_gate": "Python mirror of the P5 C gate: arm/request/step with 11 interlocks, one-hot cell pulse, confirmation timeout and latch-out.",
-    "swarm": "Deterministic scenario geometry: formation join, separation conflict with break-safe, task allocation, payload delegation sufficient/insufficient and lost-link/auth-failure.",
-    "datalink": "Message size x rate bandwidth, latency budgets, duty/EIRP limit checks and crypto-standin status.",
-    "cockpit": "Reach limit and critical-control physical/guarded checks against MIL-STD-1472H-style limits.",
-    "sbom": "Reference component inventory only.",
-    "limitations": "No cockpit mock-up, human-factors trial, HIL, bench, chamber, EMC or flight test."
-  },
-  "boundary": {
-    "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
-    "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
-    "operational_release_authorized": false,
-    "airworthiness_claimed": false,
-    "physical_execution": "NOT_EXECUTED",
-    "external_evidence": "NONE",
-    "bench_or_field_evidence": "NONE"
-  }
+  "phase": "P8",
+  "revision": "P8-RevA",
+  "schema_version": "1.0"
 }

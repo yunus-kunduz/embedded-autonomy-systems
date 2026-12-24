@@ -1,0 +1,11 @@
+trace_id,artifact,source_path,sys_ids,swr_ids,saf_ids
+TR-P8-01,usv_dynamics,08-mission-and-swarm/swarm/usv_dynamics.py,SYS-SWM-001; SYS-SWM-002,SWR-MSN-002; SWR-MSN-003,SAF-005; SAF-014
+TR-P8-02,usv_energy,08-mission-and-swarm/swarm/usv_energy.py,SYS-PWR-001,SWR-PWR-001,SAF-005
+TR-P8-03,usv_safety,08-mission-and-swarm/swarm/usv_safety.py,SYS-SAF-001,SWR-SAF-001,SAF-001; SAF-002; SAF-003; SAF-004; SAF-005
+TR-P8-04,usv_payload_gate,08-mission-and-swarm/swarm/usv_payload_gate.py,SYS-PLT-005; SYS-PLT-008,SWR-PAY-001; SWR-PAY-002,SAF-001; SAF-002; SAF-003; SAF-004; SAF-005
+TR-P8-05,usv_sim,08-mission-and-swarm/swarm/usv_sim.py,SYS-FLT-001,SWR-FLT-001,SAF-005
+TR-P8-06,mission_manager,08-mission-and-swarm/mission/mission_manager.py,SYS-MSN-001,SWR-MSN-001,SAF-008
+TR-P8-07,usv_link,08-mission-and-swarm/swarm/usv_link.py,SYS-COM-001,SWR-COM-001; SWR-COM-002,SAF-014
+TR-P8-08,payload_gate,08-mission-and-swarm/swarm/usv_payload_gate.py,SYS-PLT-006,SWR-PAY-003,SAF-004
+TR-P8-09,sbom,data/p8_sbom.csv,SYS-SEC-001,SWR-PAY-004,SAF-001
+TR-P8-10,boundary_scan,data/p8_boundary_scan.json,SYS-SEC-001,SWR-PAY-004,SAF-001
