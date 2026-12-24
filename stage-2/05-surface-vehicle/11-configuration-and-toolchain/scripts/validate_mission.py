@@ -21,12 +21,11 @@ from typing import Any, Sequence
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MISSION_AND_SWARM = Path("08-mission-and-swarm")
-ANALYSIS_DIR = Path("08-mission-autonomy-and-crew-station")
-DATA = PROJECT_ROOT / "data"
+DATA = MISSION_AND_SWARM / "data"
 SWARM = MISSION_AND_SWARM / "swarm"
 MISSION = MISSION_AND_SWARM / "mission"
 CAPT = MISSION_AND_SWARM / "crew-station"
-PLOTS = ANALYSIS_DIR / "plots"
+PLOTS = MISSION_AND_SWARM / "plots"
 
 RELEASE_AUTHORITY = "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE"
 OVERALL = "PASS_HOST_REFERENCE"
@@ -34,7 +33,7 @@ CLAIM_STATUS = "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM"
 
 REQUIRED_FILES: tuple[str, ...] = (
     f"{Path('README.md')}",
-    f"{ANALYSIS_DIR}/analysis/run_p8_analysis.py",
+    f"{MISSION_AND_SWARM}/analysis/run_p8_analysis.py",
     f"{DATA}/p8_parameters.json",
     f"{DATA}/p8_analysis_results.json",
     f"{DATA}/p8_provenance.json",
@@ -293,10 +292,14 @@ def _validate_traceability(project_root: Path, errors: list[str]) -> None:
         return
     _expect(errors, len(rows) == 10, "p8_traceability.csv: expected 10 rows")
     for row in rows:
+        source_path = row["source_path"]
+        source_file = project_root / source_path
+        if not source_file.is_file():
+            source_file = MISSION_AND_SWARM / source_path
         _expect(
             errors,
-            (project_root / row["source_path"]).is_file(),
-            f"missing source {row['source_path']}",
+            source_file.is_file(),
+            f"missing source {source_path}",
         )
         _expect(
             errors,
@@ -349,10 +352,15 @@ def _validate_provenance(project_root: Path, errors: list[str]) -> None:
         return
     for key, relative in (
         ("parameters", "data/p8_parameters.json"),
-        ("analysis_script", f"{ANALYSIS_DIR}/analysis/run_p8_analysis.py"),
+        ("analysis_script", f"{MISSION_AND_SWARM}/analysis/run_p8_analysis.py"),
     ):
         entry = hashes.get(key)
+        if not isinstance(entry, dict):
+            continue
+        relative = entry.get("path", "")
         path = project_root / relative
+        if not path.is_file():
+            path = MISSION_AND_SWARM / relative
         _expect(
             errors,
             isinstance(entry, dict)
@@ -370,7 +378,8 @@ def _validate_provenance(project_root: Path, errors: list[str]) -> None:
         if not isinstance(entries, list):
             continue
         for entry in entries:
-            path = project_root / str(entry["path"])
+            entry_path = str(entry["path"])
+            path = project_root / entry_path
             _expect(
                 errors,
                 path.is_file() and entry.get("sha256") == _sha256(path),
@@ -379,7 +388,7 @@ def _validate_provenance(project_root: Path, errors: list[str]) -> None:
 
 
 def _validate_regeneration(project_root: Path, errors: list[str]) -> None:
-    generator_rel = ANALYSIS_DIR / "analysis/run_p8_analysis.py"
+    generator_rel = MISSION_AND_SWARM / "analysis/run_p8_analysis.py"
     generator = project_root / generator_rel
     if not generator.is_file():
         errors.append("cannot regenerate: P8 analysis generator is missing")

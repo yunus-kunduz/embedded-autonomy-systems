@@ -1,0 +1,103 @@
+{
+  "baseline_date": "2026-12-23",
+  "bench_or_field_evidence": "NONE",
+  "checks": [
+    {
+      "check_id": "BA-01",
+      "name": "single release gate",
+      "passes": true
+    },
+    {
+      "check_id": "BA-02",
+      "name": "physical safe/arm",
+      "passes": true
+    },
+    {
+      "check_id": "BA-03",
+      "name": "crew HITL approval",
+      "passes": true
+    },
+    {
+      "check_id": "BA-04",
+      "name": "no second path",
+      "passes": true
+    },
+    {
+      "check_id": "BA-05",
+      "name": "no forbidden identifier in P5 artefacts",
+      "passes": true
+    },
+    {
+      "check_id": "BA-06",
+      "name": "release authority remains advisory only",
+      "passes": true
+    },
+    {
+      "check_id": "BA-07",
+      "name": "no certification, seaworthiness or operational-release claim",
+      "passes": true
+    },
+    {
+      "check_id": "BA-08",
+      "name": "payload gate cases all pass and negatives are denied",
+      "passes": true
+    },
+    {
+      "check_id": "BA-09",
+      "name": "authority modes all require crew",
+      "passes": true
+    },
+    {
+      "check_id": "BA-10",
+      "name": "SBOM and traceability are valid",
+      "passes": true
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
+  "forbidden_hits": [],
+  "forbidden_identifier_hits": 0,
+  "passes": true,
+  "payload_gate_machines": 1,
+  "phase": "P8",
+  "physical_execution": "NOT_EXECUTED",
+  "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
+  "revision": "P8-RevA",
+  "scanned_file_count": 32,
+  "scanned_files": [
+    "08-mission-and-swarm/README.md",
+    "08-mission-and-swarm/analysis/run_p8_analysis.py",
+    "08-mission-and-swarm/crew-station/operator_station.md",
+    "08-mission-and-swarm/crew-station/operator_station.py",
+    "08-mission-and-swarm/data/p8_analysis_results.json",
+    "08-mission-and-swarm/data/p8_authority_modes.csv",
+    "08-mission-and-swarm/data/p8_boundary_scan.json",
+    "08-mission-and-swarm/data/p8_datalink_budget.csv",
+    "08-mission-and-swarm/data/p8_parameters.json",
+    "08-mission-and-swarm/data/p8_payload_gate.csv",
+    "08-mission-and-swarm/data/p8_provenance.json",
+    "08-mission-and-swarm/data/p8_sbom.csv",
+    "08-mission-and-swarm/data/p8_traceability.csv",
+    "08-mission-and-swarm/mission/mission_manager.md",
+    "08-mission-and-swarm/mission/mission_manager.py",
+    "08-mission-and-swarm/plots/p8_payload_gate.svg",
+    "08-mission-and-swarm/plots/p8_swarm_scenarios.svg",
+    "08-mission-and-swarm/swarm/usv_dynamics.py",
+    "08-mission-and-swarm/swarm/usv_energy.py",
+    "08-mission-and-swarm/swarm/usv_link.py",
+    "08-mission-and-swarm/swarm/usv_payload_gate.py",
+    "08-mission-and-swarm/swarm/usv_safety.py",
+    "08-mission-and-swarm/swarm/usv_sim.py",
+    "08-mission-and-swarm/tests/test_mission.py",
+    "08-mission-and-swarm/tests/test_operator_station.py",
+    "08-mission-and-swarm/tests/test_usv_dynamics.py",
+    "08-mission-and-swarm/tests/test_usv_energy.py",
+    "08-mission-and-swarm/tests/test_usv_link.py",
+    "08-mission-and-swarm/tests/test_usv_payload_gate.py",
+    "08-mission-and-swarm/tests/test_usv_safety.py",
+    "08-mission-and-swarm/tests/test_usv_sim.py",
+    "08-mission-and-swarm/verification/p8_exit_checklist.md"
+  ],
+  "schema_version": "1.0"
+}

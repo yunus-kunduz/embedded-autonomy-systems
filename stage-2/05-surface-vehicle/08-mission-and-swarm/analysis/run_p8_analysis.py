@@ -20,13 +20,12 @@ from typing import Any, Sequence
 
 P8_DIR = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = P8_DIR.parent  # 05-surface-vehicle/
-MISSION_AND_SWARM_DIR = PROJECT_ROOT / "08-mission-and-swarm"
-DATA_DIR = PROJECT_ROOT / "data"
-SWARM_DIR = MISSION_AND_SWARM_DIR / "swarm"
-MISSION_DIR = MISSION_AND_SWARM_DIR / "mission"
-CAPT_DIR = MISSION_AND_SWARM_DIR / "crew-station"
+SWARM_DIR = P8_DIR / "swarm"
+MISSION_DIR = P8_DIR / "mission"
+CAPT_DIR = P8_DIR / "crew-station"
 PLOTS_DIR = P8_DIR / "plots"
 VERIFICATION_DIR = P8_DIR / "verification"
+DATA_DIR = P8_DIR / "data"
 
 PARAMETERS_PATH = DATA_DIR / "p8_parameters.json"
 RESULTS_PATH = DATA_DIR / "p8_analysis_results.json"
