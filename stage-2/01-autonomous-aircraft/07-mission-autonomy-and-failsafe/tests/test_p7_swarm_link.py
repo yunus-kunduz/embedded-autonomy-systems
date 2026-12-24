@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import pytest
-from swarm_core import LocalPoint, make_message  # type: ignore[attr-defined]
+from swarm_core import LocalPoint, SwarmMessage, make_message
 
 from mission_autonomy.models import FleetPeer
 from mission_autonomy.swarm_link import AUTHORITY_TO_SWARM, SWARM_TO_AUTHORITY, SwarmLinkMapping
 
 
-def _heartbeat():
+def _heartbeat() -> SwarmMessage:
     return make_message(
         "BRAIN_HEARTBEAT",
         message_id="MSG-1",
@@ -27,7 +27,7 @@ def _heartbeat():
     )
 
 
-def _state():
+def _state() -> SwarmMessage:
     return make_message(
         "MEMBER_STATE",
         message_id="MSG-2",

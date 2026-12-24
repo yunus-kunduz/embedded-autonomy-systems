@@ -50,7 +50,7 @@ P11-ART-0048,baseline_source,08-embedded-software/src/fcc_types.c,1352,b7c516703
 P11-ART-0049,baseline_source,08-embedded-software/src/fcc_watchdog.c,3450,a15f0687a3c27f5d3ecc234bb907034a643b7242fac0b6af49b456c721706716
 P11-ART-0050,p11_evidence,12-results-and-evidence/p11/p11_boundary_audit.json,498,c407a48012cb3bec86f982d675270408e3378edee36bd020db6331c4e15d16a0
 P11-ART-0051,p11_evidence,12-results-and-evidence/p11/p11_requirement_traceability.csv,22443,495d36d0a39e52b88ed46539c6965839073cea54229bba9aa86c77639a235a92
-P11-ART-0052,p11_evidence,12-results-and-evidence/p11/p11_sbom.json,11420,2c579597941b65d2f670049bba7339db48b1124587ea41c161ca891cee8527fa
+P11-ART-0052,p11_evidence,12-results-and-evidence/p11/p11_sbom.json,11420,c19d88be37367220aa0e6bb665db343568c97a646c2cb98b098471bb5a5ee566
 P11-ART-0053,p11_evidence,12-results-and-evidence/p11/p11_sil_bridge_results.csv,9903,65a01c0d421336774459604eaf83dbe0764030f7ced9015a6f5b053ab92a71e9
 P11-ART-0054,p11_evidence,12-results-and-evidence/p11/p11_sil_bridge_summary.json,4328,4b20e0e0904abb2306ceb637e1e56c918d1769fcac9037ca3de74b3d3e8cd411
 P11-ART-0055,p11_evidence,12-results-and-evidence/p11/p11_traceability_summary.json,1176,2a101eafc98c40b4e83928355e3eb5a12e471323e60abb31a083782175f10afc

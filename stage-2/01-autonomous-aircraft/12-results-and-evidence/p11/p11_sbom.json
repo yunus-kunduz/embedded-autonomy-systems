@@ -119,7 +119,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dab18befaa7b68314e8deba8c2ff436455e1a290919299767934852ad56818ce"
+          "content": "7e0ecd9319706a3ec8215a1697432d63c77dc9d7be218bb1bdda623e05413c05"
         }
       ],
       "name": "hybrid-vtol-p7",
@@ -134,7 +134,7 @@
         },
         {
           "name": "hybrid-vtol:source-files",
-          "value": "21"
+          "value": "24"
         }
       ],
       "purl": "pkg:pypi/hybrid-vtol-p7@0.1.0",
@@ -414,7 +414,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:a61a5395-8c74-510b-a017-c74a226e78de",
+  "serialNumber": "urn:uuid:699f6cef-69a2-5a70-960d-8f45624881b2",
   "specVersion": "1.5",
   "version": 1
 }

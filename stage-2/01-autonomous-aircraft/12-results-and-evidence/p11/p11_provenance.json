@@ -1,5 +1,5 @@
 {
-  "artifact_index_sha256": "ec68f50a46ca1843c99f01552d6124aed9ad51ec6915bf8d185f6347581bcaed",
+  "artifact_index_sha256": "63e9ade55c635e6b4b0745d4e635017abea9a436e8c7f33928bb4eb031a61bf3",
   "baseline_inputs": [
     {
       "bytes": 6607,
@@ -261,7 +261,7 @@
     "p11_artifact_index.csv",
     "p11_provenance.json"
   ],
-  "generated_utc": "2026-12-19T10:32:42Z",
+  "generated_utc": "2026-12-24T14:59:07Z",
   "limitations": [
     "P11 is a host/reference assurance-hardening baseline; no certification, airworthiness, operational release, or approval is claimed.",
     "Traceability closure uses registered package-test/evidence links for 13 SWRs and via-SWR coverage for 12 SYS without direct P9 cards; direct P9 card coverage remains 31/43 SYS, 18/31 SWR, and 22/22 SAF.",
@@ -305,9 +305,9 @@
       "file_count": 22
     },
     "P7": {
-      "digest_sha256": "dab18befaa7b68314e8deba8c2ff436455e1a290919299767934852ad56818ce",
+      "digest_sha256": "7e0ecd9319706a3ec8215a1697432d63c77dc9d7be218bb1bdda623e05413c05",
       "directory": "07-mission-autonomy-and-failsafe",
-      "file_count": 21
+      "file_count": 24
     },
     "P8": {
       "digest_sha256": "1c781d8a39cf086b1c776f952d08b9d6e8278fba055e885eb2d29af1e407d7ac",

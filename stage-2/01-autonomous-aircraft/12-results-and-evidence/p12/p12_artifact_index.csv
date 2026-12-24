@@ -8,10 +8,10 @@ P12-ART-0006,baseline_input,12-results-and-evidence/p10/p10_release_manifest.jso
 P12-ART-0007,baseline_input,12-results-and-evidence/p10/p10_safety_requirements.csv,12479,2433939fa3df32a235c41cd300d1b658ec025c1dbac4251253ce7fd3cf095fa7
 P12-ART-0008,baseline_input,12-results-and-evidence/p10/p10_summary.json,10354,aed9272318f459b576a1cd9d1911c82c83ac9c4695a0ab23f3c75c9b961aa43d
 P12-ART-0009,baseline_input,12-results-and-evidence/p10/p10_threat_model.csv,8980,0c789fde046ebafd7c7050a667d712efe393d5ed9b3499288a57987b7dcee6fc
-P12-ART-0010,baseline_input,12-results-and-evidence/p11/p11_provenance.json,13043,006eef76d3f5b59bb5ffc3997f804a4f0f6f72ba308bf06fa503fe5520e38beb
-P12-ART-0011,baseline_input,12-results-and-evidence/p11/p11_sbom.json,11420,2c579597941b65d2f670049bba7339db48b1124587ea41c161ca891cee8527fa
+P12-ART-0010,baseline_input,12-results-and-evidence/p11/p11_provenance.json,13043,2d257e8b02cc80af39f32ae11979a12e71a6e2e6afaced798b78eec6b6ac3ba3
+P12-ART-0011,baseline_input,12-results-and-evidence/p11/p11_sbom.json,11420,c19d88be37367220aa0e6bb665db343568c97a646c2cb98b098471bb5a5ee566
 P12-ART-0012,baseline_input,12-results-and-evidence/p11/p11_sil_bridge_summary.json,4328,4b20e0e0904abb2306ceb637e1e56c918d1769fcac9037ca3de74b3d3e8cd411
-P12-ART-0013,baseline_input,12-results-and-evidence/p11/p11_summary.json,12826,a24d6d39f9346357f9aab20fbdc326d4b9fbed2dd38dbd4606131575c113a745
+P12-ART-0013,baseline_input,12-results-and-evidence/p11/p11_summary.json,12826,047ad2142a19af8b45bf0b1d1df99000761c67a0861e13f98f917df0db8ead74
 P12-ART-0014,baseline_input,12-results-and-evidence/p11/p11_update_verification.json,2081,c5840ffc43eed98d1fd1347a0ea6a8170075fbfc1527889d7393f475e3eb069e
 P12-ART-0015,baseline_input,12-results-and-evidence/p9/p9_hil_iron_bird_procedures.md,18609,4642a4256df0d9a70c37c88855108b537ff647299a1d1b71c4df8c44d1e4b936
 P12-ART-0016,baseline_input,12-results-and-evidence/p9/p9_summary.json,6789,e7a4cb5199c51941344f36c58274a5dca3e13c11c85c6e5c37e91f5002caf0c8

@@ -8,7 +8,7 @@
     },
     "entry_count": 57,
     "path": "p11_artifact_index.csv",
-    "sha256": "ec68f50a46ca1843c99f01552d6124aed9ad51ec6915bf8d185f6347581bcaed"
+    "sha256": "63e9ade55c635e6b4b0745d4e635017abea9a436e8c7f33928bb4eb031a61bf3"
   },
   "boundary_audit": {
     "checks": {
@@ -53,7 +53,7 @@
     "SIL bridge is host component feasibility only (P3 trim and sampled P6 command frames into P8 fcc_system_step); full P3-P7-to-C SIL, target RTOS/IMA execution, HIL, Iron Bird, and flight testing remain external/NOT_EXECUTED.",
     "P11 adds no cargo-release command path and no weapon/effector/targeting/engagement interface."
   ],
-  "generated_utc": "2026-12-19T10:32:42Z",
+  "generated_utc": "2026-12-24T14:59:07Z",
   "operational_release_authorized": false,
   "package": {
     "name": "hybrid-vtol-p11",
@@ -72,7 +72,7 @@
     },
     "component_count": 13,
     "deterministic": true,
-    "file_sha256": "2c579597941b65d2f670049bba7339db48b1124587ea41c161ca891cee8527fa",
+    "file_sha256": "c19d88be37367220aa0e6bb665db343568c97a646c2cb98b098471bb5a5ee566",
     "first_party_count": 9,
     "first_party_names": [
       "hybrid-vtol-p3",
@@ -86,8 +86,8 @@
       "hybrid-vtol-p11"
     ],
     "path": "p11_sbom.json",
-    "serial_number": "urn:uuid:a61a5395-8c74-510b-a017-c74a226e78de",
-    "sha256_canonical": "147a8294918c07753370c822e7c9b28a5856cd4fca1144575154cb140d924533",
+    "serial_number": "urn:uuid:699f6cef-69a2-5a70-960d-8f45624881b2",
+    "sha256_canonical": "ce7b2585f3b21a2e4b451176e6ae3cd20846ef66f844922bfff9024a6ca488cd",
     "spec_version": "1.5",
     "third_party_count": 4,
     "third_party_names": [

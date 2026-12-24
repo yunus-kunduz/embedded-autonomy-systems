@@ -16,6 +16,7 @@ P9_DIR := 09-verification-and-validation
 P10_DIR := 10-safety-and-security
 P11_DIR := 13-assurance-hardening
 P12_DIR := 14-external-validation-readiness
+SWARM_CORE_SRC := ../swarm-core/src
 # Resolve a relative interpreter path before invoking make in the P8 subdirectory.
 P8_PYTHON := $(if $(findstring /,$(PYTHON)),$(abspath $(PYTHON)),$(PYTHON))
 
@@ -40,15 +41,15 @@ typecheck:
 	$(MYPY) --strict $(P4_DIR)/src $(P4_DIR)/tests $(P4_DIR)/scripts
 	$(MYPY) --strict $(P5_DIR)/src $(P5_DIR)/tests $(P5_DIR)/scripts
 	$(MYPY) --strict $(P6_DIR)/src $(P6_DIR)/tests $(P6_DIR)/scripts
-	$(MYPY) --strict $(P7_DIR)/src $(P7_DIR)/tests $(P7_DIR)/scripts
+	MYPYPATH=$(SWARM_CORE_SRC) $(MYPY) --strict $(P7_DIR)/src $(P7_DIR)/tests $(P7_DIR)/scripts
 	$(MYPY) --strict $(P8_DIR)/scripts $(P8_DIR)/tests
-	$(MYPY) --strict $(P9_DIR)/src $(P9_DIR)/tests $(P9_DIR)/scripts
+	MYPYPATH=$(SWARM_CORE_SRC) $(MYPY) --strict $(P9_DIR)/src $(P9_DIR)/tests $(P9_DIR)/scripts
 	$(MYPY) --strict $(P10_DIR)/src $(P10_DIR)/tests $(P10_DIR)/scripts
 	$(MYPY) --strict $(P11_DIR)/src $(P11_DIR)/tests $(P11_DIR)/scripts
 	$(MYPY) --strict $(P12_DIR)/src $(P12_DIR)/tests $(P12_DIR)/scripts
 
 test:
-	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests $(P3_DIR)/tests $(P4_DIR)/tests $(P5_DIR)/tests $(P6_DIR)/tests $(P7_DIR)/tests $(P8_DIR)/tests $(P9_DIR)/tests $(P10_DIR)/tests $(P11_DIR)/tests $(P12_DIR)/tests -q
+	PYTHONPATH=$(SWARM_CORE_SRC) $(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests $(P3_DIR)/tests $(P4_DIR)/tests $(P5_DIR)/tests $(P6_DIR)/tests $(P7_DIR)/tests $(P8_DIR)/tests $(P9_DIR)/tests $(P10_DIR)/tests $(P11_DIR)/tests $(P12_DIR)/tests -q
 
 p3-evidence:
 	$(PYTHON) $(P3_DIR)/scripts/run_p3_analysis.py
@@ -72,7 +73,7 @@ p6-octave:
 	$(OCTAVE) --no-gui --quiet $(P6_DIR)/matlab/run_p6_octave.m > 12-results-and-evidence/p6/p6_octave_results.md
 
 p7-evidence:
-	$(PYTHON) $(P7_DIR)/scripts/run_p7_analysis.py
+	PYTHONPATH=$(SWARM_CORE_SRC) $(PYTHON) $(P7_DIR)/scripts/run_p7_analysis.py
 
 p7-octave:
 	$(OCTAVE) --no-gui --quiet $(P7_DIR)/matlab/run_p7_octave.m > 12-results-and-evidence/p7/p7_octave_results.md
@@ -98,7 +99,7 @@ p9-check:
 	$(PYTHON) -m pytest $(P9_DIR)/tests -q
 
 p9-evidence:
-	$(PYTHON) $(P9_DIR)/scripts/run_p9_analysis.py
+	PYTHONPATH=$(SWARM_CORE_SRC) $(PYTHON) $(P9_DIR)/scripts/run_p9_analysis.py
 
 p10-check:
 	$(PYTHON) -m pytest $(P10_DIR)/tests -q
