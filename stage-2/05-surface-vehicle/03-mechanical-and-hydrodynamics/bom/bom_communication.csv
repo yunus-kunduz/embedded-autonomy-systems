@@ -1,0 +1,12 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+CM-001,Radyo modem (RF/LTE/4G/5G coastal),Communication supplier,1 adet,150,150,USV-shore link (50-500 ms gecikme)
+CM-002,LTE/4G modem (kıyısel),Telecom supplier,1 adet,80,80,Alternatif/ek link
+CM-003,SIM kart (data plan),Telecom operator,1 adet,10,10,Aylık abonelik hariç cihaz maliyeti
+CM-004,AIS transponder (Class B - duplicate from navigation),Marine communication supplier,1 adet,200,200,NS-009 ile aynı cihaz
+CM-005,VHF radyo (duplicate from navigation),Marine radio supplier,1 adet,100,100,NS-010 ile aynı cihaz
+CM-006,Radyo anten (marine grade),Anten supplier,2 adet,35,70,Radyo ve VHF için
+CM-007,RF kablosu (low loss),Cable supplier,5 m,12,60,Modem'den anten'e
+CM-008,RF konnektör (su geçirmez),Connector supplier,4 adet,12,48,
+CM-009,Acoustic modem (optional, underwater bridge),Acoustic supplier,1 set,400,400,Proje 04 AUV köprüsü için opsiyonel
+CM-010,Communication montaj fisik labor,Local workshop,1 iş,80,80,Radyo ve anten monte işçiliği
+Toplam İletişim,,,,,748
