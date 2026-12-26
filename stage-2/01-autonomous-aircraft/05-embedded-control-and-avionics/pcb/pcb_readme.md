@@ -13,7 +13,7 @@
 | Dosya | İçerik |
 |---|---|
 | `pcb_readme.md` | Bu dosya, PCB paketi açıklaması |
-| `pcb_overview.md` | PCB genel görünüş, üç seviyeli ayrım, katman sayısı, boyutlar |
+| `pcb_overview.md` | PCB genel görünüm, üç seviyeli ayrım, katman sayısı, boyutlar |
 | `pcb_flight_controller.sch.md` | Flight controller PCB şeması (mission computer + autopilot) |
 | `pcb_power_distribution.sch.md` | PDU / güç dağıtım şeması (48V DC bus, fuse, contactor, EPO) |
 | `pcb_bms.sch.md` | BMS PCB şeması (12S LiPo) |
@@ -28,9 +28,9 @@
 
 | Özellik | Değer | Not |
 |---|---|---|
-| PCB adedi | 5 adet (flight controller, PDU, BMS, communication, payload computer) | Ayrı PCB'ler, fiziksel ayrım |
-| Katman sayısı | 2-4 katman (flight controller 4 katman, diğerleri 2 katman) | Karmaşık bağlantılar için 4 katman |
-| PCB boyutu | Flight computer: 100×60 mm; Diğerleri: 80×50 mm | Hava aracı kabini içine sığacak boyut |
+| PCB adedi | 5 adet (flight computer, PDU, BMS, communication, payload computer) | Ayrı PCB'ler, fiziksel ayrım |
+| Katman sayısı | 2-4 katman (flight computer 4 katman, diğerleri 2 katman) | Karmaşık bağlantılar için 4 katman |
+| PCB boyutu | Mission computer: 100×60 mm; Diğerleri: 80×50 mm | Hava aracı kabini içine sığacak boyut |
 | Malzeme | FR-4, hava aracı grade, conformal kaplamalı | Titreşim ve nem karşıtı |
 | Min. trace genişliği | 0.2 mm (sinyal), 1.0 mm (güç) | 48V bus için geniş trace |
 | Min. via boyutu | 0.3 mm delik, 0.6 mm pad | |
@@ -42,11 +42,11 @@
 
 | PCB | Sorumluluk | Safety-critical | Bağlantı |
 |---|---|---|---|
-| Flight Computer PCB | Perception, mission planning, HMI, edge AI, shore comms | Hayır (advisory only) | CAN-FD/UART → Flight controller |
-| Flight Controller (Autopilot) PCB | Control loops, thruster allocation, IMU read, servo | Hayır (safety MCU gate ile) | CAN-FD/UART ↔ Mission computer; UART/RS485 ↔ Safety MCU |
-| Safety MCU PCB | Leak, grounding, over-depth, motor-enable | Evet (bağımsız) | UART/RS485 ↔ Flight controller; direkt wiring → Motor-enable relay |
-| BMS PCB | Batarya monitoring, SOC/SOH, cell balancing, protection | Evet (güç kesme) | CAN/CANopen → PDU/flight controller |
-| Communication PCB | Radio, telemetry, AIS/VHF, shore comms | Hayır | Ethernet/RF → Mission computer |
+| Flight Computer | Perception, mission planning, HMI, edge AI, shore comms | Hayır (advisory only) | CAN-FD/UART → Flight controller |
+| Flight Controller | Control loops, thruster allocation, sensor read, servo | Hayır (safety MCU gate ile) | CAN-FD/UART ↔ Mission computer; UART/RS485 ↔ Safety MCU |
+| Safety MCU | Leak, grounding, over-depth, motor-enable | Evet (independent) | UART/RS485 ↔ Flight controller; direkt wiring → Motor-enable relay |
+| BMS | Batarya monitoring, SOC/SOH, cell balancing, protection | Evet (güç kesme) | CAN/CANopen → PDU/real-time controller |
+| Communication | Radio, telemetry, AIS/VHF, shore comms | Hayır | Ethernet/RF → Mission computer |
 
 ---
 
@@ -68,7 +68,7 @@
 | PCB | Güç Kaynağı | Gerilim | Akım |
 |---|---|---|---|
 | Flight Computer | PDU'dan DC-DC 48V→19V/12V | 12V/19V | ~5-10W |
-| Flight Controller | PDU'dan DC-DC 48V→12V/5V | 5V/12V | ~3-5W |
+| Real-Time Controller | PDU'dan DC-DC 48V→12V/5V | 5V/12V | ~3-5W |
 | Safety MCU | PDU'dan doğrudan 48V veya ayrı auxiliary | 48V/5V | ~1-2W |
 | BMS | Batarya paketinden doğrudan | 48V (44.4V) | ~1-3W |
 | Communication | PDU'dan DC-DC 48V→12V | 12V | ~5-10W |
@@ -80,13 +80,13 @@
 
 | Kaynak | Hedef | Protokol | Hız | Kablolama |
 |---|---|---|---|---|
-| Flight Computer | Flight Controller | CAN-FD | 1 Mbps | Circular marine connector |
-| Flight Controller | Flight Computer | CAN-FD/UART | 1 Mbps/115.2 kbps | Circular marine connector |
+| Flight Computer | Real-Time Controller | CAN-FD | 1 Mbps | Circular marine connector |
+| Flight Controller | Mission Computer | CAN-FD/UART | 1 Mbps/115.2 kbps | Circular marine connector |
 | Flight Controller | Safety MCU | UART/RS485 | 115.2 kbps | Terminal block, direct wiring |
 | Safety MCU | Flight Controller | UART/RS485 | 115.2 kbps | Terminal block, direct wiring |
 | BMS | Flight Controller | CAN/CANopen | 1 Mbps | Circular marine connector |
 | BMS | PDU | CAN/CANopen | 1 Mbps | Circular marine connector |
-| Communication | Flight Computer | Ethernet/MQTT | 100 Mbps | Circular marine connector |
+| Communication | Mission Computer | Ethernet/MQTT | 100 Mbps | Circular marine connector |
 | Payload Computer | Flight Computer | USB/Ethernet | 100 Mbps | Circular marine connector |
 | Safety MCU | Motor-enable relay | Direkt wiring | — | Direct wiring, normally-energized + NO contact |
 
@@ -118,7 +118,7 @@ Bu genel görünüm şu amaçlar için kullanılabilir:
 
 - Bu dosya host-reference / plans onlydır.
 - Fiziksel PCB üretimi için hava aracı mühendisi onaması ve Gerber dosyaları gerekir.
-- EMC testi ve hava sızdırmazlık testi gerekir.
+- EMC testi ve hava sızdırmazlık testi gereklidir.
 - Gerçek uçuş koşullarında elektronik dayanım kanıtı için test gerekir.
 
 ---
