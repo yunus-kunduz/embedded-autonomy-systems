@@ -1,0 +1,171 @@
+# Aircraft Offsets — Proje 01 Autonomous Hybrid VTOL Aircraft (Tek Gövde, Çift Kanat)
+# Format: Station, Waterline, Buttock, X(m), Y(m), Z(m), Comment
+# Koordinat: X=longitudinal (burun=0, kuyruk=maks), Y=transverse (kl=0, sağ pozitif), Z=vertical (zemin referans=0, aşağı negatif / yukarı pozitif)
+# Station aralığı: LOA 2.50 m / 10 = 0.25 m
+# Waterline aralığı: 0.10 m (WL0=keel/belly, WL6=top of fuselage)
+# Buttock: BKL=centerline, B1/B2/B3=wing half-span stations
+
+# --- Station 0 (Burun / Nose) ---
+S0, WL0, BKL, 0.000, 0.000, 0.300, Burun noktası (nose tip)
+S0, WL1, BKL, 0.010, 0.000, 0.200,
+S0, WL1, B2, 0.050, 0.000, 0.200, Burun kanat kökü başlangıcı
+S0, WL2, BKL, 0.020, 0.000, 0.100,
+S0, WL2, B2, 0.080, 0.000, 0.100,
+S0, WL3, BKL, 0.030, 0.000, 0.000,
+S0, WL3, B2, 0.100, 0.000, 0.000,
+S0, WL4, BKL, 0.040, 0.000, -0.100,
+S0, WL4, B3, 0.120, 0.000, -0.100, Burun altı (belly)
+
+# --- Station 1 (x=0.25 m) ---
+S1, WL0, BKL, 0.250, 0.000, 0.350,
+S1, WL1, BKL, 0.260, 0.000, 0.250,
+S1, WL1, B2, 0.270, 0.000, 0.250,
+S1, WL2, BKL, 0.270, 0.000, 0.150,
+S1, WL2, B2, 0.280, 0.000, 0.150,
+S1, WL3, BKL, 0.280, 0.000, 0.050,
+S1, WL3, B2, 0.290, 0.000, 0.050,
+S1, WL4, BKL, 0.290, 0.000, -0.050,
+S1, WL4, B3, 0.300, 0.000, -0.050,
+
+# --- Station 2 (x=0.50 m) ---
+S2, WL0, BKL, 0.500, 0.000, 0.400,
+S2, WL1, BKL, 0.510, 0.000, 0.300,
+S2, WL1, B2, 0.520, 0.000, 0.300,
+S2, WL2, BKL, 0.520, 0.000, 0.200,
+S2, WL2, B2, 0.530, 0.000, 0.200,
+S2, WL3, BKL, 0.530, 0.000, 0.100,
+S2, WL3, B2, 0.540, 0.000, 0.100,
+S2, WL4, BKL, 0.540, 0.000, 0.000,
+S2, WL4, B3, 0.550, 0.000, 0.000,
+
+# --- Station 3 (x=0.75 m) ---
+S3, WL0, BKL, 0.750, 0.000, 0.450,
+S3, WL1, BKL, 0.760, 0.000, 0.350,
+S3, WL1, B2, 0.770, 0.000, 0.350,
+S3, WL2, BKL, 0.770, 0.000, 0.250,
+S3, WL2, B2, 0.780, 0.000, 0.250,
+S3, WL3, BKL, 0.780, 0.000, 0.150,
+S3, WL3, B2, 0.790, 0.000, 0.150,
+S3, WL4, BKL, 0.790, 0.000, 0.050,
+S3, WL4, B3, 0.800, 0.000, 0.050,
+
+# --- Station 4 (x=1.00 m) ---
+S4, WL0, BKL, 1.000, 0.000, 0.500,
+S4, WL1, BKL, 1.010, 0.000, 0.400,
+S4, WL1, B2, 1.020, 0.000, 0.400,
+S4, WL2, BKL, 1.020, 0.000, 0.300,
+S4, WL2, B2, 1.030, 0.000, 0.300,
+S4, WL3, BKL, 1.030, 0.000, 0.200,
+S4, WL3, B2, 1.040, 0.000, 0.200,
+S4, WL4, BKL, 1.040, 0.000, 0.100,
+S4, WL4, B3, 1.050, 0.000, 0.100,
+
+# --- Station 5 (x=1.25 m, Midship / En geniş) ---
+S5, WL0, BKL, 1.250, 0.000, 0.550,
+S5, WL1, BKL, 1.260, 0.000, 0.450,
+S5, WL1, B2, 1.270, 0.000, 0.450,
+S5, WL1, B3, 1.280, 0.000, 0.450, Maksimum beam (kanat kökü)
+S5, WL2, BKL, 1.270, 0.000, 0.350,
+S5, WL2, B2, 1.280, 0.000, 0.350,
+S5, WL2, B3, 1.290, 0.000, 0.350, Maksimum beam WL2
+S5, WL3, BKL, 1.280, 0.000, 0.250,
+S5, WL3, B2, 1.290, 0.000, 0.250,
+S5, WL3, B3, 1.300, 0.000, 0.250, Maksimum beam WL3
+S5, WL4, BKL, 1.290, 0.000, 0.150,
+S5, WL4, B3, 1.300, 0.000, 0.150, Maksimum beam deck
+
+# --- Station 6 (x=1.50 m) ---
+S6, WL0, BKL, 1.500, 0.000, 0.500,
+S6, WL1, BKL, 1.510, 0.000, 0.400,
+S6, WL1, B2, 1.520, 0.000, 0.400,
+S6, WL1, B3, 1.530, 0.000, 0.400,
+S6, WL2, BKL, 1.520, 0.000, 0.300,
+S6, WL2, B2, 1.530, 0.000, 0.300,
+S6, WL2, B3, 1.540, 0.000, 0.300,
+S6, WL3, BKL, 1.530, 0.000, 0.200,
+S6, WL3, B2, 1.540, 0.000, 0.200,
+S6, WL3, B3, 1.550, 0.000, 0.200,
+S6, WL4, BKL, 1.540, 0.000, 0.100,
+S6, WL4, B3, 1.550, 0.000, 0.100,
+
+# --- Station 7 (x=1.75 m) ---
+S7, WL0, BKL, 1.750, 0.000, 0.450,
+S7, WL1, BKL, 1.760, 0.000, 0.350,
+S7, WL1, B2, 1.770, 0.000, 0.350,
+S7, WL1, B3, 1.780, 0.000, 0.350,
+S7, WL2, BKL, 1.770, 0.000, 0.250,
+S7, WL2, B2, 1.780, 0.000, 0.250,
+S7, WL2, B3, 1.790, 0.000, 0.250,
+S7, WL3, BKL, 1.780, 0.000, 0.150,
+S7, WL3, B2, 1.790, 0.000, 0.150,
+S7, WL3, B3, 1.800, 0.000, 0.150,
+S7, WL4, BKL, 1.790, 0.000, 0.050,
+S7, WL4, B3, 1.800, 0.000, 0.050,
+
+# --- Station 8 (x=2.00 m) ---
+S8, WL0, BKL, 2.000, 0.000, 0.400,
+S8, WL1, BKL, 2.010, 0.000, 0.300,
+S8, WL1, B2, 2.020, 0.000, 0.300,
+S8, WL1, B3, 2.030, 0.000, 0.300,
+S8, WL2, BKL, 2.020, 0.000, 0.200,
+S8, WL2, B2, 2.030, 0.000, 0.200,
+S8, WL2, B3, 2.040, 0.000, 0.200,
+S8, WL3, BKL, 2.030, 0.000, 0.100,
+S8, WL3, B2, 2.040, 0.000, 0.100,
+S8, WL3, B3, 2.050, 0.000, 0.100,
+S8, WL4, BKL, 2.040, 0.000, 0.000,
+S8, WL4, B3, 2.050, 0.000, 0.000,
+
+# --- Station 9 (x=2.25 m) ---
+S9, WL0, BKL, 2.250, 0.000, 0.350,
+S9, WL1, BKL, 2.260, 0.000, 0.250,
+S9, WL1, B2, 2.270, 0.000, 0.250,
+S9, WL1, B3, 2.280, 0.000, 0.250,
+S9, WL2, BKL, 2.270, 0.000, 0.150,
+S9, WL2, B2, 2.280, 0.000, 0.150,
+S9, WL2, B3, 2.290, 0.000, 0.150,
+S9, WL3, BKL, 2.280, 0.000, 0.050,
+S9, WL3, B2, 2.290, 0.000, 0.050,
+S9, WL3, B3, 2.300, 0.000, 0.050,
+S9, WL4, BKL, 2.290, 0.000, -0.050,
+S9, WL4, B3, 2.300, 0.000, -0.050,
+
+# --- Station 10 (x=2.50 m, Stern / Kuyruk) ---
+S10, WL0, BKL, 2.500, 0.000, 0.300,
+S10, WL1, BKL, 2.510, 0.000, 0.200,
+S10, WL1, B2, 2.520, 0.000, 0.200,
+S10, WL1, B3, 2.530, 0.000, 0.200, Kuyruk kenarı (tail cone)
+S10, WL2, BKL, 2.520, 0.000, 0.100,
+S10, WL2, B2, 2.530, 0.000, 0.100,
+S10, WL2, B3, 2.540, 0.000, 0.100,
+S10, WL3, BKL, 2.530, 0.000, 0.000,
+S10, WL3, B2, 2.540, 0.000, 0.000,
+S10, WL3, B3, 2.550, 0.000, 0.000,
+S10, WL4, BKL, 2.540, 0.000, -0.100,
+S10, WL4, B3, 2.550, 0.000, -0.100,
+
+# --- Sol (Port) kanat ---
+# Sol kanat aynı offestlerin aynasıdır: Y değerleri negatif alınır.
+# Örnek: S5, WL0, BKL, -0.000, 0.000 (merkez)
+#        S5, WL1, B2, -0.450, 0.000, 0.450 (sol kanat kökü)
+#        S5, WL4, B3, -1.500, 0.000, 0.150 (sol kanat ucu)
+
+# --- Kanat (Wing) stations (kanat kökü = 0, uç = 1.5 m) ---
+# Kanat kökü: fuselage dış kenarı (B3 = 0.275 m her taraf)
+# Kanat uç: 1.50 m her taraf (toplam wingspan 3.0 m)
+# Kanat stations: W0=root, W1=0.25, W2=0.50, W3=0.75, W4=1.00, W5=1.25, W6=1.50
+
+# Kanat kökü (W0)
+W0, WL0, B2, 1.250, 0.275, 0.450, Kanat kökü (sol)
+W0, WL0, B3, 1.250, -0.275, 0.450, Kanat kökü (sağ)
+
+# Kanat ucu (W6)
+W6, WL0, B2, 1.250, 1.775, 0.350, Kanat ucu (sol, 1.5 m)
+W6, WL0, B3, 1.250, -1.775, 0.350, Kanat ucu (sağ, 1.5 m)
+
+# --- Notlar ---
+# - Tüm ölçüler metre cinsindendir.
+# - Bu dosya CAM/CNC kesim için doğrudan kullanılabilir (nesting eklenmeli).
+# - İki kanat arasındaki mesafe (toplam wingspan): 3.00 m (2 × 1.50 m)
+# - Displacement tahmini: ~25 kg (tam yüklü)
+# - Bu dosya host-reference / plans onlydır; fiziksel inşaat için hava aracı mühendisi onayı gerekir.
