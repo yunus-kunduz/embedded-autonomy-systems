@@ -32,7 +32,7 @@
 | `navigation/src/esckf_py.py` | ESKF (Python referans implementasyonu) |
 | `guidance/src/autopilot.py` | Speed/heading/altitude autopilot (Python) |
 | `guidance/src/thruster_alloc_py.py` | Thruster allocation (Python referans) |
-| `guidance/src/colregs_equivalent.py` | Uçuş kuralı eşdeğeri (right-of-way, separation) |
+| `guidance/src/colregs_equivalent.py` | COLREGs equivalent (uçuş kuralı uyumu) |
 | `guidance/src/lost_link.py` | Lost-link (HOLD/RETURN_HOME) mantığı |
 | `build/host_build.sh` | Host derleme ve test scripti |
 | `build/run_simulation.sh` | Simülasyon çalıştırma scripti |
