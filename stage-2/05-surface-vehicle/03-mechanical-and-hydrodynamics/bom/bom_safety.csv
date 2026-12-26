@@ -1,0 +1,9 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+SF-001,Leak sensörü (capacitive/conductive),Sensor supplier,3 adet,15,45,Hull kompartmanlarında
+SF-002,Derinlik sensörü (over-depth/under-keel),Sensor supplier,1 adet,40,40,Draft/grounding limit için
+SF-003,Acil durdurma düğmesi (EPO),Safety supplier,2 adet,15,30,Merkez + OCS uzaktan
+SF-004,Alarm (izmarit/led),Safety supplier,2 adet,12,24,İç ve dış alarm
+SF-005,Safety kablosu (direct wiring, fail-safe),Cable supplier,10 m,4,40,Safety MCU'dan motor-enable'a
+SF-006,Safety konnektör (su geçirmez),Connector supplier,4 adet,10,40,
+SF-007,Safety montaj fisik labor,Local workshop,1 iş,60,60,Sensör ve alarm monte işçiliği
+Toplam Güvenlik,,,,,269
