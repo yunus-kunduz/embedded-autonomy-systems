@@ -1,0 +1,14 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+EC-001,STM32H743 (Cortex-M7 480MHz) 개발 kartı,ST / Distributor,1 adet,35,35,Real-time controller
+EC-002,STM32L476 veya TI TMS570LC43x (safety MCU),ST / TI distributor,1 adet,45,45,Safety MCU (leak, grounding, motor-enable)
+EC-003,Watchdog chip (windowed hardware watchdog),Safety chip supplier,1 adet,12,12,Motor-enable cutoff
+EC-004,Motor-enable relay (passive, high current),Relay supplier,1 adet,15,15,Thrusters-to-safe-state fiziksel kesme
+EC-005,PCB (real-time controller + safety MCU),PCB manufacturer,1 set,60,60,İki seviyeli ayrı PCB önerilir
+EC-006,Conformal coating (paralen/Kapton),Chemical supplier,1 litre,25,25,Tuzlu su karşıtı kaplama
+EC-007,RTOS lisansı (SAFERTOS veya VxWorks Cert - opsiyonel),RTOS vendor,1 lisans,0,0,Ücretsiz alternatif: FreeRTOS/Zephyr
+EC-008,Host check araçları (UBSan, MC/DC),Open source,1 set,0,0,Yazılım doğrulama araçları
+EC-009,CAN-FD transceiver (ISO11898-2),Chip supplier,4 adet,5,20,Mission computer ↔ real-time controller
+EC-010,UART/RS485 transceiver (galvanik izole),Chip supplier,4 adet,6,24,Real-time controller ↔ safety MCU
+EC-011,DC-DC (5V/3.3V logic için),Power supplier,2 adet,10,20,Mantık seviyesi dönüşümü
+EC-012,Embedded control montaj fisik labor,Local workshop,1 iş,100,100,Firmware yükleme ve test
+Toplam Embedded Control,,,,,446
