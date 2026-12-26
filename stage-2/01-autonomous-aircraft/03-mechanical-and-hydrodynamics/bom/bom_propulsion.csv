@@ -1,0 +1,15 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+PR-001,VTOL thrust motor BLDC 48V 300W,T-Motor / EMAX / Custom,4 adet,90,360,Düşey kalkma / iniş motorları
+PR-002,Forward thrust motor BLDC 48V 500W,T-Motor / EMAX / Custom,2 adet,110,220,İleri hareket motorları
+PR-003,ESC (Electronic Speed Controller) 48V 60A,T-Motor / Hobbywing / Custom,6 adet,80,480,Motor sürücü (4 VTOL + 2 forward)
+PR-004,Propeller (VTOL)düşey),Propeller supplier,4 adet,35,140,Düşey hareket propelleri
+PR-005,Propeller (Forward),Propeller supplier,2 adet,40,80,İleri hareket propelleri
+PR-005b,Propeller guard (koruma kafes) paslanmaz,Metal workshop,6 adet,25,150,Güvenlik için
+PR-006,Thruster housing (kapsül) kompozit / alüminyum,Hava aracı tedarikçi,6 adet,45,270,Su / hava geçirmez kapsül
+PR-007,Azimuth mechanism (dönüş mekanizması) paslanmaz,Metal workshop,4 adet,90,360,VTOL motor yönlendirme (±30°)
+PR-008,Coupling (motor-propeller bağlantı),Mechanical supplier,6 adet,20,120,Motor ve propeller bağlantısı
+PR-009,Bearing set (rulman seti) stainless,Bearing supplier,12 adet,15,180,Motor ve azimuth için
+PR-010,Thruster kablosu (48V),Cable supplier,30 m,6,180,ESC'ten thruster'a
+PR-011,Thruster konnektör (su / hava geçirmez),Connector supplier,12 adet,12,144,6 thruster × 2 uç
+PR-012,Thruster montaj fisik labor (mazot, settledirme),Local workshop,1 iş,200,200,Thruster monte işçiliği
+Toplam Propulsion,,,,,2520
