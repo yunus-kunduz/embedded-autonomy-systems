@@ -1,6 +1,6 @@
-# AUV Hull Definition — Proje 04 Autonomous Underwater Vehicle
+# Hull Definition — Proje 04 Autonomous Underwater Vehicle (AUV)
 
-**Proje:** 04 — Autonomous Underwater Vehicle, Stage 2 Embedded Autonomy Systems  
+**Proje:** 04 — Autonomous Underwater Vehicle (AUV), Stage 2 Embedded Autonomy Systems  
 **Faz:** P3 — Mechanical & Hydrodynamics (Hull Geometry Step 1)  
 **Durum:** Tasarım / Planlama (host-reference only)  
 **Tarih:** 26 Aralık 2026  
@@ -8,67 +8,58 @@
 
 ---
 
-## 1. AUV Hull Temel Parametreleri
+## 1. Hull Form Baseline
 
-| Özellik | Değer | Not |
+| Attribute | Baseline value | Rationale |
 |---|---|---|
-| AUV tipi | Otonom Deniz Altı Aracı (AUV) | Tek gövdeli, torpedo tarzı |
-| LOA (Length Overall) | 2.00 m | Gövde uzunluğu |
-| Beam (Genişlik) | 0.40 m | Maksimum gemiyi genişliği |
-| Height (Yükseklik) | 0.40 m | Gövde yüksekliği |
-| Draft (Derinlik) | 0.40 m | Su altı ortamı, tüm boyutta aynı |
-| Displacement (Süme) | ~120 kg | Tam yüklü |
-| Payload kapasitesi | ~10 kg | Sensör, kamera, echosounder |
-| MTOW (Maksimum çıkış ağırlığı) | ~130 kg | Güvenlik marjı ile |
-| Hız (Cruise) | 1.5–2.0 m/s | Su altı seyahat hızı |
-| Maksimum hızı | 2.5–3.0 m/s | Kısa süreli hızlı ilerleme |
-| Derinlik sınırı | 100 m | Operasyonel derinlik |
-| Endurance | 4–6 h | Batarya kapasitesine bağlı |
-| İniş / Kalkma | Düşey, otomatik | AUV standart operasyon |
-| Deniz hali sınırı | Deniz hali 3 | Otonom operasyon limiti |
+| Hull form | Single hull (torpedo-shaped AUV) | Streamlined for underwater efficiency, shallow draft for inshore operations |
+| Length overall | 2.0 m | Matches Project 05 USV scale for swarm compatibility |
+| Beam | 0.40 m | Stable deck, fits standard harbor berths |
+| Height (above waterline) | ~1.1 m | Antenna/GNSS, AIS, VHF, camera mast |
+| Design draft (hullborne) | 0.35 m | Shallow inshore/harbor operation, reduced grounding risk |
+| Draft with appendages | ~0.55 m | Echosounder and transducer pod |
+| Fully loaded displacement | ~120 kg | Includes 10 kg payload, battery, structure |
+| Payload capacity | ~10 kg | Water-quality sonde, bathymetry transducer, marker buoys |
 
 ---
 
-## 2. AUV Sınıfı ve Kullanım Amacı
+## 2. Hull Concept
 
-- **Sınıf:** Küçük deniz altı aracı (small AUV), <500 kg, civil/endüstriyel
-- **İş alanı:** Deniz altı haritalama, araştırma, deniz altı inceleme, perimetre işareti
-- **Derinlik sınırı:** 100 m (operasyonel)
-- **Yapım malzemesi önerisi:** Karbon tekstilli kompozit, alüminyum, titanium (çizimlere göre)
+The USV is a small autonomous surface vehicle with a twin-hull (catamaran) baseline for high initial stability and shallow draft. The hull is optimized for harbor/inshore operations with good station-keeping capability.
 
 ---
 
-## 3. Dosya Listesi
+## 3. Directory Structure
 
-| Dosya | İçerik |
+| File | Description |
 |---|---|
-| `hull_definition.md` | Bu dosya, temel parametreler ve sınıflandırma |
-| `offsets.txt` | Hull offset tablosu (stations × waterlines × buttocks) |
-| `lines_plan.md` | Body plan, half-breadth plan, sheer plan |
-| `frames_and_bulkheads.md` | Gövde frames, bulkheadler, stringer düzeni |
-| `keel_and_ballast.md` | Kiel, lastik kılç, lastik kutu |
+| `hull_definition.md` | This file: general parameters and classification |
+| `offsets.txt` | Hull offset table (stations × waterlines × buttocks) |
+| `lines_plan.md` | Lines plan (body plan, half-breadth plan, sheer plan) |
+| `frames_and_plating.md` | Frames, plating, bulkheads |
+| `keel_and_ballast.md` | Keel, ballast, transom |
 
 ---
 
-## 4. Koordinat Sistemi
+## 4. Coordinate System
 
-Tüm offsets `LOCAL_NED` benzeri bir deniz aracı koordinat sisteminde ifade edilmiştir:
+All offsets are expressed in a `LOCAL_NED`-like vessel coordinate system:
 
-- **X (Longitudinal):** Burun (nose) kirişinden (station 0) geminin kuyruğuna (stern) doğru pozitif.
-- **Y (Transverse / Buttock):** Merkez ekseninden (kl) sağa ve sola pozitif/negatif. Sol (port) negatif, sağ (starboard) pozitif.
-- **Z (Vertical):** Su hattından (WL0) aşağı pozitif (derinlik), yukarı negatif. Su altı aracı için: su hattından aşağı pozitif, yukarı negatif.
+- **X (Longitudinal):** Bow (bow) station 0 to stern (stern) maximum, positive forward.
+- **Y (Transverse / Buttock):** From centerline (CL) to starboard positive, port negative.
+- **Z (Vertical):** From waterline (WL0) downward positive (depth), upward negative.
 
-AUV merkezi ekseni (hull centerline): Y = 0, Z = 0 (referans noktası).
-
----
-
-## 5. Sınırlılıklar
-
-- Bu dosya host-reference / plans onlydır.
-- Fiziksel inşaat için deniz aracı mühendisi onayı gerekir.
-- Deniz deneyi ve sertifikasyon gereklidir.
-- Sivil deniz trajikt kısıtlamaları (underwater vehicle regulations) uygulanır.
+Hull centerline: Y = 0, Z = 0 (reference point).
 
 ---
 
-**Sonraki adım:** `offsets.txt` — hull stations, waterlines, buttock koordinatları.
+## 5. Limitations
+
+- This document is host-reference / planning only.
+- Physical construction requires marine engineer approval.
+- Hydrostatics and stability analysis deferred to P3.
+- No physical hull exists; target build blocked.
+
+---
+
+**Next step:** `offsets.txt` — hull stations, waterlines, buttock coordinates.
