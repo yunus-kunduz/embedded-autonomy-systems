@@ -7,11 +7,11 @@
 
 ---
 
-## 1. PDU PCB Genel Özellikler
+## 1. PDU PCB Genel Özellikleri
 
 | Özellik | Değer | Not |
 |---|---|---|
-| Ana bus gerilimi | 48V DC nominal (44.4V LiPo) | |
+| Ana bus gerilimi | 48V DC nominal (51.2V LiPo) | |
 | PCB boyutu | 100×80 mm | 2-4 katman |
 | Max akım | 200-400A (ana fuse ile) | Class T fuse ile korumalı |
 | Ana işlevler | Güç dağıtım, fuse koordinasyonu, contactor kontrolü, EPO | 48V DC bus merkezi |
