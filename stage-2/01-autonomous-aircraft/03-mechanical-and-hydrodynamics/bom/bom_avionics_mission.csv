@@ -1,0 +1,11 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+EA-001,Mission computer (NVIDIA Jetson Orin Nano 8GB),NVIDIA distributor,1 adet,250,250,Seri üretim önerisi
+EA-002,Mission computer alternatif (Raspberry Pi 5 + Hailo-8L),Pi tedarikçi,1 adet,95,95,Prototip önerisi
+EA-003,Kamera (USB/MIPI/ETH, hava aracı),Kamera tedarikçi,1 adet,75,75,Object detection / navigation
+EA-004,Kamera kablosu (USB/MIPI/ETH),Cable tedarikçi,2 m,15,30,
+EA-005,Mission computer case (IP67 hava aracı),Enclosure tedarikçi,1 adet,75,75,Hava geçirmez kutu
+EA-006,Cooling fan / heat sink (Jetson için),Soğutma tedarikçi,1 adet,18,20,Isı yönetimi
+EA-007,SD card (high endurance, 128GB),Depolama tedarikçi,1 adet,23,25,İşletim sistemi ve veri
+EA-008,Edge AI model lisansı (opsiyonel),AI satıcı,1 lisans,0,0,Open source model kullanılabilir
+EA-009,Mission computer montaj fisik labor,Local workshop,1 iş,75,80,Monte ve test
+Toplam Edge AI / Mission Computer,,,,,606
