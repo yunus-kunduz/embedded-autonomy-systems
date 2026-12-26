@@ -24,8 +24,8 @@
 
 | Kaynak | Hedef | Kablo Tipi | Kalınlık | Konnektör | Protokol |
 |---|---|---|---|---|---|
-| Flight Computer | Flight Controller | Hava aracı twisted pair | 0.2 mm² | Circular hava aracı | CAN-FD, 1 Mbps |
-| Flight Computer | Flight Controller | Hava aracı twisted pair | 0.2 mm² | Circular hava aracı | UART, 115.2 kbps |
+| Flight Computer | Real-Time Controller | Hava aracı twisted pair | 0.2 mm² | Circular hava aracı | CAN-FD, 1 Mbps |
+| Flight Computer | Real-Time Controller | Hava aracı twisted pair | 0.2 mm² | Circular hava aracı | UART, 115.2 kbps |
 | Flight Controller | Safety MCU | Hava aracı twisted pair | 0.2 mm² | Terminal block | UART/RS485, 115.2 kbps |
 | Flight Controller | IMU | Hava aracı twisted pair | 0.2 mm² | Circular hava aracı | I2C, 400 kHz |
 | Flight Controller | RTK-GNSS | Hava aracı twisted pair | 0.2 mm² | Circular hava aracı | UART/UBX, 115.2 kbps |
@@ -73,13 +73,13 @@
 | Flight Computer | J5 | Ethernet | 4 | RJ45 hava aracı | IP67 |
 | Flight Computer | J6 | GPIO | 6 | Circular hava aracı | IP67 |
 | Flight Computer | J7 | Antenna (GNSS/VHF) | 2 | RF hava aracı | IP67 |
-| Flight Controller | J1 | Power in | 2 | Circular hava aracı | IP67 |
-| Flight Controller | J2 | CAN-FD | 3 | Circular hava aracı | IP67 |
-| Flight Controller | J3 | UART/RS485 | 3 | Circular hava aracı | IP67 |
-| Flight Controller | J4 | IMU I2C | 4 | Circular hava aracı | IP67 |
-| Flight Controller | J5 | GNSS UART | 4 | Circular hava aracı | IP67 |
-| Flight Controller | J6 | ESC PWM | 3 | Circular hava aracı | IP67 |
-| Flight Controller | J7 | Azimuth servo | 3 | Circular hava aracı | IP67 |
+| Real-Time Controller | J1 | Power in | 2 | Circular hava aracı | IP67 |
+| Real-Time Controller | J2 | CAN-FD | 3 | Circular hava aracı | IP67 |
+| Real-Time Controller | J3 | UART/RS485 | 3 | Circular hava aracı | IP67 |
+| Real-Time Controller | J4 | IMU I2C | 4 | Circular hava aracı | IP67 |
+| Real-Time Controller | J5 | GNSS UART | 4 | Circular hava aracı | IP67 |
+| Real-Time Controller | J6 | ESC PWM | 3 | Circular hava aracı | IP67 |
+| Real-Time Controller | J7 | Azimuth servo | 3 | Circular hava aracı | IP67 |
 | Safety MCU | J1 | Power in | 2 | Circular hava aracı | IP68 |
 | Safety MCU | J2 | UART/RS485 | 3 | Circular hava aracı | IP68 |
 | Safety MCU | J3 | Leak sensörü | 2 | Direkt wiring | IP68 |
@@ -96,7 +96,7 @@
 | BMS | J7 | IMD | 2 | Circular hava aracı | IP67 |
 | PDU | J1 | Battery in | 2 | Circular hava aracı (high current) | IP67 |
 | PDU | J2 | Contactor | 2 | Circular hava aracı | IP67 |
-| PDU | J3 | VTOL Thruster ESC 1-4 | 8 | Circular hava aracı (high current) | IP67 |
+| PDU | J3 | VTOL Thruster ESC 1-2 | 4 | Circular hava aracı (high current) | IP67 |
 | PDU | J4 | Forward Thruster ESC 1-2 | 4 | Circular hava aracı (high current) | IP67 |
 | PDU | J5 | DC-DC 24V | 2 | Circular hava aracı | IP67 |
 | PDU | J6 | DC-DC 12V/5V | 2 | Circular hava aracı | IP67 |
@@ -145,10 +145,10 @@
 | 3 | PDU → Forward Thruster ESC kabloları monte edilir |
 | 4 | PDU → DC-DC converter kabloları monte edilir |
 | 5 | DC-DC → Flight Computer kablosu monte edilir |
-| 6 | DC-DC → Flight Controller kablosu monte edilir |
+| 6 | DC-DC → Real-Time Controller kablosu monte edilir |
 | 7 | PDU → Safety MCU kablosu monte edilir |
 | 8 | PDU → BMS kablosu monte edilir |
-| 9 | Flight Computer ↔ Flight Controller CAN-FD/UART kabloları monte edilir |
+| 9 | Flight Computer ↔ Real-Time Controller CAN-FD/UART kabloları monte edilir |
 | 10 | Flight Controller → Safety MCU UART kablosu monte edilir |
 | 11 | Flight Controller → IMU/GNSS/ESC kabloları monte edilir |
 | 12 | Safety MCU → Leak/derinlik/motor-enable kabloları monte edilir |
@@ -184,7 +184,7 @@ Bu harita şu amaçlar için kullanılabilir:
 
 - Bu dosya host-reference / plans onlydır.
 - Fiziksel kablolama için hava aracı mühendisi onaması gerekir.
-- 48V DC yüksek akım taşıyabilir; kablo kalınlığı ve fuse seçimi dikkatli yapılmalıdır.
+- 48V DC yüksek akım taşıyabilir; kablo kalınlığı ve fuse seçimi dikkatle yapılmalıdır.
 - Hava aracı kablolama standartları kontrol edilmelidir.
 - Hava sızdırmazlık testi gerekir.
 
