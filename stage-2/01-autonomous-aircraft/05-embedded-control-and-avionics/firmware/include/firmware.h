@@ -21,7 +21,6 @@ typedef struct {
     float yaw_rate_dps;
     float surge_mps;
     float sway_mps;
-    float yaw_rate_dps;
     float speed_mps;
     float heading_deg;
     float latitude_deg;
