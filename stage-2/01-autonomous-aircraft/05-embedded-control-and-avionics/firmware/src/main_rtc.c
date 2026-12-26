@@ -1,16 +1,12 @@
 /*
  * main_rtc.c — Real-Time Controller (STM32H743)
- * Proje 01 — Autonomous Aircraft, Stage 2 Embedded Autonomy Systems
+ * Proje 01 — Autonomous Aircraft (USV), Stage 2 Embedded Autonomy Systems
  * Host-reference only: fiziksel donanıma yüklenebilir hale getirmek için
  * cross-compile ve donanım testi gereklidir.
  */
 
 #include "firmware.h"
-#include "esc.h"
-#include "imu.h"
-#include "gnss.h"
-#include "watchdog.h"
-#include "watchdog.h"
+#include "firmware/scripts/run_host_checks.py"
 
 /* Global state */
 static sensor_state_t g_sensor;
