@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Safety MCU PCB Genel Özellikler
+## 1. Safety MCU PCB Genel Özellikleri
 
 | Özellik | Değer | Not |
 |---|---|---|
@@ -24,8 +24,8 @@
 |---|---|---|---|
 | J1-1 | 48V/5V power in | PDU auxiliary / battery | Power |
 | J1-2 | GND | Common ground | Power |
-| J2-1 | UART-TX | Flight controller UART-RX | UART/RS485, 115.2 kbps |
-| J2-2 | UART-RX | Flight controller UART-TX | UART/RS485, 115.2 kbps |
+| J2-1 | UART-TX | Real-time controller UART-RX | UART/RS485, 115.2 kbps |
+| J2-2 | UART-RX | Real-time controller UART-TX | UART/RS485, 115.2 kbps |
 | J2-3 | UART-GND | Common ground | Power |
 | J3-1 | Leak-IN | Leak sensörü (hull kompartmanı) | Digital input, 3.3V |
 | J3-2 | Leak-GND | Common ground | Power |
@@ -33,7 +33,7 @@
 | J4-2 | Depth-GND | Common ground | Power |
 | J5-1 | Motor-Enable+ | Motor-enable relay (+) | Direct wiring, normally-energized |
 | J5-2 | Motor-Enable- | Motor-enable relay (-) | Direct wiring, normally-open contact |
-| J6-1 | Watchdog-IN | Flight controller heartbeat | Digital input, 3.3V |
+| J6-1 | Watchdog-IN | Real-time controller heartbeat | Digital input, 3.3V |
 | J6-2 | Watchdog-GND | Common ground | Power |
 | J7-1 | Alarm-OUT | Alarm led/izmarit | Digital output, 3.3V |
 
@@ -84,7 +84,6 @@ Bu şema şu amaçlar için kullanılabilir:
 1. **PCB şema çizimi:** KiCad, Eagle, Altium'da safety MCU PCB'si için referans.
 2. **Montaj kılavusu:** Hangi pinin nereye bağlanacağını gösterir.
 3. **Test ve kalibrasyon:** Test point'ler ve güç girişleri için rehber.
-4. **Mühendislik onası:** Hava aracı mühendisi tarafından devre onayı için temel.
 5. **Güvenlik onası:** Motor-enable fiziksel kesme ve watchdog zinciri için güvenlik incelemesi.
 
 ---
