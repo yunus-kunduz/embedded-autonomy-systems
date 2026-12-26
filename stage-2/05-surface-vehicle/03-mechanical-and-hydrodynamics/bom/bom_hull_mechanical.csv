@@ -1,0 +1,22 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+HM-001,Hull plating 5083 aluminium (3mm),Aluminium supplier / Marine stockist,40 m²,45,1800,Hull dış yüzeyi (iki hull)
+HM-002,Hull plating marine plywood (alternatif),Marine plywood supplier,40 m²,25,1000,Aluminium alternatifi
+HM-003,Frame (kiriş) aluminium 25x40mm,Metal supplier,22 adet,18,396,11 station × 2 hull
+HM-004,Kiel (keel) aluminium/plastik,Marine supplier,2 adet,60,120,Hull en alt nokta
+HM-005,Transom (pop duvarı) kompozit/aluminium,Marine supplier,2 adet,80,160,Thruster montaj noktası
+HM-006,Bulwark (deck kenar duvarı) kompozit,Marine supplier,12 m²,35,420,Deck kenar koruma
+HM-007,Bulkhead (iç bölme) kompozit/plywood,Marine supplier,6 adet,40,240,Bölmeleme
+HM-008,Longitudinal stiffener aluminium,Metal supplier,10 m,20,200,Hull uzunlamalı desteği
+HM-009,Transverse stiffener aluminium,Metal supplier,22 adet,12,264,Frame üzerindeki transverse desteği
+HM-010,Keel shoe / wear strip plastik,Marine supplier,2 adet,25,50,Kum/taş koruması
+HM-011,Su sızdırmazlık mastik (marine grade),Chemical supplier,5 tub,15,75,Hull joints ve bağlantılar
+HM-012,Kaynak maddesi (aluminium TIG/MIG),Welding supplier,1 paket,80,80,Hull kaynak işlemleri
+HM-013,Civata ve vida (marin paslanmaz),Hardware supplier,200 adet,0.80,160,Plakalama ve frame montajı
+HM-014,Hull boyası (anti-fouling marine),Paint supplier,5 litre,30,150,Deniz suyuna dayanıklı
+HM-015,Deck cover (düşüş önleme),Marine supplier,10 m²,40,400,Üst deck yüzeyi
+HM-016,Lifting eye (çekme gözü) paslanmaz,Hardware supplier,4 adet,25,100,Krane bağlama noktası
+HM-017,Recovery handles (dirginleme kolu) paslanmaz,Hardware supplier,4 adet,20,80,Elle çalıştırma için
+HM-018,Transducer pod (echosounder için) kompozit,Marine supplier,2 adet,60,120,Appendage draft ekler
+HM-019,Hull iç kaplama (conformal coating) ,Chemical supplier,2 litre,25,50,Elektronik kutu koruması
+HM-020,Hull montaj fisik labor (masa, kiriş, terazi),Local workshop,1 iş,200,200,Montaj işçiliği
+Toplam Hull/Mekanik,,,,,5996
