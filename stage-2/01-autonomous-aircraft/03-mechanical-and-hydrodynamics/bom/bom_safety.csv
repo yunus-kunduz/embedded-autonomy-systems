@@ -1,0 +1,11 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+SF-001,Acil durdurma düğmesi (EPO),Güvenlik tedarikçi,2 adet,14,28,Merkez + OCS uzaktan
+SF-002,Alarm (izmarit / led),Güvenlik tedarikçi,2 adet,11,22,İç ve dış alarm
+SF-003,Safety kablosu (direct wiring, fail-safe),Cable tedarikçi,10 m,4,40,Safety MCU'dan motor-enable'a
+SF-004,Safety konnektör (hava / su geçirmez),Connector tedarikçi,4 adet,9,36,
+SF-005,Safety montaj fisik labor,Local workshop,1 iş,55,55,Sensör ve alarm monte işçiliği
+SF-006,Over-speed sensörü,Sensör tedarikçi,1 adet,35,35,Hız sınırı aşıldığında uyarı
+SF-007,Battery low-voltage alarm,BMS ile entegre,1 adet,12,12,40V altında uyarı
+SF-008,Fire extinguisher (küçük, lithium poşet),Güvenlik tedarikçi,1 adet,45,45,Batarya yangınına karşı
+SF-009,Parachute (acil iniş kuyruğu),Hava aracı güvenlik tedarikçi,1 adet,120,120,Acil iniş için (opsiyonel ama önerilen)
+Toplam Güvenlik,,,,,315
