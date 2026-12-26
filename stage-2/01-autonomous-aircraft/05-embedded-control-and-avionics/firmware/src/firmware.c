@@ -15,7 +15,7 @@
 /* Global state */
 static sensor_state_t g_sensor;
 static control_output_t g_output;
-static fc_mode_t g_mode = FC_MODE_IDLE;
+static rc_mode_t g_mode = RC_MODE_IDLE;
 static uint32_t g_loop_count = 0;
 
 /* Forward declarations */
