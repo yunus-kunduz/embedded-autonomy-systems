@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 run_host_checks.py — Host check script for Proje 01 firmware validation
-Proje 01 — Autonomous Aircraft, Stage 2 Embedded Autonomy Systems
+Proje 01 — Autonomous Aircraft (USV), Stage 2 Embedded Autonomy Systems
 Host-reference only: fiziksel donanıma yüklenebilir hale getirmek için
 cross-compile ve donanım testi gereklidir.
 """
@@ -22,7 +22,7 @@ def run_command(cmd, cwd=None):
     return result.returncode, result.stdout + result.stderr
 
 def check_compilation():
-    """Check C compilation of embedded firmware source files."""
+    """Check C compilation for embedded firmware source files."""
     print("Checking C compilation for embedded firmware...")
     c_files = list(SRC_DIR.glob("*.c"))
     if not c_files:
