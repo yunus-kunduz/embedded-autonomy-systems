@@ -1,6 +1,6 @@
 /*
  * payload_gate.c — Single fail-closed payload gate
- * Proje 01 — Autonomous Hybrid VTOL Aircraft, Stage 2 Embedded Autonomy Systems
+ * Proje 01 — Autonomous Aircraft (USV), Stage 2 Embedded Autonomy Systems
  * Host-reference only: fiziksel donanıma yüklenebilir hale getirmek için
  * cross-compile ve donanım testi gereklidir.
  */
@@ -155,9 +155,9 @@ bool gate_check_site_surveyed(void)
     return g_interlocks.site_surveyed;
 }
 
-bool gate_check_envelope(void)
+bool gate_check_draft_envelope(void)
 {
-    return g_interlocks.envelope_ok;
+    return g_interlocks.draft_envelope_ok;
 }
 
 bool gate_check_inventory_cell(void)
@@ -203,7 +203,7 @@ static bool all_interlocks_ok(void)
 {
     return g_interlocks.operator_approval &&
            g_interlocks.site_surveyed &&
-           g_interlocks.envelope_ok &&
+           g_interlocks.draft_envelope_ok &&
            g_interlocks.inventory_cell_ok &&
            g_interlocks.mass_cg_ok &&
            g_interlocks.navigation_valid &&
