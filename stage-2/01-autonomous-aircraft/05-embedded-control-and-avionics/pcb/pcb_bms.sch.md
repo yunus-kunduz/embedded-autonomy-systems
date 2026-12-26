@@ -7,7 +7,7 @@
 
 ---
 
-## 1. BMS PCB Genel Özellikler
+## 1. BMS PCB Genel Özellikleri
 
 | Özellik | Değer | Not |
 |---|---|---|
@@ -66,7 +66,7 @@
 
 | Devre | Giriş Gerilimi | Çıkış Gerilimi | Akım | Koruma |
 |---|---|---|---|---|
-| Ana güç girişi | 48V DC (44.4V) | — | 0.1-0.5A | Fuse (per PCB) |
+| Ana güç girişi | 48V DC (51.2V) | — | 0.1-0.5A | Fuse (per PCB) |
 | BMS core | 48V DC | 3.3V/5V (onboard LDO) | 0.2W | Onboard regulator |
 | Cell balancing | 3.7V per cell | 3.7V | 0.1-0.3A per cell | Direct, passive |
 | Contactor driver | 3.3V DC | 48V (relay coil) | 0.1W | Direct |
@@ -102,5 +102,5 @@ Bu şema şu amaçlar için kullanılabilir:
 - Bu dosya host-reference / plans onlydır.
 - Fiziksel PCB üretimi için hava aracı mühendisi onaması ve Gerber dosyaları gerekir.
 - EMC testi ve hava sızdırmazlık testi gereklidir.
-- BMS'nin uygunluğü için dış onay gereklidir.
+- BMS'nin uygunluğu için dış onay gereklidir.
 - 48V DC bus yüksek akım taşıyabilir; fuse ve contactor seçimi dikkatli yapılmalıdır.
