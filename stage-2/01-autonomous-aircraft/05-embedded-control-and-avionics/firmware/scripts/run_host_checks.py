@@ -43,7 +43,7 @@ def check_compilation():
     return all_passed
 
 def check_undefined_behavior():
-    """Check for undefined behavior using UBSan."""
+    """Check undefined behavior using UBSan."""
     print("Checking UBSan compilation for embedded firmware...")
     c_files = list(SRC_DIR.glob("*.c"))
     if not c_files:
