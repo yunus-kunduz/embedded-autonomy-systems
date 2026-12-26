@@ -1,0 +1,23 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+HM-001,Fuselage plating karbon tekstilli kompozit (2mm),Kompozit tedarikçi,10 m²,60,600,Fuselage dış yüzeyi
+HM-002,Fuselage plating alüminyum (alternatif),Metal tedarikçi,10 m²,40,400,Kompozit alternatifi
+HM-003,Fuselage frame (kiriş) karbon tekstilli / alüminyum,Metal / Kompozit tedarikçi,11 adet,25,275,11 station × 1 fuselage
+HM-004,Kiel (keel) kompozit / alüminyum,Hava aracı tedarikçi,1 adet,50,50,Fuselage en alt nokta
+HM-005,Transom (kuyruk duvarı) kompozit / alüminyum,Hava aracı tedarikçi,1 adet,70,70,VTOL motor montaj noktası
+HM-006,Bulkhead (iç bölme) kompozit / plywood,Marine / Hava aracı tedarikçi,6 adet,35,210,Bölmeleme
+HM-007,Longitudinal stiffener kompozit / alüminyum,Metal / Kompozit tedarikçi,8 m,18,144,Fuselage uzunlamalı desteği
+HM-008,Transverse stiffener kompozit / alüminyum,Metal / Kompozit tedarikçi,22 adet,10,220,Frame üzerindeki transverse desteği
+HM-009,Kanat ribleri (wing ribs) karbon tekstilli kompozit,Kompozit tedarikçi,12 adet,30,360,Her kanat için 6 rib
+HM-010,Kanat spar (wing spar) karbon tekstilli kompozit / alüminyum,Kompozit / Metal tedarikçi,4 adet,80,320,Kanat taşıyıcı elemanlar
+HM-011,Kanat skin (wing skin) karbon tekstilli kompozit,Kompozit tedarikçi,6 m²,50,300,Kanat dış yüzeyi
+HM-012,Su sızdırmazlık mastik (hava aracı grade),Kimyasal tedarikçi,5 tub,15,75,Fuselage joints ve bağlantılar
+HM-013,Kaynak maddesi (karbon tekstilli kompozit / alüminyum),Kaynak tedarikçi,1 paket,70,70,Hull kaynak işlemleri
+HM-014,Civata ve vida (marin paslanmaz / hava aracı grade),Hardware tedarikçi,200 adet,0.80,160,Plakalama ve frame montajı
+HM-015,Fuselage boyası (hava aracı grade),Boya tedarikçi,5 litre,30,150,Hava koşullarına dayanıklı
+HM-016,Lifting eye (çekme gözü) paslanmaz,Hardware tedarikçi,4 adet,20,80,Kule / vinç bağlama noktası
+HM-017,Montaj fisik labor (masa, kiriş, terazi),Local workshop,1 iş,180,180,Montaj işçiliği
+HM-018,Fuselage iç konformal kaplama (conformal coating),Kimyasal tedarikçi,2 litre,25,50,Elektronik kutu koruması
+HM-019,Kanat uç ucu (winglet) kompozit / alüminyum,Kompozit / Metal tedarikçi,2 adet,40,80,Kanat uç aerodynamiği
+HM-020,Dikey kuyruk kanadı (vertical stabilizer) kompozit / alüminyum,Kompozit / Metal tedarikçi,2 adet,60,120,Yön stabilizedasyonu
+HM-021,Yatay kuyruk kanadı (horizontal stabilizer) kompozit / alüminyum,Kompozit / Metal tedarikçi,2 adet,50,100,Pitch stabilizedasyonu
+Toplam Gövde / Mekanik,,,,,3635
