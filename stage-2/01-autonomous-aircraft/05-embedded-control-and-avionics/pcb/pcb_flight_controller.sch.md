@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Flight Controller PCB Genel Özellikler
+## 1. Flight Controller PCB Genel Özellikleri
 
 | Özellik | Değer | Not |
 |---|---|---|
@@ -24,8 +24,8 @@
 |---|---|---|---|
 | J1-1 | 5V/12V power in | PDU DC-DC output | Power |
 | J1-2 | GND | Common ground | Power |
-| J2-1 | CAN-H | Flight computer CAN-H | CAN-FD, 1 Mbps |
-| J2-2 | CAN-L | Flight computer CAN-L | CAN-FD, 1 Mbps |
+| J2-1 | CAN-H | Mission computer CAN-H | CAN-FD, 1 Mbps |
+| J2-2 | CAN-L | Mission computer CAN-L | CAN-FD, 1 Mbps |
 | J2-3 | CAN-GND | Common ground | Power |
 | J3-1 | UART-TX | Safety MCU UART-RX | UART/RS485, 115.2 kbps |
 | J3-2 | UART-RX | Safety MCU UART-TX | UART/RS485, 115.2 kbps |
@@ -94,7 +94,7 @@
 
 Bu şema şu amaçlar için kullanılabilir:
 
-1. **PCB şema çizimi:** KiCad, Eagle, Altium'da flight controller PCB'si için referans.
+1. **PCB şema çizimi:** KiCad, Eagle, Altium'da real-time controller PCB'si için referans.
 2. **Montaj kılavusu:** Hangi pinin nereye bağlanacağını gösterir.
 3. **Test ve kalibrasyon:** Test point'ler ve güç girişleri için rehber.
 4. **Mühendislik onası:** Hava aracı mühendisi tarafından devre onayı için temel.
