@@ -1,0 +1,158 @@
+# Hull Offsets — Proje 05 USV Catamaran (Tek Hull, Starboard Sağ)
+# Format: Station, Waterline, Buttock, Y(m), Z(m), Comment
+# Koordinat: X=longitudinal (bow=0, stern=max), Y=transverse (kl=0, sağ pozitif), Z=vertical (su hattı=0, aşağı pozitif)
+# Station aralığı: LOA 3.50 m / 10 = 0.35 m
+# Waterline aralığı: 0.10 m (WL0=keel, WL4=deck)
+# Buttock: BKL=keel line, B1/B2=hull dış yüzeyi, B3=hull dış kenarı
+
+# --- Station 0 (Bow / Tekne başı) ---
+S0, WL0, BKL, 0.000, 0.000, Bow stem point
+S0, WL1, BKL, 0.010, 0.100, Bow waterline start
+S0, WL1, B2, 0.050, 0.100, Bow hull side start
+S0, WL2, BKL, 0.020, 0.200, Bow WL2 start
+S0, WL2, B2, 0.080, 0.200, Bow WL2 hull side
+S0, WL3, BKL, 0.030, 0.300, Bow WL3 start
+S0, WL3, B2, 0.100, 0.300, Bow WL3 hull side
+S0, WL4, BKL, 0.040, 0.400, Bow deck start
+S0, WL4, B3, 0.120, 0.400, Bow deck hull side
+
+# --- Station 1 (x=0.35 m) ---
+S1, WL0, BKL, 0.000, 0.000, Keel
+S1, WL1, BKL, 0.030, 0.100,
+S1, WL1, B2, 0.120, 0.100,
+S1, WL2, BKL, 0.050, 0.200,
+S1, WL2, B2, 0.180, 0.200,
+S1, WL3, BKL, 0.070, 0.300,
+S1, WL3, B2, 0.190, 0.300,
+S1, WL4, BKL, 0.080, 0.400,
+S1, WL4, B3, 0.200, 0.400,
+
+# --- Station 2 (x=0.70 m) ---
+S2, WL0, BKL, 0.000, 0.000, Keel
+S2, WL1, BKL, 0.060, 0.100,
+S2, WL1, B2, 0.190, 0.100,
+S2, WL2, BKL, 0.090, 0.200,
+S2, WL2, B2, 0.240, 0.200,
+S2, WL3, BKL, 0.120, 0.300,
+S2, WL3, B2, 0.230, 0.300,
+S2, WL4, BKL, 0.140, 0.400,
+S2, WL4, B3, 0.240, 0.400,
+
+# --- Station 3 (x=1.05 m) ---
+S3, WL0, BKL, 0.000, 0.000, Keel
+S3, WL1, BKL, 0.090, 0.100,
+S3, WL1, B2, 0.230, 0.100,
+S3, WL2, BKL, 0.130, 0.200,
+S3, WL2, B2, 0.270, 0.200,
+S3, WL3, BKL, 0.160, 0.300,
+S3, WL3, B2, 0.250, 0.300,
+S3, WL4, BKL, 0.180, 0.400,
+S3, WL4, B3, 0.260, 0.400,
+
+# --- Station 4 (x=1.40 m) ---
+S4, WL0, BKL, 0.000, 0.000, Keel
+S4, WL1, BKL, 0.120, 0.100,
+S4, WL1, B2, 0.250, 0.100,
+S4, WL2, BKL, 0.160, 0.200,
+S4, WL2, B2, 0.280, 0.200,
+S4, WL3, BKL, 0.190, 0.300,
+S4, WL3, B2, 0.260, 0.300,
+S4, WL4, BKL, 0.210, 0.400,
+S4, WL4, B3, 0.270, 0.400,
+
+# --- Station 5 (x=1.75 m, Midship / En geniş) ---
+S5, WL0, BKL, 0.000, 0.000, Keel (midship)
+S5, WL1, BKL, 0.140, 0.100,
+S5, WL1, B2, 0.260, 0.100,
+S5, WL1, B3, 0.275, 0.100, Max beam (tek hull dış kenar)
+S5, WL2, BKL, 0.180, 0.200,
+S5, WL2, B2, 0.270, 0.200,
+S5, WL2, B3, 0.275, 0.200, Max beam WL2
+S5, WL3, BKL, 0.210, 0.300,
+S5, WL3, B2, 0.260, 0.300,
+S5, WL3, B3, 0.275, 0.300, Max beam WL3
+S5, WL4, BKL, 0.230, 0.400,
+S5, WL4, B3, 0.275, 0.400, Max beam deck
+
+# --- Station 6 (x=2.10 m) ---
+S6, WL0, BKL, 0.000, 0.000, Keel
+S6, WL1, BKL, 0.130, 0.100,
+S6, WL1, B2, 0.250, 0.100,
+S6, WL1, B3, 0.270, 0.100,
+S6, WL2, BKL, 0.170, 0.200,
+S6, WL2, B2, 0.260, 0.200,
+S6, WL2, B3, 0.270, 0.200,
+S6, WL3, BKL, 0.200, 0.300,
+S6, WL3, B2, 0.250, 0.300,
+S6, WL3, B3, 0.270, 0.300,
+S6, WL4, BKL, 0.220, 0.400,
+S6, WL4, B3, 0.270, 0.400,
+
+# --- Station 7 (x=2.45 m) ---
+S7, WL0, BKL, 0.000, 0.000, Keel
+S7, WL1, BKL, 0.110, 0.100,
+S7, WL1, B2, 0.230, 0.100,
+S7, WL1, B3, 0.250, 0.100,
+S7, WL2, BKL, 0.150, 0.200,
+S7, WL2, B2, 0.240, 0.200,
+S7, WL2, B3, 0.250, 0.200,
+S7, WL3, BKL, 0.180, 0.300,
+S7, WL3, B2, 0.230, 0.300,
+S7, WL3, B3, 0.250, 0.300,
+S7, WL4, BKL, 0.200, 0.400,
+S7, WL4, B3, 0.250, 0.400,
+
+# --- Station 8 (x=2.80 m) ---
+S8, WL0, BKL, 0.000, 0.000, Keel
+S8, WL1, BKL, 0.090, 0.100,
+S8, WL1, B2, 0.200, 0.100,
+S8, WL1, B3, 0.220, 0.100,
+S8, WL2, BKL, 0.130, 0.200,
+S8, WL2, B2, 0.220, 0.200,
+S8, WL2, B3, 0.230, 0.200,
+S8, WL3, BKL, 0.160, 0.300,
+S8, WL3, B2, 0.210, 0.300,
+S8, WL3, B3, 0.230, 0.300,
+S8, WL4, BKL, 0.180, 0.400,
+S8, WL4, B3, 0.230, 0.400,
+
+# --- Station 9 (x=3.15 m) ---
+S9, WL0, BKL, 0.000, 0.000, Keel
+S9, WL1, BKL, 0.070, 0.100,
+S9, WL1, B2, 0.170, 0.100,
+S9, WL1, B3, 0.190, 0.100,
+S9, WL2, BKL, 0.110, 0.200,
+S9, WL2, B2, 0.190, 0.200,
+S9, WL2, B3, 0.200, 0.200,
+S9, WL3, BKL, 0.140, 0.300,
+S9, WL3, B2, 0.180, 0.300,
+S9, WL3, B3, 0.200, 0.300,
+S9, WL4, BKL, 0.160, 0.400,
+S9, WL4, B3, 0.200, 0.400,
+
+# --- Station 10 (x=3.50 m, Stern / Transom) ---
+S10, WL0, BKL, 0.000, 0.000, Stern keel
+S10, WL1, BKL, 0.050, 0.100,
+S10, WL1, B2, 0.150, 0.100,
+S10, WL1, B3, 0.225, 0.100, Transom width (tek hull)
+S10, WL2, BKL, 0.090, 0.200,
+S10, WL2, B2, 0.170, 0.200,
+S10, WL2, B3, 0.225, 0.200,
+S10, WL3, BKL, 0.120, 0.300,
+S10, WL3, B2, 0.160, 0.300,
+S10, WL3, B3, 0.225, 0.300,
+S10, WL4, BKL, 0.150, 0.400,
+S10, WL4, B3, 0.225, 0.400,
+
+# --- Sol (Port) hull ---
+# Sol hull aynı offestlerin aynasıdır: Y değerleri negatif alınır.
+# Örnek: S5, WL0, BKL, -0.000, 0.000 (merkez)
+#        S5, WL1, B2, -0.260, 0.100 (sol hull dış yüzeyi)
+#        S5, WL4, B3, -0.275, 0.400 (sol hull dış kenar)
+
+# --- Notlar ---
+# - Tüm ölçüler metre cinsindendir.
+# - Bu dosya CAM/CNC kesim için doğrudan kullanılabilir (nesting eklenmeli).
+# - İki hull arasındaki mesafe (beam arası boşluk): ~1.0 m (toplam beam 1.55 m - 2×0.275 m = ~1.0 m)
+# - Displacement tahmini: ~150 kg (iki hull, tam yüklü)
+# - Bu dosya host-reference / plans onlydır; fiziksel inşaat için marine müheni onayı ve mühendislik çizimi gerekir.
