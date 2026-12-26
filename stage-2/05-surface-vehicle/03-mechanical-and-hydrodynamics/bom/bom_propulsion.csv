@@ -1,0 +1,14 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+PR-001,Azimuth thruster motor BLDC 300W 48V,T-Motor / EMAX / Custom,2 adet,120,240,Her thrusteri için 1 adet
+PR-002,Azimuth servo motor (yönlendirme),Servo supplier,2 adet,40,80,±30° azimuth dönüşü için
+PR-003,Propeller (marine propeller),Propeller supplier,2 adet,35,70,Hull dışına çıkmamalı
+PR-004,ESC (Electronic Speed Controller) 48V 60A,T-Motor / Hobbywing / Custom,2 adet,90,180,Thruster motor sürücü
+PR-005,Thruster housing (kapsül) kompozit/aluminium,Marine supplier,2 adet,50,100,Su geçirmez kapsül
+PR-006,Azimuth mechanism (dönüş mekanizması) paslanmaz,Metal workshop,2 adet,80,160,Açı dönüş mekanizması
+PR-007,Coupling (motor-propeller bağlantı),Mechanical supplier,2 adet,20,40,
+PR-008,Bearing set (rulman seti),Bearing supplier,4 adet,15,60,Motor ve azimuth için
+PR-009,Thruster kablosu (su geçirmez, 48V),Cable supplier,20 m,5,100,ESC'ten thruster'a
+PR-010,Thruster konnektör (su geçirmez),Connector supplier,4 adet,12,48,2 adet thruster × 2 uç
+PR-011,Propeller guard (koruma kafes) paslanmaz,Metal workshop,2 adet,30,60,Güvenlik için
+PR-012,Thruster montaj fisik labor (mazot, settledirme),Local workshop,1 iş,150,150,Thruster monte işçiliği
+Toplam Propulsion,,,,,1348
