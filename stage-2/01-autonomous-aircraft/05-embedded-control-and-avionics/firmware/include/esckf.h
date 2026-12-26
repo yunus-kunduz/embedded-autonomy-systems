@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-/* Error-State Kalman Filter (ESKF) header */
+/* Error-State Kalman Filter header */
 /* 15-state ESKF: position(3), velocity(3), attitude(3), accel_bias(3), gyro_bias(3) */
 
 #define ESKF_STATE_DIM 15
