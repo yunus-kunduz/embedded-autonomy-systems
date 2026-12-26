@@ -53,8 +53,8 @@
 
 | Kaynak | Hedef | Protokol | Hız | Kablolama |
 |---|---|---|---|---|
-| Flight Computer | Flight Controller | CAN-FD | 1 Mbps | Circular marine connector |
-| Flight Controller | Flight Computer | CAN-FD/UART | 1 Mbps/115.2 kbps | Circular marine connector |
+| Flight Computer | Real-Time Controller | CAN-FD | 1 Mbps | Circular marine connector |
+| Flight Controller | Mission Computer | CAN-FD/UART | 1 Mbps/115.2 kbps | Circular marine connector |
 | Flight Controller | Safety MCU | UART/RS485 | 115.2 kbps | Terminal block, direct wiring |
 | Safety MCU | Flight Controller | UART/RS485 | 115.2 kbps | Terminal block, direct wiring |
 | BMS | Flight Controller | CAN/CANopen | 1 Mbps | Circular marine connector |
@@ -91,7 +91,7 @@ Bu genel görünüm şu amaçlar için kullanılabilir:
 
 - Bu dosya host-reference / plans onlydır.
 - Fiziksel PCB üretimi için hava aracı mühendisi onaması ve Gerber dosyaları gerekir.
-- EMC testi ve hava sızdırmazlık testi gerekir.
+- EMC testi ve hava sızdırmazlık testi gereklidir.
 - Gerçek uçuş koşullarında elektronik dayanım kanıtı için test gerekir.
 
 ---
