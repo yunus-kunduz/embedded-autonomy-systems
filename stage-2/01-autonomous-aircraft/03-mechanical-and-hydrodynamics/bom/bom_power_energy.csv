@@ -1,0 +1,20 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+PE-001,LiPo hücre 3.7V 50Ah prizmatik,LiPo tedarikçi,12 adet,45,540,12S1P (12 × 3.7V = 44.4V nominal / 50Ah ≈ 2.2 kWh)
+PE-002,Busbar (nikel / tankeli çelik),Battery tedarikçi,1 set,35,35,Hücre bağlantıları
+PE-003,Hull kasa (IP67 alüminyum),Enclosure tedarikçi,1 adet,140,140,Batarya paketi kutu
+HM-004,BMS (Battery Management System) 12S CAN,CUSTOM / TI BQ76940 based,1 adet,180,180,SOC/SOH, dengeleme, koruma
+PE-005,BMS haberleşme kablosu (CAN),Cable tedarikçi,5 m,4,20,BMS-ESC/PDU arası
+PE-006,PDU (Power Distribution Unit) 48V,Hava aracı elektrik tedarikçi,1 adet,110,110,Fuse, contactor, DC-DC barındırır
+PE-007,Class T fuse (58V 200-400A),Fuse tedarikçi,2 adet,25,50,Ana fuse
+PE-008,Contactor (magnetic latching) 48V,Contactor tedarikçi,2 adet,45,90,Batarya-bus bağlantısı
+PE-009,EPO düğmesi (acil durdurma),Güvenlik tedarikçi,2 adet,15,30,Merkez + OCS uzaktan
+PE-010,DC-DC converter 48V→24V 200W,Power tedarikçi,1 adet,55,55,Thruster/servo için
+PE-011,DC-DC converter 48V→12V/5V 100W,Power tedarikçi,1 adet,38,38,Elektronikler için
+PE-012,DC-DC converter 48V→19V/12V 150W,Power tedarikçi,1 adet,48,48,Mission computer için
+PE-013,Kablo 48V ana (mümkün olduğunca kısa),Cable tedarikçi,5 m,8,40,Bataryadan PDU'ya
+PE-014,Kablo 12V/24V house load,Cable tedarikçi,10 m,4,40,Evinin yükleri için
+PE-015,Fuse holder (per branch),Fuse tedarikçi,6 adet,8,48,Her DC-DC ve thruster hattı için
+PE-016,Shore power connector (conductive),Hava aracı tedarikçi,1 set,55,55,Kablolu şarj girişi
+PE-017,Onboard charger AC/DC 48V (opsiyonel),Power tedarikçi,1 adet,95,95,Shore power şarjı
+PE-018,Batarya montaj fisik labor (spakleme, test),Local workshop,1 iş,170,170,Paket monte işçiliği
+Toplam Güç / Enerji,,,,,1993
