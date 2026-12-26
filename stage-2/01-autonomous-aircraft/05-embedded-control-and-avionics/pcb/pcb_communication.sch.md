@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Communication PCB Genel Özellikler
+## 1. Communication PCB Genel Özellikleri
 
 | Özellik | Değer | Not |
 |---|---|---|
@@ -39,7 +39,7 @@
 | J5-3 | VHF-GND | Common ground | Power |
 | J6-1 | Antenna-LTE | LTE/4G anten | RF |
 | J6-2 | Antenna-AIS | AIS anten | RF |
-| J6-3 | Antenna-VHF | VHF anten | RF |
+| J6-3 | Antenna-VHF | VHF radyo | RF |
 
 ---
 
