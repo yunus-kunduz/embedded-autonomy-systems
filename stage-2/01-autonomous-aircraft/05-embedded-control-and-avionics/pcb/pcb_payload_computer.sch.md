@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Payload Computer PCB Genel Özellikler
+## 1. Payload Computer PCB Genel Özellikleri
 
 | Özellik | Değer | Not |
 |---|---|---|
@@ -36,9 +36,9 @@
 | J4-2 | Lidar-RX | Lidar sensörü | UART/Serial |
 | J4-3 | Lidar-GND | Common ground | Power |
 | J5-1 | GPIO-1 | Edge AI trigger/control | 3.3V logic |
-| J5-2 | GPIO-2 | Status LED | 3.3V logic |
-| J6-1 | Antenna-GNSS | GNSS alıcısı | RF |
-| J6-2 | Antenna-VHF | VHF radyo | RF |
+| J5 | 2 | GPIO-2 | Status LED | 3.3V logic |
+| J6 | 1 | Antenna-GNSS | GNSS alıcısı | RF |
+| J6 | 2 | Antenna-VHF | VHF radyo | RF |
 
 ---
 
