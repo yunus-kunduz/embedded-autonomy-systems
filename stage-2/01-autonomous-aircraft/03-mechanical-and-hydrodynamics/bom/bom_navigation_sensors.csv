@@ -1,0 +1,17 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+NS-001,RTK-GNSS alıcısı (u-blox ZED-F9P sınıfı),u-blox / Septentrio distributor,1 adet,180,180,±0.5 m doğruluk
+NS-002,RTK-GNSS anten (hava aracı),Anten tedarikçi,1 adet,35,35,Gövde üstüne montaj
+NS-003,RTK correction receiver (NTRIP/radio),İletişim tedarikçi,1 adet,55,55,Corrections input
+NS-004,IMU (9-DOF) Bosch BMI088 veya eşdeğer,Sensör tedarikçi,1 adet,48,48,Açısal hız + ivme
+NS-005,Barometre (basınç sensörü),Sensör tedarikçi,1 adet,25,25,Rakım ölçümü
+NS-006,E-kompas (electronic compass),Sensör tedarikçi,1 adet,32,32,Mutlak yön (yaw)
+NS-007,Optical flow sensörü,Sensör tedarikçi,1 adet,40,40,Düşük rakım hız ölçümü
+NS-008,Kamera (USB/MIPI/ETH, hava aracı),Kamera tedarikçi,1 adet,75,75,Object detection / bathymetry
+NS-009,Lidar (düşük menzili),Lidar tedarikçi,1 adet,350,350,Engel önleme / SAR
+NS-010,AIS transponder (Class B - opsiyonel),Deniz iletişim tedarikçi,1 adet,190,190,Trafik gözlemi (opsiyonel)
+NS-011,VHF radyo (156-162 MHz - opsiyonel),Deniz radyo tedarikçi,1 adet,95,95,Kıyısel iletişim (opsiyonel)
+NS-012,Anten (GNSS/VHF kombinasyon),Anten tedarikçi,2 adet,28,56,VHF ve GNSS için
+NS-013,Sensör kablosu (NMEA 0183 / RS232 / RS485 / UART),Cable tedarikçi,15 m,6,90,Sensörlerden MCU'ya
+NS-014,Sensör konnektör (hava / su geçirmez),Connector tedarikçi,10 adet,10,100,Tüm sensör bağlantılarında
+NS-015,Sensör montaj fisik labor,Local workshop,1 iş,110,110,Tüm sensörlerin monte edilmesi
+Toplam Navigasyon / Sensör,,,,,1571
