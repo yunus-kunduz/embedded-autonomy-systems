@@ -1,0 +1,14 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+WA-001,Kablo 48V ana (hava aracı grade),Cable tedarikçi,10 m,7,60,Bataryadan PDU'ye
+WA-002,Kablo 24V house load (hava aracı grade),Cable tedarikçi,15 m,5,60,House yükleri için
+WA-003,Kablo 12V/5V logic (hava aracı grade),Cable tedarikçi,10 m,3,30,Mantık seviyesi yükleri için
+WA-004,Konnektör seti (marine / hava aracı waterproof),Connector tedarikçi,1 set,60,60,Tüm cihaz bağlantıları için
+WA-005,Kablo bağlayıcı (cable gland, su / hava geçirmez),Cable gland tedarikçi,20 adet,3,60,Kutu giriş çıkışları için
+WA-006,Cable tie (zip tie, hava aracı grade),Hardware tedarikçi,100 adet,0.10,10,Kablo düzeni için
+WA-007,Cable wrap / spiral wrap (hava aracı grade),Cable tedarikçi,5 m,4,20,Kablo koruması için
+WA-008,Conformal coating (paralen/Kapton),Kimyasal tedarikçi,1 litre,25,25,PCB ve elektronik koruması
+WA-009,Heat shrink (hava aracı grade),Electrical tedarikçi,1 set,15,15,Kablo birleşim noktaları için
+WA-010,Montaj fisik labor (kablo, konnektör, test),Local workshop,1 iş,240,240,Tüm kablolama ve montaj işçiliği
+WA-011,Test cihazı (multimeter),Test tedarikçi,1 adet,40,40,Voltaj/akım ölçümü için
+WA-012,Test cihazı (battery tester),Test tedarikçi,1 adet,55,55,Batarya sağlığı testi için
+Toplam Montaj / Kablolama,,,,,655
