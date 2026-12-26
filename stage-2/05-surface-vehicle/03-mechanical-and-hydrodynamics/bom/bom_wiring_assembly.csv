@@ -1,0 +1,14 @@
+Parça No,Parça Adı,Tedarikçi (Örnek),Adet,Birim Fiyat (USD),Toplam Fiyat (USD),Not
+WA-001,Kablo 48V ana (marine grade),Cable supplier,10 m,6,60,Bataryadan PDU'ye
+WA-002,Kablo 24V house load (marine grade),Cable supplier,15 m,4,60,House yükleri için
+WA-003,Kablo 12V/5V logic (marine grade),Cable supplier,10 m,3,30,Mantık seviyesi yükleri için
+WA-004,Konnektör seti (marine waterproof),Connector supplier,1 set,60,60,Tüm cihaz bağlantıları için
+WA-005,Kablo bağlayıcı (cable gland, su geçirmez),Cable gland supplier,20 adet,3,60,Kutu giriş çıkışları için
+WA-006,Cable tie (zip tie, marine grade),Hardware supplier,100 adet,0.10,10,Kablo düzeni için
+WA-007,Cable wrap / spiral wrap (marine),Cable supplier,5 m,4,20,Kablo koruması için
+WA-008,Conformal coating (paralen/Kapton),Chemical supplier,1 litre,25,25,PCB ve elektronik koruması
+WA-009,Heat shrink (marine grade),Electrical supplier,1 set,15,15,Kablo birleşim noktaları için
+WA-010,Montaj fisik labor (kablo, konnektör, test),Local workshop,1 iş,250,250,Tüm kablolama ve montaj işçiliği
+WA-011,Test cihazı (multimeter),Test supplier,1 adet,40,40,Voltaj/akım ölçümü için
+WA-012,Test cihazı (battery tester),Test supplier,1 adet,60,60,Batarya sağlığı testi için
+Toplam Montaj/Kablolama,,,,,695
