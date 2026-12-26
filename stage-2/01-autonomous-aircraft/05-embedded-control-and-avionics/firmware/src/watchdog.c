@@ -1,6 +1,6 @@
 /*
  * watchdog.c — Watchdog for safety MCU communication
- * Proje 01 — Autonomous Hybrid VTOL Aircraft, Stage 2 Embedded Autonomy Systems
+ * Proje 01 — Autonomous Aircraft (USV), Stage 2 Embedded Autonomy Systems
  * Host-reference only: fiziksel donanıma yüklenebilir hale getirmek için
  * cross-compile ve donanım testi gereklidir.
  */
