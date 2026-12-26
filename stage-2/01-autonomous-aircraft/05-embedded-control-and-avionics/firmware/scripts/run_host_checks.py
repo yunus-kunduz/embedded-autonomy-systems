@@ -22,7 +22,7 @@ def run_command(cmd, cwd=None):
     return result.returncode, result.stdout + result.stderr
 
 def check_compilation():
-    """Check compilation of embedded firmware source files."""
+    """Check C compilation of embedded firmware source files."""
     print("Checking C compilation for embedded firmware...")
     c_files = list(SRC_DIR.glob("*.c"))
     if not c_files:
