@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 run_host_checks.py — Host check script for Proje 01 firmware validation
-Proje 01 — Autonomous Aircraft, Stage 2 Embedded Autonomy Systems
+Proje 01 — Autonomous Aircraft (USV), Stage 2 Embedded Autonomy Systems
 Host-reference only: fiziksel donanıma yüklenebilir hale getirmek için
 cross-compile ve donanım testi gereklidir.
 """
