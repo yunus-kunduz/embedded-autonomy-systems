@@ -60,8 +60,8 @@
 
 | Kontrol | Değer | Not |
 |---|---|---|
-| Min. trace genişlik kontrolü | 0.2 mm (sinyal), 1.0 mm (güç) | 48V bus için |
-| Min. trace aralık kontrolü | 0.2 mm | |
+| Min. trace genişlik kontrolü | 0.2 mm (sinyal), 1.0 mm (güç) | 48V bus için geniş trace |
+| Min. trace aralığı | 0.2 mm | |
 | Min. via boyut kontrolü | 0.3 mm delik | |
 | Copper-küme aralığı | 0.3 mm | PCB kenarına |
 | Drill delik aralığı | 0.25 mm | |
@@ -75,7 +75,7 @@
 | Adım | Açıklama | Not |
 |---|---|---|
 | 1 | PCB temizleme | İzolopropil alkol ile |
-| 2 | Solder pas uygulaması | Bileşen pad'lerine |
+| 2 | Solder pas uygulanması | Bileşen pad'lerine |
 | 3 | Bileşen monte etmesi | Pick-and-place veya el ile |
 | 4 | Reflow soldering | 240-260°C (lead-free) |
 | 5 | Conformal coating | Paralen/Kapton, hava / nem karşıtı |
