@@ -40,6 +40,8 @@ shared [`swarm-core`](stage-2/swarm-core/README.md) interoperability package und
 
 **AUV mission simulator:** [embedded-autonomy-systems/simulator/auv](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/auv/) — depth cascade, 8-thruster set, energy budget, leak safety and the single fail-closed payload gate (host simulation only).
 
+**USV mission simulator:** [embedded-autonomy-systems/simulator/usv](https://yunus-kunduz.github.io/embedded-autonomy-systems/simulator/usv/) — harbor transit, differential-thruster allocation, energy budget, draft/grounding and leak safety, and the single fail-closed payload gate (host simulation only).
+
 > **Safety and scope**
 >
 > These projects are research/education prototypes, not certified or operational weapon

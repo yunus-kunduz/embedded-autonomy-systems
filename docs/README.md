@@ -24,7 +24,7 @@ engineering baseline. Stage 2 project documentation lives with each project
 - [Hardware calibration and BOM practice](hardware/calibration_and_bom.md)
 - [Model/replay evaluation protocol](ml/evaluation_protocol.md)
 - Interactive host-reference simulators under [`simulator/`](simulator/index.html)
-  (aircraft, robot and AUV pages; simulation only, no hardware claim)
+  (hybrid VTOL, robot, aircraft, AUV and USV pages; simulation only, no hardware claim)
 
 ## Related indexes
 
