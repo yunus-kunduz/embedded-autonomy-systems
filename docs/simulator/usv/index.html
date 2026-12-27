@@ -76,6 +76,10 @@
   .command-bar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 9px 18px; border-bottom: 1px solid var(--line); background: rgba(11,22,32,.72); }
   .cmd-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .cmd-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+  .quick-hint { padding: 7px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; background: rgba(55,208,196,.04); }
+  .quick-hint b { color: var(--text); }
+  .quick-hint .hint-keys { float: right; font-family: var(--mono); font-size: 11px; }
+  @media (max-width: 1100px) { .quick-hint .hint-keys { float: none; display: block; margin-top: 2px; } }
 
   .layout { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(330px, 1fr); gap: 12px; padding: 12px 18px 0; align-items: start; }
   .lower { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; padding: 12px 18px 18px; }
@@ -88,6 +92,7 @@
 
   .canvas-wrap { position: relative; padding: 8px; }
   canvas#scene { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #04121c; }
+  canvas#scene.add-mode { cursor: crosshair; outline: 1px dashed rgba(55,208,196,.6); outline-offset: -6px; }
   .hud { position: absolute; inset: 18px; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
   .hud-box {
     background: rgba(6,11,18,.75); border: 1px solid var(--line-2); border-radius: 8px;
@@ -95,6 +100,8 @@
     display: flex; gap: 12px; flex-wrap: wrap;
   }
   .hud-box b { color: var(--text); }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
   .tel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .tile { border: 1px solid var(--line); border-radius: 8px; padding: 6px 7px; background: rgba(6,11,18,.45); min-width: 0; }
@@ -109,6 +116,18 @@
   .speed-row { display: flex; align-items: center; gap: 8px; }
   .speed-row .bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
   .speed-row .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
+  .gauge-row { display: flex; gap: 14px; flex-wrap: wrap; padding: 2px 0 10px; }
+  .gauge { text-align: center; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+  .gauge .g-val { color: var(--text); font-size: 12px; font-weight: 600; }
+
+  .planform { display: block; width: 100%; height: auto; }
+
+  .route-list { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 11px; }
+  .route-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); background: rgba(6,11,18,.4); }
+  .route-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); flex: none; }
+  .route-row.done { color: var(--muted); } .route-row.done .dot { background: var(--success); }
+  .route-row.active { color: var(--text); border-color: rgba(55,208,196,.5); } .route-row.active .dot { background: var(--accent); }
+  .route-row .dist { margin-left: auto; }
 
   .thr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .thr { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
@@ -149,6 +168,21 @@
   .log-row .tag { font-size: 9px; color: var(--info); }
   .log-row .tag.ok { color: var(--success); } .log-row .tag.warn { color: var(--amber); } .log-row .tag.bad { color: var(--danger); }
   .log-row:first-child { background: rgba(55,208,196,.04); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2,6,10,.72); z-index: 50;
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(560px, 94vw); max-height: 86vh; overflow-y: auto;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line-2); border-radius: 14px; padding: 20px 22px;
+  }
+  .modal h2 { font-size: 14px; color: var(--text); margin-bottom: 10px; }
+  .modal p, .modal li { color: var(--muted); font-size: 12.5px; }
+  .modal ul { margin: 6px 0 12px; padding-left: 18px; }
+  .modal .mono { font-family: var(--mono); color: var(--accent); }
 
   footer { padding: 0 18px 20px; color: var(--muted); font-size: 11px; }
 
@@ -195,6 +229,7 @@
   <div class="topbar-spacer"></div>
   <div class="status-strip">
     <span class="chip chip-amber"><b>SIMULATION ONLY</b></span>
+    <span class="chip" id="chip-phase">PHASE <b>MOORED</b></span>
     <span class="chip chip-accent" id="chip-mode">MODE <b>AUTO</b></span>
     <span class="chip" id="chip-spd">SPEED <b>0.0 m/s</b></span>
     <span class="chip" id="chip-batt">BATTERY <b>100%</b></span>
@@ -202,6 +237,7 @@
     <a class="chip" href="../../">← Project site</a>
   </div>
   <div class="topbar-actions">
+    <button class="btn" id="btn-help" aria-pressed="false" title="Help">?</button>
     <button class="btn btn-primary" id="btn-run" aria-pressed="true">Pause</button>
     <button class="btn" id="btn-reset">Reset</button>
   </div>
@@ -214,11 +250,16 @@
 
 <div class="command-bar" role="toolbar" aria-label="Primary controls">
   <div class="cmd-group">
-    <span class="cmd-label">Vehicle</span>
-    <button class="btn btn-sm" data-mode="AUTO" aria-pressed="true">AUTO</button>
-    <button class="btn btn-sm" data-mode="MANUAL" aria-pressed="false">MANUAL</button>
-    <button class="btn btn-sm" data-mode="RETURN_HOME" aria-pressed="false">RETURN_HOME</button>
-    <span class="chip">W/S throttle · A/D steer · Space pause</span>
+    <span class="cmd-label">Launch / recover</span>
+    <button class="btn btn-primary" id="btn-launch">Launch</button>
+    <button class="btn" id="btn-recover" disabled>Return to pier</button>
+  </div>
+  <div class="cmd-group">
+    <span class="cmd-label">Mode</span>
+    <button class="btn btn-sm" data-mode="AUTO" aria-pressed="true" title="Waypoint route following; crew supervises">AUTO</button>
+    <button class="btn btn-sm" data-mode="MANUAL" aria-pressed="false" title="Direct control: W/S throttle, A/D heading">MANUAL</button>
+    <button class="btn btn-sm" data-mode="RETURN_HOME" aria-pressed="false" title="Own return-home plan to the home pier">RETURN_HOME</button>
+    <span class="chip">AUTHORITY <b id="auth-visible">CREW</b></span>
   </div>
   <div class="cmd-group">
     <span class="cmd-label">Faults</span>
@@ -227,6 +268,7 @@
     <button class="btn btn-sm" id="btn-grounding">Grounding</button>
     <button class="btn btn-sm" id="btn-lowbatt">Low battery</button>
     <button class="btn btn-sm" id="btn-thrfail">Thruster fail</button>
+    <button class="btn btn-sm" id="btn-traffic" aria-pressed="false">Traffic</button>
   </div>
   <div class="cmd-group">
     <span class="cmd-label">Payload</span>
@@ -235,12 +277,21 @@
     <button class="btn btn-sm btn-danger" id="btn-inhibit">Inhibit</button>
   </div>
 </div>
+<div class="quick-hint">
+  <b>Quick start:</b> press <b>Launch</b> → follow the route to the surveyed site → <b>Arm / bay</b> → <b>Drop package</b> → <b>Return to pier</b>.
+  <span class="hint-keys">W/S throttle · A/D steer (auto-enters MANUAL) · Space pause · R reset</span>
+</div>
 
 <main class="layout">
   <section class="panel" aria-labelledby="scene-title">
     <div class="panel-head">
       <h2 id="scene-title">Harbor chart · top view</h2><span class="spacer"></span>
-      <span class="chip" id="scene-phase">SURFACE</span>
+      <span class="chip" id="scene-phase">MOORED</span>
+      <span class="legend">
+        <span><i style="background:#37d0c4"></i>USV-01</span>
+        <span><i style="background:#f5b350"></i>site / shoal</span>
+        <span><i style="background:#5aa9e6"></i>route</span>
+      </span>
     </div>
     <div class="canvas-wrap">
       <canvas id="scene" aria-label="Top-down harbor chart with geofence, shoal bank, route waypoints, surveyed site, traffic vessel and the USV catamaran"></canvas>
@@ -268,13 +319,47 @@
       <button class="btn btn-sm" data-scenario="lowbatt">Low battery</button>
     </div>
     <div class="panel-body">
+      <div class="gauge-row" aria-label="Instruments">
+        <div class="gauge">
+          <svg width="92" height="54" viewBox="0 0 92 54">
+            <path d="M14 48 A34 34 0 0 1 78 48" fill="none" stroke="#22475c" stroke-width="5"/>
+            <g id="g-spd-needle"><line x1="46" y1="48" x2="46" y2="22" stroke="#37d0c4" stroke-width="2"/></g>
+            <circle cx="46" cy="48" r="3" fill="#dbe9f2"/>
+          </svg>
+          <div>SPD SOG</div><div class="g-val" id="g-spd">0.0 m/s</div>
+        </div>
+        <div class="gauge">
+          <svg width="92" height="54" viewBox="0 0 92 54">
+            <path d="M14 48 A34 34 0 0 1 78 48" fill="none" stroke="#22475c" stroke-width="5"/>
+            <g id="g-thr-needle"><line x1="46" y1="48" x2="46" y2="22" stroke="#5aa9e6" stroke-width="2"/></g>
+            <circle cx="46" cy="48" r="3" fill="#dbe9f2"/>
+          </svg>
+          <div>THROTTLE</div><div class="g-val" id="g-thr">0%</div>
+        </div>
+        <div class="gauge">
+          <svg width="92" height="54" viewBox="0 0 92 54">
+            <path d="M14 48 A34 34 0 0 1 78 48" fill="none" stroke="#22475c" stroke-width="5"/>
+            <g id="g-batt-needle"><line x1="46" y1="48" x2="46" y2="22" stroke="#4fc26b" stroke-width="2"/></g>
+            <circle cx="46" cy="48" r="3" fill="#dbe9f2"/>
+          </svg>
+          <div>BATTERY</div><div class="g-val" id="g-batt">100%</div>
+        </div>
+        <div class="gauge">
+          <svg width="92" height="54" viewBox="0 0 92 54">
+            <path d="M14 48 A34 34 0 0 1 78 48" fill="none" stroke="#22475c" stroke-width="5"/>
+            <g id="g-hdg-needle"><line x1="46" y1="48" x2="46" y2="20" stroke="#f5b350" stroke-width="2"/></g>
+            <circle cx="46" cy="48" r="3" fill="#dbe9f2"/>
+          </svg>
+          <div>HEADING</div><div class="g-val" id="g-hdg">0°</div>
+        </div>
+      </div>
       <div class="speed-row"><span class="mono" style="font-size:10px;color:var(--muted)">THROTTLE</span><div class="bar"><i id="throttle-bar"></i></div><span class="mono" id="throttle-text" style="font-size:10px">0%</span></div>
     </div>
   </section>
 
   <div class="stack">
     <section class="panel" aria-labelledby="nav-title">
-      <div class="panel-head"><h2 id="nav-title">Navigation &amp; dynamics</h2><span class="spacer"></span><span class="chip" id="nav-mode">AUTO ROUTE</span></div>
+      <div class="panel-head"><h2 id="nav-title">Navigation &amp; dynamics</h2><span class="spacer"></span><span class="chip" id="nav-mode">MOORED</span></div>
       <div class="panel-body">
         <div class="tel-grid">
           <div class="tile"><div class="label">Heading</div><div class="value" id="t-hdg">0 <small>°</small></div></div>
@@ -284,6 +369,55 @@
           <div class="tile"><div class="label">Yaw rate</div><div class="value" id="t-yaw">0.0 <small>°/s</small></div></div>
           <div class="tile" id="tile-depth"><div class="label">Water depth</div><div class="value" id="t-depth">1.3 <small>m</small></div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="planform-title">
+      <div class="panel-head"><h2 id="planform-title">Vessel planform · top view</h2><span class="spacer"></span><span class="chip">LOA 3.50 m</span></div>
+      <div class="panel-body">
+        <svg class="planform" viewBox="0 0 340 196" role="img" aria-label="USV catamaran planform drawing with dimensions: length overall 3.50 metres, beam overall 1.55 metres, twin hulls, payload bay and azimuth thrusters">
+          <!-- LOA dimension -->
+          <line x1="70" y1="18" x2="270" y2="18" stroke="#7d98a8" stroke-width="1"/>
+          <line x1="70" y1="13" x2="70" y2="23" stroke="#7d98a8" stroke-width="1"/>
+          <line x1="270" y1="13" x2="270" y2="23" stroke="#7d98a8" stroke-width="1"/>
+          <text x="170" y="12" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">LOA 3.50 m</text>
+          <!-- Beam dimension -->
+          <line x1="298" y1="62" x2="298" y2="138" stroke="#7d98a8" stroke-width="1"/>
+          <line x1="293" y1="62" x2="303" y2="62" stroke="#7d98a8" stroke-width="1"/>
+          <line x1="293" y1="138" x2="303" y2="138" stroke="#7d98a8" stroke-width="1"/>
+          <text x="306" y="103" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace">BEAM 1.55 m</text>
+          <!-- port hull -->
+          <path d="M270 84 L238 70 L96 70 L78 84 L78 92 L96 100 L238 100 L270 92 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.4"/>
+          <!-- starboard hull -->
+          <path d="M270 108 L238 100 L96 100 L78 108 L78 116 L96 130 L238 130 L270 122 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.4"/>
+          <!-- wet deck + main deck -->
+          <rect x="104" y="88" width="138" height="24" fill="rgba(15,30,43,.85)" stroke="#22475c" stroke-width="1.2"/>
+          <!-- payload bay cells (live) -->
+          <rect id="plan-c1" x="150" y="93" width="34" height="14" fill="rgba(55,208,196,.35)" stroke="#37d0c4" stroke-width="1"/>
+          <rect id="plan-c2" x="190" y="93" width="34" height="14" fill="rgba(55,208,196,.35)" stroke="#37d0c4" stroke-width="1"/>
+          <text x="187" y="103" fill="#dbe9f2" font-size="8" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">C1 · C2</text>
+          <!-- wheelhouse aft -->
+          <rect x="108" y="90" width="36" height="20" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
+          <rect x="112" y="94" width="28" height="5" fill="rgba(90,169,230,.45)"/>
+          <!-- sensor mast forward -->
+          <circle cx="238" cy="100" r="6" fill="#0f1e2b" stroke="#f5b350" stroke-width="1.3"/>
+          <circle cx="238" cy="100" r="2.2" fill="#f5b350"/>
+          <!-- azimuth pods at transom -->
+          <rect x="62" y="79" width="14" height="12" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
+          <rect x="62" y="109" width="14" height="12" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
+          <!-- centreline -->
+          <line x1="66" y1="100" x2="276" y2="100" stroke="rgba(219,233,242,.35)" stroke-width="0.8" stroke-dasharray="5 4"/>
+          <!-- callouts -->
+          <line x1="238" y1="94" x2="238" y2="52" stroke="#7d98a8" stroke-width="0.8"/>
+          <text x="238" y="47" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">Sensor mast + GPS dome</text>
+          <line x1="187" y1="112" x2="187" y2="152" stroke="#7d98a8" stroke-width="0.8"/>
+          <text x="187" y="163" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">Payload bay · 2 cells</text>
+          <line x1="126" y1="110" x2="126" y2="152" stroke="#7d98a8" stroke-width="0.8"/>
+          <text x="126" y="163" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">Wheelhouse</text>
+          <line x1="69" y1="115" x2="40" y2="150" stroke="#7d98a8" stroke-width="0.8"/>
+          <text x="40" y="162" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">Azimuth thrusters ×2</text>
+          <text x="170" y="188" fill="#7d98a8" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">Twin semi-displacement hulls · hull beam ~0.55 m · draft 0.55 m with appendages</text>
+        </svg>
       </div>
     </section>
 
@@ -314,6 +448,18 @@
         <div class="pg-result" id="gate-result">Gate idle. Release requires the surveyed site, draft envelope and crew authority.</div>
       </div>
     </section>
+
+    <section class="panel" aria-labelledby="route-title">
+      <div class="panel-head"><h2 id="route-title">Route plan</h2><span class="spacer"></span><span class="chip" id="route-chip">4 STOPS</span></div>
+      <div class="panel-body">
+        <div class="route-list" id="route-list"></div>
+        <div class="speed-row" style="margin-top:8px">
+          <button class="btn btn-sm" id="btn-add-wp" aria-pressed="false">Add stop</button>
+          <button class="btn btn-sm" id="btn-clear-wp">Clear stops</button>
+          <span class="mono" id="route-dist" style="font-size:10px;color:var(--muted);margin-left:auto">-- m to active stop</span>
+        </div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -322,6 +468,7 @@
     <div class="panel-head"><h2 id="chart-title">History</h2><span class="spacer"></span><span class="chip" id="chart-count">0 samples</span></div>
     <div class="panel-body">
       <div class="chart"><div class="chart-head"><span>SPEED SOG</span><b id="ch-spd-now">0.0 m/s</b></div><svg id="ch-spd" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
+      <div class="chart"><div class="chart-head"><span>WATER DEPTH</span><b id="ch-depth-now">0.0 m</b></div><svg id="ch-depth" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
       <div class="chart"><div class="chart-head"><span>BATTERY</span><b id="ch-batt-now">100%</b></div><svg id="ch-batt" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></div>
     </div>
   </section>
@@ -330,6 +477,23 @@
     <div class="panel-head"><h2 id="log-title">Event log</h2><span class="spacer"></span><button class="btn btn-sm" id="btn-clear-log">Clear</button></div>
     <div class="panel-body"><div class="log" id="log" role="log" aria-live="polite"></div></div>
   </section>
+</div>
+
+<div class="modal-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="modal">
+    <div class="panel-head" style="border:none;padding:0 0 8px">
+      <h2 id="help-title">USV simulator help</h2><span class="spacer"></span>
+      <button class="btn btn-sm" id="help-close">Close</button>
+    </div>
+    <p><b>Quick start:</b> the vessel starts moored at the home pier. Press <b>Launch</b> to undock and start the AUTO route, or switch to MANUAL and drive with <span class="mono">W/S</span> throttle and <span class="mono">A/D</span> steering (arrow keys work too; pressing a drive key in AUTO/MANUAL selection auto-enters MANUAL). <span class="mono">Space</span> pauses, <span class="mono">R</span> resets the scenario.</p>
+    <ul>
+      <li><b>Route:</b> HOME pier → WP-1 → WP-2 → surveyed SITE. Use <b>Add stop</b> then click the chart to insert a stop before the site stay; <b>Clear stops</b> restores the default route.</li>
+      <li><b>Payload:</b> at the surveyed site, press <b>Arm / bay</b>, check all 10 interlocks green, then <b>Drop package</b> (2 s countdown; Inhibit cancels). One cell per crew cycle; 2 cells total.</li>
+      <li><b>Faults:</b> Leak disables the motors and commands return-home; Grounding enters the 0.4 m shoal (draft limit 0.55 m + 0.20 m margin); DVL loss grows navigation error until site verification fails; Thruster fail cuts one azimuth unit.</li>
+      <li><b>Scenarios:</b> survey (moored at start — Launch to depart), inspection/payload (already at work), flooding, grounding, COLREGs traffic encounter, DVL loss, low battery.</li>
+    </ul>
+    <p>Host-reference simulation only, mirroring the Python models in <span class="mono">stage-2/05-surface-vehicle/08-mission-and-swarm/swarm/</span>. No sea-trial, hardware or certification evidence; no seaworthiness claim. The catamaran follows the P3 hull definition (LOA 3.50 m, beam 1.55 m, twin ~0.55 m hulls, draft 0.55 m with appendages).</p>
+  </div>
 </div>
 
 <footer>
@@ -409,10 +573,11 @@
       running: true, t: 0, tick: 0,
       mode: "AUTO",
       phase: "SURFACE",
+      launched: false,
       x: HOME.x, y: HOME.y, heading: 0,
       surge: 0, sway: 0, yawRate: 0, sog: 0,
       throttle: 0, headingCmdDeg: 0,
-      wpIndex: 0, route: SURVEY_ROUTE.map((w) => ({ ...w })),
+      wpIndex: 0, route: SURVEY_ROUTE.map((w) => ({ ...w })), addMode: false, wpCounter: 2,
       batteryWh: BATTERY_WH, temp: 25, voltage: 48,
       loadW: 0, currentA: 0, enduranceH: 0,
       leak: false, leakHandled: false, groundingHandled: false, groundingFault: false,
@@ -428,25 +593,25 @@
     };
     const sc = state.scenario;
     if (sc === "inspection") {
-      state.x = 760; state.y = 1050; state.phase = "WORKING";
+      state.x = 760; state.y = 1050; state.phase = "WORKING"; state.launched = true;
       state.route = [{ x: SITE.x, y: SITE.y, name: "SITE" }];
     } else if (sc === "payload") {
-      state.x = SITE.x; state.y = SITE.y; state.phase = "WORKING";
+      state.x = SITE.x; state.y = SITE.y; state.phase = "WORKING"; state.launched = true;
       state.route = [{ x: SITE.x, y: SITE.y, name: "SITE" }];
       state.armed = true; state.doorOpen = true;
     } else if (sc === "flooding") {
-      state.x = 820; state.y = 1050; state.phase = "WORKING";
+      state.x = 820; state.y = 1050; state.phase = "WORKING"; state.launched = true;
       state.route = [{ x: SITE.x, y: SITE.y, name: "SITE" }];
       state.leak = true;
     } else if (sc === "grounding") {
-      state.x = 250; state.y = 2420; state.phase = "WORKING";
+      state.x = 250; state.y = 2420; state.phase = "WORKING"; state.launched = true;
       state.route = SURVEY_ROUTE.map((w) => ({ ...w }));
     } else if (sc === "comms-loss") {
       state.dvlOk = false; state.phase = "WORKING";
     } else if (sc === "lowbatt") {
       state.batteryWh = BATTERY_WH * 0.18; state.phase = "WORKING";
     } else if (sc === "colregs") {
-      state.x = 1500; state.y = 1300; state.phase = "WORKING";
+      state.x = 1500; state.y = 1300; state.phase = "WORKING"; state.launched = true;
       state.route = [{ x: SITE.x, y: SITE.y, name: "SITE" }];
       state.traffic = { x: 1900, y: 1300, vx: -3, announced: false };
     }
@@ -454,6 +619,7 @@
     state.trail.push({ x: state.x, y: state.y });
     logEvent("info", "SIM", "USV simulator started (host reference, no physical evidence).");
     logEvent("info", "AUTH", "Crew authority active; payload gate single and fail-closed.");
+    if (!state.launched) logEvent("info", "MISSION", "Moored at the home pier: press Launch to undock.");
     if (sc !== "survey") logEvent("info", "SCEN", `Scenario loaded: ${sc}.`);
     $$("[data-scenario]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scenario === sc)));
     updateDom(true);
@@ -478,6 +644,17 @@
     el.className = `pg-result ${kind || ""}`;
   }
 
+  function setMode(mode, silent) {
+    if (!state || state.mode === mode) return;
+    state.mode = mode;
+    if (mode === "RETURN_HOME") {
+      state.returnHomeCmd = true;
+      state.homeDone = false;
+    }
+    if (!silent) logEvent("info", "MODE", `Mode set to ${mode}.`);
+    updateDom(true);
+  }
+
   // -- simulation (mirrors usv_dynamics/usv_energy/usv_safety/usv_sim) -------
   function step(dt) {
     state.t += dt;
@@ -495,10 +672,11 @@
       if (dHome < 60 && !state.homeDone) {
         state.homeDone = true;
         state.returnHomeCmd = false;
+        state.launched = false;
         state.mode = "AUTO";
         state.phase = "SURFACE";
         state.wpIndex = state.route.length;
-        logEvent("ok", "MISSION", "At home pier: return-home complete, station-keeping idle.");
+        logEvent("ok", "MISSION", "Moored at the home pier: return-home complete.");
       }
       state.throttle = state.homeDone ? 0 : 0.8;
       if (!state.homeDone) {
@@ -517,7 +695,7 @@
         state.throttle = clamp(state.throttle + (0.8 - Math.abs(err) / Math.PI) * 0.2 * dt, 0, 1);
       }
     }
-    if (!state.motorEnabled || state.batteryWh <= 0) state.throttle = 0;
+    if (!state.launched || !state.motorEnabled || state.batteryWh <= 0) state.throttle = 0;
 
     // heading control
     const targetHeading = state.headingCmdDeg * Math.PI / 180;
@@ -586,7 +764,7 @@
     if (!state.dvlOk) state.navError = Math.min(60, state.navError + dt * 0.12);
     else state.navError = Math.max(0.5, state.navError - dt * 0.1);
 
-    // COLREGs reference traffic (colregs scenario only; no avoidance logic in the host model)
+    // COLREGs reference traffic (toggle or colregs scenario; no avoidance logic in the host model)
     if (state.traffic) {
       state.traffic.x += state.traffic.vx * dt;
       if (state.traffic.x < 60) state.traffic.x = 1940;
@@ -618,7 +796,7 @@
 
   // -- payload gate ---------------------------------------------------------
   function evaluateInterlocks() {
-    const inSite = dist(state.x, state.y, SITE.x, SITE.y) <= SITE.r;
+    const inSite = dist(state.x, state.y, SITE.x, SITE.y) <= SITE_R_SAFE();
     const cell = state.cells[state.activeCell];
     const depth = depthAt(state.x, state.y);
     return {
@@ -637,6 +815,8 @@
       inSite
     };
   }
+
+  function SITE_R_SAFE() { return SITE.r; }
 
   function canDrop() {
     if (state.dropCountdown !== null || state.inhibited || !state.armed) return false;
@@ -684,7 +864,7 @@
 
   // -- history and charts ---------------------------------------------------
   function sampleHistory() {
-    state.history.push({ spd: state.sog, batt: state.batteryWh / BATTERY_WH * 100 });
+    state.history.push({ spd: state.sog, depth: depthAt(state.x, state.y), batt: state.batteryWh / BATTERY_WH * 100 });
     if (state.history.length > 120) state.history.shift();
   }
 
@@ -697,34 +877,56 @@
   function updateCharts() {
     const h = state.history;
     const spd = h.map((p) => p.spd);
+    const dep = h.map((p) => p.depth);
     const batt = h.map((p) => p.batt);
     $("#ch-spd").innerHTML = spd.length ? `<polyline points="${polyline(spd, 0, MAX_SPEED)}" fill="none" stroke="#5aa9e6" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
+    $("#ch-depth").innerHTML = dep.length ? `<polyline points="${polyline(dep, 0, 2.5)}" fill="none" stroke="#f5b350" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
     $("#ch-batt").innerHTML = batt.length ? `<polyline points="${polyline(batt, 0, 100)}" fill="none" stroke="#4fc26b" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
     $("#ch-spd-now").textContent = `${fmt(state.sog, 1)} m/s`;
+    $("#ch-depth-now").textContent = `${fmt(depthAt(state.x, state.y), 1)} m`;
     $("#ch-batt-now").textContent = `${Math.round(state.batteryWh / BATTERY_WH * 100)}%`;
     $("#chart-count").textContent = `${h.length} samples`;
   }
 
   // -- DOM ------------------------------------------------------------------
+  function gaugeNeedle(id, frac) {
+    const el = $(id);
+    if (el) el.setAttribute("transform", `rotate(${(-90 + clamp(frac, 0, 1) * 180).toFixed(1)} 46 48)`);
+  }
+
   function updateDom(force) {
     if (!state) return;
     $$("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    const phaseLabel = state.launched ? state.phase : "MOORED";
+    $("#chip-phase").innerHTML = `PHASE <b>${phaseLabel}</b>`;
     $("#chip-mode").innerHTML = `MODE <b>${state.mode}</b>`;
     $("#chip-spd").innerHTML = `SPEED <b>${fmt(state.sog, 1)} m/s</b>`;
     const battPct = state.batteryWh / BATTERY_WH * 100;
     $("#chip-batt").innerHTML = `BATTERY <b>${Math.round(battPct)}%</b>`;
     $("#chip-batt").className = `chip ${battPct < 20 ? "chip-danger" : battPct < 40 ? "chip-amber" : "chip-success"}`;
     $("#chip-clock").textContent = `T+${mmss(state.t)}`;
-    $("#scene-phase").textContent = state.phase;
+    $("#scene-phase").textContent = phaseLabel;
     $("#hud-spd").textContent = fmt(state.sog, 1);
     $("#hud-hdg").textContent = `${Math.round(normDeg(state.heading))}°`;
     $("#hud-depth").textContent = fmt(depthAt(state.x, state.y), 1);
     $("#hud-mode").textContent = state.mode;
     $("#hud-batt").textContent = String(Math.round(battPct));
     $("#hud-swarm").textContent = state.dvlOk ? "USV-01" : "USV-01 · DVL LOST";
+    $("#auth-visible").textContent = state.mode === "MANUAL" ? "OPERATOR" : "CREW";
+    $("#btn-launch").disabled = state.launched;
+    $("#btn-recover").disabled = !state.launched;
+    $("#btn-recover").textContent = state.returnHomeCmd ? "Returning…" : "Return to pier";
     $("#throttle-bar").style.width = `${Math.abs(state.throttle) * 100}%`;
     $("#throttle-text").textContent = `${Math.round(state.throttle * 100)}%`;
-    $("#nav-mode").textContent = state.mode === "AUTO" ? "AUTO ROUTE" : state.mode;
+    gaugeNeedle("#g-spd-needle", state.sog / MAX_SPEED);
+    gaugeNeedle("#g-thr-needle", (state.throttle + 1) / 2);
+    gaugeNeedle("#g-batt-needle", battPct / 100);
+    gaugeNeedle("#g-hdg-needle", normDeg(state.heading) / 360);
+    $("#g-spd").textContent = `${fmt(state.sog, 1)} m/s`;
+    $("#g-thr").textContent = `${Math.round(state.throttle * 100)}%`;
+    $("#g-batt").textContent = `${Math.round(battPct)}%`;
+    $("#g-hdg").textContent = `${Math.round(normDeg(state.heading))}°`;
+    $("#nav-mode").textContent = !state.launched ? "MOORED" : state.mode === "AUTO" ? "AUTO ROUTE" : state.mode;
     $("#t-hdg").innerHTML = `${Math.round(normDeg(state.heading))} <small>°</small>`;
     $("#t-hdgcmd").innerHTML = `${Math.round(normDeg(state.headingCmdDeg * Math.PI / 180))} <small>°</small>`;
     $("#t-surge").innerHTML = `${fmt(state.surge, 2)} <small>m/s</small>`;
@@ -750,6 +952,10 @@
     const p = evaluateInterlocks();
     $("#interlocks").innerHTML = INTERLOCKS.map(([k, label]) => `<div class="ilock ${p.values[k] ? "pass" : "fail"}" aria-label="${label} ${p.values[k] ? "pass" : "fail"}"><span class="dot"></span>${label}</div>`).join("");
     $("#cells").innerHTML = state.cells.map((c, i) => `<div class="cell ${c.loaded ? "loaded" : ""} ${c.used ? "used" : ""} ${i === state.activeCell ? "active" : ""}">${c.id}</div>`).join("");
+    ["plan-c1", "plan-c2"].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("fill", state.cells[i].used ? "rgba(226,87,76,.35)" : i === state.activeCell ? "rgba(55,208,196,.45)" : "rgba(55,208,196,.18)");
+    });
     $("#gate-chip").textContent = state.dropCountdown !== null ? "COUNTDOWN" : state.inhibited ? "INHIBITED" : state.armed ? "ARMED" : "SAFE";
     $("#btn-drop").disabled = !canDrop();
     $("#btn-arm").textContent = state.armed ? "Disarm / close" : "Arm / bay";
@@ -758,6 +964,11 @@
     $("#btn-dvl").setAttribute("aria-pressed", String(!state.dvlOk));
     $("#btn-grounding").setAttribute("aria-pressed", String(state.groundingFault));
     $("#btn-thrfail").setAttribute("aria-pressed", String(state.failed[0]));
+    $("#btn-traffic").setAttribute("aria-pressed", String(!!state.traffic));
+    $("#btn-add-wp").setAttribute("aria-pressed", String(state.addMode));
+    $("#btn-add-wp").textContent = state.addMode ? "Click the chart…" : "Add stop";
+    canvas.classList.toggle("add-mode", state.addMode);
+    renderRoute();
     if (force && state.lastResult) {
       const el = $("#gate-result");
       el.textContent = state.lastResult;
@@ -768,6 +979,19 @@
       el.textContent = `DROP ${fmt(state.dropCountdown, 1)} s · inhibit available`;
       el.className = "pg-result";
     }
+  }
+
+  function renderRoute() {
+    const list = $("#route-list");
+    if (!list) return;
+    $("#route-chip").textContent = `${state.route.length} STOPS`;
+    list.innerHTML = state.route.map((wp, i) => {
+      const cls = i < state.wpIndex ? "done" : i === state.wpIndex ? "active" : "";
+      const d = dist(state.x, state.y, wp.x, wp.y);
+      return `<div class="route-row ${cls}"><span class="dot"></span><span>${wp.name}</span><span class="dist">${fmt(d, 0)} m</span></div>`;
+    }).join("");
+    const active = state.route[state.wpIndex];
+    $("#route-dist").textContent = active ? `${fmt(dist(state.x, state.y, active.x, active.y), 0)} m to ${active.name}` : "route complete";
   }
 
   // -- rendering ------------------------------------------------------------
@@ -895,7 +1119,7 @@
     ctx.beginPath(); ctx.moveTo(X(SITE.x), Y(SITE.y) - 6); ctx.lineTo(X(SITE.x), Y(SITE.y) + 6); ctx.stroke();
     ctx.restore();
 
-    // COLREGs traffic vessel (colregs scenario)
+    // COLREGs traffic vessel (toggle or colregs scenario)
     if (state.traffic) {
       const tx = X(state.traffic.x);
       const ty = Y(state.traffic.y);
@@ -927,44 +1151,128 @@
     drawUsv(X(state.x), Y(state.y));
   }
 
+  function hullPath(sign) {
+    // Top-view slender semi-displacement hull (P3 hull definition):
+    // LOA 3.50 m, single-hull beam ~0.55 m, transom stern, raked bow.
+    const L = 46;
+    const halfW = 5.5;
+    const cy = sign * 11;
+    ctx.beginPath();
+    ctx.moveTo(L / 2, cy); // bow stem point
+    ctx.quadraticCurveTo(L * 0.34, cy - sign * halfW, L * 0.05, cy - sign * halfW);
+    ctx.lineTo(-L / 2, cy - sign * halfW * 0.82); // transom top corner
+    ctx.lineTo(-L / 2, cy + sign * halfW * 0.82); // transom bottom corner
+    ctx.lineTo(L * 0.05, cy + sign * halfW);
+    ctx.quadraticCurveTo(L * 0.34, cy + sign * halfW, L / 2, cy);
+    ctx.closePath();
+  }
+
   function drawUsv(x, y) {
+    const depthNow = depthAt(state.x, state.y);
+    const shallow = depthNow < GROUNDING_LIMIT + SAFE_MARGIN;
     ctx.save();
     ctx.translate(x, y);
+    // grounding-risk tint under the hulls in shallow water
+    ctx.fillStyle = shallow ? "rgba(245,179,80,.20)" : "rgba(0,0,0,.30)";
+    ctx.beginPath(); ctx.ellipse(0, 0, 30, 19, 0, 0, Math.PI * 2); ctx.fill();
     ctx.rotate(-state.heading);
-    const L = 34;
-    const W = 8;
-    const gap = 11;
-    ctx.fillStyle = "rgba(55,208,196,.22)";
-    ctx.strokeStyle = "#37d0c4";
-    ctx.lineWidth = 1.4;
-    [-gap, gap].forEach((off) => {
-      ctx.beginPath();
-      ctx.moveTo(L / 2, off);
-      ctx.lineTo(L / 4, off - W / 2);
-      ctx.lineTo(-L / 2, off - W / 2);
-      ctx.lineTo(-L / 2, off + W / 2);
-      ctx.lineTo(L / 4, off + W / 2);
-      ctx.closePath();
+    // wake from the twin hulls
+    if (state.sog > 0.3) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(159,216,232,${clamp(state.sog / MAX_SPEED, 0, 1) * 0.55})`;
+      ctx.lineWidth = 1.4;
+      [-11, 11].forEach((off) => {
+        ctx.beginPath();
+        ctx.moveTo(-23, off);
+        ctx.lineTo(-52, off * 1.9);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+    // wet deck between the hulls
+    ctx.fillStyle = "rgba(15,30,43,.85)";
+    ctx.strokeStyle = "#22475c";
+    ctx.lineWidth = 1.2;
+    ctx.fillRect(-16, -14, 30, 28);
+    ctx.strokeRect(-16, -14, 30, 28);
+    // twin hulls
+    [-1, 1].forEach((sign) => {
+      hullPath(sign);
+      ctx.fillStyle = "rgba(55,208,196,.20)";
+      ctx.strokeStyle = "#37d0c4";
+      ctx.lineWidth = 1.5;
       ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = "rgba(219,233,242,.5)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(20, sign * 11);
+      ctx.lineTo(-20, sign * 11);
+      ctx.stroke();
     });
+    // payload bay amidships with two live cells
+    ctx.strokeStyle = "#f5b350";
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(0, -8, 22, 16);
+    state.cells.forEach((c, i) => {
+      ctx.fillStyle = c.used ? "rgba(226,87,76,.45)" : i === state.activeCell ? "rgba(55,208,196,.5)" : "rgba(55,208,196,.2)";
+      ctx.fillRect(2 + i * 10, -6, 8, 12);
+    });
+    // wheelhouse aft with window band
+    ctx.fillStyle = "#112636";
     ctx.strokeStyle = "#5aa9e6";
-    ctx.beginPath(); ctx.moveTo(-L / 4, -gap); ctx.lineTo(-L / 4, gap); ctx.stroke();
-    ctx.fillStyle = "#dbe9f2";
-    ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-20, -8, 15, 16, 3); else ctx.rect(-20, -8, 15, 16);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(90,169,230,.55)";
+    ctx.fillRect(-18, -6, 11, 4);
+    ctx.fillRect(-18, 2, 11, 4);
+    // sensor mast forward of midships: base + GPS dome + whip antenna
+    ctx.fillStyle = "#0f1e2b";
+    ctx.strokeStyle = "#f5b350";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(16, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f5b350";
+    ctx.beginPath(); ctx.arc(16, 0, 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(245,179,80,.8)";
+    ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(6, 0); ctx.stroke();
+    // azimuth pods at the transoms (visual angle from differential thrust; host allocation keeps azimuth fixed)
+    [-1, 1].forEach((sign, i) => {
+      const podAngle = clamp((state.thrust[0] - state.thrust[1]) * 30 * sign, -30, 30) * Math.PI / 180;
+      ctx.save();
+      ctx.translate(-25, sign * 11);
+      ctx.rotate(podAngle);
+      ctx.fillStyle = state.failed[i] ? "rgba(226,87,76,.35)" : "#112636";
+      ctx.strokeStyle = state.failed[i] ? "#e2574c" : "#5aa9e6";
+      ctx.lineWidth = 1.1;
+      ctx.fillRect(-4, -2.5, 9, 5);
+      ctx.strokeRect(-4, -2.5, 9, 5);
+      if (Math.abs(state.thrust[i]) > 0.08 && !state.failed[i]) {
+        ctx.fillStyle = `rgba(159,216,232,${clamp(Math.abs(state.thrust[i]) * 0.7, 0, 0.7)})`;
+        ctx.beginPath();
+        ctx.moveTo(-4, -2); ctx.lineTo(-16, 0); ctx.lineTo(-4, 2); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    });
     ctx.restore();
+    // labels (unrotated)
     ctx.save();
     ctx.translate(x, y);
     ctx.fillStyle = "#dbe9f2";
     ctx.font = "9px ui-monospace, Menlo, monospace";
-    ctx.fillText("USV-01", 14, -14);
+    ctx.fillText("USV-01", 16, -18);
     if (state.leak) {
       ctx.fillStyle = "#e2574c";
       ctx.font = "bold 11px ui-monospace, Menlo, monospace";
-      ctx.fillText("LEAK", -14, -14);
+      ctx.fillText("LEAK", -16, -18);
     } else if (!state.motorEnabled) {
       ctx.fillStyle = "#f5b350";
       ctx.font = "bold 10px ui-monospace, Menlo, monospace";
-      ctx.fillText("DRIFT", -14, -14);
+      ctx.fillText("DRIFT", -16, -18);
+    } else if (!state.launched) {
+      ctx.fillStyle = "#f5b350";
+      ctx.font = "bold 10px ui-monospace, Menlo, monospace";
+      ctx.fillText("MOORED", -20, -18);
     }
     ctx.restore();
   }
@@ -977,17 +1285,33 @@
       $("#btn-run").setAttribute("aria-pressed", String(state.running));
     });
     $("#btn-reset").addEventListener("click", () => resetState(state.scenario));
+    $("#btn-help").addEventListener("click", () => {
+      $("#help-modal").classList.add("open");
+      $("#btn-help").setAttribute("aria-pressed", "true");
+    });
+    const closeHelp = () => {
+      $("#help-modal").classList.remove("open");
+      $("#btn-help").setAttribute("aria-pressed", "false");
+    };
+    $("#help-close").addEventListener("click", closeHelp);
+    $("#help-modal").addEventListener("click", (e) => { if (e.target && e.target.id === "help-modal") closeHelp(); });
     $$("[data-scenario]").forEach((b) => b.addEventListener("click", () => resetState(b.dataset.scenario)));
-    $$("[data-mode]").forEach((b) => b.addEventListener("click", () => {
-      state.mode = b.dataset.mode;
-      if (state.mode === "RETURN_HOME") {
-        state.returnHomeCmd = true;
-        state.homeDone = false;
-        logEvent("warn", "MISSION", "Return-home commanded by crew.");
-      }
-      logEvent("info", "MODE", `Mode set to ${state.mode}.`);
+    $$("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode, false)));
+    $("#btn-launch").addEventListener("click", () => {
+      if (state.launched) return;
+      state.launched = true;
+      state.homeDone = false;
+      if (state.mode === "RETURN_HOME") state.mode = "AUTO";
+      logEvent("ok", "MISSION", "Launch: undocking from the home pier, AUTO route engaged.");
       updateDom(true);
-    }));
+    });
+    $("#btn-recover").addEventListener("click", () => {
+      if (!state.launched) return;
+      state.homeDone = false;
+      setMode("RETURN_HOME", true);
+      logEvent("warn", "MISSION", "Return to pier commanded by crew.");
+      updateDom(true);
+    });
     $("#btn-leak").addEventListener("click", () => {
       state.leak = true;
       logEvent("bad", "FAULT", "Leak fault injected in a watertight compartment.");
@@ -1018,6 +1342,16 @@
       logEvent(state.failed[0] ? "bad" : "ok", "FAULT", state.failed[0] ? "Port thruster failure injected: single-thruster allocation only." : "Port thruster restored.");
       updateDom(true);
     });
+    $("#btn-traffic").addEventListener("click", () => {
+      if (state.traffic) {
+        state.traffic = null;
+        logEvent("info", "TRAFFIC", "Reference traffic cleared.");
+      } else {
+        state.traffic = { x: 1900, y: state.y, vx: -3, announced: false };
+        logEvent("warn", "TRAFFIC", "Reference traffic vessel entering from the east.");
+      }
+      updateDom(true);
+    });
     $("#btn-arm").addEventListener("click", () => {
       state.armed = !state.armed;
       state.doorOpen = state.armed;
@@ -1034,14 +1368,43 @@
       updateDom(true);
     });
     $("#btn-clear-log").addEventListener("click", () => { state.events = []; $("#log").innerHTML = ""; });
+    $("#btn-add-wp").addEventListener("click", () => {
+      state.addMode = !state.addMode;
+      logEvent("info", "ROUTE", state.addMode ? "Add-stop mode: click the chart to insert a stop before the final site approach." : "Add-stop mode off.");
+      updateDom(true);
+    });
+    $("#btn-clear-wp").addEventListener("click", () => {
+      const site = state.route[state.route.length - 1];
+      state.route = [SURVEY_ROUTE[0], site && site.name === "SITE" ? site : SURVEY_ROUTE[SURVEY_ROUTE.length - 1]];
+      state.wpIndex = 0;
+      state.addMode = false;
+      logEvent("info", "ROUTE", "Stops cleared: default home → site route restored.");
+      updateDom(true);
+    });
+    canvas.addEventListener("click", (e) => {
+      if (!state.addMode || !view.w) return;
+      const rect = canvas.getBoundingClientRect();
+      const { scale, ox, oy } = mapTransform();
+      const wx = clamp((e.clientX - rect.left - ox) / scale, 40, WORLD.x1 - 40);
+      const wy = clamp(WORLD.y1 - (e.clientY - rect.top - oy) / scale, 40, WORLD.y1 - 40);
+      const name = `WP-${state.wpCounter++}`;
+      const insertAt = Math.max(state.wpIndex, state.route.length - 1);
+      state.route.splice(insertAt, 0, { x: wx, y: wy, name });
+      state.addMode = false;
+      logEvent("ok", "ROUTE", `Stop ${name} added at (${fmt(wx, 0)}, ${fmt(wy, 0)}) m.`);
+      updateDom(true);
+    });
     window.addEventListener("keydown", (e) => {
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
       if (e.repeat) return;
+      const driveKey = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "W", "a", "A", "s", "S", "d", "D"].includes(e.key);
+      if (driveKey && state.mode !== "MANUAL") setMode("MANUAL", false);
       if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.up = true;
       if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.down = true;
       if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
       if (e.key === " ") { e.preventDefault(); $("#btn-run").click(); }
+      if (e.key === "r" || e.key === "R") resetState(state.scenario);
     });
     window.addEventListener("keyup", (e) => {
       if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.up = false;
