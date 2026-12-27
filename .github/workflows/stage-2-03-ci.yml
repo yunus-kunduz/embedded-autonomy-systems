@@ -71,6 +71,9 @@ jobs:
 
       - name: Regenerate P5 analysis outputs and verify determinism
         run: |
+          # P5 consumes the committed host report; restore it after the host rerun because
+          # the CI runner GCC can report a different host stack figure than the committed baseline.
+          git checkout -- 05-sensors-and-embedded-software/firmware/reports/host_verification.json
           python3 05-sensors-and-embedded-software/analysis/run_p5_analysis.py
           git diff --exit-code -- 05-sensors-and-embedded-software/data 05-sensors-and-embedded-software/architecture 05-sensors-and-embedded-software/electronics 05-sensors-and-embedded-software/cdr_input 05-sensors-and-embedded-software/README.md
 
