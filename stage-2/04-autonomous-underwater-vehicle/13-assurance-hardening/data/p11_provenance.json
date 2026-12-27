@@ -12,8 +12,8 @@
   "inputs": [
     {
       "path": "01-requirements/system-requirements/system_requirements.md",
-      "sha256": "32ace5914f01bb9d0abb84345d2799424af9ac69f6725fdfabbb05a51e699d2a",
-      "size_bytes": 3989
+      "sha256": "48b58b39c6fecf20fa1b2c78001a5586871200348078b84a37d6c8dcabb067c1",
+      "size_bytes": 3992
     },
     {
       "path": "01-requirements/software-requirements/software_requirements.md",
@@ -22,8 +22,8 @@
     },
     {
       "path": "01-requirements/safety-requirements/safety_requirements.md",
-      "sha256": "f818d734efc1824576ced9b5359d8038aea4bb3b76f605f66e6cde70e59d7cd7",
-      "size_bytes": 2109
+      "sha256": "1b58a34b25fd6f4a19529f7666d3ff883f425230b81c9a346119a61576914115",
+      "size_bytes": 2112
     },
     {
       "path": "09-verification-and-validation/data/p9_requirement_coverage.csv",
@@ -67,8 +67,8 @@
     },
     {
       "path": "05-embedded-control/firmware/reports/host_verification.md",
-      "sha256": "c7d58176ceb161af3dc0cf5385865a563dff4279edfbebcf580f1bd5c81ee824",
-      "size_bytes": 1647
+      "sha256": "d7a92d5fdbf1b3b52f81be4ef527c3dcbc0c75f2437486c5c54921eeeb939f34",
+      "size_bytes": 1180
     },
     {
       "path": "08-mission-and-swarm/swarm/auv_link.py",
@@ -77,8 +77,8 @@
     },
     {
       "path": "08-mission-and-swarm/mission/mission_manager.py",
-      "sha256": "0d01da25524121c62bff888178dd14614c8f2ddd842857297e4c56e84c86c8e7",
-      "size_bytes": 2982
+      "sha256": "4709f091783cada84ca0ba56b5b49ad7a1cb1665d4d22e8fe0a2b31b96be86b3",
+      "size_bytes": 2645
     },
     {
       "path": "05-embedded-control/firmware/include/auv_types.h",
@@ -159,12 +159,12 @@
     },
     {
       "path": "data/p11_sbom.csv",
-      "sha256": "38b2a88a3e515e5cace47645e6afb5ae73f832532518badc4701b2520fc4203f",
+      "sha256": "13db769bf0e203db706b883c397bccd5f45e55f11a698c01686c848b9299cbad",
       "size_bytes": 7719
     },
     {
       "path": "data/p11_sbom.json",
-      "sha256": "0d37b3df6ebe338a01f46f2547fac428ee69065bd424e73c8d0dc3e2a9ed77e3",
+      "sha256": "84ee8c897dbfb14c59164178829fc434bd7da1644546e7fb981cf954edcaf21d",
       "size_bytes": 17764
     },
     {
@@ -174,8 +174,8 @@
     },
     {
       "path": "data/p11_artifact_index.csv",
-      "sha256": "99089c514f3c85fc489f7e3093852cde1d37526386279893440a5905ffee9cc3",
-      "size_bytes": 13690
+      "sha256": "7cffba8401e77638b603bdd963851947500938945d7f3a6c8d768433e5405e6a",
+      "size_bytes": 18962
     },
     {
       "path": "data/p11_boundary_scan.json",
@@ -184,13 +184,13 @@
     },
     {
       "path": "verification/p11_report.md",
-      "sha256": "75466b708786fb4f5380993b8a942d5cea1696e0a8e1f26a07adc83af6192529",
-      "size_bytes": 8232
+      "sha256": "222d2444058bce3da8b7429255f3cc6e5d6c5ba22124890cd82d1c8f4fbf4d61",
+      "size_bytes": 8237
     },
     {
       "path": "data/p11_results.json",
-      "sha256": "43425e4a793924e645a31c73ef4bdbea8c520425fb9dacaaf574159f4476bfad",
-      "size_bytes": 12393
+      "sha256": "fcde39bf8d9dc033305559b3be0eae7f445df9c667e98294c5c3f5b43aba5911",
+      "size_bytes": 12400
     }
   ],
   "deterministic": true,

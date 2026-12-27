@@ -34,6 +34,6 @@
 
 ## Requirement policy
 
-- Every SYS is allocated to at least one SWR and at least one SAF in [traceability](traceability/traceability.csv).
+- Every SYS is allocated to at least one SWR and at least one SAF in [traceability](../traceability/traceability.csv).
 - Numeric targets are preliminary design goals; they are validated by analysis in P3-P7 and by physical test later.
 - No requirement implies certification or class approval.

@@ -83,20 +83,20 @@
   },
   "artifact_index": {
     "phases": 11,
-    "entries": 92,
-    "bytes": 1216874,
+    "entries": 129,
+    "bytes": 1387807,
     "phase_digests": [
       {
         "phase": "00-program-management",
-        "files": 4,
-        "bytes": 9859,
-        "digest": "c9bde5e3405b13ce9b9be74f517182122b0131f0fd07e76a33ee4a1da72618a0"
+        "files": 8,
+        "bytes": 30755,
+        "digest": "1b6e917c784310347c1dad9e500693b774531d2eac54079c755e0fb77391ad4e"
       },
       {
         "phase": "01-requirements",
         "files": 6,
-        "bytes": 17591,
-        "digest": "dbe121bb63dc77cf039ea017ea239f8ff395e0915d1991f6c995d2d0a71b714e"
+        "bytes": 17662,
+        "digest": "95d2d36297e51ac21a3a1bb1eeed5171258cc432c8ca295a3d8cd7006d84ba4c"
       },
       {
         "phase": "02-architecture",
@@ -106,21 +106,21 @@
       },
       {
         "phase": "03-mechanical-and-hydrodynamics",
-        "files": 7,
-        "bytes": 102678,
-        "digest": "b9e102acec841a09722abb8c308e0b3c06a75cad405783dd07e059f38a276597"
+        "files": 15,
+        "bytes": 144112,
+        "digest": "00836c6b7cc45b8e6cd928e045d8d1f224d379a90646bfa27148000c4f85a66e"
       },
       {
         "phase": "04-power-and-energy",
-        "files": 8,
-        "bytes": 111672,
-        "digest": "c8f057a64b4ff46de16021541bad8c4767f39e34e6162f11ed7ffc285e4a0b90"
+        "files": 15,
+        "bytes": 128607,
+        "digest": "6881522e5a5fa041372a983279cd73bfb882b84dbdba70dd0e97e4da2270c476"
       },
       {
         "phase": "05-embedded-control",
-        "files": 15,
-        "bytes": 24891,
-        "digest": "2ca5a368f27816cf2e710b953476cd5ba9898b1c3ecb3945eaf3bf3ab4f7683b"
+        "files": 22,
+        "bytes": 67515,
+        "digest": "57f86f1c7754c9e5cb6fdfbdf3313b89db1601e1337d2a65bb2c0669a24c7d11"
       },
       {
         "phase": "06-navigation-and-fusion",
@@ -136,15 +136,15 @@
       },
       {
         "phase": "08-mission-and-swarm",
-        "files": 6,
-        "bytes": 22458,
-        "digest": "3499602d85bd60067c153696512c21f4926a7bf8db3bd20f350dc097679c75a0"
+        "files": 16,
+        "bytes": 65092,
+        "digest": "5594655b8bdfa29ec8071e66dcbbafa7b03429827bff39820e6d1a493a0ca682"
       },
       {
         "phase": "09-verification-and-validation",
-        "files": 12,
-        "bytes": 201107,
-        "digest": "61988d73cdd792bd373c2a4cf8ac4e17cf0895696ecaa41ea54b46d0421cf8bf"
+        "files": 13,
+        "bytes": 207446,
+        "digest": "81cb8e12d37824a9dc8425eb4f46044321fa36b1ec9213dedf2a723d726a192c"
       },
       {
         "phase": "10-safety-and-security",
@@ -294,7 +294,7 @@
       "id": "P11-IDX-01",
       "name": "Artifact index covers all eleven phases with distinct per-phase digests",
       "passes": true,
-      "detail": "11 phases; 92 files; 11 distinct digests"
+      "detail": "11 phases; 129 files; 11 distinct digests"
     },
     {
       "id": "P11-PRV-01",
@@ -352,7 +352,7 @@
     "update_accepted": 1,
     "update_rejected": 5,
     "crypto_validation": false,
-    "artifact_index_entries": 92,
+    "artifact_index_entries": 129,
     "artifact_index_phases": 11,
     "boundary_checks": 10,
     "boundary_passed": 10,

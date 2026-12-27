@@ -23,4 +23,4 @@
 
 - Fault reactions are fail-safe: thrusters to a safe state, payload locked, ascent where the environment permits.
 - Ascent is not blindly safe: surface traffic and overhead structure are considered by the operator procedure.
-- Safety requirements are allocated to SWR and firmware partitions in [traceability](traceability/traceability.csv).
+- Safety requirements are allocated to SWR and firmware partitions in [traceability](../traceability/traceability.csv).

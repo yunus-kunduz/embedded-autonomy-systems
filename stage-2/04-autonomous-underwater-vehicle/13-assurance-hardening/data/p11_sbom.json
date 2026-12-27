@@ -286,8 +286,8 @@
       "version_or_part": "baseline",
       "supplier": "in-house",
       "supplier_qualified": "false",
-      "sha256": "0d01da25524121c62bff888178dd14614c8f2ddd842857297e4c56e84c86c8e7",
-      "size_bytes": 2982,
+      "sha256": "4709f091783cada84ca0ba56b5b49ad7a1cb1665d4d22e8fe0a2b31b96be86b3",
+      "size_bytes": 2645,
       "production_status": "REFERENCE_ONLY",
       "note": "Host-reference runtime software; not deployed on hardware."
     },

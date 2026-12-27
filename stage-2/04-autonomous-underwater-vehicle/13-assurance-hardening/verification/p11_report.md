@@ -94,20 +94,20 @@
 
 ## 4. Artifact index
 
-- Phases indexed: 11 (00 through 10), files: 92.
+- Phases indexed: 11 (00 through 10), files: 129.
 
 | Phase | Files | Bytes | Digest (prefix) |
 | :--- | ---: | ---: | :--- |
-| 00-program-management | 4 | 9859 | `c9bde5e3405b13ce` |
-| 01-requirements | 6 | 17591 | `dbe121bb63dc77cf` |
+| 00-program-management | 8 | 30755 | `1b6e917c78431034` |
+| 01-requirements | 6 | 17662 | `95d2d36297e51ac2` |
 | 02-architecture | 8 | 20288 | `269385b759de723c` |
-| 03-mechanical-and-hydrodynamics | 7 | 102678 | `b9e102acec841a09` |
-| 04-power-and-energy | 8 | 111672 | `c8f057a64b4ff46d` |
-| 05-embedded-control | 15 | 24891 | `2ca5a368f27816cf` |
+| 03-mechanical-and-hydrodynamics | 15 | 144112 | `00836c6b7cc45b8e` |
+| 04-power-and-energy | 15 | 128607 | `6881522e5a5fa041` |
+| 05-embedded-control | 22 | 67515 | `57f86f1c7754c9e5` |
 | 06-navigation-and-fusion | 7 | 118190 | `409d3ecc8ae15271` |
 | 07-guidance-and-control | 8 | 341867 | `895b8645b9dd13f2` |
-| 08-mission-and-swarm | 6 | 22458 | `3499602d85bd6006` |
-| 09-verification-and-validation | 12 | 201107 | `61988d73cdd792bd` |
+| 08-mission-and-swarm | 16 | 65092 | `5594655b8bdfa29e` |
+| 09-verification-and-validation | 13 | 207446 | `81cb8e12d37824a9` |
 | 10-safety-and-security | 11 | 246273 | `1280bb1814f13faa` |
 
 ## 5. Boundary scan
