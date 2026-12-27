@@ -101,7 +101,12 @@ jobs:
         run: make check-toolchain
 
       - name: P0-P9 tests
-        run: make test
+        run: |
+          # Assurance/readiness validators recompute artifact indexes over the
+          # committed host report; restore it after the host rerun because the
+          # CI runner GCC can report a different host stack figure.
+          git checkout -- 05-sensors-and-embedded-software/firmware/reports/host_verification.json 05-sensors-and-embedded-software/firmware/reports/host_verification.md
+          make test
 
       - name: Verify generated toolchain evidence exists
         run: |
