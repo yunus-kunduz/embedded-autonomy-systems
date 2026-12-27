@@ -252,7 +252,7 @@ Exit codes:
 | :--- | :--- |
 | Core unit, property, scenario, and simulation tests | Automated, passing (`320` tests, `99.95%` statement/branch coverage) |
 | Ruff lint/format and strict mypy (source and tests) | Passing |
-| Mutation baseline (safety-critical core, session, supervisor) | Local baseline recorded in [the validation plan](../docs/validation_plan.md) when available; non-gating review aid |
+| Mutation baseline (safety-critical core, session, supervisor) | Local baseline recorded in [the validation plan](../../docs/validation_plan.md) when available; non-gating review aid |
 | Deterministic attitude and inertial-channel simulation | Automated, no IMU, gyroscope, accelerometer, magnetometer, GNSS, RF, or other hardware |
 | Channel fault declaration, quarantine, recovery, attitude-uncertainty/jump latch paths | Automated simulation only |
 | Real IMU, gyroscope, accelerometer, magnetometer, or inertial-sensor hardware, calibration, bench/field testing | Not included or validated |

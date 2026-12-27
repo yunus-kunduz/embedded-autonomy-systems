@@ -194,5 +194,5 @@ For safe field validation of center-of-gravity (CG) dynamics and terminal impact
 The unit tests verify decision logic, not flight safety. The physical payload servo,
 telemetry-loss behavior, flight-controller failsafes, and airframe tuning must be validated
 on a bench and then in a lawful test environment. See the repository-level
-[requirements](../docs/requirements.md), [validation plan](../docs/validation_plan.md),
-and [risk register](../docs/risk_register.md).
+[requirements](../../docs/requirements.md), [validation plan](../../docs/validation_plan.md),
+and [risk register](../../docs/risk_register.md).

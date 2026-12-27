@@ -233,7 +233,7 @@ Exit codes:
 | :--- | :--- |
 | Core unit, property, scenario, and simulation tests | Automated, passing (`298` tests, `99.33%` statement/branch coverage) |
 | Ruff lint/format and strict mypy (source and tests) | Passing |
-| Mutation baseline (safety-critical core, session, supervisor) | Local manual baseline recorded in [the validation plan](../docs/validation_plan.md); non-gating review aid, survivor triage ongoing |
+| Mutation baseline (safety-critical core, session, supervisor) | Local manual baseline recorded in [the validation plan](../../docs/validation_plan.md); non-gating review aid, survivor triage ongoing |
 | Deterministic scalar-altitude simulation | Automated, no barometer, pressure-sensor, radar/lidar, GNSS, RF, or other hardware |
 | Channel fault declaration, quarantine, recovery, altitude-uncertainty/jump latch paths | Automated simulation only |
 | Real barometer hardware, pressure/temperature conversion, calibration, barometric bench/field testing | Not included or validated |

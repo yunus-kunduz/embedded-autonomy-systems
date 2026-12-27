@@ -148,5 +148,5 @@ ruff format --check .
 
 The physical Safe/Arm switch and removed CO₂ cartridge are the primary safety barriers
 during bench work. See the repository-level
-[requirements](../docs/requirements.md), [validation plan](../docs/validation_plan.md),
-and [risk register](../docs/risk_register.md).
+[requirements](../../docs/requirements.md), [validation plan](../../docs/validation_plan.md),
+and [risk register](../../docs/risk_register.md).
