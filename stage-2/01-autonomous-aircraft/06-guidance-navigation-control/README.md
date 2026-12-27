@@ -34,7 +34,7 @@ Key equations:
 
 ## Scenario results
 
-Evidence report: [12-results-and-evidence/p6/p6_results.md](../../12-results-and-evidence/p6/p6_results.md) (worked calculations, full metrics, figures). All 13 deterministic scenarios pass configured checks (`all_checks_pass=True`, seed `20261217`, 51,367 total simulation steps).
+Evidence report: [12-results-and-evidence/p6/p6_results.md](../12-results-and-evidence/p6/p6_results.md) (worked calculations, full metrics, figures). All 13 deterministic scenarios pass configured checks (`all_checks_pass=True`, seed `20261217`, 51,367 total simulation steps).
 
 | Scenario | Kind | Steps | Key result |
 | :--- | :--- | ---: | :--- |
@@ -61,7 +61,7 @@ Figures under `12-results-and-evidence/p6/`:
 
 ## MATLAB-compatible cross-check and tests
 
-- MATLAB-compatible script: [matlab/run_p6_octave.m](matlab/run_p6_octave.m), executed with GNU Octave 8.4.0; outputs [p6_octave_results.md](../../12-results-and-evidence/p6/p6_octave_results.md) and `p6_octave_results.json`. Worked checks cover leg/along/cross-track geometry, guidance correction/course, envelope clamps, energy reserve/usable/range/RTB flags, DAA CPA/resolution/recommended heading/altitude, landing deviations, and transition corridor flags; `tests/test_gnc_matlab_crosscheck.py` compares Octave JSON to Python values.
+- MATLAB-compatible script: [matlab/run_p6_octave.m](matlab/run_p6_octave.m), executed with GNU Octave 8.4.0; outputs [p6_octave_results.md](../12-results-and-evidence/p6/p6_octave_results.md) and `p6_octave_results.json`. Worked checks cover leg/along/cross-track geometry, guidance correction/course, envelope clamps, energy reserve/usable/range/RTB flags, DAA CPA/resolution/recommended heading/altitude, landing deviations, and transition corridor flags; `tests/test_gnc_matlab_crosscheck.py` compares Octave JSON to Python values.
 - Tests: [tests/](tests) — guidance/envelope, control/allocation, safety/transition/landing, read-only adapters/safety boundary, closed-loop scenario checks, and Octave cross-check. Local verification: **33 pytest tests passed** (88.7 s), Ruff check/format clean, strict mypy clean (18 source files).
 - Evidence script: [scripts/run_p6_analysis.py](scripts/run_p6_analysis.py) writes `p6_summary.json`, `p6_scenario_matrix.csv`, `p6_events.jsonl`, `p6_results.md`, and four plots.
 

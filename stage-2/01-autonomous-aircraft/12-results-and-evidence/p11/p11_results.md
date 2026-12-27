@@ -1,6 +1,6 @@
 # P11 Assurance Hardening Evidence (Reference Baseline)
 
-- **Generated (UTC):** 2026-12-24T14:59:07Z
+- **Generated (UTC):** 2026-12-27T19:06:00Z
 - **Status:** `ASSURANCE_HARDENING_REFERENCE_COMPLETE_WITH_EXTERNAL_GAPS`
 - **Flags:** `operational_release_authorized=false`, `certification_claimed=false`, `airworthiness_claimed=false`
 - **Scope:** SYS/SWR/SAF traceability audit, deterministic reference SBOM, host secure-update reference verifier, and P3-P7-to-P8 host component SIL bridge feasibility.
@@ -29,7 +29,7 @@
 ## Reference SBOM
 
 - CycloneDX-compatible subset: spec **1.5**, components **13** (first-party **9**, third-party **4**).
-- Canonical SHA-256: `ce7b2585f3b21a2e4b451176e6ae3cd20846ef66f844922bfff9024a6ca488cd`; deterministic on rebuild: **True**.
+- Canonical SHA-256: `37a5d654a0423fc0a735957bb875e22afed0bc8b8d1ce1d0dc3d878ff61726e2`; deterministic on rebuild: **True**.
 - First-party: `hybrid-vtol-p3`, `hybrid-vtol-p4`, `hybrid-vtol-p5`, `hybrid-vtol-p6`, `hybrid-vtol-p7`, `fcc-embedded`, `hybrid-vtol-p9`, `hybrid-vtol-p10`, `hybrid-vtol-p11`.
 - Third-party: `matplotlib`, `numpy`, `pymavlink`, `scipy`.
 - Not produced by a certified CycloneDX tool; no vulnerability assessment claim.
@@ -70,8 +70,8 @@
 
 ## Provenance and Limitations
 
-- Source digest SHA-256: `ef50782dcc16df2e49ce2e06ad6b871bbc56cf11baf9ece73c59618d9e2a7afc`.
-- Artifact index: **57** entries, SHA-256 `63e9ade55c635e6b4b0745d4e635017abea9a436e8c7f33928bb4eb031a61bf3`.
+- Source digest SHA-256: `0b1380426332c68ce212919f7e2a31bed33a6f4db2f4fb7726db274696002207`.
+- Artifact index: **57** entries, SHA-256 `ea9e6b6a57704ad934b607447def88a124ae8dbc8c5bbeec7603d348f2137e3f`.
 - Tools: Python 3.12.3, gcc `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`, make `GNU Make 4.3`.
 
 - P11 is a host/reference assurance-hardening baseline; no certification, airworthiness, operational release, or approval is claimed.

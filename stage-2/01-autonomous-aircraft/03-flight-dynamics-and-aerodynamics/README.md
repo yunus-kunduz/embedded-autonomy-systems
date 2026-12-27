@@ -63,7 +63,7 @@ Result (`12-results-and-evidence/p3/p3_octave_results.md`):
 - `matlab -batch "ver"` → `matlab: command not found`; no MATLAB/Simulink installation or licence exists here.
 - `build_hybrid_vtol_simulink.m` and `run_hybrid_vtol_simulink.m` are provided for licensed MATLAB + Simulink environments, but **have not been executed or validated against live Simulink**. No Simulink result file is claimed.
 - Octave probe confirms `new_system` and `sim` are undefined; Octave is not a Simulink substitute.
-- Full attempt log: [p3_matlab_simulink_status.md](../../12-results-and-evidence/p3/p3_matlab_simulink_status.md).
+- Full attempt log: [p3_matlab_simulink_status.md](../12-results-and-evidence/p3/p3_matlab_simulink_status.md).
 
 ## Friendly drop-zone and cargo-release logic
 
@@ -91,4 +91,4 @@ Release additionally requires: ARMED physical safe/arm state, valid locked cargo
 - `tests/` — 66 pytest tests (plant/trim/scenarios + drop-zone/release-gate/state machine).
 - `scripts/run_p3_analysis.py` — reproduces all Python evidence and plots.
 - `matlab/` — MATLAB/Octave-compatible numeric scripts and MATLAB/Simulink builder/runner; see `matlab/README.md`.
-- Evidence: [p3_results.md](../../12-results-and-evidence/p3/p3_results.md), [p3_summary.json](../../12-results-and-evidence/p3/p3_summary.json), [p3_octave_results.md](../../12-results-and-evidence/p3/p3_octave_results.md), [p3_matlab_simulink_status.md](../../12-results-and-evidence/p3/p3_matlab_simulink_status.md).
+- Evidence: [p3_results.md](../12-results-and-evidence/p3/p3_results.md), [p3_summary.json](../12-results-and-evidence/p3/p3_summary.json), [p3_octave_results.md](../12-results-and-evidence/p3/p3_octave_results.md), [p3_matlab_simulink_status.md](../12-results-and-evidence/p3/p3_matlab_simulink_status.md).

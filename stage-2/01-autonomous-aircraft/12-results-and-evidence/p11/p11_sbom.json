@@ -7,7 +7,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "28d64117c818e54f3d469b30ccfb2c557eacc7aef3a76cc5e45efd846e5d9114"
+          "content": "2c83a8775dd6dd39135f2f250f8f3899d29aee9f035a27f98c868744fc19cf00"
         }
       ],
       "name": "hybrid-vtol-p3",
@@ -35,7 +35,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c387da153dca4a5de92eff135b4aca30ff3ee7117b892c5f31452437992c5910"
+          "content": "58b9cd8005acc5821f532c4c812bc0c5f476436c6402f8c0de9d30053f6a498a"
         }
       ],
       "name": "hybrid-vtol-p4",
@@ -63,7 +63,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0c9be65ce54b26a30096a7a196b50ac35b2266d75927a3869fcbca68155195a0"
+          "content": "8cbd19ecaf02cbeeee63524d29121320c97628b09096c91229b43f625e6a63d6"
         }
       ],
       "name": "hybrid-vtol-p5",
@@ -91,7 +91,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a3bd78b4de4188d443316dfd7de2186e15629ed9218071617325b195d89fd285"
+          "content": "ba939ad62f3cc81698016d4dd589c469f4f260a87f808a2d3087ee57fe1c16fb"
         }
       ],
       "name": "hybrid-vtol-p6",
@@ -414,7 +414,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:699f6cef-69a2-5a70-960d-8f45624881b2",
+  "serialNumber": "urn:uuid:27f6d89e-2efb-5ef4-88ea-7bf1b22ca398",
   "specVersion": "1.5",
   "version": 1
 }

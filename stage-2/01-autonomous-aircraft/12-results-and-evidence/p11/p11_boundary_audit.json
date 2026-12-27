@@ -2,7 +2,7 @@
   "p10_boundary_snapshot": {
     "passed": true,
     "present": true,
-    "product_files_scanned": 71,
+    "product_files_scanned": 72,
     "product_finding_count": 0,
     "second_release_path_added": false,
     "weapon_effector_targeting_interface_added": false

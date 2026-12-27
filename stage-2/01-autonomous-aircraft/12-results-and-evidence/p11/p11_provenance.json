@@ -1,5 +1,5 @@
 {
-  "artifact_index_sha256": "63e9ade55c635e6b4b0745d4e635017abea9a436e8c7f33928bb4eb031a61bf3",
+  "artifact_index_sha256": "ea9e6b6a57704ad934b607447def88a124ae8dbc8c5bbeec7603d348f2137e3f",
   "baseline_inputs": [
     {
       "bytes": 6607,
@@ -229,7 +229,7 @@
     {
       "bytes": 10354,
       "path": "12-results-and-evidence/p10/p10_summary.json",
-      "sha256": "aed9272318f459b576a1cd9d1911c82c83ac9c4695a0ab23f3c75c9b961aa43d"
+      "sha256": "ea27f7fab09a0f1ce8c23f64d5e3c0335c1553c76c1d9d19dd4bc79360ef200f"
     },
     {
       "bytes": 3012,
@@ -261,7 +261,7 @@
     "p11_artifact_index.csv",
     "p11_provenance.json"
   ],
-  "generated_utc": "2026-12-24T14:59:07Z",
+  "generated_utc": "2026-12-27T19:06:00Z",
   "limitations": [
     "P11 is a host/reference assurance-hardening baseline; no certification, airworthiness, operational release, or approval is claimed.",
     "Traceability closure uses registered package-test/evidence links for 13 SWRs and via-SWR coverage for 12 SYS without direct P9 cards; direct P9 card coverage remains 31/43 SYS, 18/31 SWR, and 22/22 SAF.",
@@ -285,22 +285,22 @@
       "file_count": 15
     },
     "P3": {
-      "digest_sha256": "28d64117c818e54f3d469b30ccfb2c557eacc7aef3a76cc5e45efd846e5d9114",
+      "digest_sha256": "2c83a8775dd6dd39135f2f250f8f3899d29aee9f035a27f98c868744fc19cf00",
       "directory": "03-flight-dynamics-and-aerodynamics",
       "file_count": 22
     },
     "P4": {
-      "digest_sha256": "c387da153dca4a5de92eff135b4aca30ff3ee7117b892c5f31452437992c5910",
+      "digest_sha256": "58b9cd8005acc5821f532c4c812bc0c5f476436c6402f8c0de9d30053f6a498a",
       "directory": "04-environment-and-sensors",
       "file_count": 18
     },
     "P5": {
-      "digest_sha256": "0c9be65ce54b26a30096a7a196b50ac35b2266d75927a3869fcbca68155195a0",
+      "digest_sha256": "8cbd19ecaf02cbeeee63524d29121320c97628b09096c91229b43f625e6a63d6",
       "directory": "05-estimation-and-sensor-fusion",
       "file_count": 17
     },
     "P6": {
-      "digest_sha256": "a3bd78b4de4188d443316dfd7de2186e15629ed9218071617325b195d89fd285",
+      "digest_sha256": "ba939ad62f3cc81698016d4dd589c469f4f260a87f808a2d3087ee57fe1c16fb",
       "directory": "06-guidance-navigation-control",
       "file_count": 22
     },
@@ -321,7 +321,7 @@
     }
   },
   "source_digest_scope": "P11 pyproject/README/src/tests/scripts/csrc plus P3-P8 baseline source globs and the baseline input files listed below",
-  "source_digest_sha256": "ef50782dcc16df2e49ce2e06ad6b871bbc56cf11baf9ece73c59618d9e2a7afc",
+  "source_digest_sha256": "0b1380426332c68ce212919f7e2a31bed33a6f4db2f4fb7726db274696002207",
   "tool_versions": {
     "assurance_hardening": "0.1.0",
     "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",

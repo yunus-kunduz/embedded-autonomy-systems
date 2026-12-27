@@ -13,14 +13,14 @@
 | `scenario.py` | Deterministic seeded truth/noise/fault generation; 10-scenario catalogue (`nominal`, `gnss_denied`, `gnss_spoof`, `gnss_velocity_outlier`, `gnss_short_dropout`, `baro_bias`, `airspeed_bias`, `mag_interference`, `high_noise`, `imu_accel_bias`); P4 health/drop-zone validity consumption; `run_scenario` and seeded `run_monte_carlo`. |
 | `ima.py` | ARINC 653 project-profile XML loader/validator and Python timing simulator (6 partitions, 100 ms major frame, 30 windows, deadline/budget monitoring). |
 | `transport.py` | Real MAVLink v2 framing via generated `hybrid_vtol` dialect (STX `0xFD`, CRC-16/MCRF4XX + CRC_EXTRA) for four status messages, P4 adapters, inhibit bitmask, and ROS 2 JSON message builders aligned to `.msg` field order. |
-| `mavlink_dialect.py` | Generated from [hybrid_vtol.xml](../../02-architecture/standards/mavlink/hybrid_vtol.xml) by `scripts/generate_mavlink_dialect.py` (reproducible with `pymavlink` 2.4.50). |
+| `mavlink_dialect.py` | Generated from [hybrid_vtol.xml](../02-architecture/standards/mavlink/hybrid_vtol.xml) by `scripts/generate_mavlink_dialect.py` (reproducible with `pymavlink` 2.4.50). |
 | `__init__.py` | Public exports; no cargo-release command function/message. |
 
 Mode logic: GNSS accepted age `<= 1.0 s` -> `NOMINAL`; otherwise position uncertainty `sqrt(trace(P_pos)) <= 20 m` -> `DEGRADED_GNSS`; else `DEAD_RECKONING`; non-finite/non-PD state/covariance -> `INVALID`. Confidence index `clip(exp(-sqrt(trace(P_pos))/30), 0, 1)`.
 
 ## Scenario and Monte Carlo results
 
-Evidence report: [12-results-and-evidence/p5/p5_results.md](../../12-results-and-evidence/p5/p5_results.md) (config SHA-256, tool versions, equations, full tables). Selected 20 s deterministic results:
+Evidence report: [12-results-and-evidence/p5/p5_results.md](../12-results-and-evidence/p5/p5_results.md) (config SHA-256, tool versions, equations, full tables). Selected 20 s deterministic results:
 
 | Scenario | EKF RMSE pos (m) / NEES | UKF RMSE / NEES | PF RMSE / NEES | Key integrity observation |
 | :--- | :--- | :--- | :--- | :--- |
@@ -37,12 +37,12 @@ Seeded Monte Carlo (8 seeds `20261217 + i*7919`, scenarios `nominal`, `gnss_deni
 
 ## Standards and tool artefacts
 
-- FACE UoP register: [face_component_register.json](../../02-architecture/standards/face/face_component_register.json); architecture mapping: [face_ima_design.md](../../02-architecture/face-ima-design/face_ima_design.md).
-- ARINC 653 project profile: [partition_schedule.xml](../../02-architecture/standards/arinc653/partition_schedule.xml); P5 timing simulation nominal 10 frames/300 dispatches/0 misses/0 budget violations, and `P_NAV` 5 ms overrun yields 50 deadline misses/10 budget violations/max overrun 1.0 ms.
-- DO-178C evidence mapping: [verification_evidence_matrix.csv](../../02-architecture/standards/do178c/verification_evidence_matrix.csv).
-- MAVLink v2 dialect: [hybrid_vtol.xml](../../02-architecture/standards/mavlink/hybrid_vtol.xml); frames `HYBRID_VTOL_NAV_STATE` (42100), `HYBRID_VTOL_HEALTH` (42101), `HYBRID_VTOL_DROPZONE` (42102), `HYBRID_VTOL_CARGO_STATUS` (42103); corrupt CRC rejected in tests.
-- ROS 2 definitions/bridge skeleton: [hybrid_vtol_msgs](../../02-architecture/standards/ros2/hybrid_vtol_msgs), [hybrid_vtol_bridge](../../02-architecture/standards/ros2/hybrid_vtol_bridge); `ros2`/`rclpy` are not installed locally, so only schema/JSON tests ran.
-- MATLAB-compatible numeric cross-check: [run_p5_octave.m](matlab/run_p5_octave.m), executed with GNU Octave 8.4.0; results in [p5_octave_results.md](../../12-results-and-evidence/p5/p5_octave_results.md) and `p5_octave_results.json`, compared against Python in `tests/test_matlab_crosscheck.py`.
+- FACE UoP register: [face_component_register.json](../02-architecture/standards/face/face_component_register.json); architecture mapping: [face_ima_design.md](../02-architecture/face-ima-design/face_ima_design.md).
+- ARINC 653 project profile: [partition_schedule.xml](../02-architecture/standards/arinc653/partition_schedule.xml); P5 timing simulation nominal 10 frames/300 dispatches/0 misses/0 budget violations, and `P_NAV` 5 ms overrun yields 50 deadline misses/10 budget violations/max overrun 1.0 ms.
+- DO-178C evidence mapping: [verification_evidence_matrix.csv](../02-architecture/standards/do178c/verification_evidence_matrix.csv).
+- MAVLink v2 dialect: [hybrid_vtol.xml](../02-architecture/standards/mavlink/hybrid_vtol.xml); frames `HYBRID_VTOL_NAV_STATE` (42100), `HYBRID_VTOL_HEALTH` (42101), `HYBRID_VTOL_DROPZONE` (42102), `HYBRID_VTOL_CARGO_STATUS` (42103); corrupt CRC rejected in tests.
+- ROS 2 definitions/bridge skeleton: [hybrid_vtol_msgs](../02-architecture/standards/ros2/hybrid_vtol_msgs), [hybrid_vtol_bridge](../02-architecture/standards/ros2/hybrid_vtol_bridge); `ros2`/`rclpy` are not installed locally, so only schema/JSON tests ran.
+- MATLAB-compatible numeric cross-check: [run_p5_octave.m](matlab/run_p5_octave.m), executed with GNU Octave 8.4.0; results in [p5_octave_results.md](../12-results-and-evidence/p5/p5_octave_results.md) and `p5_octave_results.json`, compared against Python in `tests/test_matlab_crosscheck.py`.
 
 ## Verification and reproduction
 
@@ -57,7 +57,7 @@ octave --no-gui --quiet 05-estimation-and-sensor-fusion/matlab/run_p5_octave.m >
 .venv/bin/python 05-estimation-and-sensor-fusion/scripts/generate_mavlink_dialect.py
 ```
 
-P5 local verification: **36 pytest tests passed** (22.6 s), Ruff check/format clean, strict mypy clean. Evidence files are listed in [p5_results.md](../../12-results-and-evidence/p5/p5_results.md) and [12-results-and-evidence/README.md](../../12-results-and-evidence/README.md).
+P5 local verification: **36 pytest tests passed** (22.6 s), Ruff check/format clean, strict mypy clean. Evidence files are listed in [p5_results.md](../12-results-and-evidence/p5/p5_results.md) and [12-results-and-evidence/README.md](../12-results-and-evidence/README.md).
 
 ## Limitations and non-claims
 

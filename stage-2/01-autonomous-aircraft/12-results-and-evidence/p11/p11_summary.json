@@ -8,7 +8,7 @@
     },
     "entry_count": 57,
     "path": "p11_artifact_index.csv",
-    "sha256": "63e9ade55c635e6b4b0745d4e635017abea9a436e8c7f33928bb4eb031a61bf3"
+    "sha256": "ea9e6b6a57704ad934b607447def88a124ae8dbc8c5bbeec7603d348f2137e3f"
   },
   "boundary_audit": {
     "checks": {
@@ -20,7 +20,7 @@
     "p10_boundary_snapshot": {
       "passed": true,
       "present": true,
-      "product_files_scanned": 71,
+      "product_files_scanned": 72,
       "product_finding_count": 0,
       "second_release_path_added": false,
       "weapon_effector_targeting_interface_added": false
@@ -53,7 +53,7 @@
     "SIL bridge is host component feasibility only (P3 trim and sampled P6 command frames into P8 fcc_system_step); full P3-P7-to-C SIL, target RTOS/IMA execution, HIL, Iron Bird, and flight testing remain external/NOT_EXECUTED.",
     "P11 adds no cargo-release command path and no weapon/effector/targeting/engagement interface."
   ],
-  "generated_utc": "2026-12-24T14:59:07Z",
+  "generated_utc": "2026-12-27T19:06:00Z",
   "operational_release_authorized": false,
   "package": {
     "name": "hybrid-vtol-p11",
@@ -72,7 +72,7 @@
     },
     "component_count": 13,
     "deterministic": true,
-    "file_sha256": "c19d88be37367220aa0e6bb665db343568c97a646c2cb98b098471bb5a5ee566",
+    "file_sha256": "763bdc8c761734489e12299f5da8eb9788c476fcf4c3dd9f478cd93f9678d589",
     "first_party_count": 9,
     "first_party_names": [
       "hybrid-vtol-p3",
@@ -86,8 +86,8 @@
       "hybrid-vtol-p11"
     ],
     "path": "p11_sbom.json",
-    "serial_number": "urn:uuid:699f6cef-69a2-5a70-960d-8f45624881b2",
-    "sha256_canonical": "ce7b2585f3b21a2e4b451176e6ae3cd20846ef66f844922bfff9024a6ca488cd",
+    "serial_number": "urn:uuid:27f6d89e-2efb-5ef4-88ea-7bf1b22ca398",
+    "sha256_canonical": "37a5d654a0423fc0a735957bb875e22afed0bc8b8d1ce1d0dc3d878ff61726e2",
     "spec_version": "1.5",
     "third_party_count": 4,
     "third_party_names": [
@@ -338,7 +338,7 @@
     ],
     "summary_path": "p11_sil_bridge_summary.json"
   },
-  "source_digest_sha256": "ef50782dcc16df2e49ce2e06ad6b871bbc56cf11baf9ece73c59618d9e2a7afc",
+  "source_digest_sha256": "0b1380426332c68ce212919f7e2a31bed33a6f4db2f4fb7726db274696002207",
   "status": "ASSURANCE_HARDENING_REFERENCE_COMPLETE_WITH_EXTERNAL_GAPS",
   "traceability": {
     "checks": {
