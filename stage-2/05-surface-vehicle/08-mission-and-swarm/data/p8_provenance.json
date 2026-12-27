@@ -17,12 +17,12 @@
   "hashes": {
     "analysis_script": {
       "path": "08-mission-and-swarm/analysis/run_p8_analysis.py",
-      "sha256": "8df4708c7b950059709165040cf6c99828ee8e971aa9f34417b4778047204222"
+      "sha256": "ff8d19baad4853bd9ccc4009f118c61e087c8b3046e94dcb2bc5670e6576e356"
     },
     "inputs": [
       {
         "path": "08-mission-and-swarm/analysis/run_p8_analysis.py",
-        "sha256": "8df4708c7b950059709165040cf6c99828ee8e971aa9f34417b4778047204222"
+        "sha256": "ff8d19baad4853bd9ccc4009f118c61e087c8b3046e94dcb2bc5670e6576e356"
       },
       {
         "path": "08-mission-and-swarm/data/p8_parameters.json",
@@ -52,7 +52,7 @@
       },
       {
         "path": "08-mission-and-swarm/data/p8_boundary_scan.json",
-        "sha256": "e1d3a04347a199aedf9939c18257f7864c5b78f501e184b8e249890e5f76efaa"
+        "sha256": "bb8fd97c4a6c9567c18538ba76ad005f13b7203c64e7d6b415197819b68aa05d"
       },
       {
         "path": "08-mission-and-swarm/mission/mission_manager.md",
@@ -72,7 +72,7 @@
       },
       {
         "path": "08-mission-and-swarm/data/p8_analysis_results.json",
-        "sha256": "1b0892f050d0983fbc434ec8e017c9896ded36408e8df576b6523ac872ee470c"
+        "sha256": "cabf853159d27e7b29e993054eacca11df04430a714b3853c3f50c859c0b6976"
       }
     ],
     "parameters": {

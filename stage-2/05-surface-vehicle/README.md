@@ -138,6 +138,39 @@ All content in this repository is **host-reference planning only**. No physical 
 - Project 04: `UNDERWATER_VEHICLE` — Stage 2 underwater member
 - Shared contract: `stage-2/swarm-core/` (schema `stage2.swarm.v1`)
 
+## Honesty boundary
+
+All Project 05 outputs are host-reference simulation and planning evidence only. No hull, pool/basin/sea trial, HIL execution or class test was used; bench and field evidence is `not_executed`. No certification claim, no airworthiness claim and no seaworthiness claim is made.
+
+## Scope boundary
+
+Civil and unarmed. The payload gate is the single fail-closed release path under crew authority; the swarm has no release authority, and no excluded interface or second release path exists.
+
+## Verified results
+
+Host-reference baseline complete for the documented phases (see the document map above and `12-results-and-evidence/`); phase validators and test suites pass at host-reference level. Physical verification remains open.
+
+## Contents
+
+- Phase directories `00-program-management/` to `14-external-validation-readiness/` — see the document map above
+- `08-mission-and-swarm/` — mission autonomy, swarm adapter, crew station and payload gate (P8)
+- `stage-2/swarm-core/` — shared swarm contract
+
+## Reproduce
+
+```bash
+cd stage-2/05-surface-vehicle
+python3 08-mission-and-swarm/analysis/run_p8_analysis.py
+make validate
+make lint
+make typecheck
+make test
+```
+
+## Limitations and external actions
+
+Hull construction, pool/basin/sea trials, class certification, EMC chamber and battery-abuse campaigns are external actions and remain `not_executed`. The certification basis and class rules are open; nothing here authorizes operational release.
+
 ---
 
 *End of README. Host-reference only. No certification, class, seaworthiness, or operational-release claim is made.*

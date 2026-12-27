@@ -5,38 +5,37 @@ Proje 05 — Autonomous Surface Vehicle (USV), Stage 2 Embedded Autonomy Systems
 Host-reference simulation only.
 """
 
+import logging
+import signal
 import sys
 import time
-import signal
-import logging
+from typing import Any
+
 from conops import MissionPlanner
 from operator_station import OperatorStation
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s [MISSION] %(levelname)s: %(message)s'
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [MISSION] %(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 
 class MissionComputer:
     """Mission computer main loop (advisory only, no direct thruster authority)."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.running = False
         self.planner = MissionPlanner()
         self.station = OperatorStation()
         self.loop_rate_hz = 10.0  # 10 Hz mission loop
 
-    def start(self):
+    def start(self) -> None:
         self.running = True
         logger.info("Mission computer started (advisory mode)")
 
-    def stop(self):
+    def stop(self) -> None:
         self.running = False
         logger.info("Mission computer stopped")
 
-    def run(self):
+    def run(self) -> None:
         self.start()
         loop_dt = 1.0 / self.loop_rate_hz
 
@@ -66,10 +65,10 @@ class MissionComputer:
             self.stop()
 
 
-def main():
+def main() -> None:
     mc = MissionComputer()
 
-    def signal_handler(sig, frame):
+    def signal_handler(sig: int, frame: Any) -> None:
         mc.stop()
         sys.exit(0)
 

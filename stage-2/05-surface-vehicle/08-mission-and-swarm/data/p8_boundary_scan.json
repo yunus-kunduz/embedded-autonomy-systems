@@ -64,7 +64,7 @@
   "physical_execution": "NOT_EXECUTED",
   "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
   "revision": "P8-RevA",
-  "scanned_file_count": 32,
+  "scanned_file_count": 35,
   "scanned_files": [
     "08-mission-and-swarm/README.md",
     "08-mission-and-swarm/analysis/run_p8_analysis.py",
@@ -81,6 +81,9 @@
     "08-mission-and-swarm/data/p8_traceability.csv",
     "08-mission-and-swarm/mission/mission_manager.md",
     "08-mission-and-swarm/mission/mission_manager.py",
+    "08-mission-and-swarm/mission/src/conops.py",
+    "08-mission-and-swarm/mission/src/main.py",
+    "08-mission-and-swarm/mission/src/operator_station.py",
     "08-mission-and-swarm/plots/p8_payload_gate.svg",
     "08-mission-and-swarm/plots/p8_swarm_scenarios.svg",
     "08-mission-and-swarm/swarm/usv_dynamics.py",
