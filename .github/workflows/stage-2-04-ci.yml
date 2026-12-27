@@ -1,0 +1,63 @@
+name: Stage 2 Project 04 CI
+
+on:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+    paths:
+      - "stage-2/04-autonomous-underwater-vehicle/**"
+      - ".github/workflows/stage-2-04-ci.yml"
+  pull_request:
+    paths:
+      - "stage-2/04-autonomous-underwater-vehicle/**"
+      - ".github/workflows/stage-2-04-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage2-04-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    name: P0-P12 baseline checks / Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: stage-2/04-autonomous-underwater-vehicle
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install verification tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest mypy ruff
+
+      - name: Lint
+        run: make lint
+
+      - name: Type check
+        run: make typecheck
+
+      - name: Baseline/boundary checks
+        run: make validate
+
+      - name: P0-P12 tests
+        run: make test
+
+      - name: P5 host firmware checks
+        run: |
+          make p5-check
+          test -s 05-embedded-control/firmware/reports/host_verification.json
+          test -s 05-embedded-control/firmware/reports/host_verification.md

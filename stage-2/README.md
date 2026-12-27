@@ -38,9 +38,9 @@ The shared package is host-reference software only: the link authentication is a
 | 01 — Autonomous Hybrid VTOL Aircraft | `stage-2-ci.yml`: P0–P12 baseline (lint, strict typecheck, validators, full tests including the C11 host build) on Python 3.10–3.12, plus per-phase evidence-regeneration jobs |
 | 02 — Autonomous Biomimetic Marker Robot | `stage-2-02-ci.yml`: lint, strict typecheck, full validator chain, P3–P12 deterministic regeneration checks, toolchain probe and tests on Python 3.10–3.12 |
 | 03 — Crewed Swarm Aircraft | `stage-2-03-ci.yml`: same baseline structure (lint, strict typecheck, validators, deterministic regeneration checks, tests) on Python 3.10–3.12 |
-| 04 — Autonomous Underwater Vehicle | `make check`: baseline validation, lint, strict typecheck, tests and host firmware checks (no dedicated workflow yet) |
-| 05 — Autonomous Surface Vehicle | `make check`: mission validation, lint, strict typecheck and tests (no dedicated workflow yet) |
-| swarm-core | `make check` (scenario evidence + tests), `make lint`, `make typecheck`; also exercised by the member projects' CI |
+| 04 — Autonomous Underwater Vehicle | `stage-2-04-ci.yml`: lint, strict typecheck, baseline validation, tests and P5 host firmware checks on Python 3.10–3.12 |
+| 05 — Autonomous Surface Vehicle | `stage-2-05-ci.yml`: lint, strict typecheck, mission validation and tests on Python 3.10–3.12 |
+| swarm-core | `stage-2-swarm-ci.yml`: lint, strict typecheck, tests and scenario evidence on Python 3.10–3.12; also exercised by the member projects' CI |
 
 ## Honesty boundary
 

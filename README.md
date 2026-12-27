@@ -4,6 +4,9 @@
 [![Stage 2 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml)
 [![Stage 2 Project 02 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml)
 [![Stage 2 Project 03 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml)
+[![Stage 2 Project 04 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-04-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-04-ci.yml)
+[![Stage 2 Project 05 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-05-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-05-ci.yml)
+[![Stage 2 Swarm Core CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-swarm-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-swarm-ci.yml)
 
 Research and engineering prototypes for autonomous perception, terminal guidance,
 counter-UAS (C-UAS), ground patrol, passive RF perimeter awareness, passive navigation integrity monitoring,
@@ -599,8 +602,10 @@ Stage 2 is gated per project: `stage-2-ci.yml` runs Project 01's P0–P12 baseli
 plus per-phase evidence-regeneration jobs, while `stage-2-02-ci.yml` and
 `stage-2-03-ci.yml` run the Project 02 and 03 baselines (lint, strict typecheck, the
 full validator chain, deterministic regeneration checks and tests on Python
-3.10–3.12). Projects 04 and 05 and `swarm-core` are gated by their Makefile `check`
-targets (see the Stage 2 quick start above); they have no dedicated workflow yet.
+3.10–3.12). Projects 04 and 05 and `swarm-core` have dedicated workflows
+(`stage-2-04-ci.yml`, `stage-2-05-ci.yml`, `stage-2-swarm-ci.yml`) running their
+Makefile gates (lint, strict typecheck, validation and tests; Project 04 also
+runs its P5 host firmware checks).
 
 Mutation testing is configured for the
 safety-critical modules but is a manual review aid, not a CI gate; see the
