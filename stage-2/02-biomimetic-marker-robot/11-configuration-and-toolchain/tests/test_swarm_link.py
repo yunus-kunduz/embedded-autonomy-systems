@@ -11,8 +11,8 @@ STAGE2 = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(STAGE2 / "swarm-core" / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "07-mission-comms-and-hmi" / "swarm"))
 
-from robot_link import PLACEMENT_GATE_INTERLOCKS, MarkerRobotSwarmLink  # noqa: E402
-from swarm_core import LocalPoint  # noqa: E402
+from robot_link import PLACEMENT_GATE_INTERLOCKS, MarkerRobotSwarmLink  # type: ignore[import-not-found]
+from swarm_core import LocalPoint  # type: ignore[import-not-found]
 
 GOOD = {name: True for name in PLACEMENT_GATE_INTERLOCKS}
 
@@ -35,7 +35,7 @@ def test_failed_slope_blocks_envelope() -> None:
     checks["SLOPE"] = False
     body = link.proposal_body(target=LocalPoint(10.0, 20.0), gate_checks=checks, cells_available=2)
     assert body["site_verified"] is False
-    assert body["interlocks"]["envelope"] is False  # type: ignore[index]
+    assert body["interlocks"]["envelope"] is False
 
 
 def test_no_cells_means_no_proposal() -> None:
@@ -49,4 +49,4 @@ def test_proposal_is_single_payload() -> None:
     body = link.proposal_body(target=LocalPoint(10.0, 20.0), gate_checks=GOOD, cells_available=3)
     assert body["payload_count"] == 1
     assert body["site_verified"] is True
-    assert body["interlocks"]["inventory_lock"] is True  # type: ignore[index]
+    assert body["interlocks"]["inventory_lock"] is True
