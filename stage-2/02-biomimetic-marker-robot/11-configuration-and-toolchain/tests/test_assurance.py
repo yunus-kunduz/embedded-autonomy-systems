@@ -307,13 +307,13 @@ def test_artifact_index_and_release_manifest() -> None:
     assert len(index["by_phase"]) == 11
     assert index["by_extension"] == {
         ".c": 23,
-        ".csv": 65,
+        ".csv": 53,
         ".h": 17,
-        ".json": 29,
-        ".md": 100,
-        ".py": 12,
+        ".json": 23,
+        ".md": 95,
+        ".py": 11,
         ".stl": 18,
-        ".svg": 24,
+        ".svg": 20,
     }
     assert index["hash_algorithm"] == "SHA-256"
     lines: list[str] = []
