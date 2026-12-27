@@ -11,7 +11,7 @@
     },
     "analysis_script": {
       "path": "04-propulsion-power-and-environment/analysis/run_p4_analysis.py",
-      "sha256": "434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9"
+      "sha256": "5b1d7408dca36d67e8d889817effe1999c47a14d06abacd9215dad5988e58811"
     },
     "inputs": [
       {
@@ -32,7 +32,7 @@
       },
       {
         "path": "04-propulsion-power-and-environment/analysis/run_p4_analysis.py",
-        "sha256": "434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9"
+        "sha256": "5b1d7408dca36d67e8d889817effe1999c47a14d06abacd9215dad5988e58811"
       },
       {
         "path": "04-propulsion-power-and-environment/data/p4_parameters.json",
@@ -106,11 +106,11 @@
       },
       {
         "path": "04-propulsion-power-and-environment/README.md",
-        "sha256": "b2119e049647e0d38ddd6b3468dcb199554ef18239456b194aac197ffe309f36"
+        "sha256": "fb44bf802b05130a3ac29e6dc611942af10ade1435031cd580ee6787ace94c01"
       },
       {
         "path": "04-propulsion-power-and-environment/data/p4_analysis_results.json",
-        "sha256": "55e0c80845298c5986f3a12500f4e34c313a9fc7f5cde08e0d7776449b90cd31"
+        "sha256": "60fbe9f746025cd7cf95224c66d121392aebf477019f7385a8b524e88de208b4"
       },
       {
         "path": "04-propulsion-power-and-environment/data/p4_boundary_scan.json",

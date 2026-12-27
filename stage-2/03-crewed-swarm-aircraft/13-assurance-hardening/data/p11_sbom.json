@@ -282,7 +282,7 @@
       "license": "project",
       "source": "04-propulsion-power-and-environment/analysis/run_p4_analysis.py",
       "status": "host_reference_source",
-      "sha256": "434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9"
+      "sha256": "5b1d7408dca36d67e8d889817effe1999c47a14d06abacd9215dad5988e58811"
     },
     {
       "component_id": "CMP-GEN-25",

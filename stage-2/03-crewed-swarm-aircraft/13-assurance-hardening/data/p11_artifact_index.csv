@@ -73,10 +73,10 @@ phase,path,sha256,bytes
 03-flight-dynamics-and-aerodynamics,03-flight-dynamics-and-aerodynamics/plots/p3_mass_breakdown.svg,940d2d12b20cdee63fa2f29021a1d581ee9e169c5d3cf2d43b40156f8945e4e1,1973
 03-flight-dynamics-and-aerodynamics,03-flight-dynamics-and-aerodynamics/plots/p3_vn_diagram.svg,cc0315c4f67a13c6b9c6d18e7c804a11f9a730dbf09999987f148a5ef72cbe1f,2216
 03-flight-dynamics-and-aerodynamics,03-flight-dynamics-and-aerodynamics/structural/structural_analysis_report.md,23b976af5e7613fe8f9333bc85b72aea4ca3b6e41de4e591913a896a11d6a5c0,2019
-04-propulsion-power-and-environment,04-propulsion-power-and-environment/README.md,b2119e049647e0d38ddd6b3468dcb199554ef18239456b194aac197ffe309f36,2055
-04-propulsion-power-and-environment,04-propulsion-power-and-environment/analysis/run_p4_analysis.py,434a49c66f20d3112d45553d2dba855eeb40d1dda67e93d5f3075c53a0b840a9,61593
+04-propulsion-power-and-environment,04-propulsion-power-and-environment/README.md,fb44bf802b05130a3ac29e6dc611942af10ade1435031cd580ee6787ace94c01,2189
+04-propulsion-power-and-environment,04-propulsion-power-and-environment/analysis/run_p4_analysis.py,5b1d7408dca36d67e8d889817effe1999c47a14d06abacd9215dad5988e58811,61738
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/cdr_input/p4_cdr_checklist.md,bf847e727f9dcb69c541e9a8df0b315c1e496192730305ed49a812616117c263,1077
-04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_analysis_results.json,55e0c80845298c5986f3a12500f4e34c313a9fc7f5cde08e0d7776449b90cd31,7586
+04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_analysis_results.json,60fbe9f746025cd7cf95224c66d121392aebf477019f7385a8b524e88de208b4,7586
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_boundary_scan.json,64e9ac082fcbad8eb5a621164aea84f1f6c07ddba24f19903f62b68f95ceb9e1,3380
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_bus_protection.csv,82e858e516c11a4f9c0b073219222df1b83be71ba94b68331fbb2adae7f98702,329
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_cycle_sweep.csv,0f383554d25a2b78c9753d73fc4d80d44ba9223cd3a878d3a314d310e77b3e58,665
@@ -84,7 +84,7 @@ phase,path,sha256,bytes
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_fuel_balance.csv,48523d16192c20ae0f8b9916945cf876f84d3ca7b1bd9f6a7d35d4eda3ce525a,347
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_parameters.json,0b4f54d0d794e397769187e75bc8fb730d2fa76ccc1a745fa6440c82f5be89d6,14085
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_power_budget.csv,ba3b0d7ccab98580d0dcf9a1415d0ba681572f39e21b0ae73248bda6a7ec40eb,729
-04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_provenance.json,4954efccf7ea8757221d5a1911d91a49511efc80a68bd0f1cbf8dc8787e887d4,6688
+04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_provenance.json,8aa4a4b32a0da5a18569641b4a259b3be61de3d1cfc243818c004d67bbb29cc8,6688
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_thermal_nodes.csv,b85ff4acece7142ba3a605f0fc77a779717e4cce160ee2128217f19b09f50c63,646
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/data/p4_traceability.csv,aa7c4f78df9b8e783bd53cd5866fa533b8f26aae0126710b96e24e91ffbfe3c8,1531
 04-propulsion-power-and-environment,04-propulsion-power-and-environment/environment/environmental_envelope.md,ec7c0869b6e12310c4177eb9e73de6237c4c3abb36401d561ecf9e3413697e64,1206

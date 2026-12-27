@@ -23,10 +23,10 @@
   },
   "artifact_index": {
     "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-    "sha256": "39dd7c26e2286bfdc7308f51526befb47620b69f6d557111417f97850388eece",
+    "sha256": "b4b1163ba850d85d63466d52538cf8b78149ee7710084dde4770393616e4a1ff",
     "entry_count": 274,
-    "total_bytes": 1729452,
-    "index_digest_sha256": "3fd6d255e681c95db5ea6f16e90fa9860c468a4136879951dad9453e02074b11",
+    "total_bytes": 1729731,
+    "index_digest_sha256": "f19611cfdad95fe74815efceadec33c0588dd4dbf3ec6ac5b95f639247dafe37",
     "phase_digests": [
       {
         "phase": "00-program-management",
@@ -55,8 +55,8 @@
       {
         "phase": "04-propulsion-power-and-environment",
         "entries": 22,
-        "total_bytes": 122689,
-        "digest_sha256": "1feebbd16dba4177f9fa73db1ce41b4ce187b4ac91d87b381ccc59b9b115a33b"
+        "total_bytes": 122968,
+        "digest_sha256": "908a89ec61e0462e55c9bc79dd0964d92e48256369ba65b32c84b36eeca1bc1e"
       },
       {
         "phase": "05-sensors-and-embedded-software",

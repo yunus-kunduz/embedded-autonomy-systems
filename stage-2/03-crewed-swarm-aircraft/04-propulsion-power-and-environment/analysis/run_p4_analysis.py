@@ -1161,6 +1161,7 @@ def _write_readme(
         "## Open actions",
         "",
         "- OA-10 thrust-model reconciliation: the analytical cycle and the P3 performance assumption differ (both thrust level and cruise throttle).",
+        "- OA-11 fuel heat-sink shortfall: TM-06 fuel heat sink carries a -6.46 K margin (105.9 kW component heat) and remains an open action.",
         "- Environmental qualification, engine test cell, altitude chamber and EMC remain external.",
         "",
         "## Reproduce",

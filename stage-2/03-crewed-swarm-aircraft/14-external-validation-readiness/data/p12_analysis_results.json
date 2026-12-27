@@ -100,7 +100,7 @@
     "open_actions_covered": 12,
     "open_actions_uncovered": [],
     "artifact_index_entries": 289,
-    "artifact_index_total_bytes": 1876405,
+    "artifact_index_total_bytes": 1876684,
     "boundary_checks": 15,
     "boundary_checks_passed": 15,
     "boundary_pass": true,
@@ -223,7 +223,7 @@
   },
   "artifact_index": {
     "entries": 289,
-    "total_bytes": 1876405,
+    "total_bytes": 1876684,
     "by_phase": {
       "00-program-management": 9,
       "01-requirements": 6,
@@ -266,8 +266,8 @@
       {
         "phase": "04-propulsion-power-and-environment",
         "entries": 22,
-        "total_bytes": 122689,
-        "digest_sha256": "1feebbd16dba4177f9fa73db1ce41b4ce187b4ac91d87b381ccc59b9b115a33b"
+        "total_bytes": 122968,
+        "digest_sha256": "908a89ec61e0462e55c9bc79dd0964d92e48256369ba65b32c84b36eeca1bc1e"
       },
       {
         "phase": "05-sensors-and-embedded-software",
@@ -309,10 +309,10 @@
         "phase": "13-assurance-hardening",
         "entries": 15,
         "total_bytes": 146953,
-        "digest_sha256": "c28c3d6fc3da386a38f51034e7005845f0bf9c100da2dde86dc16d6713d8d2fc"
+        "digest_sha256": "95e7d6177890588ba8d2ab80b5689a2a987126fb4e3c515d8956005a123c444f"
       }
     ],
-    "index_digest_sha256": "19debeb06a411dc68704795569bf5db00a8c652737d6fa30d6fbd66f462a05da"
+    "index_digest_sha256": "4403335d6c0beedc63d68aa20aacbeb07cbe3a111eae7a40efa319fc1a4309a9"
   },
   "boundary_scan": {
     "path": "14-external-validation-readiness/data/p12_boundary_scan.json",
