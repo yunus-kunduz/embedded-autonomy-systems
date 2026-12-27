@@ -27,3 +27,14 @@ runs from `01` to `10` and is scoped to this stage; Stage 2 restarts at `01`.
   actuator or control output.
 - **Evidence over claims:** simulation results are labelled as simulation; no hardware,
   bench, or field validation is claimed unless executed and recorded.
+
+## Quality gates
+
+Every Stage-1 package is gated by the `CI` workflow on each push to `main`:
+`ruff check`, `ruff format --check`, strict `mypy`, and `pytest` with a
+coverage floor of 90%, across Python 3.10, 3.11 and 3.12, followed by wheel
+and sdist builds smoke-tested on import. Development tool versions are
+pinned to verified ranges in each package's `pyproject.toml` (`ruff>=0.17.8,<0.18`,
+`mypy>=2.5.0,<2.6`) so formatter and type-checker behaviour cannot drift
+silently between runs; bump them deliberately after re-running the full
+matrix.
