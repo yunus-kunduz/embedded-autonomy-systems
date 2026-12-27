@@ -1290,7 +1290,7 @@ def _write_readme(
         "",
         "## Scope boundary",
         "",
-        "This phase preserves the civil/industrial scope in [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the single payload gate and crew authority in [ADR-0002](../../00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md). No weapon, effector, targeting, engagement, combat coordination, covert placement, pyrotechnic payload path, destructive anti-tamper or second release path is added.",
+        "This phase preserves the civil/industrial scope in [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the single payload gate and crew authority in [ADR-0002](../00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md). No weapon, effector, targeting, engagement, combat coordination, covert placement, pyrotechnic payload path, destructive anti-tamper or second release path is added.",
         "",
         "## Verified results",
         "",

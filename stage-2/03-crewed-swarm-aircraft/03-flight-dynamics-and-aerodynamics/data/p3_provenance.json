@@ -15,7 +15,7 @@
     },
     "analysis_script": {
       "path": "03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py",
-      "sha256": "d4b617b85f72bbab6c7f9a7d58096675edd64c98b87b3c245caee5a27b2317fd"
+      "sha256": "0b8fcbdf6ed5b7d6be543c2783e1637fa01e7ec0ed9e3cb3c4d4872ceacf7c51"
     },
     "inputs": [
       {
@@ -32,7 +32,7 @@
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/analysis/run_p3_analysis.py",
-        "sha256": "d4b617b85f72bbab6c7f9a7d58096675edd64c98b87b3c245caee5a27b2317fd"
+        "sha256": "0b8fcbdf6ed5b7d6be543c2783e1637fa01e7ec0ed9e3cb3c4d4872ceacf7c51"
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/data/design_parameters.json",
@@ -122,11 +122,11 @@
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/README.md",
-        "sha256": "86e92834721cacc5cb7270b0f58e25339f80bb52f478a491747239ba1bfff0cc"
+        "sha256": "17863cf6edcd7d5cba64acae3040b0cdbfac482ee922e1914e69967cf66fe6c5"
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/data/p3_analysis_results.json",
-        "sha256": "e05942f7f736be562a1ed2bd3bb93abdd9a752c40e282740cb3c392984b9b4ea"
+        "sha256": "5d52400405298492c806872742edb20a344c3e544e35e7adb944fb81ecce53ac"
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json",

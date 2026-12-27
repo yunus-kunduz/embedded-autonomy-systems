@@ -23,10 +23,10 @@
   },
   "artifact_index": {
     "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-    "sha256": "540ff068143f737a9058535e781246b6f4cc700ca597a02e8596c7e51eada23f",
+    "sha256": "c5904b16c43b43e2630eb12c2c048d7ed844b744f7740c0c51034565ac339e42",
     "entry_count": 274,
-    "total_bytes": 1729740,
-    "index_digest_sha256": "28e2a5f7053cdd6159832192fe1d2f3471bcbe163f36e294300d33cd45dac2c6",
+    "total_bytes": 1729728,
+    "index_digest_sha256": "26e3fe883804b6faa5a5ecdc6b1d326256f69730cf8808f317a5a18762d923b2",
     "phase_digests": [
       {
         "phase": "00-program-management",
@@ -49,8 +49,8 @@
       {
         "phase": "03-flight-dynamics-and-aerodynamics",
         "entries": 37,
-        "total_bytes": 423385,
-        "digest_sha256": "ba9feb84fdd548a3520b396c6913ea419bd97ed0a6e7d0eaf370cabc33358098"
+        "total_bytes": 423373,
+        "digest_sha256": "533a299ba045688026ae597afe5631213bfe3680d36b45b16f29143883f11f2a"
       },
       {
         "phase": "04-propulsion-power-and-environment",

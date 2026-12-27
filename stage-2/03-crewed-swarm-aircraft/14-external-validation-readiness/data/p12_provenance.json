@@ -66,7 +66,7 @@
       },
       {
         "path": "14-external-validation-readiness/data/p12_artifact_index.csv",
-        "sha256": "b9a2d4913c39ee09ec1e96d33f64948bc67d710eedbce71b99c19fb41ce94c33"
+        "sha256": "644103fdc85fde8310f97e077c3171c41a8a9c5605af33ac7ffda5210731b551"
       },
       {
         "path": "14-external-validation-readiness/readiness/p12_readiness_evaluation.json",
@@ -90,7 +90,7 @@
       },
       {
         "path": "14-external-validation-readiness/data/p12_analysis_results.json",
-        "sha256": "94e7ec4955b420a472ac576e6b1e8a9db25161093694b898ed58e81954a31a8d"
+        "sha256": "9d815d626043465bac3a9df809a14fb57fe83bf2c98f78a4c73f812dc37d2e77"
       },
       {
         "path": "14-external-validation-readiness/data/p12_boundary_scan.json",

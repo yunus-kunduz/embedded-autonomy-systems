@@ -68,7 +68,7 @@
     "update_accepted_envelopes": 2,
     "update_rejected_envelopes": 6,
     "artifact_index_entries": 274,
-    "artifact_index_total_bytes": 1729740,
+    "artifact_index_total_bytes": 1729728,
     "boundary_checks": 10,
     "boundary_checks_passed": 10,
     "boundary_pass": true,
@@ -128,7 +128,7 @@
   },
   "artifact_index": {
     "entries": 274,
-    "total_bytes": 1729740,
+    "total_bytes": 1729728,
     "by_phase": {
       "00-program-management": 9,
       "01-requirements": 6,
@@ -164,8 +164,8 @@
       {
         "phase": "03-flight-dynamics-and-aerodynamics",
         "entries": 37,
-        "total_bytes": 423385,
-        "digest_sha256": "ba9feb84fdd548a3520b396c6913ea419bd97ed0a6e7d0eaf370cabc33358098"
+        "total_bytes": 423373,
+        "digest_sha256": "533a299ba045688026ae597afe5631213bfe3680d36b45b16f29143883f11f2a"
       },
       {
         "phase": "04-propulsion-power-and-environment",
@@ -210,11 +210,11 @@
         "digest_sha256": "ca4a23f4536f603e41485637ad2a9e4abd63d2a929bb290c96febd8954d3a688"
       }
     ],
-    "index_digest_sha256": "28e2a5f7053cdd6159832192fe1d2f3471bcbe163f36e294300d33cd45dac2c6"
+    "index_digest_sha256": "26e3fe883804b6faa5a5ecdc6b1d326256f69730cf8808f317a5a18762d923b2"
   },
   "release_manifest": {
     "path": "13-assurance-hardening/release/p11_release_manifest.json",
-    "sha256": "70063f127dc64a385c3aecf8dfb041783404b620c7e9eb9916fbe5426477efdf"
+    "sha256": "707617cf5f6d75ced5eba1d89d3166deb217edba3c242ec21d401bb560765425"
   },
   "boundary_scan": {
     "path": "13-assurance-hardening/data/p11_boundary_scan.json",
