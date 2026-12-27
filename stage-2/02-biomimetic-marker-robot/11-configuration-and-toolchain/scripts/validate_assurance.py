@@ -40,8 +40,8 @@ SUMMARY_LINE = (
     "sbom=39 update_rows=17 rejected=12 accepted=5 bridge=8/8 "
     "boundary_checks=12/12 hits=0 overall=PASS_HOST_REFERENCE"
 )
-EXPECTED_INDEX_ENTRIES = 272
-EXPECTED_INDEX_TOTAL_BYTES = 4905970
+EXPECTED_INDEX_ENTRIES = 288
+EXPECTED_INDEX_TOTAL_BYTES = 5021859
 EXPECTED_P11_SCANNED_FILES = 22
 
 REQUIRED_FILES: tuple[str, ...] = (
@@ -314,7 +314,7 @@ EXPECTED_COUNTS = {
     "bridge_scenarios": 8,
     "bridge_scenarios_passed": 8,
     "boundary_checks": 12,
-    "artifact_index_entries": 272,
+    "artifact_index_entries": 288,
 }
 GAP_JUSTIFICATIONS: dict[str, str] = {
     "SYS-MEC-002": (

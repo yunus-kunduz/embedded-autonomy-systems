@@ -63,7 +63,7 @@
     "bridge_scenarios": 8,
     "bridge_scenarios_passed": 8,
     "boundary_checks": 12,
-    "artifact_index_entries": 272
+    "artifact_index_entries": 288
   },
   "traceability_policy": {
     "expected_physical_only_requirements": [
@@ -306,7 +306,7 @@
       "build",
       ".git"
     ],
-    "expected_entries": 272,
+    "expected_entries": 288,
     "database_note": "P0-P10 phase artifacts only; top-level programme docs, P11 package, toolchain scripts and evidence summaries are outside the P0-P10 artifact index."
   },
   "boundary": {

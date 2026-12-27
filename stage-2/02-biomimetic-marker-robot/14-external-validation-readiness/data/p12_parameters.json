@@ -63,8 +63,8 @@
     "readiness_gates": 10,
     "physical_cards_not_executed": 28,
     "boundary_checks": 14,
-    "artifact_index_entries": 297,
-    "artifact_index_total_bytes": 5402957
+    "artifact_index_entries": 313,
+    "artifact_index_total_bytes": 5521311
   },
   "campaign_policy": {
     "status": "PLANNED_NOT_EXECUTED",

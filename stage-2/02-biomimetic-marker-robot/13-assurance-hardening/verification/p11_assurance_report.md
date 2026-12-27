@@ -16,7 +16,7 @@
 | SBOM | 39 components; 29 source-hashed; reference inventory only |
 | Update verifier | 12 scenarios; 17 check rows; 5 accepted; 12 rejected; 17 passed |
 | Host C SIL bridge | 8 scenarios; 8 passed; 0 failed; 44 steps; host-only |
-| P0-P10 artifact index | 272 entries; 4905970 bytes; SHA-256 |
+| P0-P10 artifact index | 288 entries; 5021859 bytes; SHA-256 |
 | Boundary audit | 12/12 checks passed; 0 forbidden identifier hits |
 
 ## Boundary audit checks
@@ -34,7 +34,7 @@
 | BA-09 | traceability audit is honest: 92 requirements, 85 host-mapped, 7 justified physical-only gaps, 0 unexplained, 28 physical cards NOT_EXECUTED, 92 closure OPEN | true | requirements=92; host_mapped=85; physical_only=7; unexplained=0; audit_status_counts={'JUSTIFIED_PHYSICAL_ONLY_NO_HOST_CARD': 7, 'TRACED_HOST_REFERENCE_PHYSICAL_OPEN': 85}; physical_not_executed=28; closure_open=92 |
 | BA-10 | SBOM and update verifier are honest: 39 reference components, 12 update scenarios/17 rows (5 accepted, 12 rejected), stand-in reference only, crypto_validation=false | true | sbom_components=39; hashed=29; update_scenarios=12; update_rows=17; accepted=5; rejected=12; crypto_validation=false; hardware_secure_boot_verified=false; boot_time_measured=false |
 | BA-11 | host-only C SIL bridge compiles and all 8 ctypes-driven scenarios pass against the unmodified P5 gate with no target build or HIL | true | bridge_scenarios=8; passed=8; steps=44; host_only=true; target_build_executed=false; hardware_sil_executed=false; ctypes_loaded=True |
-| BA-12 | P11 release manifest and P0-P10 artifact index hashes are complete and all release/claim flags are false | true | artifact_entries=272; phases=11; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false |
+| BA-12 | P11 release manifest and P0-P10 artifact index hashes are complete and all release/claim flags are false | true | artifact_entries=288; phases=11; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false |
 
 ## Honesty statement
 

@@ -38,7 +38,7 @@ The reference assurance baseline is `REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_G
 | REL-13 | COMPLIANCE | Machinery risk assessment, PL/SRTP determination, safety lifecycle basis, conformity review and supplier material declarations complete | EXTERNAL_ACTION_REQUIRED | true | machinery/functional-safety/materials items=5; NOT_EXECUTED=5; no external risk assessment, PL/SRTP determination, safety lifecycle assessment or supplier declarations | No external machinery risk assessment, PL/SRTP determination, safety lifecycle assessment or supplier declarations. | OA-02; OA-21; OA-22 |
 | REL-14 | COMPLIANCE | Compliance roadmap spans all required categories with explicit external gaps and zero certification/compliance claims | PASS_WITH_LIMITATION | false | items=34; categories=10; required_categories_present=true; external_gaps=33; tailored_out=1; claim_count=0; no_certification_or_compliance_claim=true | Roadmap is a planning baseline only; 33 external gaps remain open and no certification/compliance is claimed. | OA-21 |
 | REL-15 | RISK | All residual HIGH/CRITICAL FMEA and STRIDE items are escalated to risk-register IDs and open actions | PASS_HOST_REFERENCE | false | escalations=13 (fmea=8, stride=5); residual_high=13; residual_critical=0; all_fields_present=true; not_closed=true | Escalation records open risks/actions; no residual risk is formally accepted and no external validation exists. | OA-21; OA-22 |
-| REL-16 | RELEASE | Release manifest indexes all P0-P9 phase artifacts with SHA-256 hashes, sizes and phase digests | PASS_WITH_LIMITATION | false | artifact_index_entries=244; total_bytes=4022496; phase_digests=10; index_digest=247cdc4654c821a6...; manifest_sha256=d4fe772fd500dea3... | Index covers P0-P9 phase artifacts only; P10 package, top-level docs and toolchain are outside the index. | OA-20; OA-22 |
+| REL-16 | RELEASE | Release manifest indexes all P0-P9 phase artifacts with SHA-256 hashes, sizes and phase digests | PASS_WITH_LIMITATION | false | artifact_index_entries=260; total_bytes=4131443; phase_digests=10; index_digest=370f776bc4c8757c...; manifest_sha256=d4efb8b84b0a6e47... | Index covers P0-P9 phase artifacts only; P10 package, top-level docs and toolchain are outside the index. | OA-20; OA-22 |
 | REL-17 | RELEASE | Provenance records input/output hashes and deterministic regeneration in a temporary copy matches every output byte-for-byte | PASS_WITH_LIMITATION | false | deterministic stdlib generator writes no timestamps or platform state; provenance records SHA-256 of parameters, catalog, generator, 13 other inputs and every output; validator regenerates in a temporary copy and requires byte-identical outputs | Deterministic regeneration verified on host only; target-toolchain reproducibility is not verified. | OA-20; OA-22 |
 | REL-18 | RELEASE | Operational release approved with all external evidence, residual-risk acceptance and regulatory/partner sign-off | EXTERNAL_ACTION_REQUIRED | true | operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false; external_gaps=33; external_evidence=NONE; residual risks open | Operational release, production and external approvals are not granted. | OA-20; OA-21; OA-22 |
 
@@ -62,20 +62,20 @@ Rule evaluation is deterministic and recomputed by `11-configuration-and-toolcha
 
 ## 4. Release manifest and P0-P9 artifact hashes (244 entries)
 
-The release manifest is `release/p10_release_manifest.json` (SHA-256 `d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5`). It indexes 244 P0–P9 phase artifacts (4022496 bytes) with SHA-256 hashes and per-phase digests in `data/p10_artifact_index.csv` (SHA-256 `b69f6bf8b58e9ce11fd843894c34470d5db64b164debc3a5125337c68eac4b1b`; index digest `247cdc4654c821a6ec7d47022fd2e3e8239232b28dc156f3c1efd0ea3266c3e6`). Scope note: P0-P9 phase artifacts only; top-level programme docs, P10 package and toolchain scripts are outside the P0-P9 artifact index. Allowed extensions: .md, .csv, .json, .svg, .py, .c, .h, .stl. Excluded path parts: __pycache__, .pytest_cache, .mypy_cache, .ruff_cache, build, .git.
+The release manifest is `release/p10_release_manifest.json` (SHA-256 `d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a`). It indexes 260 P0–P9 phase artifacts (4131443 bytes) with SHA-256 hashes and per-phase digests in `data/p10_artifact_index.csv` (SHA-256 `6c473ead193a6e33101e13ac0b2a880fb9325cd96f88e4ef8f6618adfc99cdfc`; index digest `370f776bc4c8757cfcff6e601d436dda5a6407acbba7e066427ef1deb070b8a3`). Scope note: P0-P9 phase artifacts only; top-level programme docs, P10 package and toolchain scripts are outside the P0-P9 artifact index. Allowed extensions: .md, .csv, .json, .svg, .py, .c, .h, .stl. Excluded path parts: __pycache__, .pytest_cache, .mypy_cache, .ruff_cache, build, .git.
 
 | Phase | Entries | Total bytes | SHA-256 digest |
 | :--- | :--- | :--- | :--- |
-| 00-program-management | 7 | 161537 | 4dcc432b51ec3e19c8703127dcc01ba12b4cad4d7b72a405af2170013d85ec55 |
+| 00-program-management | 11 | 183612 | bee9b31afc2d96e6a212991065e6300894304677a8faae05b0e19403b2c93fcc |
 | 01-requirements | 7 | 117130 | ec6dcc7461f4e9a93d4e0f9bb554276febad8a93b32dd1af2f6d7d4a696a20f7 |
-| 02-architecture | 18 | 258230 | a9456219c1055b77141feb2bbd3cb9e3695930f63088e6554db95e32f960b52d |
-| 03-mechanical-design-and-manufacturing | 49 | 666178 | 7918e94ba4d65dc4ab10827346d805759f4b6f5f7de83bc45a5774852549084c |
+| 02-architecture | 19 | 265819 | 29b2ace41a57042f49e07525364f56802cd040a6dc3c4b939cba0464c4ed7e37 |
+| 03-mechanical-design-and-manufacturing | 51 | 687063 | 6178c861cc100da96b0d66aaedb93828f04419c65b808d4bc8adf77e4bc717f7 |
 | 04-power-and-energy | 18 | 166779 | 2e88b57082561e589a5c8d9975e69c29367d35b2f479d64afc17e7a9f6305ae2 |
-| 05-embedded-control-and-avionics | 56 | 460623 | 92bf02b3665d242e6e21f0ba09d526ae5bf2607ef8c946e5d104d27a8fa0a968 |
+| 05-embedded-control-and-avionics | 63 | 508875 | 49ffd824447b5c52543fdee5f9f9edb0bbdc08c0cfdc90b522e126940498a928 |
 | 06-perception-and-autonomy | 20 | 220579 | 966bc33e45f29b9e9faebd4e749ebbd17282eb7a78f10c57decb8e3a4f1a7f52 |
-| 07-mission-comms-and-hmi | 20 | 255392 | 52a732540c2989ea272d23d5f2cdfe5d60e4a8cc91e713c2544c4e5d0f050f8a |
+| 07-mission-comms-and-hmi | 21 | 258758 | 0ff48a2c58485c957efbea66f8f4a301548e63708494cb473223544e0f20de24 |
 | 08-payload-and-cyber-security | 27 | 728499 | 15257c16949b88945850d0852be1fb4c4578a0813626d2312cbac60a0107de9c |
-| 09-verification-and-validation | 22 | 987549 | d45b452dab05df9bfb568a3bb0fa3a77b7e33482749055f439508737fcfd60c7 |
+| 09-verification-and-validation | 23 | 994329 | f1913f179830c6997f24ca6166de63e22a3a457692fc6e5533d06c7f80479c13 |
 
 | Referenced baseline | SHA-256 |
 | :--- | :--- |
@@ -84,7 +84,7 @@ The release manifest is `release/p10_release_manifest.json` (SHA-256 `d4fe772fd5
 | 08-payload-and-cyber-security/data/p8_boundary_audit.json | 49360dbc3e5009bfc989bfa5b8e382c78935560f9972ff75587a277f0e87d166 |
 | 09-verification-and-validation/data/p9_analysis_results.json | 2ea6e3df3bfd9d55497c21da9c4825514b3458c3d7efeb42a65dd19902afe0ba |
 | 09-verification-and-validation/data/p9_requirement_coverage.csv | 22f99e4265bfde8f502a6f54c1ca4c3bd583214fdafa608617070d037166e518 |
-| 09-verification-and-validation/data/p9_boundary_scan.json | a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a |
+| 09-verification-and-validation/data/p9_boundary_scan.json | ea8f75d66db545f8067f9a5e348234bdfbef7df7b09a1b4597d989447a7e2130 |
 
 The manifest keeps `operational_release_authorized=false`, `release_approved=false`, `certification_claimed=false` and `compliance_claimed=false`; manifest summary counts match the P10 data files (FMEA 23 modes, FTA 12 cut sets, STRIDE 18 threats, compliance 34 items, external gaps 33, escalations 13).
 

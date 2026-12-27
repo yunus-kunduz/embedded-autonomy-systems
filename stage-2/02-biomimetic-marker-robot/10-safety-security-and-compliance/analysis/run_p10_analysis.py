@@ -66,7 +66,7 @@ CLAIM_STATUS = "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM"
 SUMMARY_LINE = (
     "P10 analysis: fmea=23 fmea_residual_high=8 fta_trees=2 fta_cut_sets=12 fta_min_order=2 "
     "stride=18 stride_residual_high=5 safety_reqs=23 compliance=34 gaps=33 tailored_out=1 "
-    "checklist=18:3/6/5/4 blocking=9 escalations=13 artifacts=244 boundary_checks=10/10 "
+    "checklist=18:3/6/5/4 blocking=9 escalations=13 artifacts=260 boundary_checks=10/10 "
     "hits=0 overall=PASS_HOST_REFERENCE"
 )
 P10_TEST_COUNT = 17
@@ -3134,7 +3134,7 @@ def _run_boundary(
 
     artifact_index_path = p10_dir / "data/p10_artifact_index.csv"
     artifact_rows = _read_csv(artifact_index_path)
-    index_ok = bool(len(artifact_rows) == 244)
+    index_ok = bool(len(artifact_rows) == params["expected_counts"]["artifact_index_entries"])
     recomputed_lines: list[str] = []
     phase_lines: dict[str, list[str]] = {}
     if index_ok:

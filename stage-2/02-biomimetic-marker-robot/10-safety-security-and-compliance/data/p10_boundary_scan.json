@@ -160,7 +160,7 @@
       "check_id": "BA-10",
       "name": "release manifest and P0-P9 artifact index hashes are complete and all release flags are false",
       "passes": true,
-      "detail": "artifact_entries=244; phases=10; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false"
+      "detail": "artifact_entries=260; phases=10; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false"
     }
   ],
   "passes": true

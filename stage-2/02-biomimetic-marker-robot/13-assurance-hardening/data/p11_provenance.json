@@ -7,7 +7,7 @@
   "hashes": {
     "parameters": {
       "path": "13-assurance-hardening/data/p11_parameters.json",
-      "sha256": "99cc9faee076cbe848ea0623a06b0effd2e806a6f7287afc811a8d8a2b32116b"
+      "sha256": "facba5317a4c5196bbffbe29f695ea489d61fd6d2a33c82964c122dadfdb5b48"
     },
     "bridge_sources": [
       {
@@ -110,23 +110,23 @@
       },
       {
         "path": "09-verification-and-validation/data/p9_boundary_scan.json",
-        "sha256": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a"
+        "sha256": "ea8f75d66db545f8067f9a5e348234bdfbef7df7b09a1b4597d989447a7e2130"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_parameters.json",
-        "sha256": "7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa"
+        "sha256": "a7d373a1aa7a57641cf8852fa694ffc2e7b8a7048e6b90a32b25b01efc14f317"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
-        "sha256": "fd676a685768c478377b18c10326191b5b8561e53e37ddfb001ebd384d9beef0"
+        "sha256": "65a2a7ed688ab9b951f913c2ec51f5e4f32fe17945c825ab82227af37d203e1b"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
-        "sha256": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c"
+        "sha256": "d78d2e4b562800fcd635ff1474cc31a40fca501ccfa0f77ab05c749c2ddf42a4"
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
-        "sha256": "d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5"
+        "sha256": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a"
       }
     ],
     "outputs": [
@@ -160,15 +160,15 @@
       },
       {
         "path": "13-assurance-hardening/data/p11_analysis_results.json",
-        "sha256": "961fd00c2f7144d710c2eb7a2e378e78578150f953d35c052032a13fa2ef40da"
+        "sha256": "ff037bd9948af6f8fdd7a90cd9ae4758dbfede58fead560a94aaf870eb5d8930"
       },
       {
         "path": "13-assurance-hardening/data/p11_boundary_scan.json",
-        "sha256": "89274f02e47d78b5e2569ddf99917cd06a25d89f8b1550d25eb17283fd18074a"
+        "sha256": "bf655b56c1e88b76ff35f6c92224f008040ac1f44f9c510f88ac2568e2ffac6c"
       },
       {
         "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-        "sha256": "92720d9600c049e9044b2c551834369ba43d242328b438b774727c94854112f8"
+        "sha256": "a9ca5272c048f75f105067918648ec36b72e430e395d5d3f2114999fde30da7c"
       },
       {
         "path": "13-assurance-hardening/plots/p11_traceability_coverage.svg",
@@ -200,15 +200,15 @@
       },
       {
         "path": "13-assurance-hardening/verification/p11_assurance_report.md",
-        "sha256": "c5d8ed1d7923b32657aac1e12978f30cabbf57fcdca395eb49416aab5cdfba9a"
+        "sha256": "c49e33f9077c7a2896d2375309731a2f518dfab25c5af9a0afe9dc0f9ac09666"
       },
       {
         "path": "13-assurance-hardening/release/p11_release_manifest.json",
-        "sha256": "89652a15e67a3fbdcaba4fd2450a40a12c8ae7082fc70bf3c19ee027bd5a6177"
+        "sha256": "0970517877902cde201eff2f43a4fa83dcc5742d4d9136a4cca217d88655fb01"
       },
       {
         "path": "12-results-and-evidence/p11/p11_assurance_summary.md",
-        "sha256": "9e5b4316182d780ca1c4f356f02f18b89e317a37ccf4cbc8db2caab7c1553616"
+        "sha256": "b64283c9a89c0e526ebd4d9cecdc6a657e8f787cf85d7aec6405a95af0f445d1"
       }
     ]
   },

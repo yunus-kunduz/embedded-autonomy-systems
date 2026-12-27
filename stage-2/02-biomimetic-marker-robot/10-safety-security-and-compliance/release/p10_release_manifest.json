@@ -18,11 +18,11 @@
   },
   "artifact_index": {
     "path": "10-safety-security-and-compliance/data/p10_artifact_index.csv",
-    "sha256": "b69f6bf8b58e9ce11fd843894c34470d5db64b164debc3a5125337c68eac4b1b",
-    "entry_count": 244,
-    "total_bytes": 4022496,
+    "sha256": "6c473ead193a6e33101e13ac0b2a880fb9325cd96f88e4ef8f6618adfc99cdfc",
+    "entry_count": 260,
+    "total_bytes": 4131443,
     "hash_algorithm": "SHA-256",
-    "index_digest_sha256": "247cdc4654c821a6ec7d47022fd2e3e8239232b28dc156f3c1efd0ea3266c3e6",
+    "index_digest_sha256": "370f776bc4c8757cfcff6e601d436dda5a6407acbba7e066427ef1deb070b8a3",
     "allowed_extensions": [
       ".md",
       ".csv",
@@ -56,9 +56,9 @@
     "phase_digests": [
       {
         "phase": "00-program-management",
-        "entries": 7,
-        "total_bytes": 161537,
-        "digest_sha256": "4dcc432b51ec3e19c8703127dcc01ba12b4cad4d7b72a405af2170013d85ec55"
+        "entries": 11,
+        "total_bytes": 183612,
+        "digest_sha256": "bee9b31afc2d96e6a212991065e6300894304677a8faae05b0e19403b2c93fcc"
       },
       {
         "phase": "01-requirements",
@@ -68,15 +68,15 @@
       },
       {
         "phase": "02-architecture",
-        "entries": 18,
-        "total_bytes": 258230,
-        "digest_sha256": "a9456219c1055b77141feb2bbd3cb9e3695930f63088e6554db95e32f960b52d"
+        "entries": 19,
+        "total_bytes": 265819,
+        "digest_sha256": "29b2ace41a57042f49e07525364f56802cd040a6dc3c4b939cba0464c4ed7e37"
       },
       {
         "phase": "03-mechanical-design-and-manufacturing",
-        "entries": 49,
-        "total_bytes": 666178,
-        "digest_sha256": "7918e94ba4d65dc4ab10827346d805759f4b6f5f7de83bc45a5774852549084c"
+        "entries": 51,
+        "total_bytes": 687063,
+        "digest_sha256": "6178c861cc100da96b0d66aaedb93828f04419c65b808d4bc8adf77e4bc717f7"
       },
       {
         "phase": "04-power-and-energy",
@@ -86,9 +86,9 @@
       },
       {
         "phase": "05-embedded-control-and-avionics",
-        "entries": 56,
-        "total_bytes": 460623,
-        "digest_sha256": "92bf02b3665d242e6e21f0ba09d526ae5bf2607ef8c946e5d104d27a8fa0a968"
+        "entries": 63,
+        "total_bytes": 508875,
+        "digest_sha256": "49ffd824447b5c52543fdee5f9f9edb0bbdc08c0cfdc90b522e126940498a928"
       },
       {
         "phase": "06-perception-and-autonomy",
@@ -98,9 +98,9 @@
       },
       {
         "phase": "07-mission-comms-and-hmi",
-        "entries": 20,
-        "total_bytes": 255392,
-        "digest_sha256": "52a732540c2989ea272d23d5f2cdfe5d60e4a8cc91e713c2544c4e5d0f050f8a"
+        "entries": 21,
+        "total_bytes": 258758,
+        "digest_sha256": "0ff48a2c58485c957efbea66f8f4a301548e63708494cb473223544e0f20de24"
       },
       {
         "phase": "08-payload-and-cyber-security",
@@ -110,9 +110,9 @@
       },
       {
         "phase": "09-verification-and-validation",
-        "entries": 22,
-        "total_bytes": 987549,
-        "digest_sha256": "d45b452dab05df9bfb568a3bb0fa3a77b7e33482749055f439508737fcfd60c7"
+        "entries": 23,
+        "total_bytes": 994329,
+        "digest_sha256": "f1913f179830c6997f24ca6166de63e22a3a457692fc6e5533d06c7f80479c13"
       }
     ],
     "scope_note": "P0-P9 phase artifacts only; top-level programme docs, P10 package and toolchain scripts are outside the P0-P9 artifact index."
@@ -140,7 +140,7 @@
     },
     {
       "path": "09-verification-and-validation/data/p9_boundary_scan.json",
-      "sha256": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a"
+      "sha256": "ea8f75d66db545f8067f9a5e348234bdfbef7df7b09a1b4597d989447a7e2130"
     }
   ],
   "summary": {
@@ -158,7 +158,7 @@
     "external_gaps": 33,
     "tailored_out": 1,
     "risk_escalations": 13,
-    "artifact_index_entries": 244
+    "artifact_index_entries": 260
   },
   "notes": [
     "Operational release is not authorized; this manifest records a reference assurance baseline only.",

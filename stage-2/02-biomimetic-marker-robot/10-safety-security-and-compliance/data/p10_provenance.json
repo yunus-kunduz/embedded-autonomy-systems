@@ -7,7 +7,7 @@
   "hashes": {
     "parameters": {
       "path": "10-safety-security-and-compliance/data/p10_parameters.json",
-      "sha256": "7b3177ddedbfb89e4405574b98c452a99dd15c86a2df567b37f48dec5491d6aa"
+      "sha256": "a7d373a1aa7a57641cf8852fa694ffc2e7b8a7048e6b90a32b25b01efc14f317"
     },
     "catalog": {
       "path": "10-safety-security-and-compliance/data/p10_assessment_catalog.json",
@@ -15,7 +15,7 @@
     },
     "analysis_script": {
       "path": "10-safety-security-and-compliance/analysis/run_p10_analysis.py",
-      "sha256": "051a18663aceb0aeabe4bbc173f77d9e95fd9e68c0cec5dc0de9abe00081ae96"
+      "sha256": "65b27d1efd7d7029a285a3fea6345d2f04991e107adee759e71eacf7182520e5"
     },
     "inputs": [
       {
@@ -68,7 +68,7 @@
       },
       {
         "path": "09-verification-and-validation/data/p9_boundary_scan.json",
-        "sha256": "a570c783f962ae67ba870e2f3367f67bfa56ac6f0b40499908072002551b434a"
+        "sha256": "ea8f75d66db545f8067f9a5e348234bdfbef7df7b09a1b4597d989447a7e2130"
       }
     ],
     "outputs": [
@@ -106,11 +106,11 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
-        "sha256": "b1bd2382571d70bfdb9e1b0ea83bc9f0755c4a8b0b64cb64d975dbd7b4ded5f3"
+        "sha256": "5d96b3eb25ab94192237b20577c9e33eed59e56202d7076495b4161451364ede"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_artifact_index.csv",
-        "sha256": "b69f6bf8b58e9ce11fd843894c34470d5db64b164debc3a5125337c68eac4b1b"
+        "sha256": "6c473ead193a6e33101e13ac0b2a880fb9325cd96f88e4ef8f6618adfc99cdfc"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_traceability.csv",
@@ -122,11 +122,11 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
-        "sha256": "fd676a685768c478377b18c10326191b5b8561e53e37ddfb001ebd384d9beef0"
+        "sha256": "65a2a7ed688ab9b951f913c2ec51f5e4f32fe17945c825ab82227af37d203e1b"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
-        "sha256": "3d59dec43ecaad654ffc0bd433e6cd3554895c2b6916151b392918834622f67c"
+        "sha256": "d78d2e4b562800fcd635ff1474cc31a40fca501ccfa0f77ab05c749c2ddf42a4"
       },
       {
         "path": "10-safety-security-and-compliance/plots/p10_fmea_rpn.svg",
@@ -146,7 +146,7 @@
       },
       {
         "path": "10-safety-security-and-compliance/safety/p10_safety_security_case.md",
-        "sha256": "c9b11e1c900127b6936f983f9d2e5371ad0399e4e5d153fdb1ded5025df04c62"
+        "sha256": "54e8e2ac421dba8277ea3362f14253ad1c98b4352dfd2cce7cb08ba27c179fc1"
       },
       {
         "path": "10-safety-security-and-compliance/compliance/p10_compliance_roadmap.md",
@@ -154,19 +154,19 @@
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_checklist.md",
-        "sha256": "334f99435e8273b57a2bbba76a8a3eec7fad049f32a9f62e04ddc4719f3748eb"
+        "sha256": "34f51dd9b35c93b7e89f5096e3307bcf3c5dfff6a3ceb29408352d7ca176227d"
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
-        "sha256": "d4fe772fd500dea39e015fecf9179309a5adc09aa74d098ffa5529090f064fe5"
+        "sha256": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a"
       },
       {
         "path": "10-safety-security-and-compliance/verification/p10_assurance_report.md",
-        "sha256": "70fee8d5142e7be6c1c514683d1f2c1ef109ebed0a2ceae5cbb5bf84ecbd7c56"
+        "sha256": "814fb0cb902c29934c74f11a359926d87bbbf55592f8558948743f47ce519d35"
       },
       {
         "path": "12-results-and-evidence/p10/p10_assurance_summary.md",
-        "sha256": "4b8a8d0fd48f29e850d0d4fa49557e668533aa4fdf58371080fb1c2e7822589a"
+        "sha256": "ec6407ae4efa5b091ad520db760c795e32efe40de97d38adf0b6ed1c1d2a8338"
       }
     ]
   },

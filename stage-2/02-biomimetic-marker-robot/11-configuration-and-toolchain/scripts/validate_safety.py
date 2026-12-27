@@ -36,7 +36,7 @@ CLAIM_STATUS = "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM"
 SUMMARY_LINE = (
     "P10 analysis: fmea=23 fmea_residual_high=8 fta_trees=2 fta_cut_sets=12 fta_min_order=2 "
     "stride=18 stride_residual_high=5 safety_reqs=23 compliance=34 gaps=33 tailored_out=1 "
-    "checklist=18:3/6/5/4 blocking=9 escalations=13 artifacts=244 boundary_checks=10/10 "
+    "checklist=18:3/6/5/4 blocking=9 escalations=13 artifacts=260 boundary_checks=10/10 "
     "hits=0 overall=PASS_HOST_REFERENCE"
 )
 
@@ -478,7 +478,7 @@ EXPECTED_COUNTS = {
     "release_checklist_blocked_not_executed": 4,
     "release_checklist_blocking_true": 9,
     "risk_escalations": 13,
-    "artifact_index_entries": 244,
+    "artifact_index_entries": 260,
     "traceability_rows": 20,
     "boundary_checks": 10,
 }
@@ -2574,11 +2574,11 @@ def _validate_index_and_manifest(
     errors: list[str],
 ) -> dict[str, Any] | None:
     rows, summary = _compute_index(params, project_root, errors)
-    if len(rows) != 244:
-        errors.append(f"artifact index: expected 244 entries, found {len(rows)}")
-    if summary["total_bytes"] != 4022496:
+    if len(rows) != 260:
+        errors.append(f"artifact index: expected 260 entries, found {len(rows)}")
+    if summary["total_bytes"] != 4131443:
         errors.append(
-            f"artifact index: expected total bytes 4022496, found {summary['total_bytes']}"
+            f"artifact index: expected total bytes 4131443, found {summary['total_bytes']}"
         )
     if [entry["phase"] for entry in summary["phase_digests"]] != [
         str(item) for item in params["artifact_index"]["phases"]
@@ -2711,7 +2711,7 @@ def _validate_index_and_manifest(
             errors.append("p10_analysis_results.json: release_manifest block differs from manifest")
     result_summary = results.get("summary", {})
     for key, expected_value in {
-        "artifact_index_entries": 244,
+        "artifact_index_entries": 260,
         "artifact_index_total_bytes": summary["total_bytes"],
         "artifact_index_digest_sha256": summary["index_digest_sha256"],
         "manifest_sha256": manifest_sha,
@@ -3115,7 +3115,7 @@ def _validate_boundary(
         index_path = project_root / DATA / "p10_artifact_index.csv"
         if (
             manifest.get("artifact_index", {}).get("sha256") != _sha256(index_path)
-            or manifest.get("artifact_index", {}).get("entry_count") != 244
+            or manifest.get("artifact_index", {}).get("entry_count") != 260
             or index_info["manifest_sha"]
             != _sha256(project_root / RELEASE / "p10_release_manifest.json")
         ):

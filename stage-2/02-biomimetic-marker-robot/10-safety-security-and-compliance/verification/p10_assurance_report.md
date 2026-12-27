@@ -17,7 +17,7 @@ Validation is independent of the generator: `11-configuration-and-toolchain/scri
 | FMEA/FTA and STRIDE assessments complete | PASS_HOST_REFERENCE | FMEA 23 modes (23/23 SAF, 8 residual HIGH/CRITICAL); FTA 2 trees / 12 cut sets / min order 2; STRIDE 18 threats across 6 categories (5 residual HIGH/CRITICAL) |
 | Reference safety/security case written | PASS_HOST_REFERENCE | safety/p10_safety_security_case.md with GSN-style goals, 23/23 SAF trace, FMEA/FTA/STRIDE summaries, escalations and limitations |
 | Compliance roadmap and external-gap list explicit | PASS_HOST_REFERENCE | 34 items / 10 categories; 33 external gaps; 1 tailored out; 0 certification/compliance claims |
-| Release checklist/manifest with artifact hashes complete | PASS_HOST_REFERENCE | 18 checklist items (9 blocking); 244 P0-P9 artifacts with SHA-256 and 10 phase digests; manifest flags all false |
+| Release checklist/manifest with artifact hashes complete | PASS_HOST_REFERENCE | 18 checklist items (9 blocking); 260 P0-P9 artifacts with SHA-256 and 10 phase digests; manifest flags all false |
 | Residual risks escalated | PASS_HOST_REFERENCE | 13 escalations (8 FMEA + 5 STRIDE), all mapped to risk IDs and open actions, none closed |
 
 Overall: `PASS_HOST_REFERENCE` with disposition `REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS`. This is a reference baseline; **no certification** and **no compliance** claim is made, and operational release is not authorized.
@@ -37,7 +37,7 @@ Overall: `PASS_HOST_REFERENCE` with disposition `REFERENCE_BASELINE_COMPLETE_WIT
 | BA-07 | no certification, compliance, hardware, cryptographic or operational-release claim | true | status=HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED; physical_execution=NOT_EXECUTED; external_evidence=NONE; bench_or_field_evidence=NONE; crypto_validation=false; claim_count=0; operational_release_authorized=false |
 | BA-08 | P10 evidence is Python standard-library analysis only with no target build artifacts | true | python_files=['analysis/run_p10_analysis.py']; disallowed_artifacts=0; imports_stdlib_only=True; target_build=BLOCKED_NOT_EXECUTED |
 | BA-09 | compliance roadmap and external gaps are honest: 34 items, 13 EMC methods, 33 gaps, 1 tailored out, zero claims | true | roadmap_items=34; emc_methods=13; gaps=33; tailored_out=1; claims=0; required_categories_present=True |
-| BA-10 | release manifest and P0-P9 artifact index hashes are complete and all release flags are false | true | artifact_entries=244; phases=10; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false |
+| BA-10 | release manifest and P0-P9 artifact index hashes are complete and all release flags are false | true | artifact_entries=260; phases=10; index_ok=True; phase_digests_ok=True; manifest_ok=True; operational_release_authorized=false; release_approved=false; certification_claimed=false; compliance_claimed=false |
 
 ### 3.2 Recomputed numerical checks
 
@@ -51,7 +51,7 @@ Overall: `PASS_HOST_REFERENCE` with disposition `REFERENCE_BASELINE_COMPLETE_WIT
 | Compliance/EMC/gap counts | items 34; EMC 13 (12 planned + 1 tailored); gaps 33 | re-read P2 matrix and catalog; counts and zero claims match |
 | Release checklist | 3 pass / 6 limitation / 5 external / 4 blocked; 9 blocking | rule statuses and blocking flags recomputed: match |
 | Risk escalation | 13 rows (8 FMEA + 5 STRIDE) | matches all residual HIGH/CRITICAL sources: match |
-| Artifact index and manifest | 244 entries; 4022496 bytes; 10 phase digests | independent file walk, SHA-256 and phase digests: match |
+| Artifact index and manifest | 260 entries; 4131443 bytes; 10 phase digests | independent file walk, SHA-256 and phase digests: match |
 | Boundary scan | 10/10 checks; 0 hits | independent caller and identifier scan: match |
 
 ## 4. Requirement coverage and residual gaps

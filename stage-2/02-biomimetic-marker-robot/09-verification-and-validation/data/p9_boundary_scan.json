@@ -61,7 +61,7 @@
   "firmware_call_site_count": 9,
   "forbidden_identifier_hits": 0,
   "forbidden_hits": [],
-  "scanned_file_count": 20,
+  "scanned_file_count": 21,
   "scanned_files": [
     "README.md",
     "analysis/run_p9_analysis.py",
@@ -77,6 +77,7 @@
     "data/p9_test_card_catalog.json",
     "data/p9_test_cards.csv",
     "data/p9_traceability.csv",
+    "factory_acceptance_test.md",
     "plots/p9_monte_carlo_rates.svg",
     "plots/p9_requirement_coverage.svg",
     "plots/p9_test_card_status.svg",
@@ -116,7 +117,7 @@
       "check_id": "BA-04",
       "name": "forbidden identifier scan clean in P9 files and firmware sources",
       "passes": true,
-      "detail": "scanned_p9_files=20; firmware_files=40; hits=0"
+      "detail": "scanned_p9_files=21; firmware_files=40; hits=0"
     },
     {
       "check_id": "BA-05",
