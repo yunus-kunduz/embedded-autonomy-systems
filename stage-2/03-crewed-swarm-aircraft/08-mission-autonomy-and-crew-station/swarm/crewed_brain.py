@@ -20,7 +20,7 @@ docs/simulator/aircraft/index.html. It integrates:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import replace
 from typing import Any
 
 from damage_model import (
@@ -50,6 +50,8 @@ from swarm_ai import (
     HOME,
     MIN_SEPARATION_M,
     SWARM_TASKS,
+    DroneState,
+    SwarmAIModel,
     add_drone,
     make_drones,
     step_swarm_ai,
@@ -57,6 +59,9 @@ from swarm_ai import (
 from swarm_core import Geofence, LocalPoint, ReferenceSigner, ReferenceVerifier
 from swarm_core.brain import MemberRecord, ProposalRecord, SwarmBrain, TaskRecord
 from threat_model import (
+    InterceptorState,
+    MissileState,
+    ThreatModel,
     _dist,
     launch_interceptor,
     step_missile,
@@ -86,14 +91,30 @@ PAYLOAD_GATE_INTERLOCKS: tuple[str, ...] = (
 )
 RELEASE_AUTHORITY = "NONE_ADVISORY_ONLY_TO_CARRYING_PLATFORM_GATE"
 
-SITE_A = {"id": "SITE-A", "x": 3050.0, "y": 1050.0, "r": 280.0, "verified": True}
-WORLD = {"w": 4000.0, "h": 2600.0}
-GEOFENCE = {"x0": 220.0, "y0": 220.0, "x1": 3780.0, "y1": 2380.0}
-BASE_TYPES = {
-    "AIRPORT": {"x": 470.0, "y": 2240.0, "hdg": -0.12, "label": "AIRPORT", "runway": 950.0, "width": 46.0, "vr": 50.0},
-    "CARRIER": {"x": 420.0, "y": 2200.0, "hdg": 0.22, "label": "CARRIER", "runway": 640.0, "width": 78.0, "vr": 60.0},
+SITE_A: dict[str, Any] = {"id": "SITE-A", "x": 3050.0, "y": 1050.0, "r": 280.0, "verified": True}
+WORLD: dict[str, float] = {"w": 4000.0, "h": 2600.0}
+GEOFENCE: dict[str, float] = {"x0": 220.0, "y0": 220.0, "x1": 3780.0, "y1": 2380.0}
+BASE_TYPES: dict[str, dict[str, Any]] = {
+    "AIRPORT": {
+        "x": 470.0,
+        "y": 2240.0,
+        "hdg": -0.12,
+        "label": "AIRPORT",
+        "runway": 950.0,
+        "width": 46.0,
+        "vr": 50.0,
+    },
+    "CARRIER": {
+        "x": 420.0,
+        "y": 2200.0,
+        "hdg": 0.22,
+        "label": "CARRIER",
+        "runway": 640.0,
+        "width": 78.0,
+        "vr": 60.0,
+    },
 }
-ROUTE = [
+ROUTE: list[dict[str, Any]] = [
     {"x": 500.0, "y": 2050.0, "name": "WP-1"},
     {"x": 1150.0, "y": 1600.0, "name": "WP-2"},
     {"x": 2050.0, "y": 1250.0, "name": "WP-3"},
@@ -109,23 +130,9 @@ CELL_COUNT = 8
 CELLS_LOADED = 6
 
 
-@dataclass
-class DroneRecord:
-    id: str
-    x: float
-    y: float
-    hdg: float = 0.0
-    task: str = "ESCORT"
-    decoy: bool = True
-    interceptors: int = 4
-    status: str = "ACTIVE"
-    ai: str = "AI: boot"
-    alt: float = 1200.0
-    recovering: bool = False
-    damage_level: str = "NONE"
-    control_factor: float = 1.0
-    thrust_factor: float = 1.0
-    descent: float = 0.0
+# The brain's drone records are the shared swarm AI drone state; the field
+# layout is identical, so one class serves both roles.
+DroneRecord = DroneState
 
 
 class CrewedSwarmBrain:
@@ -176,6 +183,7 @@ class CrewedSwarmBrain:
         self.link = 0.98
         self.health = 1.0
         self.gnss_error = 3.0
+        self.gnss_quality = 1.0
         self.swarm_detached = False
         self.inhibited = False
         self.fault_locked = False
@@ -183,7 +191,7 @@ class CrewedSwarmBrain:
         self.payload_remaining = CELLS_LOADED
         self.release_count = 0
         self.bay_open = False
-        self.drop_countdown = None
+        self.drop_countdown: float | None = None
         self.area_clear_timer = 0.0
         self.ac_speed = 0.0
         self.ac_alt = 0.0
@@ -208,11 +216,14 @@ class CrewedSwarmBrain:
         self.phase = PHASE_GROUND
         self.scenario = "patrol"
         self.scenario_clock = 0.0
+        self.t = 0.0
         self.wp_index = 0
         self.waypoints = [dict(w) for w in ROUTE]
         self.trail: list[tuple[float, float]] = []
         self.min_sep = 999.0
         self.conflict = False
+        self.conflict_timer = 0.0
+        self.conflict_announced = False
         self.link_loss_timer = 0.0
         self.link_announced = False
         self.defence_polled = False
@@ -239,8 +250,7 @@ class CrewedSwarmBrain:
         self.mode = mode
         if mode == "MANUAL" and previous != "MANUAL":
             self.events.append(
-                "AUTH: Crew takeover: authority transferred to PIC. "
-                "Modelled latency budget 0.30 s."
+                "AUTH: Crew takeover: authority transferred to PIC. Modelled latency budget 0.30 s."
             )
         elif mode != "MANUAL":
             self.events.append(f"AUTH: Authority mode set to {mode}. Crew remains in authority.")
@@ -557,7 +567,8 @@ class CrewedSwarmBrain:
         )
         base = (
             (BASE_TYPES[self.flight.base_type]["x"], BASE_TYPES[self.flight.base_type]["y"])
-            if is_brain else None
+            if is_brain
+            else None
         )
         return assess_impact(
             platform,
@@ -727,76 +738,66 @@ class CrewedSwarmBrain:
     # Helpers
     # ------------------------------------------------------------------
     def _in_site(self) -> bool:
-        return math.hypot(self.ac_x - SITE_A["x"], self.ac_y - SITE_A["y"]) <= SITE_A["r"]
+        return bool(math.hypot(self.ac_x - SITE_A["x"], self.ac_y - SITE_A["y"]) <= SITE_A["r"])
 
     def _drones_near_site(self) -> bool:
-        return any(
-            math.hypot(d.x - SITE_A["x"], d.y - SITE_A["y"]) < 90.0 for d in self.drones
+        return any(math.hypot(d.x - SITE_A["x"], d.y - SITE_A["y"]) < 90.0 for d in self.drones)
+
+    def _swarm_ai_model(self) -> SwarmAIModel:
+        # Build a transient swarm AI model from brain state for step_swarm_ai.
+        # Drones are copied so step mutations stay on the transient model,
+        # matching the previous lightweight-copy behaviour.
+        return SwarmAIModel(
+            drones=[replace(d) for d in self.drones],
+            drone_counter=self.drone_counter,
+            link=self.link,
+            mode=self.mode,
+            missile_active=self.missile_active,
+            missile_x=self.missile_x,
+            missile_y=self.missile_y,
+            min_sep=self.min_sep,
+            conflict=self.conflict,
+            conflict_timer=self.conflict_timer,
+            conflict_announced=self.conflict_announced,
         )
 
-    def _swarm_ai_model(self):
-        # Build a lightweight swarm AI model from brain state for step_swarm_ai.
-        # We reuse the module-level function by constructing a transient object.
-        class _Tmp:
-            pass
-
-        tmp = _Tmp()
-        tmp.drones = [
-            _DroneLike(d) for d in self.drones
-        ]
-        tmp.drone_counter = self.drone_counter
-        tmp.link = self.link
-        tmp.mode = self.mode
-        tmp.missile_active = self.missile_active
-        tmp.missile_x = self.missile_x
-        tmp.missile_y = self.missile_y
-        tmp.min_sep = self.min_sep
-        tmp.conflict = self.conflict
-        tmp.conflict_timer = self.conflict_timer
-        tmp.conflict_announced = self.conflict_announced
-        return tmp
-
-    def _threat_model(self):
-        class _Tmp:
-            pass
-
-        tmp = _Tmp()
-        tmp.missile = _MissileLike(
-            active=self.missile_active,
-            x=self.missile_x,
-            y=self.missile_y,
-            hdg=self.missile_hdg,
-            speed=250.0,
-            target="BRAIN",
-            target_id="",
-            range=999.0,
-            tti=0.0,
-            decoyed=False,
-            defeated_at=None,
-            terminal_evaluated=False,
-            miss_distance=0.0,
-            missed=False,
-            close_time=0.0,
+    def _threat_model(self) -> ThreatModel:
+        return ThreatModel(
+            missile=MissileState(
+                active=self.missile_active,
+                x=self.missile_x,
+                y=self.missile_y,
+                hdg=self.missile_hdg,
+                speed=250.0,
+                target="BRAIN",
+                target_id="",
+                range=999.0,
+                tti=0.0,
+                decoyed=False,
+                defeated_at=None,
+                terminal_evaluated=False,
+                miss_distance=0.0,
+                missed=False,
+                close_time=0.0,
+            ),
+            interceptor=InterceptorState(
+                active=self.interceptor_active,
+                x=self.interceptor_x,
+                y=self.interceptor_y,
+                hdg=0.0,
+                speed=380.0,
+                launcher="",
+                size=9.5,
+                defeated_at=None,
+            ),
+            auto_intercept=self.auto_intercept,
+            intercept_at=self.intercept_at,
+            brain_interceptors=self.brain_interceptors,
+            evade_timer=self.evade_timer,
+            hit=self.hit,
+            defence_polled=self.defence_polled,
+            cockpit_ejected=self.cockpit_ejected,
         )
-        tmp.interceptor = _InterceptorLike(
-            active=self.interceptor_active,
-            x=self.interceptor_x,
-            y=self.interceptor_y,
-            hdg=0.0,
-            speed=380.0,
-            launcher="",
-            size=9.5,
-            defeated_at=None,
-        )
-        tmp.auto_intercept = self.auto_intercept
-        tmp.intercept_at = self.intercept_at
-        tmp.brain_interceptors = self.brain_interceptors
-        tmp.evade_timer = self.evade_timer
-        tmp.hit = self.hit
-        tmp.defence_polled = self.defence_polled
-        tmp.cockpit_ejected = self.cockpit_ejected
-        tmp.__dict__["ac_speed"] = self.ac_speed
-        return tmp
 
     def summary(self) -> dict[str, Any]:
         data = {
@@ -822,37 +823,6 @@ class CrewedSwarmBrain:
         return data
 
 
-class _DroneLike:
-    def __init__(self, d: DroneRecord) -> None:
-        self.id = d.id
-        self.x = d.x
-        self.y = d.y
-        self.hdg = d.hdg
-        self.task = d.task
-        self.decoy = d.decoy
-        self.interceptors = d.interceptors
-        self.status = d.status
-        self.ai = d.ai
-        self.alt = d.alt
-        self.recovering = d.recovering
-        self.damage_level = d.damage_level
-        self.control_factor = d.control_factor
-        self.thrust_factor = d.thrust_factor
-        self.descent = d.descent
-
-
-class _MissileLike:
-    def __init__(self, **kwargs: Any) -> None:
-        for k, v in kwargs.items():
-            setattr(self, k, v)
-
-
-class _InterceptorLike:
-    def __init__(self, **kwargs: Any) -> None:
-        for k, v in kwargs.items():
-            setattr(self, k, v)
-
-
 class PayloadGateAdapter:
     """Thin adapter wrapping payload_gate.PayloadGateModel for the brain."""
 
@@ -864,7 +834,7 @@ class PayloadGateAdapter:
         self.payload_remaining = CELLS_LOADED
         self.release_count = 0
         self.last_latch = "--"
-        self.drop_countdown = None
+        self.drop_countdown: float | None = None
         self.inhibited = False
         self.fault_locked = False
         self.last_result = "Gate idle. Payload release requires a surveyed friendly site, crew authority and all 11 interlocks."

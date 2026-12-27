@@ -122,11 +122,11 @@
       },
       {
         "path": "09-verification-and-validation/data/p9_analysis_results.json",
-        "sha256": "61ea22b0f54f622d1758ebea4f66fd812c83784b8bfa40fe73e6ddf14660af78"
+        "sha256": "c834c18ce726131fcf44186041bf2036282ba98d685df244350f35d532594e26"
       },
       {
         "path": "09-verification-and-validation/data/p9_boundary_scan.json",
-        "sha256": "354da8a8e66c58e07e7457695ad7169f36a603b64d4d23cd6f49027c5d83f2d0"
+        "sha256": "7a8e5caec91473ccc011cde08865dd948f6cdec8e9b8247ab924c63c2d9d2c4e"
       }
     ]
   },

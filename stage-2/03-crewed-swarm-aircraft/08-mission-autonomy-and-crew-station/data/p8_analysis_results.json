@@ -8,7 +8,7 @@
     "passes": true,
     "path": "08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json",
     "payload_gate_machines": 1,
-    "scanned_file_count": 34
+    "scanned_file_count": 33
   },
   "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
   "cockpit": {

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Final
+from typing import Any, Final
 
 MISSILE_SPEED_NORMAL: Final[float] = 250.0
 MISSILE_SPEED_EVADE: Final[float] = 215.0
@@ -91,7 +91,7 @@ def spawn_missile(
     model: ThreatModel,
     brain_x: float,
     brain_y: float,
-    drones: list[dict],
+    drones: list[dict[str, Any]],
     *,
     now_s: float,
     missile_count: int,
@@ -105,12 +105,16 @@ def spawn_missile(
     candidates = [d for d in drones if d.get("status") != "DOWN"]
     slots = len(candidates) + 1
     slot = (missile_count) % slots
-    initial_target = "BRAIN" if slot == 0 else candidates[slot - 1]
-    target_id = "" if initial_target == "BRAIN" else str(initial_target["id"])
-    target_pos = (brain_x, brain_y) if initial_target == "BRAIN" else (
-        float(initial_target["x"]),
-        float(initial_target["y"]),
-    )
+    if slot == 0:
+        target_id = ""
+        target_pos = (brain_x, brain_y)
+    else:
+        initial_target = candidates[slot - 1]
+        target_id = str(initial_target["id"])
+        target_pos = (
+            float(initial_target["x"]),
+            float(initial_target["y"]),
+        )
     model.defence_polled = False
     bearing = math.atan2(target_pos[1] - brain_y, target_pos[0] - brain_x) + math.pi
     start_x = max(120.0, min(4000.0 - 120.0, target_pos[0] + math.cos(bearing) * SPAWN_DISTANCE_M))
@@ -141,7 +145,7 @@ def step_missile(
     model: ThreatModel,
     brain_x: float,
     brain_y: float,
-    drones: list[dict],
+    drones: list[dict[str, Any]],
     *,
     dt: float,
     now_s: float,
@@ -179,11 +183,7 @@ def step_missile(
         (brain_x, brain_y)
         if m.target == "BRAIN"
         else next(
-            (
-                (float(d["x"]), float(d["y"]))
-                for d in drones
-                if str(d["id"]) == m.target_id
-            ),
+            ((float(d["x"]), float(d["y"])) for d in drones if str(d["id"]) == m.target_id),
             (brain_x, brain_y),
         )
     )
@@ -203,8 +203,7 @@ def step_missile(
     if m.target == "BRAIN" and m.range < TERMINAL_RANGE_M and not m.terminal_evaluated:
         m.terminal_evaluated = True
         screened = any(
-            d.get("decoy") and _dist(d["x"], d["y"], m.x, m.y) < SCREEN_RANGE_M
-            for d in drones
+            d.get("decoy") and _dist(d["x"], d["y"], m.x, m.y) < SCREEN_RANGE_M for d in drones
         )
         evading = model.evade_timer > 0
         m.miss_distance = (
@@ -240,15 +239,13 @@ def step_missile(
             drone = next((d for d in drones if str(d["id"]) == m.target_id), None)
             if drone is not None:
                 drone["decoy"] = False
-                events.append(
-                    f"THREAT: Simulated impact on drone {drone['id']}."
-                )
+                events.append(f"THREAT: Simulated impact on drone {drone['id']}.")
     return events
 
 
 def launch_interceptor(
     model: ThreatModel,
-    drones: list[dict],
+    drones: list[dict[str, Any]],
     *,
     brain_x: float,
     brain_y: float,
@@ -322,5 +319,5 @@ def step_interceptor(model: ThreatModel, *, dt: float, now_s: float) -> list[str
     return events
 
 
-def total_interceptors(drones: list[dict], brain_interceptors: int) -> int:
+def total_interceptors(drones: list[dict[str, Any]], brain_interceptors: int) -> int:
     return sum(int(d.get("interceptors", 0)) for d in drones) + brain_interceptors

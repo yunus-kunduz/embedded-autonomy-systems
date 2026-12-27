@@ -568,12 +568,8 @@ def _swarm_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str,
 def _damage_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     params["damage"]
     rows: list[dict[str, Any]] = []
-    brain_platform = PlatformState(
-        x=1000.0, y=1000.0, alt=1200.0, speed=70.0, id="CS-01"
-    )
-    drone_platform = PlatformState(
-        x=1100.0, y=1000.0, alt=1200.0, speed=60.0, id="SW-01"
-    )
+    brain_platform = PlatformState(x=1000.0, y=1000.0, alt=1200.0, speed=70.0, id="CS-01")
+    drone_platform = PlatformState(x=1100.0, y=1000.0, alt=1200.0, speed=60.0, id="SW-01")
     # Brain impacts across all criticality points
     for point, critical in IMPACT_POINTS_BRAIN:
         # Build a custom assess by forcing point via monkeypatch-free call;
@@ -601,7 +597,9 @@ def _damage_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
                 "max_severity": round(max(severities), 3),
                 "red_share": round(levels.count("RED") / len(levels), 3),
                 "avg_recovery": round(sum(recoveries) / len(recoveries), 3),
-                "status": status_for_level("RED" if levels.count("RED") > len(levels) // 2 else "YELLOW"),
+                "status": status_for_level(
+                    "RED" if levels.count("RED") > len(levels) // 2 else "YELLOW"
+                ),
             }
         )
     # Drone impacts
@@ -629,7 +627,9 @@ def _damage_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
                 "max_severity": round(max(severities), 3),
                 "red_share": round(levels.count("RED") / len(levels), 3),
                 "avg_recovery": round(sum(recoveries) / len(recoveries), 3),
-                "status": status_for_level("RED" if levels.count("RED") > len(levels) // 2 else "YELLOW"),
+                "status": status_for_level(
+                    "RED" if levels.count("RED") > len(levels) // 2 else "YELLOW"
+                ),
             }
         )
     # Monotonic damage check
@@ -641,10 +641,7 @@ def _damage_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
     r_forced_red.level = "RED"
     combined_yellow_red = combine_damage(ds_yellow, r_forced_red)
     combined_red_red = combine_damage(ds_red, r_forced_red)
-    monotonic_ok = (
-        combined_yellow_red.level == "RED"
-        and combined_red_red.level == "RED"
-    )
+    monotonic_ok = combined_yellow_red.level == "RED" and combined_red_red.level == "RED"
     summary = {
         "brain_points": len(IMPACT_POINTS_BRAIN),
         "drone_points": len(IMPACT_POINTS_DRONE),
@@ -667,8 +664,22 @@ def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
     # Spawn missile targeting brain
     tm = ThreatModel()
     drones_brain = [
-        {"id": "SW-01", "x": 1700.0, "y": 1300.0, "status": "ACTIVE", "decoy": True, "interceptors": 4},
-        {"id": "SW-02", "x": 1900.0, "y": 1300.0, "status": "ACTIVE", "decoy": True, "interceptors": 4},
+        {
+            "id": "SW-01",
+            "x": 1700.0,
+            "y": 1300.0,
+            "status": "ACTIVE",
+            "decoy": True,
+            "interceptors": 4,
+        },
+        {
+            "id": "SW-02",
+            "x": 1900.0,
+            "y": 1300.0,
+            "status": "ACTIVE",
+            "decoy": True,
+            "interceptors": 4,
+        },
     ]
     mc = 0
     mc = spawn_missile(tm, 1800.0, 1300.0, drones_brain, now_s=0.0, missile_count=mc)
@@ -686,9 +697,7 @@ def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
     impact = False
     missed = False
     while tm.missile.active and steps < 200:
-        step_missile(
-            tm, 1800.0, 1300.0, drones_brain, dt=0.1, now_s=0.1 * steps, ac_speed=70.0
-        )
+        step_missile(tm, 1800.0, 1300.0, drones_brain, dt=0.1, now_s=0.1 * steps, ac_speed=70.0)
         steps += 1
         if tm.missile.missed:
             missed = True
@@ -719,7 +728,14 @@ def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
     tm2.missile.tti = 2.0
     tm2.brain_interceptors = 2
     drones_inter = [
-        {"id": "SW-01", "x": 1400.0, "y": 1300.0, "status": "ACTIVE", "decoy": True, "interceptors": 4}
+        {
+            "id": "SW-01",
+            "x": 1400.0,
+            "y": 1300.0,
+            "status": "ACTIVE",
+            "decoy": True,
+            "interceptors": 4,
+        }
     ]
     launched = launch_interceptor(
         tm2, drones_inter, brain_x=1800.0, brain_y=1300.0, automatic=True, now_s=0.0
@@ -745,7 +761,9 @@ def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
         {
             "case": "interceptor_defeat",
             "defeated": defeated,
-            "defeat_range_m": round(_dist(tm2.interceptor.x, tm2.interceptor.y, tm2.missile.x, tm2.missile.y), 1),
+            "defeat_range_m": round(
+                _dist(tm2.interceptor.x, tm2.interceptor.y, tm2.missile.x, tm2.missile.y), 1
+            ),
         }
     )
     summary = {
@@ -776,9 +794,9 @@ def _dist(ax: float, ay: float, bx: float, by: float) -> float:
 
 def _flight_phases_rows(
     params: dict[str, Any],
-    route: list[dict],
+    route: list[dict[str, Any]],
     home: tuple[float, float],
-    site: dict,
+    site: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     fm = FlightModel()
@@ -1234,11 +1252,31 @@ def _write_reports(params: dict[str, Any], summaries: dict[str, Any]) -> None:
                 _md_table(
                     ["Status", "Meaning", "Behaviour"],
                     [
-                        ["ACTIVE", "Nominal operation", "Executes assigned task (ESCORT/RELAY/MAP/INSPECT/HANDOFF)."],
-                        ["DAMAGED", "Yellow impact", "Reduced control/thrust; returns home if recoverable."],
-                        ["CRITICAL", "Red impact", "Severe degradation; returns home if recoverable, otherwise ditches."],
-                        ["DOWN", "Forced landing", "No control authority; stays listed and drawn in red; recovery beacon active."],
-                        ["LOST_LINK", "C2 link lost", "Executes own return-home plan; brain handover not required."],
+                        [
+                            "ACTIVE",
+                            "Nominal operation",
+                            "Executes assigned task (ESCORT/RELAY/MAP/INSPECT/HANDOFF).",
+                        ],
+                        [
+                            "DAMAGED",
+                            "Yellow impact",
+                            "Reduced control/thrust; returns home if recoverable.",
+                        ],
+                        [
+                            "CRITICAL",
+                            "Red impact",
+                            "Severe degradation; returns home if recoverable, otherwise ditches.",
+                        ],
+                        [
+                            "DOWN",
+                            "Forced landing",
+                            "No control authority; stays listed and drawn in red; recovery beacon active.",
+                        ],
+                        [
+                            "LOST_LINK",
+                            "C2 link lost",
+                            "Executes own return-home plan; brain handover not required.",
+                        ],
                     ],
                 ),
                 "",
@@ -1277,13 +1315,41 @@ def _write_reports(params: dict[str, Any], summaries: dict[str, Any]) -> None:
                 _md_table(
                     ["ID", "Name", "Description"],
                     [
-                        ["patrol", "Default route", "Waypoint route with swarm escort and payload gate."],
-                        ["sar", "SAR supply drop", "Airborne at survey site; bay open; drop package on crew approval."],
-                        ["lost_link", "C2 link loss", "Link decays; swarm executes own lost-link plan; brain retains authority."],
-                        ["spoof", "GNSS spoof", "GNSS error rises; integrity alert; site verification not trusted."],
-                        ["interlock", "Interlock negative", "Link/health degraded; payload gate interlocks fail-safe deny."],
-                        ["takeover", "Crew takeover", "Autopilot mismatch; PIC takes manual control."],
-                        ["missile", "Inbound missile", "Defensive threat track; escort screening, interceptor, evasion."],
+                        [
+                            "patrol",
+                            "Default route",
+                            "Waypoint route with swarm escort and payload gate.",
+                        ],
+                        [
+                            "sar",
+                            "SAR supply drop",
+                            "Airborne at survey site; bay open; drop package on crew approval.",
+                        ],
+                        [
+                            "lost_link",
+                            "C2 link loss",
+                            "Link decays; swarm executes own lost-link plan; brain retains authority.",
+                        ],
+                        [
+                            "spoof",
+                            "GNSS spoof",
+                            "GNSS error rises; integrity alert; site verification not trusted.",
+                        ],
+                        [
+                            "interlock",
+                            "Interlock negative",
+                            "Link/health degraded; payload gate interlocks fail-safe deny.",
+                        ],
+                        [
+                            "takeover",
+                            "Crew takeover",
+                            "Autopilot mismatch; PIC takes manual control.",
+                        ],
+                        [
+                            "missile",
+                            "Inbound missile",
+                            "Defensive threat track; escort screening, interceptor, evasion.",
+                        ],
                     ],
                 ),
                 "",

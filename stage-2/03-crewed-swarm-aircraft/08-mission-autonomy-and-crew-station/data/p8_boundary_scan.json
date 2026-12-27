@@ -64,7 +64,7 @@
   "physical_execution": "NOT_EXECUTED",
   "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
   "revision": "P8-RevA",
-  "scanned_file_count": 34,
+  "scanned_file_count": 33,
   "scanned_files": [
     "08-mission-autonomy-and-crew-station/README.md",
     "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
@@ -90,7 +90,6 @@
     "08-mission-autonomy-and-crew-station/plots/p8_payload_gate.svg",
     "08-mission-autonomy-and-crew-station/plots/p8_swarm_scenarios.svg",
     "08-mission-autonomy-and-crew-station/security/security_and_sbom_reference.md",
-    "08-mission-autonomy-and-crew-station/swarm/.pytest_cache/README.md",
     "08-mission-autonomy-and-crew-station/swarm/crewed_brain.py",
     "08-mission-autonomy-and-crew-station/swarm/damage_model.py",
     "08-mission-autonomy-and-crew-station/swarm/flight_phases.py",

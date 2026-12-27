@@ -23,16 +23,16 @@
   },
   "artifact_index": {
     "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-    "sha256": "27e5e21ddb9d9db32ef3208f05aba978ab8320e29a44a3973e1752f7ae181aa6",
-    "entry_count": 251,
-    "total_bytes": 1533051,
-    "index_digest_sha256": "9779797dd21159d098f41a9d4cde805a33a17abfebd476ac2cb6352b516cc279",
+    "sha256": "39dd7c26e2286bfdc7308f51526befb47620b69f6d557111417f97850388eece",
+    "entry_count": 274,
+    "total_bytes": 1729452,
+    "index_digest_sha256": "3fd6d255e681c95db5ea6f16e90fa9860c468a4136879951dad9453e02074b11",
     "phase_digests": [
       {
         "phase": "00-program-management",
-        "entries": 6,
-        "total_bytes": 55058,
-        "digest_sha256": "50dfcc0253f5f35eb0aa2996d1d8c953d154fd8ba353d1be6892d2e526da425d"
+        "entries": 9,
+        "total_bytes": 68522,
+        "digest_sha256": "8165a3a2a428efb24938c976c9830a7e1ddbbcb2363a6c174ba9a5e7b6012049"
       },
       {
         "phase": "01-requirements",
@@ -42,15 +42,15 @@
       },
       {
         "phase": "02-architecture",
-        "entries": 21,
-        "total_bytes": 97803,
-        "digest_sha256": "1f9ef5b9006a4302d9db84e3aec8b473a3aed98415d3c821128b939614e05a1e"
+        "entries": 22,
+        "total_bytes": 105112,
+        "digest_sha256": "2e0b6224568138eac60796ff565f84a1c529588105f9a31987f2b38bd61e6ceb"
       },
       {
         "phase": "03-flight-dynamics-and-aerodynamics",
-        "entries": 35,
-        "total_bytes": 406538,
-        "digest_sha256": "3bdcb462829b11dce2d150959136155a3edfba64953a8fc44638cdc7e9b2234b"
+        "entries": 37,
+        "total_bytes": 423385,
+        "digest_sha256": "ba9feb84fdd548a3520b396c6913ea419bd97ed0a6e7d0eaf370cabc33358098"
       },
       {
         "phase": "04-propulsion-power-and-environment",
@@ -60,9 +60,9 @@
       },
       {
         "phase": "05-sensors-and-embedded-software",
-        "entries": 54,
-        "total_bytes": 162242,
-        "digest_sha256": "e9854f51935817877c1e5893a6f2461c5d993e35dce82e455fe3538af04b1de5"
+        "entries": 61,
+        "total_bytes": 209263,
+        "digest_sha256": "8d9dac4f5ed03f7d5589c89049801de880292ed0080667128f9fb56dacd30f89"
       },
       {
         "phase": "06-estimation-and-sensor-fusion",
@@ -78,15 +78,15 @@
       },
       {
         "phase": "08-mission-autonomy-and-crew-station",
-        "entries": 24,
-        "total_bytes": 122888,
-        "digest_sha256": "4929815c5a64e0fb328c481571de4fea97be7c2e2d7c98fb309278eda82248e6"
+        "entries": 33,
+        "total_bytes": 228253,
+        "digest_sha256": "4204242e29488b6917dc14a51aa1018db011df1abef4eb55f13c5d5d4140b28f"
       },
       {
         "phase": "09-verification-and-validation",
-        "entries": 18,
-        "total_bytes": 216859,
-        "digest_sha256": "c8749f9b96b3c609c0dd266e6e82f2cb23590c7f36398488ef45cf60643cbb8e"
+        "entries": 19,
+        "total_bytes": 223254,
+        "digest_sha256": "8222b2f7bf2bcc62ed7285b671b55a8b4e9d04140959a474e34398e6213b24fb"
       },
       {
         "phase": "10-safety-and-security",
@@ -115,7 +115,7 @@
     "sbom_components": 39,
     "update_envelopes": 8,
     "update_verification_rows": 40,
-    "artifact_index_entries": 251,
+    "artifact_index_entries": 274,
     "boundary_checks": 10
   }
 }

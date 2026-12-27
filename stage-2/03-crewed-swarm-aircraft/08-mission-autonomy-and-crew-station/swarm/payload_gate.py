@@ -14,7 +14,7 @@ docs/simulator/aircraft/index.html:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Final
+from typing import Final, Protocol
 
 INTERLOCK_KEYS: Final[list[str]] = [
     "crew_approval",
@@ -58,15 +58,33 @@ class PayloadGateModel:
     area_clear_timer: float = 0.0
 
 
+class PayloadGateLike(Protocol):
+    """Structural gate state used by the interlock helpers.
+
+    Both PayloadGateModel and the crewed brain's PayloadGateAdapter expose
+    this state, so the helpers accept either without a nominal coupling.
+    """
+
+    cells: list[PayloadCell]
+    active_cell: int
+    payload_remaining: int
+    release_count: int
+    last_latch: str
+    drop_countdown: float | None
+    inhibited: bool
+    fault_locked: bool
+    last_result: str
+    last_result_kind: str
+    bay_open: bool
+    area_clear_timer: float
+
+
 def make_cells(count: int = 8, loaded: int = 6) -> list[PayloadCell]:
-    return [
-        PayloadCell(id=f"C{i + 1}", loaded=i < loaded, used=False)
-        for i in range(count)
-    ]
+    return [PayloadCell(id=f"C{i + 1}", loaded=i < loaded, used=False) for i in range(count)]
 
 
 def evaluate_interlocks(
-    gate: PayloadGateModel,
+    gate: PayloadGateLike,
     *,
     ac_speed: float,
     ac_alt: float,
@@ -82,23 +100,14 @@ def evaluate_interlocks(
 ) -> dict[str, bool]:
     """Evaluate all 11 release interlocks from current aircraft/gate state."""
     cell = gate.cells[gate.active_cell] if gate.cells else None
-    site_ok = (
-        in_site
-        and site_verified
-        and gnss_error < 20.0
-        and not swarm_detached
-    )
+    site_ok = in_site and site_verified and gnss_error < 20.0 and not swarm_detached
     values = {
-        "crew_approval": (
-            mode in ("HITL", "HOTL", "AUTONOMOUS") and not gate.inhibited
-        ),
+        "crew_approval": (mode in ("HITL", "HOTL", "AUTONOMOUS") and not gate.inhibited),
         "site_friendly": site_ok,
         "envelope": 50.0 <= ac_speed <= 90.0 and 400.0 <= ac_alt <= 2500.0,
         "inventory_lock": bool(cell and cell.loaded and not cell.used),
         "mass_cg": 9.8 <= ac_cg <= 12.0,
-        "authority": (
-            mode not in ("CONTINGENCY", "MANUAL")
-        ),
+        "authority": (mode not in ("CONTINGENCY", "MANUAL")),
         "link": link >= 0.5,
         "health": health > 0.5,
         "bay_door": gate.bay_open,
@@ -108,7 +117,7 @@ def evaluate_interlocks(
     return values
 
 
-def can_drop(gate: PayloadGateModel, interlock_values: dict[str, bool], *, in_site: bool) -> bool:
+def can_drop(gate: PayloadGateLike, interlock_values: dict[str, bool], *, in_site: bool) -> bool:
     if gate.drop_countdown is not None or gate.inhibited or gate.fault_locked:
         return False
     return (
@@ -119,7 +128,7 @@ def can_drop(gate: PayloadGateModel, interlock_values: dict[str, bool], *, in_si
 
 
 def request_drop(
-    gate: PayloadGateModel,
+    gate: PayloadGateLike,
     interlock_values: dict[str, bool],
     *,
     in_site: bool,
@@ -139,7 +148,7 @@ def request_drop(
 
 
 def attempt_release(
-    gate: PayloadGateModel,
+    gate: PayloadGateLike,
     interlock_values: dict[str, bool],
 ) -> tuple[bool, str]:
     """Attempt release when countdown reaches zero. Returns (ok, message)."""
@@ -152,7 +161,7 @@ def attempt_release(
     return do_release(gate)
 
 
-def do_release(gate: PayloadGateModel) -> tuple[bool, str]:
+def do_release(gate: PayloadGateLike) -> tuple[bool, str]:
     """Execute the release on the active cell."""
     cell = gate.cells[gate.active_cell] if gate.cells else None
     if not cell or not cell.loaded or cell.used:
@@ -164,9 +173,7 @@ def do_release(gate: PayloadGateModel) -> tuple[bool, str]:
     gate.payload_remaining -= 1
     gate.release_count += 1
     gate.last_latch = f"0x{(1 << gate.active_cell):02X}"
-    next_idx = next(
-        (i for i, c in enumerate(gate.cells) if c.loaded and not c.used), -1
-    )
+    next_idx = next((i for i, c in enumerate(gate.cells) if c.loaded and not c.used), -1)
     if next_idx >= 0:
         gate.active_cell = next_idx
     gate.last_result = (
@@ -176,12 +183,14 @@ def do_release(gate: PayloadGateModel) -> tuple[bool, str]:
     gate.last_result_kind = "ok"
     if gate.payload_remaining == 0:
         gate.fault_locked = True
-        gate.last_result += " Inventory empty: gate locked out until a new configuration and crew cycle."
+        gate.last_result += (
+            " Inventory empty: gate locked out until a new configuration and crew cycle."
+        )
         gate.last_result_kind = "warn"
     return True, gate.last_result
 
 
-def inhibit_release(gate: PayloadGateModel) -> tuple[bool, str]:
+def inhibit_release(gate: PayloadGateLike) -> tuple[bool, str]:
     """Toggle crew release inhibit; clears any active countdown."""
     was_active = gate.drop_countdown is not None
     gate.drop_countdown = None
@@ -199,14 +208,14 @@ def inhibit_release(gate: PayloadGateModel) -> tuple[bool, str]:
     return True, gate.last_result
 
 
-def toggle_bay(gate: PayloadGateModel) -> str:
+def toggle_bay(gate: PayloadGateLike) -> str:
     """Toggle payload bay door (arm proxy)."""
     gate.bay_open = not gate.bay_open
     return f"Bay door {'opened' if gate.bay_open else 'closed'}."
 
 
 def step_payload(
-    gate: PayloadGateModel,
+    gate: PayloadGateLike,
     *,
     dt: float,
     in_site: bool,

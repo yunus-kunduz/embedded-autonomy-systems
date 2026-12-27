@@ -5,7 +5,7 @@
   "baseline_date": "2026-12-20",
   "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE",
   "claim_status": "NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM",
-  "scanned_file_count": 18,
+  "scanned_file_count": 19,
   "scanned_files": [
     "09-verification-and-validation/README.md",
     "09-verification-and-validation/analysis/run_p9_analysis.py",
@@ -22,6 +22,7 @@
     "09-verification-and-validation/data/p9_sil_results.csv",
     "09-verification-and-validation/data/p9_test_cards.csv",
     "09-verification-and-validation/data/p9_traceability.csv",
+    "09-verification-and-validation/factory_acceptance_test.md",
     "09-verification-and-validation/procedures/p9_physical_test_procedures.md",
     "09-verification-and-validation/simulation/p9_simulation_report.md",
     "09-verification-and-validation/verification/p9_verification_report.md"

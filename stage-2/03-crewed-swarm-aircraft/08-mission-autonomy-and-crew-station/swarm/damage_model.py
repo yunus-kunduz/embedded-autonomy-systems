@@ -11,6 +11,7 @@ Damage level is monotonic: RED never falls back to YELLOW.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Final
 
@@ -34,7 +35,7 @@ IMPACT_POINTS_DRONE: Final[list[tuple[str, bool]]] = [
 ]
 
 
-def _mulberry32(seed: int):
+def _mulberry32(seed: int) -> Callable[[], float]:
     """Deterministic 32-bit PRNG, same sequence as the simulator JS."""
 
     def rng() -> float:
@@ -43,7 +44,7 @@ def _mulberry32(seed: int):
         t = seed
         t = (t ^ ((t >> 15) & 0xFFFFFFFF)) * (t | 1)
         t &= 0xFFFFFFFF
-        t ^= (t + (((t ^ ((t >> 7) & 0xFFFFFFFF)) * 61) & 0xFFFFFFFF))
+        t ^= t + (((t ^ ((t >> 7) & 0xFFFFFFFF)) * 61) & 0xFFFFFFFF)
         t &= 0xFFFFFFFF
         return ((t ^ ((t >> 14) & 0xFFFFFFFF)) & 0xFFFFFFFF) / 4294967296.0
 
@@ -78,6 +79,11 @@ class DamageState:
     control_factor: float = 1.0
     thrust_factor: float = 1.0
     descent: float = 0.0
+    # Flight-phase scales mirror the simulator damage state; kept on the
+    # shared class so flight_phases does not need a second DamageState type.
+    thrust_scale: float = 1.0
+    turn_scale: float = 1.0
+    fuel_leak: float = 0.0
 
 
 def assess_impact(
@@ -146,8 +152,10 @@ def combine_damage(existing: DamageState, result: DamageResult) -> DamageState:
     """Combine a new impact result with existing damage — monotonic (never RED->YELLOW)."""
     new_rank = DAMAGE_RANK[result.level]
     old_rank = DAMAGE_RANK[existing.level]
-    level = "RED" if new_rank >= old_rank and new_rank == DAMAGE_RANK["RED"] else (
-        "YELLOW" if new_rank > old_rank else existing.level
+    level = (
+        "RED"
+        if new_rank >= old_rank and new_rank == DAMAGE_RANK["RED"]
+        else ("YELLOW" if new_rank > old_rank else existing.level)
     )
     # Prefer the worse (higher rank) of the two for control/thrust/descent.
     if DAMAGE_RANK[result.level] >= DAMAGE_RANK[existing.level]:

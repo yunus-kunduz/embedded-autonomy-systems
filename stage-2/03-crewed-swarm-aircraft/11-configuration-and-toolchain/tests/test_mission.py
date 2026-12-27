@@ -80,7 +80,7 @@ def test_swarm_scenarios() -> None:
 
 def test_authority_modes() -> None:
     rows = _read_csv(PROJECT_ROOT / DATA / "p8_authority_modes.csv")
-    assert [row["mode"] for row in rows] == ["CREWED_DIRECT", "HOTL", "HITL", "CONTINGENCY"]
+    assert [row["mode"] for row in rows] == ["CREWED_DIRECT", "MANUAL", "HOTL", "HITL", "CONTINGENCY"]
     assert all(row["crew_required"] == "True" for row in rows)
     params = _load_json(PROJECT_ROOT / DATA / "p8_parameters.json")
     assert params["approval"]["two_step"] is True

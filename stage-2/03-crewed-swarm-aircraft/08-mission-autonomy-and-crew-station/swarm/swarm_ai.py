@@ -71,6 +71,7 @@ class SwarmAIModel:
     conflict: bool = False
     conflict_timer: float = 0.0
     conflict_announced: bool = False
+    missile_hdg: float = 0.0
 
 
 def make_drones(count: int = 3, home: tuple[float, float] = HOME) -> list[DroneState]:
@@ -127,7 +128,9 @@ def remove_drone(model: SwarmAIModel) -> str | None:
     return removed.id
 
 
-def steer_drone(drone: DroneState, target_x: float, target_y: float, speed: float, dt: float) -> None:
+def steer_drone(
+    drone: DroneState, target_x: float, target_y: float, speed: float, dt: float
+) -> None:
     desired = math.atan2(target_y - drone.y, target_x - drone.x)
     drone.hdg = _wrap_angle(drone.hdg + _wrap_angle(desired - drone.hdg) * 1.2 * dt)
     d = _dist(drone.x, drone.y, target_x, target_y)
@@ -185,14 +188,18 @@ def step_swarm_ai(
             if model.missile_active and drone.decoy and drone.status == "ACTIVE":
                 if screeners and drone.id == screeners[0].id:
                     target = (
-                        model.missile_x + math.cos(model.missile_hdg if hasattr(model, 'missile_hdg') else 0.0) * 130.0,
-                        model.missile_y + math.sin(model.missile_hdg if hasattr(model, 'missile_hdg') else 0.0) * 130.0,
+                        model.missile_x
+                        + math.cos(model.missile_hdg if hasattr(model, "missile_hdg") else 0.0)
+                        * 130.0,
+                        model.missile_y
+                        + math.sin(model.missile_hdg if hasattr(model, "missile_hdg") else 0.0)
+                        * 130.0,
                     )
-                    decision = (
-                        f"AI: THREAT PRIORITY · intercept missile · {drone.task} suspended"
-                    )
+                    decision = f"AI: THREAT PRIORITY · intercept missile · {drone.task} suspended"
                 else:
-                    threat_bearing = math.atan2(model.missile_y - brain_y, model.missile_x - brain_x)
+                    threat_bearing = math.atan2(
+                        model.missile_y - brain_y, model.missile_x - brain_x
+                    )
                     target = (
                         brain_x + math.cos(threat_bearing) * 260.0,
                         brain_y + math.sin(threat_bearing) * 260.0,
@@ -248,7 +255,10 @@ def step_swarm_ai(
                     f"clearance {int(_dist(drone.x, drone.y, 3050.0, 1050.0))} m"
                 )
 
-            if not (model.missile_active and drone.decoy) and _dist(drone.x, drone.y, brain_x, brain_y) < 60.0:
+            if (
+                not (model.missile_active and drone.decoy)
+                and _dist(drone.x, drone.y, brain_x, brain_y) < 60.0
+            ):
                 target = (
                     drone.x + (drone.x - brain_x) * 2.0,
                     drone.y + (drone.y - brain_y) * 2.0,
@@ -256,7 +266,13 @@ def step_swarm_ai(
                 decision = "AI: yield · minimum separation with brain"
 
         drone.ai = decision
-        steer_drone(drone, target[0], target[1], 88.0 if (model.missile_active and drone.decoy) else 64.0, dt)
+        steer_drone(
+            drone,
+            target[0],
+            target[1],
+            88.0 if (model.missile_active and drone.decoy) else 64.0,
+            dt,
+        )
 
     # Minimum separation across all nodes.
     nodes = [(brain_x, brain_y)] + [(d.x, d.y) for d in model.drones]

@@ -21,7 +21,7 @@
   "hashes": {
     "analysis_script": {
       "path": "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
-      "sha256": "ddaa9584c3eceaf81a2cd56ddc5e64d9a4678c48c15530b6df87d7cf8fe01bdd"
+      "sha256": "5059b3d69854acba63cc1ea3dfa4ce37d63d9d138b4ff229e4ff4e8d83d9b3b4"
     },
     "inputs": [
       {
@@ -96,11 +96,11 @@
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_analysis_results.json",
-        "sha256": "de9318ebaa4f72771b4e15f5ec7eb4bc1ec15c72163f8a5b4135606f53b451a6"
+        "sha256": "cb3f8c1b4b49b782016baac6da23e175d68771dbee1ac7c4201c5dff74fbbbd9"
       },
       {
         "path": "08-mission-autonomy-and-crew-station/data/p8_boundary_scan.json",
-        "sha256": "5e54fbdfba0fead9c7265f270307940834ea23d1d4eae8a809d4ea4ff6d9a04e"
+        "sha256": "27e73d77a5c8de59d31a749bfeed70160285f847b471c28669ed56014e969333"
       }
     ],
     "parameters": {

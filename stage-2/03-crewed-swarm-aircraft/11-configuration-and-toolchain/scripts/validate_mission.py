@@ -298,11 +298,7 @@ def _validate_authority(project_root: Path, errors: list[str]) -> None:
     _expect(errors, len(rows) == 5, "p8_authority_modes.csv: expected 5 modes")
     _expect(
         errors,
-        [
-            row["mode"]
-            for row in rows
-        ]
-        == ["CREWED_DIRECT", "MANUAL", "HOTL", "HITL", "CONTINGENCY"],
+        [row["mode"] for row in rows] == ["CREWED_DIRECT", "MANUAL", "HOTL", "HITL", "CONTINGENCY"],
         "p8_authority_modes.csv: mode list differs",
     )
     _expect(

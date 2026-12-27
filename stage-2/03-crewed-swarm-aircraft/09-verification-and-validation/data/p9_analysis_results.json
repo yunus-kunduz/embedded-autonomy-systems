@@ -132,7 +132,7 @@
     "checks_passed": 8,
     "checks_total": 8,
     "forbidden_identifier_hits": 0,
-    "scanned_file_count": 18,
+    "scanned_file_count": 19,
     "payload_gate_machines": 1,
     "bench_or_field_evidence": "NONE"
   },

@@ -326,7 +326,7 @@
       "license": "project",
       "source": "08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py",
       "status": "host_reference_source",
-      "sha256": "abebed1a2335bceaa87406f9435414694d54cf48815da5a4ad588eff3d5c8267"
+      "sha256": "5059b3d69854acba63cc1ea3dfa4ce37d63d9d138b4ff229e4ff4e8d83d9b3b4"
     },
     {
       "component_id": "CMP-GEN-29",

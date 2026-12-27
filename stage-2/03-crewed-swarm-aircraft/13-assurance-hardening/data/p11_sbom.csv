@@ -26,7 +26,7 @@ CMP-GEN-24,run_p4_analysis.py,generator,P3-P10,internal,project,04-propulsion-po
 CMP-GEN-25,run_p5_analysis.py,generator,P3-P10,internal,project,05-sensors-and-embedded-software/analysis/run_p5_analysis.py,host_reference_source,db95bcb95103bc9b8c143ddf74485a162736e5eec2890b72a8eb4b774bbf096c
 CMP-GEN-26,run_p6_analysis.py,generator,P3-P10,internal,project,06-estimation-and-sensor-fusion/analysis/run_p6_analysis.py,host_reference_source,bd3fccd6709193100d2a0ac8b6614750c19af1b87e7502ef08ddf314d43dbe1d
 CMP-GEN-27,run_p7_analysis.py,generator,P3-P10,internal,project,07-guidance-navigation-control/analysis/run_p7_analysis.py,host_reference_source,42a303aaf6ef5fb97e6a4cc8349d552ac54a400b14435dad030b6adc8b295adf
-CMP-GEN-28,run_p8_analysis.py,generator,P3-P10,internal,project,08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py,host_reference_source,abebed1a2335bceaa87406f9435414694d54cf48815da5a4ad588eff3d5c8267
+CMP-GEN-28,run_p8_analysis.py,generator,P3-P10,internal,project,08-mission-autonomy-and-crew-station/analysis/run_p8_analysis.py,host_reference_source,5059b3d69854acba63cc1ea3dfa4ce37d63d9d138b4ff229e4ff4e8d83d9b3b4
 CMP-GEN-29,run_p9_analysis.py,generator,P3-P10,internal,project,09-verification-and-validation/analysis/run_p9_analysis.py,host_reference_source,74765cdcb04ff460b34b6a34cf47dd1da64d28f272fe3c4aa70e57108168ead7
 CMP-GEN-30,run_p10_analysis.py,generator,P3-P10,internal,project,10-safety-and-security/analysis/run_p10_analysis.py,host_reference_source,8f086eb537e94947d229fe53e44f579744fe93d63675f8bd4c9f50eb53d58e56
 CMP-RT-01,python_stdlib,runtime,3.10-3.12,Python Software Foundation,PSF-2.0,system,host_only,

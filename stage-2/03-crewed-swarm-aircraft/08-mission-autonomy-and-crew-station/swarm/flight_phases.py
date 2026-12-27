@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Final
+from typing import Any, Final
+
+from damage_model import DamageState
 
 MAX_ACCEL: Final[float] = 3.6  # m/s^2 at full throttle
 DRAG_K: Final[float] = 2.55e-4
@@ -30,13 +32,23 @@ PHASE_LANDED: Final[str] = "LANDED"
 PHASE_FORCED_LANDING: Final[str] = "FORCED_LANDING"
 PHASE_CRASHED: Final[str] = "CRASHED"
 
-BASE_AIRPORT: Final[dict] = {
-    "x": 470.0, "y": 2240.0, "hdg": -0.12, "label": "AIRPORT",
-    "runway": 950.0, "width": 46.0, "vr": 50.0,
+BASE_AIRPORT: Final[dict[str, Any]] = {
+    "x": 470.0,
+    "y": 2240.0,
+    "hdg": -0.12,
+    "label": "AIRPORT",
+    "runway": 950.0,
+    "width": 46.0,
+    "vr": 50.0,
 }
-BASE_CARRIER: Final[dict] = {
-    "x": 420.0, "y": 2200.0, "hdg": 0.22, "label": "CARRIER",
-    "runway": 640.0, "width": 78.0, "vr": 60.0,
+BASE_CARRIER: Final[dict[str, Any]] = {
+    "x": 420.0,
+    "y": 2200.0,
+    "hdg": 0.22,
+    "label": "CARRIER",
+    "runway": 640.0,
+    "width": 78.0,
+    "vr": 60.0,
 }
 
 
@@ -50,15 +62,6 @@ def _wrap_angle(a: float) -> float:
 
 def _dist(a_x: float, a_y: float, b_x: float, b_y: float) -> float:
     return math.hypot(a_x - b_x, a_y - b_y)
-
-
-@dataclass
-class DamageState:
-    level: str = "NONE"
-    thrust_scale: float = 1.0
-    turn_scale: float = 1.0
-    descent: float = 0.0
-    fuel_leak: float = 0.0
 
 
 @dataclass
@@ -89,8 +92,8 @@ class FlightModel:
     t: float = 0.0
     tick: int = 0
     wp_index: int = 0
-    waypoints: list[dict] = field(default_factory=list)
-    trail: list[dict] = field(default_factory=list)
+    waypoints: list[dict[str, Any]] = field(default_factory=list)
+    trail: list[dict[str, Any]] = field(default_factory=list)
     ac_x: float = 470.0
     ac_y: float = 2240.0
     ac_hdg: float = -0.12
@@ -110,11 +113,13 @@ class FlightModel:
     base_type: str = "AIRPORT"
 
 
-def base_for(base_type: str) -> dict:
+def base_for(base_type: str) -> dict[str, Any]:
     return BASE_CARRIER if base_type == "CARRIER" else BASE_AIRPORT
 
 
-def reset_state(model: FlightModel, scenario: str, route: list[dict], home: tuple[float, float]) -> None:
+def reset_state(
+    model: FlightModel, scenario: str, route: list[dict[str, Any]], home: tuple[float, float]
+) -> None:
     model.scenario = scenario
     model.t = 0.0
     model.tick = 0
@@ -208,7 +213,14 @@ def reset_state(model: FlightModel, scenario: str, route: list[dict], home: tupl
         model.ac_y = 1300.0
 
 
-def step_flight(model: FlightModel, *, dt: float, keys: dict[str, bool], site: dict, home: tuple[float, float]) -> list[str]:
+def step_flight(
+    model: FlightModel,
+    *,
+    dt: float,
+    keys: dict[str, bool],
+    site: dict[str, Any],
+    home: tuple[float, float],
+) -> list[str]:
     """Advance flight model one step. Returns log event strings."""
     events: list[str] = []
     ac = model
@@ -225,31 +237,47 @@ def step_flight(model: FlightModel, *, dt: float, keys: dict[str, bool], site: d
 
     if manual:
         ac.throttle_cmd = max(
-            0.0, min(1.0, ac.throttle_cmd + ((keys.get("up", False) - keys.get("down", False)) * 0.55 * dt))
+            0.0,
+            min(
+                1.0,
+                ac.throttle_cmd + ((keys.get("up", False) - keys.get("down", False)) * 0.55 * dt),
+            ),
         )
     elif ac.rtb or ac.mode == "CONTINGENCY":
         d_base = _dist(ac.ac_x, ac.ac_y, b["x"], b["y"])
         ac.throttle_cmd = (
-            max(0.0, min(1.0, (DRAG_K * ac.ac_speed * ac.ac_speed + (55.0 - ac.ac_speed) * 0.4) / MAX_ACCEL))
-            if d_base < 1400.0 else 0.72
+            max(
+                0.0,
+                min(
+                    1.0,
+                    (DRAG_K * ac.ac_speed * ac.ac_speed + (55.0 - ac.ac_speed) * 0.4) / MAX_ACCEL,
+                ),
+            )
+            if d_base < 1400.0
+            else 0.72
         )
     else:
         near_site = _dist(ac.ac_x, ac.ac_y, site["x"], site["y"]) < 700.0
         site_mission = (
             ac.scenario in ("sar", "spoof") and ac.wp_index < len(ac.waypoints) and not ac.rtb
         )
-        if site_mission and _dist(ac.ac_x, ac.ac_y, site["x"], site["y"]) < site.get("r", 280) * 0.9:
+        if (
+            site_mission
+            and _dist(ac.ac_x, ac.ac_y, site["x"], site["y"]) < site.get("r", 280) * 0.9
+        ):
             target_speed = 90.0 if ac.phase == PHASE_TAKEOFF_ROLL else (58.0 if near_site else 68.0)
         else:
             target_speed = 90.0 if ac.phase == PHASE_TAKEOFF_ROLL else 68.0
         ac.throttle_cmd = max(
             0.0,
-            min(1.0, (DRAG_K * ac.ac_speed * ac.ac_speed + (target_speed - ac.ac_speed) * 0.2) / MAX_ACCEL),
+            min(
+                1.0,
+                (DRAG_K * ac.ac_speed * ac.ac_speed + (target_speed - ac.ac_speed) * 0.2)
+                / MAX_ACCEL,
+            ),
         )
 
-    ac.throttle = max(
-        0.0, min(1.0, ac.throttle + (ac.throttle_cmd - ac.throttle) * 1.5 * dt)
-    )
+    ac.throttle = max(0.0, min(1.0, ac.throttle + (ac.throttle_cmd - ac.throttle) * 1.5 * dt))
     fuel_scale = 1.0 if ac.ac_fuel > 0 else 0.0
     engine_scale = 0.45 if ac.engine_fault else 1.0
     accel = (
@@ -265,11 +293,12 @@ def step_flight(model: FlightModel, *, dt: float, keys: dict[str, bool], site: d
         desired = b["hdg"]
     else:
         site_mission = (
-            ac.scenario in ("sar", "spoof")
-            and ac.wp_index < len(ac.waypoints)
-            and not ac.rtb
+            ac.scenario in ("sar", "spoof") and ac.wp_index < len(ac.waypoints) and not ac.rtb
         )
-        if site_mission and _dist(ac.ac_x, ac.ac_y, site["x"], site["y"]) < site.get("r", 280) * 0.9:
+        if (
+            site_mission
+            and _dist(ac.ac_x, ac.ac_y, site["x"], site["y"]) < site.get("r", 280) * 0.9
+        ):
             desired = ac.ac_hdg
         elif site_mission:
             desired = math.atan2(site["y"] - ac.ac_y, site["x"] - ac.ac_x)
@@ -278,7 +307,7 @@ def step_flight(model: FlightModel, *, dt: float, keys: dict[str, bool], site: d
             desired = math.atan2(tp["y"] - ac.ac_y, tp["x"] - ac.ac_x)
 
     if manual:
-        bank_target = ((keys.get("right", False) - keys.get("left", False)) * 0.62)
+        bank_target = (keys.get("right", False) - keys.get("left", False)) * 0.62
         ac.ac_bank = ac.ac_bank + (bank_target - ac.ac_bank) * (1.0 - math.exp(-2.4 * dt))
     else:
         err = _wrap_angle(desired - ac.ac_hdg)
@@ -377,19 +406,17 @@ def step_flight(model: FlightModel, *, dt: float, keys: dict[str, bool], site: d
     )
     if ac.ac_fuel < FUEL_WARN_KG and not ac.fuel_warned:
         ac.fuel_warned = True
-        events.append(
-            "FUEL: Fuel below 800 kg: reserve warning, return to base advised."
-        )
+        events.append("FUEL: Fuel below 800 kg: reserve warning, return to base advised.")
     if ac.ac_fuel <= 0 and not ac.fuel_out:
         ac.fuel_out = True
-        events.append(
-            "FUEL: Fuel exhausted: thrust unavailable, glide and land."
-        )
+        events.append("FUEL: Fuel exhausted: thrust unavailable, glide and land.")
 
     geofence = {"x0": 220.0, "y0": 220.0, "x1": 3780.0, "y1": 2380.0}
     outside = (
-        ac.ac_x < geofence["x0"] or ac.ac_x > geofence["x1"]
-        or ac.ac_y < geofence["y0"] or ac.ac_y > geofence["y1"]
+        ac.ac_x < geofence["x0"]
+        or ac.ac_x > geofence["x1"]
+        or ac.ac_y < geofence["y0"]
+        or ac.ac_y > geofence["y1"]
     )
     if outside and not ac.geofence_warned:
         ac.geofence_warned = True

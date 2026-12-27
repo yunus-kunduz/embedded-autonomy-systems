@@ -82,11 +82,11 @@
       },
       {
         "path": "05-sensors-and-embedded-software/data/p5_analysis_results.json",
-        "sha256": "55a09d3980d91d5e2d296f32c40e2d8aacc7c0272d6bff1ea512de3165c90c42"
+        "sha256": "8f6c52d02b69869b58bc4edb91d44b33d162fcc1bc523761ce1ccf26cd8d4a3d"
       },
       {
         "path": "05-sensors-and-embedded-software/data/p5_boundary_scan.json",
-        "sha256": "f6124762a8fb0a416e6383dfd4c0766cdda948896cab4d1fac4273f3e2bae0ed"
+        "sha256": "8f04866e76d3c8a9dacc0e4f39ba0b0c07e3da54281f522d5496eccf39cc765b"
       }
     ]
   },

@@ -126,11 +126,11 @@
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/data/p3_analysis_results.json",
-        "sha256": "7ffc4be0af221db121657cb0ce690f10566f784df8eb7732ce82026baabdf48a"
+        "sha256": "e05942f7f736be562a1ed2bd3bb93abdd9a752c40e282740cb3c392984b9b4ea"
       },
       {
         "path": "03-flight-dynamics-and-aerodynamics/data/p3_boundary_scan.json",
-        "sha256": "6a7f6dbabfe45d82abde3828d7060ae42c69dd901e30871ff138c7689b650e03"
+        "sha256": "50f61d12fa04a61bac4902ee084aec8d55b4557933c1bff4e1a02015329d0f87"
       }
     ]
   },
