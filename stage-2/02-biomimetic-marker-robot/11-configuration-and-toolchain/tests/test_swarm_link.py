@@ -11,8 +11,8 @@ STAGE2 = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(STAGE2 / "swarm-core" / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "07-mission-comms-and-hmi" / "swarm"))
 
-from robot_link import PLACEMENT_GATE_INTERLOCKS, MarkerRobotSwarmLink  # type: ignore[import-not-found]
-from swarm_core import LocalPoint  # type: ignore[import-not-found]
+from robot_link import PLACEMENT_GATE_INTERLOCKS, MarkerRobotSwarmLink  # type: ignore  # noqa: E402
+from swarm_core import LocalPoint  # type: ignore  # noqa: E402
 
 GOOD = {name: True for name in PLACEMENT_GATE_INTERLOCKS}
 
