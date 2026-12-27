@@ -16,6 +16,8 @@ VERIFICATION_DIR := 09-verification-and-validation
 SAFETY_DIR := 10-safety-security-and-compliance
 ASSURANCE_DIR := 13-assurance-hardening
 EXTERNAL_DIR := 14-external-validation-readiness
+SWARM_DIR := 07-mission-comms-and-hmi/swarm
+SWARM_CORE_SRC := ../swarm-core/src
 
 .PHONY: check-toolchain validate lint typecheck test check p12-evidence p12-check
 
@@ -44,7 +46,7 @@ lint:
 	$(RUFF) format --check $(TOOLCHAIN_DIR) $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR) $(EXTERNAL_DIR)
 
 typecheck:
-	$(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR) $(EXTERNAL_DIR)
+	MYPYPATH=$(SWARM_CORE_SRC):$(SWARM_DIR) $(MYPY) --strict $(TOOLCHAIN_DIR)/scripts $(TOOLCHAIN_DIR)/tests $(MECHANICAL_DIR) $(POWER_DIR) $(EMBEDDED_DIR) $(PERCEPTION_DIR) $(MISSION_DIR) $(PAYLOAD_DIR) $(VERIFICATION_DIR) $(SAFETY_DIR) $(ASSURANCE_DIR) $(EXTERNAL_DIR)
 
 test:
 	$(PYTHON) -m pytest $(TOOLCHAIN_DIR)/tests -q
