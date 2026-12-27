@@ -36,75 +36,42 @@ VERIFICATION_DIR = P8_DIR / "verification"
 # Simulator mirror modules (same actions as docs/simulator/aircraft/index.html)
 sys.path.insert(0, str(SWARM_DIR))
 from damage_model import (  # noqa: E402
+    DAMAGE_RANK,
+    IMPACT_POINTS_BRAIN,
+    IMPACT_POINTS_DRONE,
     DamageState,
     PlatformState,
     assess_impact,
     combine_damage,
     status_for_level,
-    DAMAGE_RANK,
-    IMPACT_POINTS_BRAIN,
-    IMPACT_POINTS_DRONE,
-)
-from threat_model import (  # noqa: E402
-    ThreatModel,
-    MissileState,
-    InterceptorState,
-    spawn_missile,
-    step_missile,
-    launch_interceptor,
-    step_interceptor,
-    total_interceptors,
-    IMPACT_RANGE_M,
-    CLOSE_TIME_S,
-    TERMINAL_RANGE_M,
-    DECOY_ENVELOPE_M,
-    SCREEN_RANGE_M,
-    INTERCEPT_RANGE_M,
-)
-from payload_gate import (  # noqa: E402
-    PayloadGateModel,
-    make_cells,
-    evaluate_interlocks,
-    request_drop,
-    attempt_release,
-    do_release,
-    inhibit_release,
-    toggle_bay,
-    can_drop,
-    INTERLOCK_KEYS,
-    COUNTDOWN_S,
-    MASS_PAYLOAD_KG,
 )
 from flight_phases import (  # noqa: E402
-    FlightModel,
-    step_flight,
-    reset_state,
-    PHASE_GROUND,
-    PHASE_TAKEOFF_ROLL,
-    PHASE_AIRBORNE,
-    PHASE_LANDED,
-    PHASE_FORCED_LANDING,
-    PHASE_CRASHED,
-    MAX_ACCEL,
-    DRAG_K,
-    MAX_SPEED,
-    STALL_WARN_SPEED,
     FUEL_WARN_KG,
-    base_for,
+    MAX_SPEED,
+    PHASE_AIRBORNE,
+    PHASE_CRASHED,
+    PHASE_FORCED_LANDING,
+    PHASE_GROUND,
+    PHASE_LANDED,
+    PHASE_TAKEOFF_ROLL,
+    STALL_WARN_SPEED,
+    FlightModel,
+    reset_state,
+    step_flight,
 )
 from swarm_ai import (  # noqa: E402
-    SwarmAIModel,
-    DroneState,
-    make_drones,
-    add_drone,
-    remove_drone,
-    step_swarm_ai,
-    steer_drone,
     HOME,
-    MIN_SEPARATION_M,
-    SWARM_TASKS,
-    RELAY,
-    MAPPING,
+    SwarmAIModel,
+    make_drones,
+    step_swarm_ai,
+)
+from threat_model import (  # noqa: E402
+    INTERCEPT_RANGE_M,
+    ThreatModel,
+    launch_interceptor,
+    spawn_missile,
+    step_interceptor,
+    step_missile,
 )
 
 PARAMETERS_PATH = DATA_DIR / "p8_parameters.json"
@@ -599,7 +566,7 @@ def _swarm_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str,
 
 
 def _damage_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    dmg = params["damage"]
+    params["damage"]
     rows: list[dict[str, Any]] = []
     brain_platform = PlatformState(
         x=1000.0, y=1000.0, alt=1200.0, speed=70.0, id="CS-01"
@@ -719,7 +686,7 @@ def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
     impact = False
     missed = False
     while tm.missile.active and steps < 200:
-        ev = step_missile(
+        step_missile(
             tm, 1800.0, 1300.0, drones_brain, dt=0.1, now_s=0.1 * steps, ac_speed=70.0
         )
         steps += 1
@@ -770,7 +737,7 @@ def _threat_model_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], di
     defeated = False
     if tm2.interceptor.active:
         for _ in range(100):
-            ev = step_interceptor(tm2, dt=0.1, now_s=0.0)
+            step_interceptor(tm2, dt=0.1, now_s=0.0)
             if not tm2.missile.active:
                 defeated = True
                 break
@@ -832,7 +799,7 @@ def _flight_phases_rows(
     fm.throttle_cmd = 1.0
     fm.throttle = 0.85
     fm.ac_speed = 6.0
-    events = step_flight(fm, dt=0.1, keys={}, site=site, home=home)
+    step_flight(fm, dt=0.1, keys={}, site=site, home=home)
     rows.append(
         {
             "phase": fm.phase,
@@ -848,7 +815,7 @@ def _flight_phases_rows(
     fm.phase = "AIRBORNE"
     fm.ac_speed = 70.0
     fm.ac_alt = 40.0
-    events = step_flight(fm, dt=0.1, keys={}, site=site, home=home)
+    step_flight(fm, dt=0.1, keys={}, site=site, home=home)
     rows.append(
         {
             "phase": fm.phase,
@@ -863,7 +830,7 @@ def _flight_phases_rows(
     # RTB
     fm.rtb = True
     fm.mode = "AUTONOMOUS"
-    events = step_flight(fm, dt=0.1, keys={}, site=site, home=home)
+    step_flight(fm, dt=0.1, keys={}, site=site, home=home)
     rows.append(
         {
             "phase": fm.phase,
@@ -887,7 +854,7 @@ def _flight_phases_rows(
         "max_speed_m_s": MAX_SPEED,
         "stall_warn_speed_m_s": STALL_WARN_SPEED,
         "fuel_warn_kg": FUEL_WARN_KG,
-        "fuel_burn_base": FUEL_BURN_BASE if False else 0.02,
+        "fuel_burn_base": 0.02,
         "rtb_supported": True,
         "geofence_supported": True,
     }
@@ -909,7 +876,7 @@ def _swarm_ai_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[s
     model.missile_active = False
     model.missile_x = 1800.0
     model.missile_y = 1300.0
-    events = step_swarm_ai(model, 1800.0, 1300.0, 0.0, dt=0.1)
+    step_swarm_ai(model, 1800.0, 1300.0, 0.0, dt=0.1)
     for d in model.drones:
         rows.append(
             {
@@ -931,7 +898,7 @@ def _swarm_ai_rows(params: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[s
     model2.missile_x = 1700.0
     model2.missile_y = 1300.0
     model2.missile_hdg = 0.0
-    events2 = step_swarm_ai(model2, 1800.0, 1300.0, 0.0, dt=0.1)
+    step_swarm_ai(model2, 1800.0, 1300.0, 0.0, dt=0.1)
     summary = {
         "member_count": swarm["member_count"],
         "max_drones": swarm["max_drones"],
