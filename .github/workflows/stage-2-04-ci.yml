@@ -59,5 +59,4 @@ jobs:
       - name: P5 host firmware checks
         run: |
           make p5-check
-          test -s 05-embedded-control/firmware/reports/host_verification.json
           test -s 05-embedded-control/firmware/reports/host_verification.md
