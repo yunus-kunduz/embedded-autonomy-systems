@@ -50,11 +50,11 @@
       },
       {
         "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-        "sha256": "b4b1163ba850d85d63466d52538cf8b78149ee7710084dde4770393616e4a1ff"
+        "sha256": "540ff068143f737a9058535e781246b6f4cc700ca597a02e8596c7e51eada23f"
       },
       {
         "path": "13-assurance-hardening/release/p11_release_manifest.json",
-        "sha256": "83420a4308c36a59780ae545c230fea7acd9f0f8716ec1a5dba76276346f4435"
+        "sha256": "70063f127dc64a385c3aecf8dfb041783404b620c7e9eb9916fbe5426477efdf"
       },
       {
         "path": "13-assurance-hardening/traceability/p11_traceability_audit.md",
@@ -74,7 +74,7 @@
       },
       {
         "path": "13-assurance-hardening/data/p11_analysis_results.json",
-        "sha256": "02c1c72f2933dc7f2018c0ca353a709768dc62ea41fd80748d58e309da4722d5"
+        "sha256": "abdc051f5af80dca8994177426f94743918aff839ff3f0745d0af74804eb8afd"
       },
       {
         "path": "13-assurance-hardening/data/p11_boundary_scan.json",

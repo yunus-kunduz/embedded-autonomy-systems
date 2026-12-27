@@ -23,16 +23,16 @@
   },
   "artifact_index": {
     "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-    "sha256": "b4b1163ba850d85d63466d52538cf8b78149ee7710084dde4770393616e4a1ff",
+    "sha256": "540ff068143f737a9058535e781246b6f4cc700ca597a02e8596c7e51eada23f",
     "entry_count": 274,
-    "total_bytes": 1729731,
-    "index_digest_sha256": "f19611cfdad95fe74815efceadec33c0588dd4dbf3ec6ac5b95f639247dafe37",
+    "total_bytes": 1729740,
+    "index_digest_sha256": "28e2a5f7053cdd6159832192fe1d2f3471bcbe163f36e294300d33cd45dac2c6",
     "phase_digests": [
       {
         "phase": "00-program-management",
         "entries": 9,
-        "total_bytes": 68522,
-        "digest_sha256": "8165a3a2a428efb24938c976c9830a7e1ddbbcb2363a6c174ba9a5e7b6012049"
+        "total_bytes": 68525,
+        "digest_sha256": "30d0917f1e7b4d2a0244d44c990918f7b2d29e2a719703dc039e92661a291b9a"
       },
       {
         "phase": "01-requirements",
@@ -43,8 +43,8 @@
       {
         "phase": "02-architecture",
         "entries": 22,
-        "total_bytes": 105112,
-        "digest_sha256": "2e0b6224568138eac60796ff565f84a1c529588105f9a31987f2b38bd61e6ceb"
+        "total_bytes": 105118,
+        "digest_sha256": "7ccd0c63c8b3015a0eb80f044212104221bbf845ec38e2038237644922c2e846"
       },
       {
         "phase": "03-flight-dynamics-and-aerodynamics",

@@ -2,7 +2,7 @@
 
 - **Baseline:** P2 (2026-12-20), revision P2-RevA
 - **Status:** `HOST_REFERENCE_ARCHITECTURE_ONLY_NOT_DESIGN_RELEASED`
-- **Scope:** Unarmed civil/industrial crewed swarm aircraft (see [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and [ADR-0002](../00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md)).
+- **Scope:** Unarmed civil/industrial crewed swarm aircraft (see [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and [ADR-0002](../../00-program-management/decisions/ADR-0002-payload-release-and-crew-authority.md)).
 - **Claim status:** `NO_CERTIFICATION_OR_AIRWORTHINESS_CLAIM`
 - **Release authority:** `NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE`
 

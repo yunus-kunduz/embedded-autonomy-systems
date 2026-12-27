@@ -36,7 +36,7 @@ The roadmap follows the V-model: left-side definition of CONOPS and requirements
 
 ## V-model review gates and TRL mapping
 
-See [V-model gates](../01-requirements/v-model/v_model_gates.md). At P1 only SRR is complete; PDR, CDR, TRR and PRR are planned.
+See [V-model gates](../../01-requirements/v-model/v_model_gates.md). At P1 only SRR is complete; PDR, CDR, TRR and PRR are planned.
 
 ## Phase reporting rule
 

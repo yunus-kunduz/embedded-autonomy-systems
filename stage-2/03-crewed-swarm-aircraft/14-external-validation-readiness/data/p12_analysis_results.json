@@ -100,7 +100,7 @@
     "open_actions_covered": 12,
     "open_actions_uncovered": [],
     "artifact_index_entries": 289,
-    "artifact_index_total_bytes": 1876684,
+    "artifact_index_total_bytes": 1876693,
     "boundary_checks": 15,
     "boundary_checks_passed": 15,
     "boundary_pass": true,
@@ -223,7 +223,7 @@
   },
   "artifact_index": {
     "entries": 289,
-    "total_bytes": 1876684,
+    "total_bytes": 1876693,
     "by_phase": {
       "00-program-management": 9,
       "01-requirements": 6,
@@ -242,8 +242,8 @@
       {
         "phase": "00-program-management",
         "entries": 9,
-        "total_bytes": 68522,
-        "digest_sha256": "8165a3a2a428efb24938c976c9830a7e1ddbbcb2363a6c174ba9a5e7b6012049"
+        "total_bytes": 68525,
+        "digest_sha256": "30d0917f1e7b4d2a0244d44c990918f7b2d29e2a719703dc039e92661a291b9a"
       },
       {
         "phase": "01-requirements",
@@ -254,8 +254,8 @@
       {
         "phase": "02-architecture",
         "entries": 22,
-        "total_bytes": 105112,
-        "digest_sha256": "2e0b6224568138eac60796ff565f84a1c529588105f9a31987f2b38bd61e6ceb"
+        "total_bytes": 105118,
+        "digest_sha256": "7ccd0c63c8b3015a0eb80f044212104221bbf845ec38e2038237644922c2e846"
       },
       {
         "phase": "03-flight-dynamics-and-aerodynamics",
@@ -309,10 +309,10 @@
         "phase": "13-assurance-hardening",
         "entries": 15,
         "total_bytes": 146953,
-        "digest_sha256": "95e7d6177890588ba8d2ab80b5689a2a987126fb4e3c515d8956005a123c444f"
+        "digest_sha256": "37e3763ff7b273e9ba7249244e3c5d12ea4bf151f511b3da26d5a9570d0a3bb2"
       }
     ],
-    "index_digest_sha256": "4403335d6c0beedc63d68aa20aacbeb07cbe3a111eae7a40efa319fc1a4309a9"
+    "index_digest_sha256": "aa7df8f3d67b8815c2601f074f8425adfcbc1da6cc4d362ce0da6d20ad34367c"
   },
   "boundary_scan": {
     "path": "14-external-validation-readiness/data/p12_boundary_scan.json",
