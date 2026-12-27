@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research and engineering prototypes for embedded autonomy: UAV/UGV autonomy, a biomimetic hexapod marker robot, and passive RF, navigation, timing, acoustic, magnetic, altitude and attitude integrity monitors, with deterministic host simulation and safety documentation.">
+  <meta name="description" content="Research and engineering prototypes for embedded autonomy in two stages: ten passive/subsystem projects (UAV/UGV autonomy and RF, navigation, timing, acoustic, magnetic, altitude and attitude integrity monitors) and five integrated vehicle programs (hybrid VTOL aircraft, biomimetic marker robot, crewed swarm aircraft, AUV and USV) sharing a swarm-core contract, with interactive host-reference simulators and safety documentation.">
+  <meta property="og:title" content="Embedded Autonomy and Passive Sensor Integrity">
+  <meta property="og:description" content="Stage 1 subsystem prototypes and Stage 2 integrated vehicle programs with a shared swarm-core interoperability package, deterministic host simulation and full safety documentation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yunus-kunduz.github.io/embedded-autonomy-systems/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 90,27 90,73 50,95 10,73 10,27' fill='%234fd1c5'/></svg>">
   <title>Embedded Autonomy and Passive Sensor Integrity</title>
   <style>
     :root {
@@ -103,6 +108,8 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -115,8 +122,10 @@
         perimeter awareness, passive navigation integrity, passive timing-integrity,
         passive acoustic-bearing, passive magnetic-heading, passive altitude/barometric,
         and passive attitude/inertial-channel integrity research. The repository is
-        organized in two stages: ten independent subsystem projects and two integrated
-        vehicle programs, with documented test and safety procedures.
+        organized in two stages: ten independent subsystem projects (Stage 1) and five
+        integrated vehicle programs with a shared swarm-core interoperability package
+        (Stage 2), with documented test and safety procedures and interactive
+        host-reference simulators.
       </p>
       <div class="actions">
         <a class="button primary" href="https://github.com/yunus-kunduz/embedded-autonomy-systems">View source on GitHub</a>
@@ -124,6 +133,7 @@
         <a class="button" href="simulator/robot/">Hexapod placement simulator</a>
         <a class="button" href="simulator/aircraft/">Crewed swarm mission simulator</a>
         <a class="button" href="simulator/auv/">AUV mission simulator</a>
+        <a class="button" href="#stage-2">Stage 2 projects</a>
         <a class="button" href="https://github.com/yunus-kunduz/embedded-autonomy-systems/releases/tag/v0.15.0">v0.15.0 release</a>
         <a class="button" href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/LICENSE">MIT License</a>
       </div>
@@ -173,11 +183,16 @@
       interference, record raw audio/pressure/inertial or personal/location data, manipulate
       live timing services, target/surveil people, generate/cancel magnetic fields, target
       magnetic anomalies, interfere with airspace systems, or connect an altitude or attitude
-      monitor to a flight-control loop.
+      monitor to a flight-control loop. Stage-2 programs are unarmed civil/industrial
+      host-reference baselines (hybrid VTOL aircraft, biomimetic marker robot, crewed
+      swarm aircraft, AUV and USV): no hardware, HIL, bench, flight or sea-trial
+      evidence is claimed, no certification or operational-release claim is made, and
+      every payload path remains a single fail-closed gate under crew authority with
+      no swarm release authority.
     </div>
 
     <section>
-      <h2 class="section-title">Projects</h2>
+      <h2 class="section-title">Stage 1 projects</h2>
       <div class="grid">
         <article class="card">
           <div class="number">01</div>
@@ -357,6 +372,110 @@
       </div>
     </section>
 
+    <section id="stage-2">
+      <h2 class="section-title">Stage 2 projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="number">STAGE 2 · 01</div>
+          <h2>Autonomous Hybrid VTOL Aircraft</h2>
+          <p>
+            Unarmed civil/industrial hybrid fixed-wing/VTOL autonomous aircraft with
+            sensor fusion, GNC/FMS, envelope protection and a host C11 embedded
+            baseline; P0–P12 host-reference baseline complete, external execution open.
+          </p>
+          <div class="tags">
+            <span class="tag">Hybrid VTOL</span>
+            <span class="tag">GNC/FMS</span>
+            <span class="tag">C11 Host</span>
+            <span class="tag">MIL/SIL</span>
+          </div>
+          <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2/01-autonomous-aircraft">Open project →</a>
+        </article>
+
+        <article class="card">
+          <div class="number">STAGE 2 · 02</div>
+          <h2>Autonomous Biomimetic Marker Robot</h2>
+          <p>
+            Hexapod marker robot placing visible, recoverable markers at surveyed,
+            operator-approved sites through a single fail-closed placement gate;
+            host-reference P0–P12 baseline with deterministic gait and perception
+            simulation.
+          </p>
+          <div class="tags">
+            <span class="tag">Hexapod</span>
+            <span class="tag">Host Simulation</span>
+            <span class="tag">Placement Gate</span>
+          </div>
+          <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2/02-biomimetic-marker-robot">Open project →</a>
+        </article>
+
+        <article class="card">
+          <div class="number">STAGE 2 · 03</div>
+          <h2>Crewed Swarm Aircraft</h2>
+          <p>
+            Crewed coordination aircraft directing the swarm under crew authority,
+            with two-step payload approval and a single fail-closed release gate
+            guarded by 11 interlocks; P0–P12 host-reference baseline.
+          </p>
+          <div class="tags">
+            <span class="tag">Crew Authority</span>
+            <span class="tag">Swarm AI</span>
+            <span class="tag">11 Interlocks</span>
+          </div>
+          <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2/03-crewed-swarm-aircraft">Open project →</a>
+        </article>
+
+        <article class="card">
+          <div class="number">STAGE 2 · 04</div>
+          <h2>Autonomous Underwater Vehicle</h2>
+          <p>
+            Unarmed AUV for seabed mapping and inspection (100 m design depth) with
+            pressure-hull analysis, ESKF navigation, host-verified C11 firmware
+            checks and a SURFACE lost-link plan.
+          </p>
+          <div class="tags">
+            <span class="tag">AUV</span>
+            <span class="tag">ESKF</span>
+            <span class="tag">Acoustic Link</span>
+          </div>
+          <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2/04-autonomous-underwater-vehicle">Open project →</a>
+        </article>
+
+        <article class="card">
+          <div class="number">STAGE 2 · 05</div>
+          <h2>Autonomous Surface Vehicle</h2>
+          <p>
+            Unarmed USV catamaran for harbor surveillance, water-quality sensing,
+            SAR support and bathymetry, with draft/grounding limits, ESKF navigation
+            and a single fail-closed payload gate; P0–P10 host-reference baseline,
+            P11–P12 planned.
+          </p>
+          <div class="tags">
+            <span class="tag">USV</span>
+            <span class="tag">ESKF</span>
+            <span class="tag">COLREGs</span>
+          </div>
+          <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2/05-surface-vehicle">Open project →</a>
+        </article>
+
+        <article class="card">
+          <div class="number">SHARED PACKAGE</div>
+          <h2>Swarm Core</h2>
+          <p>
+            Shared `stage2.swarm.v1` interoperability package for Projects 01–05:
+            versioned messages, LOCAL_NED frame with WGS-84 bridge, reference
+            authenticated link and deterministic allocation. No release authority.
+          </p>
+          <div class="tags">
+            <span class="tag">Swarm Core</span>
+            <span class="tag">ICD</span>
+            <span class="tag">Host Reference</span>
+          </div>
+          <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2/swarm-core">Open package →</a>
+        </article>
+      </div>
+    </section>
+
     <section>
       <h2 class="section-title">Documentation</h2>
       <ul class="links">
@@ -392,10 +511,24 @@
         <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-1/01-autonomous-ibvs-uav/docs/preflight_and_safety_checklist.md">UAV preflight and safety checklist</a></li>
         <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-1/01-autonomous-ibvs-uav/docs/architecture_and_math.md">IBVS architecture and control math</a></li>
         <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/CITATION.cff">Citation metadata</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/README.md">Stage 2 index</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/swarm-core/docs/swarm-icd.md">Swarm interoperability ICD</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/swarm-core/README.md">Swarm-core README</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/01-autonomous-aircraft/README.md">Project 01 — Autonomous Hybrid VTOL Aircraft README</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/02-biomimetic-marker-robot/README.md">Project 02 — Autonomous Biomimetic Marker Robot README</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/03-crewed-swarm-aircraft/README.md">Project 03 — Crewed Swarm Aircraft README</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/04-autonomous-underwater-vehicle/README.md">Project 04 — Autonomous Underwater Vehicle README</a></li>
+        <li><a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/stage-2/05-surface-vehicle/README.md">Project 05 — Autonomous Surface Vehicle README</a></li>
       </ul>
     </section>
 
     <footer>
+      <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems">GitHub repository</a> ·
+      <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-1">Stage 1</a> ·
+      <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/tree/main/stage-2">Stage 2</a> ·
+      <a href="simulator/">Simulators</a> ·
+      <a href="https://github.com/yunus-kunduz/embedded-autonomy-systems/blob/main/LICENSE">MIT License</a>
+      <br>
       Copyright © 2026 Yunus Kunduz · MIT License · Research prototypes only.
     </footer>
   </main>
