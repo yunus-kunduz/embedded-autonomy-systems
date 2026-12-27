@@ -1,13 +1,31 @@
 # Embedded Autonomy and Passive Sensor Integrity
 
+[![CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/ci.yml)
+[![Stage 2 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml)
+[![Stage 2 Project 02 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml)
+[![Stage 2 Project 03 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml)
+
 Research and engineering prototypes for autonomous perception, terminal guidance,
 counter-UAS (C-UAS), ground patrol, passive RF perimeter awareness, passive navigation integrity monitoring,
 passive timing-integrity/holdover monitoring, passive acoustic-bearing/microphone-channel integrity monitoring,
 passive magnetic-heading/magnetometer-channel integrity monitoring, passive
 altitude/barometric-channel integrity monitoring, and passive attitude/inertial-channel
 integrity monitoring. The repository is organized in two stages: ten independent subsystem
-projects under [`stage-1/`](stage-1/README.md) and two integrated vehicle programs under
+projects under [`stage-1/`](stage-1/README.md) and five integrated vehicle programs plus the
+shared [`swarm-core`](stage-2/swarm-core/README.md) interoperability package under
 [`stage-2/`](stage-2/README.md), each with separate hardware, software, and test procedures.
+
+## Contents
+
+- [Stage 1 projects](#stage-1-projects)
+- [Stage 2 — Industrial product baselines](#stage-2--industrial-product-baselines)
+- [Repository layout](#repository-layout)
+- [Quick start](#quick-start)
+- [Documentation](#documentation)
+- [Development and quality gates](#development-and-quality-gates)
+- [Verification status and limitations](#verification-status-and-limitations)
+- [Citation](#citation)
+- [License](#license)
 
 **Project page:** [yunus-kunduz.github.io/embedded-autonomy-systems](https://yunus-kunduz.github.io/embedded-autonomy-systems/)
 
@@ -84,13 +102,20 @@ Stage 2 starts a new numbered product line under [`stage-2/`](stage-2/README.md)
 | Project | Status | Scope |
 | :--- | :--- | :--- |
 | [01 — Autonomous Hybrid VTOL Aircraft](stage-2/01-autonomous-aircraft/) | P0–P12 reference baseline complete with external gaps | Unarmed civil/industrial hybrid fixed-wing/VTOL autonomous aircraft; CONOPS, requirements, architecture, flight dynamics, sensors, estimation, GNC/FMS, autonomy/failsafe/HMI, host embedded C11 baseline, MIL/SIL/reduced-order Monte Carlo verification, reference FMEA/FTA/safety case, STRIDE threat model, regulatory-readiness checklist, release manifest, assurance hardening (traceability audit, reference SBOM, host update verifier, host component SIL bridge feasibility), and external-validation readiness (HIL/Iron Bird/flight campaign dossier, target toolchain/coverage/SIL plan, security remediation roadmap, regulatory/partner action tracker, readiness gates — planning only, 0 executed; HIL/Iron Bird/flight cards NOT_EXECUTED; certification, hardware, target secure boot/update, penetration testing, and regulatory approvals remain external actions) |
-| [02 — Autonomous Biomimetic Marker Robot](stage-2/02-biomimetic-marker-robot/) | P0–P12 complete (planning/host-reference baseline with external gaps) | Unarmed civil/industrial hexapod marker robot (20–30 cm, 1–2 kg) that places visible, recoverable, non-hazardous marker stakes or sensor nodes at surveyed, geofenced, operator-approved sites; CONOPS, 36 SYS / 33 SWR / 23 SAF requirements with full traceability, 24-risk register, ADR-0001 scope/safety boundary, ADR-0002 single fail-closed non-pyrotechnic placement gate, V-model gates (SRR/PDR/CDR/TRR/PRR), industrial manufacturing and 3D-printing strategy, toolchain probe, validators and tests. No mine, explosive, pyrotechnic, hidden/injury-causing debris, weapon, effector, targeting, covert placement, or second release path. No CAD/STL, firmware, simulation, HIL, environmental, EMC, or field evidence yet; those are planned for P2–P12 |
-| [03 — Crewed Swarm Aircraft](stage-2/03-crewed-swarm-aircraft/) | P0–P9 baseline complete; P10–P12 planned | Unarmed civil/industrial crewed aircraft coordinating a swarm with Project 01: hybrid crewed/supervised autonomy, multi-cue friendly-site verification, single fail-closed payload release gate with physical safe/arm and crew HITL approval, advisory swarm task allocation, encrypted links and non-destructive tamper response; CONOPS, 36 SYS / 33 SWR / 23 SAF requirements, ADRs, 24-risk register, traceability and V-model baseline; P2–P12 planned |
+| [02 — Autonomous Biomimetic Marker Robot](stage-2/02-biomimetic-marker-robot/) | P0–P12 complete (planning/host-reference baseline with external gaps) | Unarmed civil/industrial hexapod marker robot (20–30 cm, 1–2 kg) that places visible, recoverable, non-hazardous marker stakes or sensor nodes at surveyed, geofenced, operator-approved sites; CONOPS, 36 SYS / 33 SWR / 23 SAF requirements with full traceability, 24-risk register, ADR-0001 scope/safety boundary, ADR-0002 single fail-closed non-pyrotechnic placement gate, V-model gates (SRR/PDR/CDR/TRR/PRR), industrial manufacturing and 3D-printing strategy, toolchain probe, validators and tests. No mine, explosive, pyrotechnic, hidden/injury-causing debris, weapon, effector, targeting, covert placement, or second release path. Host-reference CAD-as-code, firmware, simulation and verification evidence is complete through P12; bench, HIL, environmental, EMC and field execution remain external actions |
+| [03 — Crewed Swarm Aircraft](stage-2/03-crewed-swarm-aircraft/) | P0–P12 baseline complete (host-reference/planning level; external execution open) | Unarmed civil/industrial crewed aircraft coordinating a swarm with Project 01: hybrid crewed/supervised autonomy, multi-cue friendly-site verification, single fail-closed payload release gate with physical safe/arm and crew HITL approval, advisory swarm task allocation, encrypted links and non-destructive tamper response; CONOPS, 36 SYS / 33 SWR / 23 SAF requirements, ADRs, 24-risk register, traceability and V-model baseline; P3–P12 host-reference evidence complete, external execution open |
+| [04 — Autonomous Underwater Vehicle](stage-2/04-autonomous-underwater-vehicle/) | P0–P12 host-reference baseline complete (external execution open) | Unarmed civil/industrial AUV for seabed mapping, research and inspection (100 m design depth, 4 h mission, 60 kg, 48 V, 1.5/2.5 m/s); pressure-hull and hydrodynamics analysis, power/energy budget, C11 embedded control firmware (host-verified), ESKF navigation, depth/heading control, and a `swarm-core` `UNDERWATER_VEHICLE` member adapter with a `SURFACE` lost-link plan; no pressure-chamber, pool, sea-trial, EMC, battery-abuse, HIL or certification evidence |
+| [05 — Autonomous Surface Vehicle](stage-2/05-surface-vehicle/) | P0–P10 baseline complete (host-reference); P11–P12 planned | Unarmed civil/industrial USV catamaran (≈3.5 m LOA, 15 kg payload in 2 cells) for harbor/inshore surveillance, water-quality sensing, SAR support, bathymetry and perimeter marking; hull/hydrodynamics, power/energy/BMS, embedded control, ESKF navigation, guidance and COLREGs encounters, mission state machine, operator station, a `swarm-core` `SURFACE_VEHICLE` adapter and a single fail-closed payload gate; no hull, sea-trial, class, EMC or battery-abuse evidence |
+| [Swarm core — shared interoperability package](stage-2/swarm-core/) | Host-reference package complete; shared by Projects 01–05 | Versioned `stage2.swarm.v1` message contract, `LOCAL_NED` frame with WGS-84 bridge, reference authenticated link with anti-replay (HMAC stand-in, not validated cryptography), deterministic task allocation, and a brain/member pair with per-member lost-link independence; no release authority |
 
 Stage 2 / Project 01 is an unarmed civil/industrial baseline. It excludes weapon/effector integration, SMS target data, LAR/fire envelopes, autonomous targeting, combat MUM-T, and firing/activation outputs. P10 release disposition is `REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS`; P11 assurance-hardening disposition is `ASSURANCE_HARDENING_REFERENCE_COMPLETE_WITH_EXTERNAL_GAPS`; P12 external-validation readiness disposition is `EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED`. No certification, airworthiness, operational release, hardware completion, target secure update/HSM, full P3–P7-to-C SIL, HIL/Iron Bird/flight execution, penetration test, or regulatory approval is claimed.
 
-Stage 2 / Project 02 is an unarmed civil/industrial marker robot baseline. It excludes mines, explosives, incendiaries, pyrotechnic actuators, hidden or injury-causing metal pieces, camouflage/stealth/covert placement, weapons, effectors, targeting/engagement functions, autonomous placement without human approval, destructive anti-tamper, and any second release path. The payload is restricted to visible, recoverable, non-hazardous marker stakes and sensor nodes released only through the single fail-closed gate in ADR-0002. P0/P1 status is `REQUIREMENTS_BASELINE_COMPLETE`; P2–P12 are planned. No CAD/STL, firmware, simulation, HIL, environmental, EMC, drop, payload-release, endurance, or field evidence exists yet, and no certification, qualification, MIL-STD compliance, or production readiness is claimed.
+Stage 2 / Project 02 is an unarmed civil/industrial marker robot baseline. It excludes mines, explosives, incendiaries, pyrotechnic actuators, hidden or injury-causing metal pieces, camouflage/stealth/covert placement, weapons, effectors, targeting/engagement functions, autonomous placement without human approval, destructive anti-tamper, and any second release path. The payload is restricted to visible, recoverable, non-hazardous marker stakes and sensor nodes released only through the single fail-closed gate in ADR-0002. The P0–P12 host-reference baseline is complete; bench, HIL, environmental, EMC, drop, payload-release, endurance and field execution remain external actions, and no certification, qualification, MIL-STD compliance, or production readiness is claimed.
 Stage 2 / Project 03 is an unarmed civil/industrial crewed aircraft baseline. It excludes weapons, effectors, munitions, warheads, explosives, incendiaries, pyrotechnic actuators, targeting/engagement, combat coordination, covert placement, autonomous release without crew approval, destructive anti-tamper and any second release path. Payload release is limited to non-hazardous civil payloads through the single fail-closed gate with physical safe/arm and crew two-step approval (ADR-0002). No airworthiness, certification, compliance or operational-release claim is made.
+
+Stage 2 / Project 04 is an unarmed civil/industrial AUV baseline. It excludes weapons, effectors, munitions, warheads, explosives, incendiaries, pyrotechnic devices, targeting/engagement functions and covert placement. A dry-hull leak, over-depth or power fault drives a safe reaction (thrusters to a safe state, payload locked, independent ascent), and the single payload path remains under crew authority (ADR-0001/ADR-0002). No pressure-chamber, pool, sea-trial, EMC, battery-abuse, HIL or certification evidence exists, and no airworthiness, seaworthiness or operational-release claim is made.
+
+Stage 2 / Project 05 is a civil/unarmed USV baseline. It excludes weapons, effectors, munitions, warheads, explosives, incendiaries, pyrotechnic devices, targeting/engagement functions and covert placement. Payload release is limited to the single fail-closed gate under crew authority; the swarm has no release authority, and every directive is validated against geofence, energy, draft/grounding, payload state and expiry before execution. No hull, sea-trial, class, EMC or battery-abuse evidence exists, and no seaworthiness, certification or operational-release claim is made.
 
 ---
 
@@ -224,7 +249,13 @@ embedded-autonomy-systems/
 │   │   ├── tests/                   # Core, scenario, simulation, runtime, property tests
 │   │   ├── pyproject.toml
 │   │   └── README.md
-├── stage-2/                     # integrated vehicle programs (see stage-2/README.md)
+├── stage-2/                     # five integrated vehicle programs + shared swarm core (see stage-2/README.md)
+│   ├── 01-autonomous-aircraft/
+│   ├── 02-biomimetic-marker-robot/
+│   ├── 03-crewed-swarm-aircraft/
+│   ├── 04-autonomous-underwater-vehicle/
+│   ├── 05-surface-vehicle/
+│   └── swarm-core/              # shared stage2.swarm.v1 interoperability package
 ├── docs/                        # Requirements, architecture, validation, risks, ADR, Pages site, mission simulator
 ├── .github/workflows/ci.yml     # Lint, type check, coverage tests, package builds
 ├── CITATION.cff                 # Citation metadata (also shown in GitHub "Cite this repository")
@@ -463,6 +494,21 @@ IMU-driver, flight-controller, network, or actuator/control interface; read the
 [bring-up and evidence-boundary checklist](stage-1/10-passive-attitude-integrity-monitor/docs/bringup_and_evidence_boundary.md)
 before considering any real attitude-channel or inertial source integration.
 
+### Stage 2 quick start
+
+Stage-2 projects are standalone baselines: enter the project directory and run its
+Makefile quality gates (host-reference only; see each project README for the exact
+evidence scope).
+
+```bash
+cd stage-2/01-autonomous-aircraft && make check   # lint + typecheck + validate + tests + C checks
+cd ../02-biomimetic-marker-robot && make check    # lint + typecheck + validate + regenerative checks + tests
+cd ../03-crewed-swarm-aircraft && make check      # lint + typecheck + validate + regenerative checks + tests
+cd ../04-autonomous-underwater-vehicle && make check  # validate + lint + typecheck + tests + host firmware checks
+cd ../05-surface-vehicle && make check            # validate + lint + typecheck + tests
+cd ../swarm-core && make check                    # scenario evidence + tests
+```
+
 ---
 
 ## Documentation
@@ -505,6 +551,13 @@ before considering any real attitude-channel or inertial source integration.
 - [Attitude-integrity monitor README](stage-1/10-passive-attitude-integrity-monitor/README.md) and
   [passive attitude bring-up and evidence-boundary checklist](stage-1/10-passive-attitude-integrity-monitor/docs/bringup_and_evidence_boundary.md)
 - [ArduCopter parameter set](stage-1/01-autonomous-ibvs-uav/config/cube_orange_plus_kamikaze.param)
+- [Stage 2 index](stage-2/README.md), [swarm ICD](stage-2/swarm-core/docs/swarm-icd.md) and
+  [swarm-core README](stage-2/swarm-core/README.md)
+- [Project 01 — Autonomous Hybrid VTOL Aircraft](stage-2/01-autonomous-aircraft/README.md)
+- [Project 02 — Autonomous Biomimetic Marker Robot](stage-2/02-biomimetic-marker-robot/README.md)
+- [Project 03 — Crewed Swarm Aircraft](stage-2/03-crewed-swarm-aircraft/README.md)
+- [Project 04 — Autonomous Underwater Vehicle](stage-2/04-autonomous-underwater-vehicle/README.md)
+- [Project 05 — Autonomous Surface Vehicle](stage-2/05-surface-vehicle/README.md)
 
 ---
 
@@ -535,12 +588,20 @@ CI runs the same checks on Python 3.10, 3.11, and 3.12, builds all ten distribut
 smoke-installs each wheel, and checks package metadata with `twine check`. Application
 dependencies are optional extras (`.[sim]`, `.[hardware]`) and are not needed for the core
 unit tests. Property-based tests use Hypothesis; coverage is enforced at 90% for each
-package. The current suite has 2091 tests (Project 01: 98, Project 02: 90, Project 03: 92,
-Project 04: 110, Project 05: 188, Project 06: 265, Project 07: 302, Project 08: 328,
+package. The current suite has 2099 tests (Project 01: 98, Project 02: 92, Project 03: 94,
+Project 04: 111, Project 05: 188, Project 06: 265, Project 07: 305, Project 08: 328,
 Project 09: 298, Project 10: 320), with 100.00% statement coverage for Project 01, 99.90%
 for Project 02, 99.76% for Project 03, 97.92% for Project 04, 99.11% for Project 05, 99.87%
-for Project 06, 98.84% for Project 07, 99.15% for Project 08, 99.33% for Project 09, and
+for Project 06, 98.90% for Project 07, 99.15% for Project 08, 99.33% for Project 09, and
 99.95% for Project 10.
+Stage 2 is gated per project: `stage-2-ci.yml` runs Project 01's P0–P12 baseline
+(lint, strict typecheck, validators, the full test suite including the C11 host build)
+plus per-phase evidence-regeneration jobs, while `stage-2-02-ci.yml` and
+`stage-2-03-ci.yml` run the Project 02 and 03 baselines (lint, strict typecheck, the
+full validator chain, deterministic regeneration checks and tests on Python
+3.10–3.12). Projects 04 and 05 and `swarm-core` are gated by their Makefile `check`
+targets (see the Stage 2 quick start above); they have no dedicated workflow yet.
+
 Mutation testing is configured for the
 safety-critical modules but is a manual review aid, not a CI gate; see the
 [validation plan](docs/validation_plan.md#21-mutation-testing).
