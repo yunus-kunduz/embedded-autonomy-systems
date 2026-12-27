@@ -2,7 +2,7 @@
 
 - **Baseline:** P6 (2026-12-18), revision P6-RevA
 - **Status:** Complete at host-simulation reference level — deterministic stdlib Python reference scenarios model the sensor suite, GNSS-denied pose-graph SLAM with loop closure, obstacle/person safety stops, terrain-adaptive gait and fail-closed placement-site verification. All 15 scenarios pass their thresholds; no bench, HIL, physics-engine, environmental, EMC or field evidence exists.
-- **Related:** [Sensor suite and models](perception/sensor_suite_and_models.md), [SLAM and localization report](localization/slam_and_localization_report.md), [Obstacle and person safety](autonomy/obstacle_and_person_safety.md), [Terrain-adaptive gait](autonomy/terrain_adaptive_gait.md), [Placement-site verification](autonomy/placement_site_verification.md), [Scenario matrix and limitations](simulation/scenario_matrix_and_limitations.md), [P6 exit checklist](verification/p6_exit_checklist.md), [P6 verification summary](../../12-results-and-evidence/p6/p6_verification_summary.md), [P6 traceability](data/p6_traceability.csv)
+- **Related:** [Sensor suite and models](perception/sensor_suite_and_models.md), [SLAM and localization report](localization/slam_and_localization_report.md), [Obstacle and person safety](autonomy/obstacle_and_person_safety.md), [Terrain-adaptive gait](autonomy/terrain_adaptive_gait.md), [Placement-site verification](autonomy/placement_site_verification.md), [Scenario matrix and limitations](simulation/scenario_matrix_and_limitations.md), [P6 exit checklist](verification/p6_exit_checklist.md), [P6 verification summary](../12-results-and-evidence/p6/p6_verification_summary.md), [P6 traceability](data/p6_traceability.csv)
 
 ## 1. Summary
 
@@ -14,7 +14,7 @@ Key computed results: in the mapped 20 m × 20 m GNSS-denied loop (rounded-recta
 
 ## 2. Scope boundary
 
-This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, test bypass or second release path is introduced. The SoC perception/autonomy service has **no electrical or software path** to the latch rail or cell drivers: it publishes advisory pose, velocity limit, site confidence, clearance and flags; the MCU may only accept or clamp that advice and remains responsible for all motion, interlock and release decisions.
+This phase preserves the civil/industrial scope fixed in [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, test bypass or second release path is introduced. The SoC perception/autonomy service has **no electrical or software path** to the latch rail or cell drivers: it publishes advisory pose, velocity limit, site confidence, clearance and flags; the MCU may only accept or clamp that advice and remains responsible for all motion, interlock and release decisions.
 
 ## 3. Deliverables
 
@@ -31,7 +31,7 @@ This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-pro
 | P6 plots | [`plots/localization_loop.svg`](plots/localization_loop.svg), [`plots/drift_and_closure.svg`](plots/drift_and_closure.svg), [`plots/gait_static_margin.svg`](plots/gait_static_margin.svg) | Deterministic SVG plots marked host simulation/reference |
 | P6 traceability | [`data/p6_traceability.csv`](data/p6_traceability.csv) | 14 artefact-to-requirement links mapped to P1 SYS/SWR/SAF IDs |
 | P6 exit checklist | [`verification/p6_exit_checklist.md`](verification/p6_exit_checklist.md) | Exit-criteria, deliverable, safety-boundary and open-action checks |
-| P6 evidence summary | [`../../12-results-and-evidence/p6/p6_verification_summary.md`](../../12-results-and-evidence/p6/p6_verification_summary.md) | Commands, numeric results, 18-test inventory, limitations and not-executed list |
+| P6 evidence summary | [`../../12-results-and-evidence/p6/p6_verification_summary.md`](../12-results-and-evidence/p6/p6_verification_summary.md) | Commands, numeric results, 18-test inventory, limitations and not-executed list |
 
 ## 4. Key results
 

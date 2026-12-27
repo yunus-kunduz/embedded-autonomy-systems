@@ -3,11 +3,11 @@
 - **Status:** Complete — 2026-12-18 (analytical/host-reference baseline; CDR input ready; open actions OA-01, OA-02, OA-04…OA-08 tracked)
 - **Purpose:** Hexapod kinematics and gait reference model; static-stability and structural analysis; tolerance stack; BOM; CAD-as-code (Python stdlib) and generated STL files for 3D-printed parts; print profiles; metal manufacturing drawings/specifications (7075-T6 CNC, carbon tube, fasteners, bearings); marker/dispenser detail design; DFM/DFA review; CDR input.
 - **Exit criterion:** Kinematics/gait simulation pass; structural margins reported; CAD/STL outputs reproducible and mesh-valid; metal/plastic process tree complete; payload retention/release analysis reported.
-- **Gate result:** **P3 self-assessed PASS for CDR input** (host analytical models and generated CAD/STL inspection only; no FEA software, slicer, prototype, bench, environmental, EMC, drop, or field evidence). See [CDR input checklist](cdr_input/cdr_checklist.md) and [P3 verification summary](../../12-results-and-evidence/p3/p3_verification_summary.md).
+- **Gate result:** **P3 self-assessed PASS for CDR input** (host analytical models and generated CAD/STL inspection only; no FEA software, slicer, prototype, bench, environmental, EMC, drop, or field evidence). See [CDR input checklist](cdr_input/cdr_checklist.md) and [P3 verification summary](../12-results-and-evidence/p3/p3_verification_summary.md).
 
 ## Scope boundary
 
-This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, or second release path is introduced in the mechanical design. The payload remains visible, recoverable, blunt, non-hazardous, and hand-tool removable; it uses bounded springs (≤ 0.05 J stored energy per marker) and a normally-closed latch with a single bounded release pulse.
+This phase preserves the civil/industrial scope fixed in [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, or second release path is introduced in the mechanical design. The payload remains visible, recoverable, blunt, non-hazardous, and hand-tool removable; it uses bounded springs (≤ 0.05 J stored energy per marker) and a normally-closed latch with a single bounded release pulse.
 
 ## Deliverables
 
@@ -30,7 +30,7 @@ This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-pro
 | Payload retention/release report | [`payload/payload_retention_release_report.md`](payload/payload_retention_release_report.md) | Retention shock SF 13.5, vibration SF 73, actuator margin 0.40 N, stored energy 0.05 J, inverted exit 0.27 m/s in 0.19 s, recoil 0.023 m/s |
 | P3 traceability | [`data/p3_traceability.csv`](data/p3_traceability.csv) | 11 P3 artefact-to-requirement links with verification method and evidence level |
 | CDR input checklist | [`cdr_input/cdr_checklist.md`](cdr_input/cdr_checklist.md) | 14 deliverable checks PASS/partial with explicit open actions; 8 safety-boundary checks |
-| P3 evidence summary | [`../../12-results-and-evidence/p3/p3_verification_summary.md`](../../12-results-and-evidence/p3/p3_verification_summary.md) | Commands, numeric results, test inventory, limitations |
+| P3 evidence summary | [`../../12-results-and-evidence/p3/p3_verification_summary.md`](../12-results-and-evidence/p3/p3_verification_summary.md) | Commands, numeric results, test inventory, limitations |
 
 ## Reproduce
 

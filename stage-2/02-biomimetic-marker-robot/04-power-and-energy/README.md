@@ -2,7 +2,7 @@
 
 - **Baseline:** P4 (2026-12-18)
 - **Status:** Complete — host analytical reference baseline; no bench, UN 38.3/IEC 62133, environmental chamber, EMC, or field test executed. CDR input with open actions OA-01/OA-02/OA-04/OA-07/OA-08 carried forward.
-- **Related:** [Power and energy report](power_energy_report.md), [Battery and BMS design](battery_bms/battery_bms_design.md), [BMS state machine](battery_bms/bms_state_machine.md), [Mission energy report](mission_energy/mission_energy_report.md), [Thermal report](thermal/thermal_analysis_report.md), [Charging, connectors and wiring](electrical/charging_connectors_wiring.md), [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md), [P4 CDR checklist](cdr_input/p4_cdr_checklist.md), [P4 verification summary](../../12-results-and-evidence/p4/p4_verification_summary.md)
+- **Related:** [Power and energy report](power_energy_report.md), [Battery and BMS design](battery_bms/battery_bms_design.md), [BMS state machine](battery_bms/bms_state_machine.md), [Mission energy report](mission_energy/mission_energy_report.md), [Thermal report](thermal/thermal_analysis_report.md), [Charging, connectors and wiring](electrical/charging_connectors_wiring.md), [ECR-0001](../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md), [P4 CDR checklist](cdr_input/p4_cdr_checklist.md), [P4 verification summary](../12-results-and-evidence/p4/p4_verification_summary.md)
 
 ## 1. Summary
 
@@ -10,11 +10,11 @@ P4 closes the P2 preliminary power, energy, BMS and thermal allocations at host 
 
 The detailed load budget refines the P2 placeholder modes to standby 0.10 W, idle 15 W, eco 24 W, nominal 36 W, high 55 W and placement 45 W (pack-side allocations). BMS continuous/peak margins are **41.1 % / 135.2 %** against the worst-case 10.63 A peak allocation (216 W motor envelope plus 20 W avionics at 22.2 V). The sensor-node ER14505-class primary cell uses **0.321 Wh** over 30 days against 4.838 Wh derated usable energy (6.6 %).
 
-The thermal lumped model confirms that at +55 °C ambient the sealed enclosure cannot hold the battery below +55 °C: predicted battery temperature is **57.36 °C in eco**, **58.09 °C in nominal**, and **59.29 °C in high** (high mode is prohibited above 50 °C ambient). The design therefore uses a **60 °C cell discharge cutoff with warning at 55 °C and derating from 50 °C**, formalised as proposed [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md); the SRS baseline is unchanged until that ECR is approved. Charging remains inhibited outside 0–45 °C. At −20 °C, a 10 W battery heater with an insulated bay preheats the pack to −5 °C in **9.5 min** using **1.59 Wh** (from the charger before the mission; pack-powered preheat is CONOPS-limited).
+The thermal lumped model confirms that at +55 °C ambient the sealed enclosure cannot hold the battery below +55 °C: predicted battery temperature is **57.36 °C in eco**, **58.09 °C in nominal**, and **59.29 °C in high** (high mode is prohibited above 50 °C ambient). The design therefore uses a **60 °C cell discharge cutoff with warning at 55 °C and derating from 50 °C**, formalised as proposed [ECR-0001](../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md); the SRS baseline is unchanged until that ECR is approved. Charging remains inhibited outside 0–45 °C. At −20 °C, a 10 W battery heater with an insulated bay preheats the pack to −5 °C in **9.5 min** using **1.59 Wh** (from the charger before the mission; pack-powered preheat is CONOPS-limited).
 
 ## 2. Scope boundary
 
-This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, or second release path is introduced. P4 adds no payload actuation path: the BMS can only inhibit arming, motion and placement through health flags; payload latches remain closed on power loss and are controlled only by the P2/P3 single placement gate.
+This phase preserves the civil/industrial scope fixed in [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, or second release path is introduced. P4 adds no payload actuation path: the BMS can only inhibit arming, motion and placement through health flags; payload latches remain closed on power loss and are controlled only by the P2/P3 single placement gate.
 
 ## 3. Deliverables
 
@@ -29,10 +29,10 @@ This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-pro
 | P4 analysis reference model | [`analysis/run_p4_analysis.py`](analysis/run_p4_analysis.py) | Python stdlib; regenerates results JSON and all P4 CSVs; inputs hashed |
 | P4 analysis results | [`data/p4_analysis_results.json`](data/p4_analysis_results.json) | Machine-readable battery, load, mission, standby, thermal, BMS, wiring and scenario results |
 | Design parameters | [`data/power_parameters.json`](data/power_parameters.json) | Source-of-truth P4 electrical, thermal, BMS and wiring inputs (schema 1.0) |
-| Thermal clarification | [`../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md`](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md) | Proposed discharge limit 60 °C cell / warning 55 °C / derate 50 °C / high mode prohibited above 50 °C ambient; pending approval |
+| Thermal clarification | [`../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md`](../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md) | Proposed discharge limit 60 °C cell / warning 55 °C / derate 50 °C / high mode prohibited above 50 °C ambient; pending approval |
 | P4 traceability | [`data/p4_traceability.csv`](data/p4_traceability.csv) | 12 P4 artefact-to-requirement links |
 | P4 CDR checklist | [`cdr_input/p4_cdr_checklist.md`](cdr_input/p4_cdr_checklist.md) | Exit-criteria, deliverable, safety-boundary and open-action checks |
-| P4 evidence summary | [`../../12-results-and-evidence/p4/p4_verification_summary.md`](../../12-results-and-evidence/p4/p4_verification_summary.md) | Commands, numeric results, test inventory, limitations |
+| P4 evidence summary | [`../../12-results-and-evidence/p4/p4_verification_summary.md`](../12-results-and-evidence/p4/p4_verification_summary.md) | Commands, numeric results, test inventory, limitations |
 
 ## 4. Key results
 

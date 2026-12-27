@@ -138,9 +138,9 @@
     ],
     "traceability_rows": 20,
     "artifact_index_entries": 260,
-    "artifact_index_total_bytes": 4131443,
-    "artifact_index_digest_sha256": "370f776bc4c8757cfcff6e601d436dda5a6407acbba7e066427ef1deb070b8a3",
-    "manifest_sha256": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a",
+    "artifact_index_total_bytes": 4131275,
+    "artifact_index_digest_sha256": "ec9c290f100b4205abbb7cfcedbebc2e1fd5bc492908362274a5b0057eaa06a1",
+    "manifest_sha256": "bd1c41c92c56a2513a02faaae1e7c2170f7a1491be713698fc553eca837c29bc",
     "boundary_pass": true,
     "boundary_checks_passed": 10,
     "boundary_checks_total": 10,
@@ -3810,7 +3810,7 @@
         "status": "PASS_WITH_LIMITATION",
         "blocking_for_operational_release": "false",
         "evidence_summary": "release/p10_release_manifest.json; data/p10_artifact_index.csv",
-        "computed_result": "artifact_index_entries=260; total_bytes=4131443; phase_digests=10; index_digest=370f776bc4c8757c...; manifest_sha256=d4efb8b84b0a6e47...",
+        "computed_result": "artifact_index_entries=260; total_bytes=4131275; phase_digests=10; index_digest=ec9c290f100b4205...; manifest_sha256=bd1c41c92c56a251...",
         "limitation": "Index covers P0-P9 phase artifacts only; P10 package, top-level docs and toolchain are outside the index.",
         "owner": "Configuration Management + Systems",
         "open_actions": "OA-20; OA-22",
@@ -4306,7 +4306,7 @@
   "artifact_index": {
     "summary": {
       "entries": 260,
-      "total_bytes": 4131443,
+      "total_bytes": 4131275,
       "by_phase": {
         "00-program-management": 11,
         "01-requirements": 7,
@@ -4351,47 +4351,47 @@
         {
           "phase": "03-mechanical-design-and-manufacturing",
           "entries": 51,
-          "total_bytes": 687063,
-          "digest_sha256": "6178c861cc100da96b0d66aaedb93828f04419c65b808d4bc8adf77e4bc717f7"
+          "total_bytes": 687003,
+          "digest_sha256": "364c397345f50bfceecb059b72446c819c7b770028bf2e762bf5018e55beec59"
         },
         {
           "phase": "04-power-and-energy",
           "entries": 18,
-          "total_bytes": 166779,
-          "digest_sha256": "2e88b57082561e589a5c8d9975e69c29367d35b2f479d64afc17e7a9f6305ae2"
+          "total_bytes": 166734,
+          "digest_sha256": "5c2d2d2e80e05250fac23f005f5ea762b2fe9d4abb37624ab42fd7c90ac5f660"
         },
         {
           "phase": "05-embedded-control-and-avionics",
           "entries": 63,
-          "total_bytes": 508875,
-          "digest_sha256": "49ffd824447b5c52543fdee5f9f9edb0bbdc08c0cfdc90b522e126940498a928"
+          "total_bytes": 508860,
+          "digest_sha256": "040cc268090751efbfdbc2646a0599966d182441a50c619a3e108be4d305a20d"
         },
         {
           "phase": "06-perception-and-autonomy",
           "entries": 20,
-          "total_bytes": 220579,
-          "digest_sha256": "966bc33e45f29b9e9faebd4e749ebbd17282eb7a78f10c57decb8e3a4f1a7f52"
+          "total_bytes": 220567,
+          "digest_sha256": "7eb82773b8fe14e5de4b52e2d0f930765aefdf7d385220c7ed6ef00cd4855644"
         },
         {
           "phase": "07-mission-comms-and-hmi",
           "entries": 21,
-          "total_bytes": 258758,
-          "digest_sha256": "0ff48a2c58485c957efbea66f8f4a301548e63708494cb473223544e0f20de24"
+          "total_bytes": 258746,
+          "digest_sha256": "f07e354320dab1ad4e92d7eaed2e0c019bfaeb7a409189d6a8e407d5337c0fd5"
         },
         {
           "phase": "08-payload-and-cyber-security",
           "entries": 27,
-          "total_bytes": 728499,
-          "digest_sha256": "15257c16949b88945850d0852be1fb4c4578a0813626d2312cbac60a0107de9c"
+          "total_bytes": 728487,
+          "digest_sha256": "90c3847d61b9c9ca2aeab0e3694bd1bc45ed27e478f066d174eca24594e41bd2"
         },
         {
           "phase": "09-verification-and-validation",
           "entries": 23,
-          "total_bytes": 994329,
-          "digest_sha256": "f1913f179830c6997f24ca6166de63e22a3a457692fc6e5533d06c7f80479c13"
+          "total_bytes": 994317,
+          "digest_sha256": "b4566656184b9353fec577533edb7796dd13df8c142f58de4d692d48d556c7c5"
         }
       ],
-      "index_digest_sha256": "370f776bc4c8757cfcff6e601d436dda5a6407acbba7e066427ef1deb070b8a3",
+      "index_digest_sha256": "ec9c290f100b4205abbb7cfcedbebc2e1fd5bc492908362274a5b0057eaa06a1",
       "hash_algorithm": "SHA-256",
       "phases": [
         "00-program-management",
@@ -4689,8 +4689,8 @@
         "phase": "03-mechanical-design-and-manufacturing",
         "path": "03-mechanical-design-and-manufacturing/README.md",
         "extension": ".md",
-        "size_bytes": 10813,
-        "sha256": "244683607b824a3c22f65130c42ecba4f6a27712ca19015c792b15baf0c86608"
+        "size_bytes": 10801,
+        "sha256": "323f73c7e6687d7b57dc7f2ba6ebb98d209cc57b1e9232870dd74d6dcb8f268f"
       },
       {
         "phase": "03-mechanical-design-and-manufacturing",
@@ -5018,8 +5018,8 @@
         "phase": "03-mechanical-design-and-manufacturing",
         "path": "03-mechanical-design-and-manufacturing/mechanical_design_report.md",
         "extension": ".md",
-        "size_bytes": 17934,
-        "sha256": "bf14e678c13637f8497d86f952fcd7b20f2102e8ef9b60d150f0857e86ebcdae"
+        "size_bytes": 17886,
+        "sha256": "0ebf2310d2d79be26ec65fbc74f7c91c9c1f9b74d8685416d7e5321afcb2abda"
       },
       {
         "phase": "03-mechanical-design-and-manufacturing",
@@ -5046,8 +5046,8 @@
         "phase": "04-power-and-energy",
         "path": "04-power-and-energy/README.md",
         "extension": ".md",
-        "size_bytes": 10832,
-        "sha256": "40c3da7ca03eb92565bdd7e8f32d7e40190df25febd5236076989068e65f1b9b"
+        "size_bytes": 10811,
+        "sha256": "148cb40a19ce7c4c61d833f5b985420130321d5cc1b985039f6291f3bb2370b0"
       },
       {
         "phase": "04-power-and-energy",
@@ -5060,8 +5060,8 @@
         "phase": "04-power-and-energy",
         "path": "04-power-and-energy/battery_bms/battery_bms_design.md",
         "extension": ".md",
-        "size_bytes": 8455,
-        "sha256": "152fddc90da19fd459014420854f2c640d712798a39082c2e675caf6a54adecb"
+        "size_bytes": 8449,
+        "sha256": "39e473dfd70071f62e08a6f8421edf1f03aa086f72f702f881aae6241830d169"
       },
       {
         "phase": "04-power-and-energy",
@@ -5074,8 +5074,8 @@
         "phase": "04-power-and-energy",
         "path": "04-power-and-energy/cdr_input/p4_cdr_checklist.md",
         "extension": ".md",
-        "size_bytes": 4816,
-        "sha256": "94b8697326aa3c76057800116dabd7edb8404daeb7d4d0ccff7b8443eb16fbf0"
+        "size_bytes": 4810,
+        "sha256": "083c9c1866dc6282087bc56fd5cab67d7fa55fe07942cc99ca0b6bd49c1f3779"
       },
       {
         "phase": "04-power-and-energy",
@@ -5158,22 +5158,22 @@
         "phase": "04-power-and-energy",
         "path": "04-power-and-energy/power_energy_report.md",
         "extension": ".md",
-        "size_bytes": 11022,
-        "sha256": "6e888b068902cee3586d08d6366841e0298d0f0723015d4725062057e21e09d3"
+        "size_bytes": 11016,
+        "sha256": "2db28f5fe217fe9c1c297528e7eaeebb3362f86e41a8916f308e2adc8ae95e9b"
       },
       {
         "phase": "04-power-and-energy",
         "path": "04-power-and-energy/thermal/thermal_analysis_report.md",
         "extension": ".md",
-        "size_bytes": 8015,
-        "sha256": "071cda1359b2c7bfdbc8324a634e116a69e29ddcffb417e9f0af883e1102d709"
+        "size_bytes": 8009,
+        "sha256": "8be536542e62942629b1c389afe9b69fd64d7cbd76be33e0242341858b7b8bfd"
       },
       {
         "phase": "05-embedded-control-and-avionics",
         "path": "05-embedded-control-and-avionics/README.md",
         "extension": ".md",
-        "size_bytes": 12354,
-        "sha256": "871763a4b06b40542591b5be6d396d2090b139fc35f952e3269bee0d4435a305"
+        "size_bytes": 12342,
+        "sha256": "efe3542efa8fa87d101d381dab07be7086fa058bde964e64a96af8b77fd2674a"
       },
       {
         "phase": "05-embedded-control-and-avionics",
@@ -5221,8 +5221,8 @@
         "phase": "05-embedded-control-and-avionics",
         "path": "05-embedded-control-and-avionics/cdr_input/p5_cdr_checklist.md",
         "extension": ".md",
-        "size_bytes": 8513,
-        "sha256": "0f8734ea9d24b585bbe7611f27f687b98183193c96372535e6889f21aa391da0"
+        "size_bytes": 8510,
+        "sha256": "0a3c6a560a30826b5499b3019f3d878bf6968eea9a8429251224a2dcf4fe8c13"
       },
       {
         "phase": "05-embedded-control-and-avionics",
@@ -5613,8 +5613,8 @@
         "phase": "06-perception-and-autonomy",
         "path": "06-perception-and-autonomy/README.md",
         "extension": ".md",
-        "size_bytes": 13483,
-        "sha256": "157f3c8c2dd484a086b8a038d21eae5a7c8ffd1fed6d4d5f7f2d1396c20a1529"
+        "size_bytes": 13471,
+        "sha256": "57e7b83a7356938e715d2af34b4ab283bb52eb1fe4fbd03054bed0deb7820c60"
       },
       {
         "phase": "06-perception-and-autonomy",
@@ -5753,8 +5753,8 @@
         "phase": "07-mission-comms-and-hmi",
         "path": "07-mission-comms-and-hmi/README.md",
         "extension": ".md",
-        "size_bytes": 15013,
-        "sha256": "4a963deafd1bd22622f0e7c4ee0f3b86abc38f666257407af2573f55ea1baca9"
+        "size_bytes": 15001,
+        "sha256": "63294660748fb4ad2f3a2d658a7174bf4c74f0ccceed15b5d859afe17f8c8841"
       },
       {
         "phase": "07-mission-comms-and-hmi",
@@ -5900,8 +5900,8 @@
         "phase": "08-payload-and-cyber-security",
         "path": "08-payload-and-cyber-security/README.md",
         "extension": ".md",
-        "size_bytes": 20816,
-        "sha256": "0421aea12e6801f3b54dc4ac63326ad8f0e488a4a23adaa601bb0f7bc0d1b6c9"
+        "size_bytes": 20804,
+        "sha256": "e0c7d175c4d0ae1dda4ebdfe3d7e0d1d453f1e6c1ea2c1a6e9b5edd83fc63cb7"
       },
       {
         "phase": "08-payload-and-cyber-security",
@@ -6089,8 +6089,8 @@
         "phase": "09-verification-and-validation",
         "path": "09-verification-and-validation/README.md",
         "extension": ".md",
-        "size_bytes": 19218,
-        "sha256": "e5d5597f44ce07d6c2c4bc4ac56c9e3fff315ec6383f6d1a222cc3ce81a87f15"
+        "size_bytes": 19206,
+        "sha256": "c10121d65c0b895b381e6b04941e81cbf2eee0fb5b8480954ca7e880958a99df"
       },
       {
         "phase": "09-verification-and-validation",
@@ -6257,7 +6257,7 @@
   },
   "release_manifest": {
     "path": "release/p10_release_manifest.json",
-    "sha256": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a",
+    "sha256": "bd1c41c92c56a2513a02faaae1e7c2170f7a1491be713698fc553eca837c29bc",
     "summary": {
       "fmea_modes": 23,
       "fmea_initial_critical": 4,

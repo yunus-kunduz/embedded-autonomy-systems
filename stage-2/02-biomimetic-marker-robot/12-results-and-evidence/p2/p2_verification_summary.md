@@ -21,7 +21,7 @@ Run from `stage-2/02-biomimetic-marker-robot/` on system Python 3.12.3 (stdlib v
 | Type check | `mypy --strict 11-configuration-and-toolchain/scripts 11-configuration-and-toolchain/tests` via Project 01 venv | PASS — `Success: no issues found in 8 source files` |
 | Full local check | `make PYTHON=../01-autonomous-aircraft/.venv/bin/python RUFF=../01-autonomous-aircraft/.venv/bin/ruff MYPY=../01-autonomous-aircraft/.venv/bin/mypy check` | PASS (exit 0); the run regenerated the toolchain probe report under the venv interpreter (`required=PASS`, `optional_missing=24`), while the committed P0 probe report remains the system-interpreter report (`/usr/bin/python3`, `optional_missing=27`); both are honest for their interpreter |
 
-The CI workflow [`.github/workflows/stage-2-02-ci.yml`](../../../.github/workflows/stage-2-02-ci.yml) runs `make lint`, `make typecheck`, `make validate` (all three validators), `make check-toolchain`, and `make test` on Python 3.10, 3.11, and 3.12, plus a Python 3.12 boundary-audit job that runs the three validators and checks the excluded-scope statements.
+The CI workflow [`.github/workflows/stage-2-02-ci.yml`](../../../../.github/workflows/stage-2-02-ci.yml) runs `make lint`, `make typecheck`, `make validate` (all three validators), `make check-toolchain`, and `make test` on Python 3.10, 3.11, and 3.12, plus a Python 3.12 boundary-audit job that runs the three validators and checks the excluded-scope statements.
 
 ## 2. What the architecture validator checks
 

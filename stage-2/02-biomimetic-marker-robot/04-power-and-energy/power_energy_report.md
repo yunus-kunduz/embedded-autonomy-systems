@@ -3,7 +3,7 @@
 - **Baseline:** P4 (2026-12-18)
 - **Status:** Host analytical reference baseline; no bench, chamber, UN 38.3/IEC 62133, EMC, HIL or field test executed
 - **Machine-readable companion:** [`data/p4_analysis_results.json`](data/p4_analysis_results.json), [`data/power_budget.csv`](data/power_budget.csv), [`data/mission_profiles.csv`](data/mission_profiles.csv), [`data/thermal_nodes.csv`](data/thermal_nodes.csv), [`data/bms_protection_matrix.csv`](data/bms_protection_matrix.csv), [`data/wiring_schedule.csv`](data/wiring_schedule.csv)
-- **Related:** [Battery/BMS design](battery_bms/battery_bms_design.md), [Mission energy](mission_energy/mission_energy_report.md), [Thermal](thermal/thermal_analysis_report.md), [Wiring](electrical/charging_connectors_wiring.md), [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
+- **Related:** [Battery/BMS design](battery_bms/battery_bms_design.md), [Mission energy](mission_energy/mission_energy_report.md), [Thermal](thermal/thermal_analysis_report.md), [Wiring](electrical/charging_connectors_wiring.md), [ECR-0001](../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
 
 ## 1. Summary
 
@@ -11,7 +11,7 @@ P4 converts the P2 preliminary budgets into an executable power, energy, BMS and
 
 The refined load budget reduces the P2 placeholder modes to standby 0.10 W, idle 15 W, eco 24 W, nominal 36 W, high 55 W and placement 45 W. The worst-case peak current allocation (216 W motors plus 20 W avionics at 22.2 V) is 10.63 A, leaving 41.1 % margin to the 15 A BMS continuous limit and 135.2 % to the 25 A peak limit.
 
-The thermal model resolves the P2 hot-ambient issue only through a proposed requirement clarification: at +55 °C ambient the battery reaches 57.36 °C in eco and 58.09 °C in nominal, so a 60 °C cell discharge cutoff (warning 55 °C, derate 50 °C, high mode prohibited above 50 °C ambient) is required. [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md) records the proposal; it is **not approved** and no SRS baseline change is made in P4. At −20 °C a 10 W heater preheats the insulated pack to −5 °C in 9.5 min (1.59 Wh), after which 3.0 W maintains the bay.
+The thermal model resolves the P2 hot-ambient issue only through a proposed requirement clarification: at +55 °C ambient the battery reaches 57.36 °C in eco and 58.09 °C in nominal, so a 60 °C cell discharge cutoff (warning 55 °C, derate 50 °C, high mode prohibited above 50 °C ambient) is required. [ECR-0001](../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md) records the proposal; it is **not approved** and no SRS baseline change is made in P4. At −20 °C a 10 W heater preheats the insulated pack to −5 °C in 9.5 min (1.59 Wh), after which 3.0 W maintains the bay.
 
 ## 2. Architecture
 

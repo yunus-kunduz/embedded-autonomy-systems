@@ -3,7 +3,7 @@
 - **Baseline:** P4 (2026-12-18)
 - **Status:** Host lumped-parameter analytical model; no CFD, detailed 3-D thermal network, thermal chamber, solar-load or hardware measurement executed
 - **Machine-readable:** [`../data/thermal_nodes.csv`](../data/thermal_nodes.csv), [`../data/p4_analysis_results.json`](../data/p4_analysis_results.json)
-- **Related:** [Power and energy report](../power_energy_report.md), [Battery and BMS design](../battery_bms/battery_bms_design.md), [ECR-0001](../../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
+- **Related:** [Power and energy report](../power_energy_report.md), [Battery and BMS design](../battery_bms/battery_bms_design.md), [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
 
 ## 1. Model and assumptions
 
@@ -59,7 +59,7 @@ At +55 °C ambient, eco and nominal modes keep the battery at 57.36 °C and 58.0
 
 The P2 open action OA-01 identified the conflict between SYS-ENV-001 (+55 °C ambient operation) and SYS-PWR-003 (discharge inhibited outside −20 to +55 °C if interpreted as cell temperature). P4 confirms that a sealed 2 kg enclosure with no active cooling cannot hold the battery below +55 °C at +55 °C ambient: even eco mode gives 57.36 °C.
 
-The proposed resolution, recorded in [ECR-0001](../../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md), is:
+The proposed resolution, recorded in [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md), is:
 
 - BMS discharge permitted from −20 to **+60 °C cell temperature**;
 - warning at **+55 °C**; continuous current derating from **+50 °C**;

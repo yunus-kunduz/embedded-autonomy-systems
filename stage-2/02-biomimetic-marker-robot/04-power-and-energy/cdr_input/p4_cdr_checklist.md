@@ -2,7 +2,7 @@
 
 - **Baseline:** P4 (2026-12-18)
 - **Status:** Self-assessed PASS for CDR input at host analytical level; no bench, chamber, UN 38.3/IEC 62133, EMC, HIL or field evidence
-- **Related:** [P4 README](../README.md), [P4 verification summary](../../../12-results-and-evidence/p4/p4_verification_summary.md), [ECR-0001](../../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
+- **Related:** [P4 README](../README.md), [P4 verification summary](../../12-results-and-evidence/p4/p4_verification_summary.md), [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
 
 ## 1. Exit criteria
 

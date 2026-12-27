@@ -7,7 +7,7 @@
   "hashes": {
     "parameters": {
       "path": "14-external-validation-readiness/data/p12_parameters.json",
-      "sha256": "ece0dbf38171c7c591847b06534f3abe1bab25b3b42b3b16b91edc47e59e7c68"
+      "sha256": "035cad8d4853845b5152c050ae7a4941a87bcadbbbbeb72726afd45710632cc3"
     },
     "catalog": {
       "path": "14-external-validation-readiness/data/p12_action_catalog.json",
@@ -48,7 +48,7 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
-        "sha256": "5d96b3eb25ab94192237b20577c9e33eed59e56202d7076495b4161451364ede"
+        "sha256": "659aadaf2cff93fc64c7a8b6d8c086692cd7326527cb13159c34b09408b1f1c1"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_risk_escalation.csv",
@@ -64,7 +64,7 @@
       },
       {
         "path": "13-assurance-hardening/data/p11_analysis_results.json",
-        "sha256": "ff037bd9948af6f8fdd7a90cd9ae4758dbfede58fead560a94aaf870eb5d8930"
+        "sha256": "9963c4c255049a0c6f41f05752f5f41980547deb20a2660bbd5f73d2896a1826"
       },
       {
         "path": "13-assurance-hardening/data/p11_boundary_scan.json",
@@ -72,7 +72,7 @@
       },
       {
         "path": "13-assurance-hardening/release/p11_release_manifest.json",
-        "sha256": "0970517877902cde201eff2f43a4fa83dcc5742d4d9136a4cca217d88655fb01"
+        "sha256": "ce9166a93f5517e0c5ead00d70331243787a118b44c1e7ff337ad43cef3c2508"
       },
       {
         "path": "14-external-validation-readiness/analysis/run_p12_analysis.py",
@@ -84,7 +84,7 @@
       },
       {
         "path": "14-external-validation-readiness/data/p12_parameters.json",
-        "sha256": "ece0dbf38171c7c591847b06534f3abe1bab25b3b42b3b16b91edc47e59e7c68"
+        "sha256": "035cad8d4853845b5152c050ae7a4941a87bcadbbbbeb72726afd45710632cc3"
       }
     ],
     "outputs": [
@@ -122,15 +122,15 @@
       },
       {
         "path": "14-external-validation-readiness/data/p12_artifact_index.csv",
-        "sha256": "3cf1f50857dceacffb98df9ad3fc3650a9480e30480ecf4e5add3927a2b2aece"
+        "sha256": "dafc59096a111a35cf0c2f88dfaa8fda23cd75498d65b42da9bfd158c7cf4d3f"
       },
       {
         "path": "14-external-validation-readiness/release/p12_release_manifest.json",
-        "sha256": "377d25801e84ea55959c4cf667ecef096535ed6251faac9aad2eeb99f0e90456"
+        "sha256": "495c31faef111cb5e0a65a276c8448a7c9a56767b59dc534512fe35b84884f8d"
       },
       {
         "path": "14-external-validation-readiness/verification/p12_external_validation_report.md",
-        "sha256": "bc4505a63edff52019ef239482fd2a06e35c6145d8f12620052f2e500ae5ec98"
+        "sha256": "fc83e2c098c6df13be3545b345cab953ea9c5578d7201d0a6b0e389b23280808"
       },
       {
         "path": "14-external-validation-readiness/readiness/p12_readiness_report.md",
@@ -150,11 +150,11 @@
       },
       {
         "path": "12-results-and-evidence/p12/p12_external_validation_summary.md",
-        "sha256": "b05a5f730a156dae3348f5354f288c08288c41fb4e0cd5f6e13754543a5d20a8"
+        "sha256": "a957abd5a3561adef14d9f64518c2fec9884686c6452142c80248b3a5dfd1d1b"
       },
       {
         "path": "14-external-validation-readiness/data/p12_analysis_results.json",
-        "sha256": "c83000acb9edf254d31d9c3615865b13a704ce39b2abb07617a5606b943f95e2"
+        "sha256": "e63896b12b843c1198ddd068f642492b9ec95ef3c43c80cd3782125bab880edc"
       }
     ]
   },

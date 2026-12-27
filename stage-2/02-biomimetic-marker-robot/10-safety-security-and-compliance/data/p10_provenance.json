@@ -106,11 +106,11 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_release_checklist.csv",
-        "sha256": "5d96b3eb25ab94192237b20577c9e33eed59e56202d7076495b4161451364ede"
+        "sha256": "659aadaf2cff93fc64c7a8b6d8c086692cd7326527cb13159c34b09408b1f1c1"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_artifact_index.csv",
-        "sha256": "6c473ead193a6e33101e13ac0b2a880fb9325cd96f88e4ef8f6618adfc99cdfc"
+        "sha256": "ee6ab9744d977964edf76c7151d18cb78da5531f9160a8ad94d4b0dfdb6ce6e9"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_traceability.csv",
@@ -122,7 +122,7 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
-        "sha256": "65a2a7ed688ab9b951f913c2ec51f5e4f32fe17945c825ab82227af37d203e1b"
+        "sha256": "36f4e7cf430197151ea27152c7b9cc0f66547136c9097507653f5ef33416d1b2"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
@@ -154,19 +154,19 @@
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_checklist.md",
-        "sha256": "34f51dd9b35c93b7e89f5096e3307bcf3c5dfff6a3ceb29408352d7ca176227d"
+        "sha256": "402e45f711d946e3a90da6d51759ac7f37093c56376374ac52b11cf7a566f690"
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
-        "sha256": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a"
+        "sha256": "bd1c41c92c56a2513a02faaae1e7c2170f7a1491be713698fc553eca837c29bc"
       },
       {
         "path": "10-safety-security-and-compliance/verification/p10_assurance_report.md",
-        "sha256": "814fb0cb902c29934c74f11a359926d87bbbf55592f8558948743f47ce519d35"
+        "sha256": "7f1cebf11cd3d0873b12175ab3192f4b01d8c5761a755aa539caf436755cb627"
       },
       {
         "path": "12-results-and-evidence/p10/p10_assurance_summary.md",
-        "sha256": "ec6407ae4efa5b091ad520db760c795e32efe40de97d38adf0b6ed1c1d2a8338"
+        "sha256": "f2ad0b8a02607058f3e0c0bc6112b8d4bb3d6f523feb4cc1240293c307d6b99d"
       }
     ]
   },

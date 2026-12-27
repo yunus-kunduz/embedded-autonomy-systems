@@ -2,7 +2,7 @@
 
 - **Baseline:** P7 (2026-12-18), revision P7-RevA
 - **Status:** Complete at host-simulation reference level — deterministic stdlib Python reference scenarios model route/site/geofence planning, HITL/HOTL authority and approval countdown, operator HMI benchmarks, an authenticated frame/link-manager reference, and failsafe/RTH/beacon decisions. All 25 scenarios pass their thresholds; the reference AEAD is a stand-in and is not AES-GCM validation; no RF, bench, HIL, environmental, EMC or field evidence exists.
-- **Related:** [Route, site and geofence planner](mission/route_site_geofence_planner.md), [Authority and operator HMI](operator/authority_and_hmi.md), [Encrypted datalink and link manager](communications/encrypted_datalink_and_link_manager.md), [Failsafe, RTH and beacon](failsafe/failsafe_rth_beacon.md), [Scenario matrix and limitations](simulation/scenario_matrix_and_limitations.md), [P7 exit checklist](verification/p7_exit_checklist.md), [P7 verification summary](../../12-results-and-evidence/p7/p7_verification_summary.md), [P7 traceability](data/p7_traceability.csv)
+- **Related:** [Route, site and geofence planner](mission/route_site_geofence_planner.md), [Authority and operator HMI](operator/authority_and_hmi.md), [Encrypted datalink and link manager](communications/encrypted_datalink_and_link_manager.md), [Failsafe, RTH and beacon](failsafe/failsafe_rth_beacon.md), [Scenario matrix and limitations](simulation/scenario_matrix_and_limitations.md), [P7 exit checklist](verification/p7_exit_checklist.md), [P7 verification summary](../12-results-and-evidence/p7/p7_verification_summary.md), [P7 traceability](data/p7_traceability.csv)
 
 ## 1. Summary
 
@@ -14,7 +14,7 @@ Key computed results: nominal 8-site route **44.491 m** with walking + placement
 
 ## 2. Scope boundary
 
-This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, test bypass or second release path is introduced. Operator approval, HOTL allowlisting and the failsafe logic are advisory/handoff functions: **no P7 function has direct release authority**, the operator cannot bypass the gate or arm switch, and the MCU placement gate in P5 remains the only release path. P7 adds no direct payload command from the planner, HMI or link manager.
+This phase preserves the civil/industrial scope fixed in [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, test bypass or second release path is introduced. Operator approval, HOTL allowlisting and the failsafe logic are advisory/handoff functions: **no P7 function has direct release authority**, the operator cannot bypass the gate or arm switch, and the MCU placement gate in P5 remains the only release path. P7 adds no direct payload command from the planner, HMI or link manager.
 
 ## 3. Deliverables
 
@@ -30,7 +30,7 @@ This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-pro
 | P7 plots | [`plots/route_geofence.svg`](plots/route_geofence.svg), [`plots/hmi_action_times.svg`](plots/hmi_action_times.svg), [`plots/link_health_failsafe.svg`](plots/link_health_failsafe.svg) | Deterministic SVG plots marked host simulation/reference |
 | P7 traceability | [`data/p7_traceability.csv`](data/p7_traceability.csv) | 14 artefact-to-requirement links mapped to P1 SYS/SWR/SAF IDs |
 | P7 exit checklist | [`verification/p7_exit_checklist.md`](verification/p7_exit_checklist.md) | Exit-criteria, deliverable, safety-boundary and open-action checks |
-| P7 evidence summary | [`../../12-results-and-evidence/p7/p7_verification_summary.md`](../../12-results-and-evidence/p7/p7_verification_summary.md) | Commands, numeric results, 18-test inventory, limitations and not-executed list |
+| P7 evidence summary | [`../../12-results-and-evidence/p7/p7_verification_summary.md`](../12-results-and-evidence/p7/p7_verification_summary.md) | Commands, numeric results, 18-test inventory, limitations and not-executed list |
 
 ## 4. Key results
 

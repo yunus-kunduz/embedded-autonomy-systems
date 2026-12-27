@@ -568,7 +568,7 @@ def test_artifact_index_and_manifest_hashes() -> None:
         line = f"{digest}  {row['path']}\n"
         lines.append(line)
         phase_lines.setdefault(row["phase"], []).append(line)
-    assert total_bytes == 4131443
+    assert total_bytes == 4131275
     digest_all = hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
     assert results["summary"]["artifact_index_entries"] == 260
     assert results["summary"]["artifact_index_total_bytes"] == total_bytes

@@ -2,7 +2,7 @@
 
 - **Baseline:** P5 (2026-12-18), revision P5-RevA
 - **Status:** Complete at host-reference level — strict C11 firmware baseline builds clean, 35 host tests pass, GCC `-fanalyzer` reports 0 warnings, UBSan passes, coverage exceeds gates, and the single-release-path rule scan passes. Target build is **BLOCKED_NOT_EXECUTED** (ARM toolchain and STM32CubeH7 vendor package absent). CDR input with open actions OA-01/OA-02/OA-04/OA-07/OA-08/OA-09/OA-10 carried forward plus OA-11/OA-12/OA-13/OA-14.
-- **Related:** [Firmware architecture](architecture/firmware_architecture.md), [Dual-processor partition and IPC](architecture/dual_processor_partition_and_ipc.md), [Electronics and PCB design intent](electronics/pcb_design_intent.md), [Firmware README](firmware/README.md), [P5 CDR checklist](cdr_input/p5_cdr_checklist.md), [P5 verification summary](../../12-results-and-evidence/p5/p5_verification_summary.md), [P5 traceability](data/p5_traceability.csv)
+- **Related:** [Firmware architecture](architecture/firmware_architecture.md), [Dual-processor partition and IPC](architecture/dual_processor_partition_and_ipc.md), [Electronics and PCB design intent](electronics/pcb_design_intent.md), [Firmware README](firmware/README.md), [P5 CDR checklist](cdr_input/p5_cdr_checklist.md), [P5 verification summary](../12-results-and-evidence/p5/p5_verification_summary.md), [P5 traceability](data/p5_traceability.csv)
 
 ## 1. Summary
 
@@ -14,7 +14,7 @@ The eight-task cyclic executive has a 200 Hz base tick, a 100 ms hyperperiod and
 
 ## 2. Scope boundary
 
-This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, test bypass or second release path is introduced. The BMS interface has no payload authority: it can only inhibit arming, motion and placement through health flags. The SoC has no actuator or payload authority. Tamper response is limited to key zeroization, safe-lock and `FAULT_LOCKED`; no destructive response exists.
+This phase preserves the civil/industrial scope fixed in [ADR-0001](../00-program-management/decisions/ADR-0001-product-scope-and-safety-boundary.md) and the visible, recoverable marker payload with a single fail-closed placement gate in [ADR-0002](../00-program-management/decisions/ADR-0002-visible-recoverable-marker-payload.md). No mine, explosive, incendiary, pyrotechnic actuator, hidden or injury-causing debris, weapon, effector, targeting/engagement function, covert placement, destructive anti-tamper, test bypass or second release path is introduced. The BMS interface has no payload authority: it can only inhibit arming, motion and placement through health flags. The SoC has no actuator or payload authority. Tamper response is limited to key zeroization, safe-lock and `FAULT_LOCKED`; no destructive response exists.
 
 ## 3. Deliverables
 
@@ -32,7 +32,7 @@ This phase preserves the civil/industrial scope fixed in [ADR-0001](../../00-pro
 | P5 design parameters | [`data/p5_parameters.json`](data/p5_parameters.json) | Source-of-truth P5 constants and contracts (schema 1.0), cross-checked against `mkr_config.h` |
 | P5 traceability | [`data/p5_traceability.csv`](data/p5_traceability.csv) | 16 artefact-to-requirement links |
 | P5 CDR checklist | [`cdr_input/p5_cdr_checklist.md`](cdr_input/p5_cdr_checklist.md) | Exit-criteria, deliverable, safety-boundary and open-action checks |
-| P5 evidence summary | [`../../12-results-and-evidence/p5/p5_verification_summary.md`](../../12-results-and-evidence/p5/p5_verification_summary.md) | Commands, numeric results, 35-test inventory, limitations |
+| P5 evidence summary | [`../../12-results-and-evidence/p5/p5_verification_summary.md`](../12-results-and-evidence/p5/p5_verification_summary.md) | Commands, numeric results, 35-test inventory, limitations |
 
 ## 4. Key results
 

@@ -20,7 +20,7 @@ Run from `stage-2/02-biomimetic-marker-robot/` on system Python 3.12.3 (stdlib g
 | Lint / format / type check | `make PYTHON=../01-autonomous-aircraft/.venv/bin/python RUFF=../01-autonomous-aircraft/.venv/bin/ruff MYPY=../01-autonomous-aircraft/.venv/bin/mypy check` | See Section 4 and CI; P3 Python generators are stdlib-only and included in lint/typecheck scope |
 | Toolchain probe | `python3 11-configuration-and-toolchain/scripts/check_toolchain.py --output … --json-output …` | Committed report remains the system-interpreter report (`/usr/bin/python3`, `required=PASS`, `optional_missing=27`); CI regenerates under its own interpreter |
 
-The CI workflow [`.github/workflows/stage-2-02-ci.yml`](../../../.github/workflows/stage-2-02-ci.yml) runs `make lint`, `make typecheck`, `make validate` (baseline, traceability, architecture, mechanical validators), `make check-toolchain`, and `make test` on Python 3.10, 3.11, and 3.12, plus a Python 3.12 boundary-audit job.
+The CI workflow [`.github/workflows/stage-2-02-ci.yml`](../../../../.github/workflows/stage-2-02-ci.yml) runs `make lint`, `make typecheck`, `make validate` (baseline, traceability, architecture, mechanical validators), `make check-toolchain`, and `make test` on Python 3.10, 3.11, and 3.12, plus a Python 3.12 boundary-audit job.
 
 ## 2. What the mechanical validator checks
 

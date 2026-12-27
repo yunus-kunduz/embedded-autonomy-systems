@@ -2,7 +2,7 @@
 
 - **Baseline:** P4 (2026-12-18)
 - **Status:** Host analytical reference design; no cell, BMS, heater or primary-cell sample selected, purchased or tested
-- **Related:** [Power and energy report](../power_energy_report.md), [BMS state machine](bms_state_machine.md), [Thermal report](../thermal/thermal_analysis_report.md), [ECR-0001](../../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
+- **Related:** [Power and energy report](../power_energy_report.md), [BMS state machine](bms_state_machine.md), [Thermal report](../thermal/thermal_analysis_report.md), [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md)
 
 ## 1. Battery pack model
 
@@ -73,7 +73,7 @@ The machine-readable matrix is [`../data/bms_protection_matrix.csv`](../data/bms
 | BMS-CONTACTOR | Contactor feedback | aux mismatch | 200 ms | Open path, latch fault | SAF-007, SAF-009 |
 | BMS-COMM | Telemetry loss | 300 ms period | 3 missed frames | Inhibit arming, safe stop | SAF-012, SAF-018 |
 
-**Discharge temperature note:** the 60 °C cutoff and 50–60 °C derating implement the proposed [ECR-0001](../../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md). Until it is approved, the baseline SYS-PWR-003 text (+55 °C discharge limit) is not changed and +55 °C ambient operation cannot be claimed compliant.
+**Discharge temperature note:** the 60 °C cutoff and 50–60 °C derating implement the proposed [ECR-0001](../../01-requirements/change-requests/ECR-0001-thermal-discharge-limit.md). Until it is approved, the baseline SYS-PWR-003 text (+55 °C discharge limit) is not changed and +55 °C ambient operation cannot be claimed compliant.
 
 ## 4. Sensor-node primary cell
 

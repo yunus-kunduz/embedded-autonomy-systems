@@ -2,7 +2,7 @@
 
 - **Baseline:** P5 (2026-12-18), revision P5-RevA
 - **Status:** Self-assessed PASS for CDR input at host-reference level; target build `BLOCKED_NOT_EXECUTED`, no bench, HIL, environmental, EMC or field evidence
-- **Related:** [P5 README](../README.md), [P5 verification summary](../../../12-results-and-evidence/p5/p5_verification_summary.md), [Firmware architecture](../architecture/firmware_architecture.md), [Dual-processor partition and IPC](../architecture/dual_processor_partition_and_ipc.md), [PCB design intent](../electronics/pcb_design_intent.md)
+- **Related:** [P5 README](../README.md), [P5 verification summary](../../12-results-and-evidence/p5/p5_verification_summary.md), [Firmware architecture](../architecture/firmware_architecture.md), [Dual-processor partition and IPC](../architecture/dual_processor_partition_and_ipc.md), [PCB design intent](../electronics/pcb_design_intent.md)
 
 ## 1. Exit criteria
 

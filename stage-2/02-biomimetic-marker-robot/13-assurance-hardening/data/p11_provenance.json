@@ -118,7 +118,7 @@
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_analysis_results.json",
-        "sha256": "65a2a7ed688ab9b951f913c2ec51f5e4f32fe17945c825ab82227af37d203e1b"
+        "sha256": "36f4e7cf430197151ea27152c7b9cc0f66547136c9097507653f5ef33416d1b2"
       },
       {
         "path": "10-safety-security-and-compliance/data/p10_boundary_scan.json",
@@ -126,7 +126,7 @@
       },
       {
         "path": "10-safety-security-and-compliance/release/p10_release_manifest.json",
-        "sha256": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a"
+        "sha256": "bd1c41c92c56a2513a02faaae1e7c2170f7a1491be713698fc553eca837c29bc"
       }
     ],
     "outputs": [
@@ -160,7 +160,7 @@
       },
       {
         "path": "13-assurance-hardening/data/p11_analysis_results.json",
-        "sha256": "ff037bd9948af6f8fdd7a90cd9ae4758dbfede58fead560a94aaf870eb5d8930"
+        "sha256": "9963c4c255049a0c6f41f05752f5f41980547deb20a2660bbd5f73d2896a1826"
       },
       {
         "path": "13-assurance-hardening/data/p11_boundary_scan.json",
@@ -168,7 +168,7 @@
       },
       {
         "path": "13-assurance-hardening/data/p11_artifact_index.csv",
-        "sha256": "a9ca5272c048f75f105067918648ec36b72e430e395d5d3f2114999fde30da7c"
+        "sha256": "e671e173a75d4f5faeb283f6d8541b4a48cbc95a6d143bdd257b684dd857963c"
       },
       {
         "path": "13-assurance-hardening/plots/p11_traceability_coverage.svg",
@@ -200,15 +200,15 @@
       },
       {
         "path": "13-assurance-hardening/verification/p11_assurance_report.md",
-        "sha256": "c49e33f9077c7a2896d2375309731a2f518dfab25c5af9a0afe9dc0f9ac09666"
+        "sha256": "bd4d36e826082ff489f3ca301800c4dc0cf9063e3276a4b41eb4af504c1052ef"
       },
       {
         "path": "13-assurance-hardening/release/p11_release_manifest.json",
-        "sha256": "0970517877902cde201eff2f43a4fa83dcc5742d4d9136a4cca217d88655fb01"
+        "sha256": "ce9166a93f5517e0c5ead00d70331243787a118b44c1e7ff337ad43cef3c2508"
       },
       {
         "path": "12-results-and-evidence/p11/p11_assurance_summary.md",
-        "sha256": "b64283c9a89c0e526ebd4d9cecdc6a657e8f787cf85d7aec6405a95af0f445d1"
+        "sha256": "bd2efa44687eeb54518067b4c81741c9cd09c29fbf0be603e7fc4ff3b09b686e"
       }
     ]
   },

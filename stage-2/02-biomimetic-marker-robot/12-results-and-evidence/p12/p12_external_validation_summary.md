@@ -18,7 +18,7 @@
 | Regulatory tracker | 16 actions (10 gap-domain + 6 programme) / 0 completed; gaps covered 33/33 |
 | Readiness gates | 10 gates {'BLOCKED_EXTERNAL': 2, 'PASS_REFERENCE': 3, 'PLANNING_COMPLETE_EXECUTION_BLOCKED': 5}; planning checks 22/22 passed |
 | Boundary audit | 14/14 checks passed, 0 forbidden hits, single gate caller ['05-embedded-control-and-avionics/firmware/src/payload_gate.c'] |
-| P0-P11 artifact index | 313 entries, 5521311 bytes, index digest `640494bc5da6fd188e940021adc47358fe60c107fbcb792eb1cb520bcb38e499` |
+| P0-P11 artifact index | 313 entries, 5521128 bytes, index digest `23cdc6f1af884fdbaab856310970225aebdba91a03c4aa04f9749793835a2161` |
 
 ## Output index
 

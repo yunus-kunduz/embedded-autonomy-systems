@@ -76,9 +76,9 @@
     "09-verification-and-validation/data/p9_test_cards.csv": "b3ca37052e96f6131b8eed41d327fa88eab31d84d09eb6c4ad6d188484e2e746",
     "09-verification-and-validation/data/p9_boundary_scan.json": "ea8f75d66db545f8067f9a5e348234bdfbef7df7b09a1b4597d989447a7e2130",
     "10-safety-security-and-compliance/data/p10_parameters.json": "a7d373a1aa7a57641cf8852fa694ffc2e7b8a7048e6b90a32b25b01efc14f317",
-    "10-safety-security-and-compliance/data/p10_analysis_results.json": "65a2a7ed688ab9b951f913c2ec51f5e4f32fe17945c825ab82227af37d203e1b",
+    "10-safety-security-and-compliance/data/p10_analysis_results.json": "36f4e7cf430197151ea27152c7b9cc0f66547136c9097507653f5ef33416d1b2",
     "10-safety-security-and-compliance/data/p10_boundary_scan.json": "d78d2e4b562800fcd635ff1474cc31a40fca501ccfa0f77ab05c749c2ddf42a4",
-    "10-safety-security-and-compliance/release/p10_release_manifest.json": "d4efb8b84b0a6e47abe22880215f19075a391096ba84925640ccf28e3d2aa75a"
+    "10-safety-security-and-compliance/release/p10_release_manifest.json": "bd1c41c92c56a2513a02faaae1e7c2170f7a1491be713698fc553eca837c29bc"
   },
   "summary": {
     "overall": "PASS_HOST_REFERENCE",
@@ -123,7 +123,7 @@
     "physical_cards_not_executed": 28,
     "host_cards": 28,
     "artifact_index_entries": 288,
-    "artifact_index_total_bytes": 5021859,
+    "artifact_index_total_bytes": 5021676,
     "boundary_checks": 12,
     "boundary_checks_passed": 12,
     "boundary_pass": true,
@@ -359,7 +359,7 @@
   },
   "artifact_index": {
     "entries": 288,
-    "total_bytes": 5021859,
+    "total_bytes": 5021676,
     "by_phase": {
       "00-program-management": 11,
       "01-requirements": 7,
@@ -405,53 +405,53 @@
       {
         "phase": "03-mechanical-design-and-manufacturing",
         "entries": 51,
-        "total_bytes": 687063,
-        "digest_sha256": "6178c861cc100da96b0d66aaedb93828f04419c65b808d4bc8adf77e4bc717f7"
+        "total_bytes": 687003,
+        "digest_sha256": "364c397345f50bfceecb059b72446c819c7b770028bf2e762bf5018e55beec59"
       },
       {
         "phase": "04-power-and-energy",
         "entries": 18,
-        "total_bytes": 166779,
-        "digest_sha256": "2e88b57082561e589a5c8d9975e69c29367d35b2f479d64afc17e7a9f6305ae2"
+        "total_bytes": 166734,
+        "digest_sha256": "5c2d2d2e80e05250fac23f005f5ea762b2fe9d4abb37624ab42fd7c90ac5f660"
       },
       {
         "phase": "05-embedded-control-and-avionics",
         "entries": 63,
-        "total_bytes": 508875,
-        "digest_sha256": "49ffd824447b5c52543fdee5f9f9edb0bbdc08c0cfdc90b522e126940498a928"
+        "total_bytes": 508860,
+        "digest_sha256": "040cc268090751efbfdbc2646a0599966d182441a50c619a3e108be4d305a20d"
       },
       {
         "phase": "06-perception-and-autonomy",
         "entries": 20,
-        "total_bytes": 220579,
-        "digest_sha256": "966bc33e45f29b9e9faebd4e749ebbd17282eb7a78f10c57decb8e3a4f1a7f52"
+        "total_bytes": 220567,
+        "digest_sha256": "7eb82773b8fe14e5de4b52e2d0f930765aefdf7d385220c7ed6ef00cd4855644"
       },
       {
         "phase": "07-mission-comms-and-hmi",
         "entries": 21,
-        "total_bytes": 258758,
-        "digest_sha256": "0ff48a2c58485c957efbea66f8f4a301548e63708494cb473223544e0f20de24"
+        "total_bytes": 258746,
+        "digest_sha256": "f07e354320dab1ad4e92d7eaed2e0c019bfaeb7a409189d6a8e407d5337c0fd5"
       },
       {
         "phase": "08-payload-and-cyber-security",
         "entries": 27,
-        "total_bytes": 728499,
-        "digest_sha256": "15257c16949b88945850d0852be1fb4c4578a0813626d2312cbac60a0107de9c"
+        "total_bytes": 728487,
+        "digest_sha256": "90c3847d61b9c9ca2aeab0e3694bd1bc45ed27e478f066d174eca24594e41bd2"
       },
       {
         "phase": "09-verification-and-validation",
         "entries": 23,
-        "total_bytes": 994329,
-        "digest_sha256": "f1913f179830c6997f24ca6166de63e22a3a457692fc6e5533d06c7f80479c13"
+        "total_bytes": 994317,
+        "digest_sha256": "b4566656184b9353fec577533edb7796dd13df8c142f58de4d692d48d556c7c5"
       },
       {
         "phase": "10-safety-security-and-compliance",
         "entries": 28,
-        "total_bytes": 890416,
-        "digest_sha256": "058ef5b2b15e3724a8224ff7480c7a59464e21c990159180b752d5c51a4601b3"
+        "total_bytes": 890401,
+        "digest_sha256": "5054ee3314dcadde20148aaeeb7fd6fc0cf6d3102337950ae0aaa4f38dba71f2"
       }
     ],
-    "index_digest_sha256": "07623fff58ad1f5632b1fbebc7fe55005b960d01942fb81e605a2041c82fc3d7",
+    "index_digest_sha256": "4dd5de4a36bd3b29b81a6ad81a8bd1634e8f125a9a0276c2c0802a50fba0dfe9",
     "hash_algorithm": "SHA-256",
     "phases": [
       "00-program-management",
@@ -488,9 +488,9 @@
   },
   "release_manifest": {
     "path": "13-assurance-hardening/release/p11_release_manifest.json",
-    "sha256": "0970517877902cde201eff2f43a4fa83dcc5742d4d9136a4cca217d88655fb01",
+    "sha256": "ce9166a93f5517e0c5ead00d70331243787a118b44c1e7ff337ad43cef3c2508",
     "entry_count": 288,
-    "total_bytes": 5021859,
+    "total_bytes": 5021676,
     "overall": "PASS_HOST_REFERENCE",
     "claim_status": "NO_CERTIFICATION_OR_COMPLIANCE_CLAIM",
     "release_authority": "NONE_ADVISORY_ONLY_TO_P5_PLACEMENT_GATE"

@@ -2,8 +2,8 @@
 
 - **Baseline:** P3-RevA (2026-12-18)
 - **Status:** Complete for CDR input — analytical reference design and CAD-as-code geometry; not released for production
-- **Source of truth:** [`data/design_parameters.json`](../data/design_parameters.json)
-- **Related:** [kinematics and gait](../kinematics_and_gait/kinematics_gait_report.md), [structural analysis](../structural/structural_analysis_report.md), [BOM and mass](../bom/bom_and_mass_budget.md), [tolerance stack](../tolerance/tolerance_stack_report.md), [payload retention/release](../payload/payload_retention_release_report.md), [print profiles](../manufacturing/print_profiles.md), [metal specification](../manufacturing/metal_parts_specification.md), [DFM/DFA review](../manufacturing/dfm_dfa_review.md)
+- **Source of truth:** [`data/design_parameters.json`](data/design_parameters.json)
+- **Related:** [kinematics and gait](kinematics_and_gait/kinematics_gait_report.md), [structural analysis](structural/structural_analysis_report.md), [BOM and mass](bom/bom_and_mass_budget.md), [tolerance stack](tolerance/tolerance_stack_report.md), [payload retention/release](payload/payload_retention_release_report.md), [print profiles](manufacturing/print_profiles.md), [metal specification](manufacturing/metal_parts_specification.md), [DFM/DFA review](manufacturing/dfm_dfa_review.md)
 
 ## 1. Design summary
 
@@ -15,7 +15,7 @@ P3 refines the P2 concept in three areas:
 2. **Structure and materials:** the lower chassis plate is a 2.0 mm quasi-isotropic CFRP shear plate (effective modulus factor 0.5, E_eff = 35 GPa) with six 7075-T6 coxa brackets, a 7075-T6 upper hardpoint ring, and a 7075-T6 payload cassette frame. Leg tubes are 12 × 10 mm CFRP; joint pins are 6 mm 17-4PH H900; pivot bearings are 6 × 12 × 4 mm sealed thin-section bearings.
 3. **Payload mechanism:** the normally-closed two-pin pawl latch is retained, sized in POM-equivalent shear for 30 g shock (SF 13.5), released by a bounded one-hot micro-solenoid pulse through the single placement gate, with a 25 mm guide ejection stroke and ≤ 0.05 J stored spring energy per marker.
 
-The P3 geometry supersedes the P2 planar 155 mm foot-circle reference in [mechanical_architecture.md](../../02-architecture/mechanical-architecture/mechanical_architecture.md) for detailed design; P2 remains the historical architecture baseline, and the P3 [BOM and mass budget](../bom/bom_and_mass_budget.md) supersedes the P2 mass allocation for mechanical mass roll-up. Power, energy, and thermal allocations remain P2/P4.
+The P3 geometry supersedes the P2 planar 155 mm foot-circle reference in [mechanical_architecture.md](../02-architecture/mechanical-architecture/mechanical_architecture.md) for detailed design; P2 remains the historical architecture baseline, and the P3 [BOM and mass budget](bom/bom_and_mass_budget.md) supersedes the P2 mass allocation for mechanical mass roll-up. Power, energy, and thermal allocations remain P2/P4.
 
 ## 2. Coordinate system and architecture
 
@@ -65,7 +65,7 @@ Joint pivots use a 6 mm pin through 7075-T6 lugs and a 6 mm bore sealed bearing;
 | PRT-PAY-003 | Latch pin, return spring, guide spring set (guide spring 0.02 J) | SS / music wire | 8 | 1.0 allocation |
 | PRT-007 | Payload bay gasket (prototype fit check) | TPU 95A prototype / moulded silicone production | 1 | 9.478 (solid STL) |
 
-Cell envelope is 150 × 30 × 16 mm (two stacked layers of 4 bays); each cell is 56.25 g nominal, with the sensor node as worst case at 60.35 g BOM mass (60.5 g allocation). The solenoid drives the latch lever about a Ø2.6 pivot; the lever protrudes 1.2 mm into the cell slot at two pins and is held by a 0.35 N return spring. Release requires the latch rail AND gate plus arm switch and the single `SM-PG-001` release chain. The cell exits under a 0.02 J guide spring over 25 mm; the hinge spring (0.03 J) is internal to the marker and deploys the mast after the cell is clear, so it does not react against the robot body. Detailed mechanics and margins are in [payload retention/release](../payload/payload_retention_release_report.md).
+Cell envelope is 150 × 30 × 16 mm (two stacked layers of 4 bays); each cell is 56.25 g nominal, with the sensor node as worst case at 60.35 g BOM mass (60.5 g allocation). The solenoid drives the latch lever about a Ø2.6 pivot; the lever protrudes 1.2 mm into the cell slot at two pins and is held by a 0.35 N return spring. Release requires the latch rail AND gate plus arm switch and the single `SM-PG-001` release chain. The cell exits under a 0.02 J guide spring over 25 mm; the hinge spring (0.03 J) is internal to the marker and deploys the mast after the cell is clear, so it does not react against the robot body. Detailed mechanics and margins are in [payload retention/release](payload/payload_retention_release_report.md).
 
 ### 3.4 Markers and sensor nodes
 
@@ -104,7 +104,7 @@ The E-stop and arm switch are externally accessible behind guards; the arm switc
 
 ## 4. Structural screens (summary)
 
-Closed-form screens from `run_p3_analysis.py` (all pass, SF ≥ 2.0; details in [structural analysis](../structural/structural_analysis_report.md)):
+Closed-form screens from `run_p3_analysis.py` (all pass, SF ≥ 2.0; details in [structural analysis](structural/structural_analysis_report.md)):
 
 | Check | Load case | Result | Limit / allowable |
 | :--- | :--- | :--- | :--- |
@@ -128,12 +128,12 @@ These are hand calculations, not FEA; stress concentrations, composite lay-up de
 
 ## 6. Manufacturing and assembly strategy
 
-- **Machined metal:** 7075-T6 coxa brackets, upper ring, payload frame, end fittings, joint pins, with 3-axis accessible features, standard tools, datum A on mounting faces, H7/6h fits and documented inspection (see [metal parts specification](../manufacturing/metal_parts_specification.md)).
+- **Machined metal:** 7075-T6 coxa brackets, upper ring, payload frame, end fittings, joint pins, with 3-axis accessible features, standard tools, datum A on mounting faces, H7/6h fits and documented inspection (see [metal parts specification](manufacturing/metal_parts_specification.md)).
 - **Composite:** 2.0 mm quasi-isotropic CFRP lower plate (routed, sealed edges) and roll-wrapped 3K twill CFRP tubes bonded to 7075-T6 end fittings with structural epoxy, abrasion preparation, insulating primer to limit galvanic coupling, and cross-pins; 500 N bond proof sample per lot.
-- **Additive prototype:** all 18 polymer parts have complete print profiles (material, process, nozzle 0.4 mm, layer height 0.16–0.24 mm, 3–5 walls, infill 25–100 %, orientation, supports, temperatures, drying, post-processing) in [print profiles](../manufacturing/print_profiles.md) and `data/print_profiles.csv`. No slicer or G-code was produced.
+- **Additive prototype:** all 18 polymer parts have complete print profiles (material, process, nozzle 0.4 mm, layer height 0.16–0.24 mm, 3–5 walls, infill 25–100 %, orientation, supports, temperatures, drying, post-processing) in [print profiles](manufacturing/print_profiles.md) and `data/print_profiles.csv`. No slicer or G-code was produced.
 - **Production path:** after design freeze, PA-CF parts move to SLS/MJF PA12 or POM injection moulding where wear/fit matters (guides, latches), ASA covers/markers to injection moulding, TPU/silicone gaskets, pads and bumpers to compression moulding. Draft, gate, tooling, and cost review is OA-07; no mould tooling is released.
 - **Assembly:** six identical leg modules; positive-locked fasteners (threadlocker + witness marks, torque table in metal specification); serialised payload cassette and marker IDs; functional checks for latch return, cell presence, arm-switch gate and E-stop loop. Build traveller and acceptance test detail are carried to P5/P9; P3 defines the mechanical torque/fit/inspection requirements.
-- **DFM/DFA:** 16 checks recorded in `data/dfm_dfa_checks.csv` and reviewed in [DFM/DFA review](../manufacturing/dfm_dfa_review.md): 12 PASS, 4 OPEN (supplier mass/load data, moulding draft/tooling, seal/lubricant compatibility, hot-ambient derating).
+- **DFM/DFA:** 16 checks recorded in `data/dfm_dfa_checks.csv` and reviewed in [DFM/DFA review](manufacturing/dfm_dfa_review.md): 12 PASS, 4 OPEN (supplier mass/load data, moulding draft/tooling, seal/lubricant compatibility, hot-ambient derating).
 
 ## 7. Interfaces and consistency with P2
 

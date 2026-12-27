@@ -105,7 +105,7 @@ Gate status counts: {'BLOCKED_EXTERNAL': 2, 'PASS_REFERENCE': 3, 'PLANNING_COMPL
 
 ## Boundary and provenance
 
-Boundary checks: **14/14** passed; forbidden identifier hits: **0** across 23 P12 scanned files and 40 firmware files; single placement gate callers: ['05-embedded-control-and-avionics/firmware/src/payload_gate.c']; firmware call sites: 9; P12 direct energy calls: 0. Artifact index: 313 P0-P11 entries / 5521311 bytes / index digest `640494bc5da6fd188e940021adc47358fe60c107fbcb792eb1cb520bcb38e499`. Provenance records SHA-256 for the parameters, catalogue, generator, input files and generated outputs (no timestamps, Python version, platform or git state).
+Boundary checks: **14/14** passed; forbidden identifier hits: **0** across 23 P12 scanned files and 40 firmware files; single placement gate callers: ['05-embedded-control-and-avionics/firmware/src/payload_gate.c']; firmware call sites: 9; P12 direct energy calls: 0. Artifact index: 313 P0-P11 entries / 5521128 bytes / index digest `23cdc6f1af884fdbaab856310970225aebdba91a03c4aa04f9749793835a2161`. Provenance records SHA-256 for the parameters, catalogue, generator, input files and generated outputs (no timestamps, Python version, platform or git state).
 
 ## Honesty statement
 
