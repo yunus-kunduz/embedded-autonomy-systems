@@ -22,7 +22,7 @@ SUMMARY_PATH = Path("12-results-and-evidence/p10/p10_assurance_summary.md")
 SUMMARY_LINE = (
     "P10 analysis: fmea=23 fmea_residual_high=8 fta_trees=2 fta_cut_sets=12 fta_min_order=2 "
     "stride=18 stride_residual_high=5 safety_reqs=23 compliance=34 gaps=33 tailored_out=1 "
-    "checklist=18:3/6/5/4 blocking=9 escalations=13 artifacts=244 boundary_checks=10/10 "
+    "checklist=18:3/6/5/4 blocking=9 escalations=13 artifacts=260 boundary_checks=10/10 "
     "hits=0 overall=PASS_HOST_REFERENCE"
 )
 
@@ -538,7 +538,7 @@ def test_artifact_index_and_manifest_hashes() -> None:
     manifest = _load_json(PROJECT_ROOT / P10 / "release/p10_release_manifest.json")
     index_path = PROJECT_ROOT / DATA / "p10_artifact_index.csv"
     index_rows = _read_csv(index_path)
-    assert len(index_rows) == 244
+    assert len(index_rows) == 260
     assert manifest["phase"] == "P10"
     assert manifest["status"] == "HOST_REFERENCE_ASSURANCE_ONLY_NOT_BENCH_CERTIFIED"
     assert manifest["disposition"] == "REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS"
@@ -568,14 +568,14 @@ def test_artifact_index_and_manifest_hashes() -> None:
         line = f"{digest}  {row['path']}\n"
         lines.append(line)
         phase_lines.setdefault(row["phase"], []).append(line)
-    assert total_bytes == 4022496
+    assert total_bytes == 5021859
     digest_all = hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
-    assert results["summary"]["artifact_index_entries"] == 244
+    assert results["summary"]["artifact_index_entries"] == 260
     assert results["summary"]["artifact_index_total_bytes"] == total_bytes
     assert results["summary"]["artifact_index_digest_sha256"] == digest_all
     artifact_meta = manifest["artifact_index"]
     assert artifact_meta["sha256"] == hashlib.sha256(index_path.read_bytes()).hexdigest()
-    assert artifact_meta["entry_count"] == 244
+    assert artifact_meta["entry_count"] == 260
     assert artifact_meta["total_bytes"] == total_bytes
     assert artifact_meta["hash_algorithm"] == "SHA-256"
     assert artifact_meta["index_digest_sha256"] == digest_all

@@ -296,12 +296,12 @@ def test_artifact_index_and_release_manifest() -> None:
     index = results["artifact_index"]
     rows = _read_csv(PROJECT_ROOT / DATA / "p11_artifact_index.csv")
     manifest = _load_json(PROJECT_ROOT / P11 / "release/p11_release_manifest.json")
-    assert len(rows) == index["entries"] == 272
+    assert len(rows) == index["entries"] == 288
     assert len(manifest["artifact_index"]["phases"]) == 11
-    assert manifest["artifact_index"]["entry_count"] == 272
+    assert manifest["artifact_index"]["entry_count"] == 288
     assert manifest["artifact_index"]["total_bytes"] == index["total_bytes"]
     assert sum(int(row["size_bytes"]) for row in rows) == index["total_bytes"]
-    assert results["summary"]["artifact_index_entries"] == 272
+    assert results["summary"]["artifact_index_entries"] == 288
     assert results["summary"]["artifact_index_total_bytes"] == index["total_bytes"]
     assert [row["phase"] for row in index["phase_digests"]] == index["phases"]
     assert len(index["by_phase"]) == 11
