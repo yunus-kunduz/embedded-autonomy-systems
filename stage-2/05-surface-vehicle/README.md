@@ -1,5 +1,7 @@
 # Project 05 — Autonomous Surface Vehicle (USV), Stage 2 Embedded Autonomy Systems
 
+[![Stage 2 Project 05 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-05-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-05-ci.yml)
+
 **Program:** Stage 2 — Embedded Autonomy Systems  
 **Project:** 05 — Autonomous Surface Vehicle (USV)  
 **Role:** `SURFACE_VEHICLE` (swarm-core, schema `stage2.swarm.v1`)  
