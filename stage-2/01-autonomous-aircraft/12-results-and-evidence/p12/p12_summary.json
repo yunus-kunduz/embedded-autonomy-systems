@@ -8,7 +8,7 @@
     },
     "entry_count": 38,
     "path": "p12_artifact_index.csv",
-    "sha256": "649643fef47786b7b1c7d8d25271b390e3a6a8452a189680ff821b7902db6fc9"
+    "sha256": "8a7f4754b3f94047674ca146fb1d0f0662efcdea78d21df78800e4ca88557903"
   },
   "boundary_audit": {
     "checks": {
@@ -137,11 +137,11 @@
       },
       {
         "path": "12-results-and-evidence/p10/p10_summary.json",
-        "sha256": "ea27f7fab09a0f1ce8c23f64d5e3c0335c1553c76c1d9d19dd4bc79360ef200f"
+        "sha256": "be0b73b6161266f698fee5d41975bdf92cd00d983ec7aa9d2cbd92255d16ddf6"
       },
       {
         "path": "12-results-and-evidence/p11/p11_summary.json",
-        "sha256": "00fe3ae376cf472693e9f7f1ba1aea7331fa48aae1ec934bb84c44fa7990eb79"
+        "sha256": "8d46a90807f3b93b9d74d6b8a1403cd82cba82bffbf19a76c1b35d0efd17c0dc"
       }
     ],
     "risk_register_count": 27
@@ -193,7 +193,7 @@
     "P12 adds no second cargo-release path and no weapon/effector/targeting/engagement interface; the single ADR-0002 civil cargo-release gate remains in P3."
   ],
   "external_validation_executed": false,
-  "generated_utc": "2026-12-27T19:06:14Z",
+  "generated_utc": "2026-12-28T11:49:58Z",
   "operational_release_authorized": false,
   "package": {
     "name": "hybrid-vtol-p12",
@@ -289,7 +289,7 @@
       "total": 7
     }
   },
-  "source_digest_sha256": "07e28ab09a924281ea508324b8eae4b12789d145dc9fb3d539c89306f2f1fa21",
+  "source_digest_sha256": "bdf36cf93b60b6034ffeb63ad0fa2f200a7982c7cd93d29690ae438f040f2ff2",
   "status": "EXTERNAL_VALIDATION_READINESS_PACKAGE_COMPLETE_EXECUTION_BLOCKED",
   "toolchain": {
     "checks": {

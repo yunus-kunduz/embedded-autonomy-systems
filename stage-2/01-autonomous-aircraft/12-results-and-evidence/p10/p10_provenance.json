@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T19:05:54Z",
+  "generated_utc": "2026-12-28T11:49:32Z",
   "phase": "P10",
   "p10_package": "hybrid-vtol-p10",
   "p10_version": "0.1.0",
@@ -73,7 +73,7 @@
     "09-verification-and-validation": "16388377d93ae732e570b4baeb4d549a148d19526d08459bed366208b416e1b0",
     "10-safety-and-security": "04cb94a29e75c0af5be54afa12a2287656cf6a6694fc6f5e00c4557bfb49fba0"
   },
-  "artifact_index_sha256": "f7a2b3d6c415e908df90a5c15c9c6046f1019d4fb63eff7592f65ab718d74e62",
+  "artifact_index_sha256": "86bd978a3c72a0d05d998b5c3e5646c77e89b755f84417f8e48a53fa102f66f2",
   "tool_versions": {
     "python": "3.12.3",
     "platform": "Linux-6.12.30-android16-5-g6e872b4863d6-ab13847919-4k-aarch64-with-glibc2.39",

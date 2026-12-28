@@ -1,6 +1,6 @@
 # P10 Reference Safety and Security Case
 
-- **Generated (UTC):** 2026-12-27T19:05:54Z
+- **Generated (UTC):** 2026-12-28T11:49:32Z
 - **Document status:** Engineering reference safety/security case; **not** a certification, airworthiness, or operational-release claim.
 - **Product scope:** Unarmed civil/industrial hybrid fixed-wing/VTOL aircraft; single FCC-local ADR-0002 civil relief cargo-release gate; no weapon/effector/SMS/LAR/targeting/firing interface.
 - **Release disposition:** Reference baseline complete with external gaps; 22 safety requirements, 7 safety goals, 22 FMEA modes, 2 fault trees, 15 threats.

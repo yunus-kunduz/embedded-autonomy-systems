@@ -1,5 +1,7 @@
 # Project 01 — Autonomous Hybrid VTOL Aircraft
 
+[![Stage 2 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml)
+
 Industrial baseline for an **unarmed, civil/industrial hybrid fixed-wing/VTOL autonomous aircraft** with flight management, probabilistic sensor fusion, human-machine teaming, failsafe autonomy, and a verification path through SIL, HIL, Iron Bird, and field-test readiness.
 
 > **Safety and scope boundary**

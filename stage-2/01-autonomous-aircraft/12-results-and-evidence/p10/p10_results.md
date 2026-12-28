@@ -1,12 +1,12 @@
 # P10 Safety, Security, and Release Baseline Results
 
-- **Generated (UTC):** 2026-12-27T19:05:54Z
+- **Generated (UTC):** 2026-12-28T11:49:32Z
 - **Scope:** Unarmed civil/industrial hybrid VTOL reference baseline; engineering safety/security assessment and release package. **Not certification, airworthiness, HIL/Iron Bird/flight execution, or operational release.**
 - **Release disposition:** `REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS`
 - **Checks:** `all_passed=true`; failing checks: none
 - **Tool versions:** Python 3.12.3, Matplotlib 3.11.2
 - **P10 source/input digest (SHA-256):** `8b55d441a0bdf4ec98d753a762e492886ea1a90dde867809b9da7a36ace79531`
-- **Artifact index:** 109 entries, SHA-256 `f7a2b3d6c415e908df90a5c15c9c6046f1019d4fb63eff7592f65ab718d74e62`
+- **Artifact index:** 109 entries, SHA-256 `86bd978a3c72a0d05d998b5c3e5646c77e89b755f84417f8e48a53fa102f66f2`
 
 ## 1. Safety requirements validation
 
@@ -218,7 +218,7 @@ Risk score: `score = Likelihood (1-5) x Impact (1-5)`; bands LOW <= 4, MEDIUM <=
 
 - Overall status: **`REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS`**; operational release authorized: `false`; certification/airworthiness claimed: `false`.
 - Checklist dispositions: PASS **4**, PASS_WITH_LIMITATION **8**, EXTERNAL_ACTION_REQUIRED **4**.
-- Artifact index: **109** rows (P0-P9 evidence, baseline documents, configuration), SHA-256 `f7a2b3d6c415e908df90a5c15c9c6046f1019d4fb63eff7592f65ab718d74e62`.
+- Artifact index: **109** rows (P0-P9 evidence, baseline documents, configuration), SHA-256 `86bd978a3c72a0d05d998b5c3e5646c77e89b755f84417f8e48a53fa102f66f2`.
 - Phase source digests: 03-flight-dynamics-and-aerodynamics=2c83a8775dd6..., 04-environment-and-sensors=58b9cd8005ac..., 05-estimation-and-sensor-fusion=8cbd19ecaf02..., 06-guidance-navigation-control=ba939ad62f3c..., 07-mission-autonomy-and-failsafe=7e0ecd931970..., 08-embedded-software=1c781d8a39cf..., 09-verification-and-validation=16388377d93a..., 10-safety-and-security=04cb94a29e75....
 
 | ID | Area | Status | Evidence | Limitation / open action |

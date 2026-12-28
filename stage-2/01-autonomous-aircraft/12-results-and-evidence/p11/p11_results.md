@@ -1,6 +1,6 @@
 # P11 Assurance Hardening Evidence (Reference Baseline)
 
-- **Generated (UTC):** 2026-12-27T19:06:00Z
+- **Generated (UTC):** 2026-12-28T11:49:42Z
 - **Status:** `ASSURANCE_HARDENING_REFERENCE_COMPLETE_WITH_EXTERNAL_GAPS`
 - **Flags:** `operational_release_authorized=false`, `certification_claimed=false`, `airworthiness_claimed=false`
 - **Scope:** SYS/SWR/SAF traceability audit, deterministic reference SBOM, host secure-update reference verifier, and P3-P7-to-P8 host component SIL bridge feasibility.
@@ -70,8 +70,8 @@
 
 ## Provenance and Limitations
 
-- Source digest SHA-256: `0b1380426332c68ce212919f7e2a31bed33a6f4db2f4fb7726db274696002207`.
-- Artifact index: **57** entries, SHA-256 `ea9e6b6a57704ad934b607447def88a124ae8dbc8c5bbeec7603d348f2137e3f`.
+- Source digest SHA-256: `1fccad450c4368624f5fe5e03c9c596b2883d5066066d46ab1f13324be34d39f`.
+- Artifact index: **57** entries, SHA-256 `c24a7441e834801d9ee804d82261349f381e2eb30f185fbcf80eea38ed30458f`.
 - Tools: Python 3.12.3, gcc `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`, make `GNU Make 4.3`.
 
 - P11 is a host/reference assurance-hardening baseline; no certification, airworthiness, operational release, or approval is claimed.

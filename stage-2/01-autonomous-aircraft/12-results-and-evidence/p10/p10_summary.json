@@ -1,6 +1,6 @@
 {
   "phase": "P10",
-  "generated_utc": "2026-12-27T19:05:54Z",
+  "generated_utc": "2026-12-28T11:49:32Z",
   "release_id": "P10-REF-0.1.0",
   "release_status": "REFERENCE_BASELINE_COMPLETE_WITH_EXTERNAL_GAPS",
   "operational_release_authorized": false,
@@ -361,7 +361,7 @@
   },
   "artifact_index": {
     "entries": 109,
-    "sha256": "f7a2b3d6c415e908df90a5c15c9c6046f1019d4fb63eff7592f65ab718d74e62",
+    "sha256": "86bd978a3c72a0d05d998b5c3e5646c77e89b755f84417f8e48a53fa102f66f2",
     "path": "p10_artifact_index.csv"
   },
   "source_digest_sha256": "8b55d441a0bdf4ec98d753a762e492886ea1a90dde867809b9da7a36ace79531",

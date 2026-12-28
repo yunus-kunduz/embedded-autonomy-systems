@@ -1,5 +1,5 @@
 {
-  "artifact_index_sha256": "ea9e6b6a57704ad934b607447def88a124ae8dbc8c5bbeec7603d348f2137e3f",
+  "artifact_index_sha256": "c24a7441e834801d9ee804d82261349f381e2eb30f185fbcf80eea38ed30458f",
   "baseline_inputs": [
     {
       "bytes": 6607,
@@ -229,7 +229,7 @@
     {
       "bytes": 10354,
       "path": "12-results-and-evidence/p10/p10_summary.json",
-      "sha256": "ea27f7fab09a0f1ce8c23f64d5e3c0335c1553c76c1d9d19dd4bc79360ef200f"
+      "sha256": "be0b73b6161266f698fee5d41975bdf92cd00d983ec7aa9d2cbd92255d16ddf6"
     },
     {
       "bytes": 3012,
@@ -261,7 +261,7 @@
     "p11_artifact_index.csv",
     "p11_provenance.json"
   ],
-  "generated_utc": "2026-12-27T19:06:00Z",
+  "generated_utc": "2026-12-28T11:49:42Z",
   "limitations": [
     "P11 is a host/reference assurance-hardening baseline; no certification, airworthiness, operational release, or approval is claimed.",
     "Traceability closure uses registered package-test/evidence links for 13 SWRs and via-SWR coverage for 12 SYS without direct P9 cards; direct P9 card coverage remains 31/43 SYS, 18/31 SWR, and 22/22 SAF.",
@@ -321,7 +321,7 @@
     }
   },
   "source_digest_scope": "P11 pyproject/README/src/tests/scripts/csrc plus P3-P8 baseline source globs and the baseline input files listed below",
-  "source_digest_sha256": "0b1380426332c68ce212919f7e2a31bed33a6f4db2f4fb7726db274696002207",
+  "source_digest_sha256": "1fccad450c4368624f5fe5e03c9c596b2883d5066066d46ab1f13324be34d39f",
   "tool_versions": {
     "assurance_hardening": "0.1.0",
     "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
