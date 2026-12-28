@@ -283,6 +283,7 @@
     <span class="cmd-label">Threat</span>
     <button class="btn btn-sm btn-danger" id="btn-missile">Inbound missile</button>
     <button class="btn btn-sm btn-danger" id="btn-salvo">Salvo ×3</button>
+    <button class="btn btn-sm btn-danger" id="btn-raid">Saturation raid</button>
     <button class="btn btn-sm btn-primary" id="btn-intercept">Interceptor</button>
     <button class="btn btn-sm btn-amber" id="btn-evade">Hard turn</button>
     <button class="btn btn-sm" id="btn-autodef" aria-pressed="true" title="Autonomous defence: fire the interceptor inside 900 m, hard-turn inside 350 m">Auto-defence</button>
@@ -520,10 +521,11 @@
           <div class="tile"><div class="label">Missile range</div><div class="value" id="th-range">-- <small>m</small></div></div>
           <div class="tile"><div class="label">Time to impact</div><div class="value" id="th-tti">-- <small>s</small></div></div>
           <div class="tile"><div class="label">Closing speed</div><div class="value" id="th-vel">-- <small>m/s</small></div></div>
-          <div class="tile"><div class="label">Interceptors</div><div class="value" id="th-int">8 <small>/ 8</small></div></div>
+          <div class="tile"><div class="label">Interceptors</div><div class="value" id="th-int">4 <small>/ 4</small></div></div>
           <div class="tile"><div class="label">Decoys</div><div class="value" id="th-dec">6</div></div>
           <div class="tile"><div class="label">Status</div><div class="value" id="th-status">CLEAR</div></div>
         </div>
+        <div class="mono" id="gun-state" style="font-size:10.5px;color:var(--muted);margin-top:7px">25 mm gun: 400 rds · heat 0%</div>
       </div>
     </section>
 
@@ -577,7 +579,7 @@
     <ul>
       <li><b>Route:</b> HOME pier → WP-1 → WP-2 → surveyed SITE. Use <b>Add stop</b> then click the chart to insert a stop before the final site approach; <b>Clear stops</b> restores the default route (HOME → SITE).</li>
       <li><b>Payload:</b> at the surveyed site, press <b>Arm / bay</b>, check all 10 interlocks green, then <b>Drop package</b> (2 s countdown; Inhibit cancels). One cell per crew cycle; 2 cells total.</li>
-      <li><b>Threat (layered defence):</b> <b>Inbound missile</b> launches one reference track from outside the chart; <b>Salvo ×3</b> launches three from different bearings. With <b>Auto-defence</b> on (default) the vessel engages autonomously in layers: a soft-kill decoy seduces the nearest track inside 650 m, interceptors (magazine of 8, auto-reloaded) fire inside 1100 m with shoot-look-shoot re-engagement, and a hard turn triggers inside 350 m. You can also fire manually with <b>Interceptor</b> / <b>Hard turn</b>. Terminal miss distance is modelled from evasion and speed. A direct hit marks the struck part red (near miss: yellow) on the vessel and planform — hull hits flood, stern hits kill that thruster, midship hits shred the payload bay, mast hits degrade navigation. Reset the scenario to repair.</li>
+      <li><b>Threat (layered defence):</b> <b>Inbound missile</b> launches one anti-ship missile track; <b>Salvo ×3</b> launches three from different bearings; <b>Saturation raid</b> launches a mixed wave (2 missiles, 1 weaving cruise missile, 3 attack drones, 1 fast attack craft) — the classic way multiple axes and types exhaust decoys, magazine depth and engagement channels. With <b>Auto-defence</b> on (default) the vessel engages autonomously in layers by nearest-track priority: soft-kill decoy inside 650 m, interceptors inside 1100 m (magazine of 4 ready rounds, reload only at the pier, shoot-look-shoot re-engagement), 25 mm gun bursts against drones/small craft inside 600 m (drum of 400 rounds, overheats), and a hard turn inside 350 m. You can also fire manually with <b>Interceptor</b> / <b>Hard turn</b>. Terminal miss distance is modelled from evasion and speed. A direct hit marks the struck part red (near miss: yellow) on the vessel and planform — hull hits flood, stern hits kill that thruster, midship hits shred the payload bay, mast hits degrade navigation. Reset the scenario to repair.</li>
       <li><b>Faults:</b> Leak disables the motors and commands return-home; Grounding enters the 0.4 m shoal (draft limit 0.55 m + 0.20 m margin); DVL loss grows navigation error until site verification fails; Thruster fail cuts one azimuth unit.</li>
       <li><b>Scenarios:</b> survey (moored at start — Start to depart), inspection/payload (already at work), flooding, grounding, COLREGs traffic encounter, DVL loss, low battery.</li>
       <li><b>Planform:</b> click any component in the vessel drawing to identify it (hulls, mast, payload bay, wheelhouse, thrusters, appendage pod).</li>
@@ -705,7 +707,8 @@
       history: [], trail: [], events: [], splashes: [],
       thrust: [0, 0], failed: [false, false],
       traffic: null,
-      threats: [], interceptors: [], interceptorsLeft: 8, decoysLeft: 6, decoys: [], decoyCooldown: 0, reloadTimer: 0, spawnCount: 0, evadeTimer: 0, autoDefence: true,
+      threats: [], interceptors: [], interceptorsLeft: 4, decoysLeft: 12, decoys: [], decoyCooldown: 0, reloadTimer: 0, rearmLogged: false, spawnCount: 0, evadeTimer: 0, autoDefence: true,
+      gunAmmo: 400, gunHeat: 0, gunCooldown: 0, gunBursts: 0, gunHotWarned: false,
       damage: { bow: 0, mid: 0, stern: 0, port: 0, stbd: 0, mast: 0, payload: 0 },
       lastResult: "", lastResultKind: ""
     };
@@ -934,51 +937,90 @@
     }
   }
 
-  // -- layered autonomous defence (reference model, Project 03 pattern) -----
-  // Layers, inside-out in range: soft-kill decoy (<650 m, seduces the track),
-  // hard-kill interceptor (magazine of 8, auto-reloaded 1 per 8 s, shoot-look-
-  // shoot re-engagement), hard-turn evasion (<350 m terminal miss model).
-  // Auto-defence prioritises the nearest unassigned track (salvo handling).
+  // -- layered autonomous defence (reference model, naval practice) ---------
+  // Layers, inside-out in range: soft-kill decoy (<650 m, seduces RF-seeker
+  // tracks), hard-kill interceptor (magazine of 4 ready rounds, reload only
+  // at the pier, shoot-look-shoot re-engagement), 25 mm gun for drones/small
+  // surface tracks (and last-ditch vs missiles when the magazine is empty),
+  // hard-turn evasion (<350 m flagged terminal miss). Auto-defence assigns
+  // the nearest unassigned track first (salvo handling).
+
+  const TRACK_KINDS = {
+    ascm: { speed: 75, label: "M" },
+    cruise: { speed: 38, label: "M" },
+    drone: { speed: 16, label: "D" },
+    fac: { speed: 11, label: "F" }
+  };
+  const ENTRY_POINTS = {
+    ascm: [{ x: 1950, y: 1300 }, { x: 1850, y: 2400 }, { x: 1950, y: 300 }],
+    cruise: [{ x: 1000, y: 2520 }, { x: 1950, y: 2100 }],
+    drone: [{ x: 1900, y: 600 }, { x: 1900, y: 1800 }, { x: 1200, y: 2520 }],
+    fac: [{ x: 1950, y: 1050 }]
+  };
 
   function nearestThreat() {
+    const ms = state.threats.filter((t) => t.kind === "ascm" || t.kind === "cruise");
+    if (!ms.length) return null;
+    return ms.reduce((a, b) => (a.rangeToVessel < b.rangeToVessel ? a : b));
+  }
+
+  function nearestTrack() {
     if (!state.threats.length) return null;
     return state.threats.reduce((a, b) => (a.rangeToVessel < b.rangeToVessel ? a : b));
   }
 
-  function spawnMissile() {
+  function spawnTrack(kind) {
     if (!state.launched) {
       logEvent("warn", "THREAT", "Threat simulation requires an underway vessel. Start first.");
       return;
     }
-    const entries = [
-      { x: 1950, y: 1300 }, { x: 1850, y: 2400 }, { x: 1000, y: 2520 },
-      { x: 1950, y: 300 }, { x: 600, y: 2520 }, { x: 1950, y: 2100 }
-    ];
+    const entries = ENTRY_POINTS[kind] || ENTRY_POINTS.ascm;
     let spot = entries[state.spawnCount % entries.length];
     for (let k = 0; k < entries.length; k += 1) {
       const cand = entries[(state.spawnCount + k) % entries.length];
       if (dist(state.x, state.y, cand.x, cand.y) >= 900) { spot = cand; break; }
     }
     state.spawnCount += 1;
+    const cfg = TRACK_KINDS[kind];
     const m = {
-      id: state.spawnCount,
+      id: state.spawnCount, kind,
       x: spot.x, y: spot.y,
       hdg: Math.atan2(state.y - spot.y, state.x - spot.x),
-      speed: MISSILE_SPEED,
+      speed: cfg.speed,
       rangeToVessel: dist(state.x, state.y, spot.x, spot.y),
       range: 0, tti: 0,
       terminalEvaluated: false, missed: false, closeTime: 0, warned: false,
-      decoyed: false, decoy: null
+      decoyed: false, decoy: null,
+      hp: kind === "fac" ? 2 : 1
     };
     m.range = m.rangeToVessel;
     state.threats.push(m);
-    logEvent("bad", "THREAT", `Inbound missile M${m.id} from outside the chart (${fmt(m.rangeToVessel, 0)} m). Defensive screening only.`);
+    const kindWord = kind === "ascm" ? "Inbound anti-ship missile" : kind === "cruise" ? "Inbound cruise missile" : kind === "drone" ? "Inbound attack drone" : "Fast attack craft closing";
+    logEvent("bad", "THREAT", `${kindWord} ${cfg.label}${m.id} from outside the chart (${fmt(m.rangeToVessel, 0)} m). Defensive screening only.`);
     updateDom(true);
+  }
+
+  function spawnMissile() {
+    spawnTrack("ascm");
+  }
+
+  function spawnRaid() {
+    if (!state.launched) {
+      logEvent("warn", "THREAT", "Threat simulation requires an underway vessel. Start first.");
+      return;
+    }
+    // Saturation raid (real-world air-defence problem): mixed types on massed
+    // axes to exhaust decoys, magazine depth and engagement channels at once.
+    for (const kind of ["ascm", "drone", "cruise", "drone", "fac", "drone", "ascm"]) {
+      spawnTrack(kind);
+    }
+    logEvent("bad", "THREAT", "Saturation raid: 7 tracks inbound on multiple axes.");
   }
 
   function deployDecoy(m) {
     state.decoysLeft -= 1;
     state.decoyCooldown = 8;
+    state.rearmLogged = false;
     const rightX = Math.sin(state.heading);
     const rightY = -Math.cos(state.heading);
     const sideSign = (m.x - state.x) * rightX + (m.y - state.y) * rightY >= 0 ? 1 : -1;
@@ -996,6 +1038,8 @@
     const sorted = [...state.threats].sort((a, b) => a.rangeToVessel - b.rangeToVessel);
     for (const m of sorted) {
       if (m.decoyed) continue;
+      const isMissile = m.kind === "ascm" || m.kind === "cruise";
+      if (!isMissile) continue; // drones/FAC are gun targets (stepGun)
       const assigned = state.interceptors.some((i) => i.target === m);
       if (m.rangeToVessel < 650 && state.decoysLeft > 0 && state.decoyCooldown <= 0) {
         deployDecoy(m);
@@ -1011,31 +1055,98 @@
     }
   }
 
+  function stepGun(dt) {
+    if (state.gunCooldown > 0) state.gunCooldown -= dt;
+    state.gunHeat = clamp(state.gunHeat - 6 * dt, 0, 100);
+    if (state.gunHeat < 50) state.gunHotWarned = false;
+    if (state.gunCooldown > 0 || state.gunAmmo <= 0 || !state.launched || !state.motorEnabled) return;
+    const inRange = state.threats.filter((t) => t.rangeToVessel < 600 && !t.decoyed);
+    const small = inRange.filter((t) => t.kind === "drone" || t.kind === "fac")
+      .sort((a, b) => a.rangeToVessel - b.rangeToVessel)[0];
+    const lastDitch = !small && state.interceptorsLeft <= 0
+      ? inRange.filter((t) => (t.kind === "ascm" || t.kind === "cruise") && t.rangeToVessel < 400
+        && !state.interceptors.some((i) => i.target === t))
+        .sort((a, b) => a.rangeToVessel - b.rangeToVessel)[0]
+      : null;
+    const target = small || lastDitch;
+    if (!target) return;
+    if (state.gunHeat >= 100) {
+      if (!state.gunHotWarned) {
+        state.gunHotWarned = true;
+        state.gunCooldown = Math.max(state.gunCooldown, 5);
+        logEvent("warn", "DEFENCE", "25 mm gun overheated: cooling pause.");
+      }
+      return;
+    }
+    const burst = Math.min(40, state.gunAmmo);
+    state.gunAmmo -= burst;
+    state.gunBursts += 1;
+    state.gunHeat = clamp(state.gunHeat + 34, 0, 110);
+    state.gunCooldown = 2.5;
+    state.rearmLogged = false;
+    const prob = target.rangeToVessel < 250 ? 0.85 : target.rangeToVessel < 450 ? 0.65 : 0.45;
+    const roll = ((target.id * 31 + state.gunBursts * 17) % 100) / 100;
+    const label = `${TRACK_KINDS[target.kind].label}${target.id}`;
+    if (roll < prob) {
+      target.hp -= 1;
+      if (target.hp <= 0) {
+        state.threats = state.threats.filter((t) => t !== target);
+        state.splashes.push({ x: target.x, y: target.y, age: 0 });
+        logEvent("ok", "DEFENCE", `Gun kill: ${label} destroyed at ${fmt(target.rangeToVessel, 0)} m (${burst} rounds).`);
+      } else {
+        logEvent("warn", "DEFENCE", `Gun burst hit ${label} (${target.hp} hull points left, ${burst} rounds).`);
+      }
+    } else {
+      logEvent("info", "DEFENCE", `Gun burst missed ${label} at ${fmt(target.rangeToVessel, 0)} m (${burst} rounds).`);
+    }
+    if (state.gunAmmo <= 0) logEvent("warn", "DEFENCE", "25 mm gun drum empty — reload at the pier.");
+    updateDom(true);
+  }
+
   function stepThreats(dt) {
-    // magazine reload: 1 round per 8 s up to 8
-    if (state.interceptorsLeft < 8) {
+    // pier reload (real logistics: no meaningful at-sea reload during an engagement)
+    if (!state.launched) {
       state.reloadTimer += dt;
-      if (state.reloadTimer >= 8) {
+      if (state.reloadTimer >= 3) {
         state.reloadTimer = 0;
-        state.interceptorsLeft += 1;
-        if (state.interceptorsLeft >= 8) logEvent("ok", "DEFENCE", "Interceptor magazine topped up (8/8).");
+        if (state.interceptorsLeft < 4) state.interceptorsLeft += 1;
+        else if (state.decoysLeft < 12) state.decoysLeft = Math.min(12, state.decoysLeft + 2);
+        else if (state.gunAmmo < 400) state.gunAmmo = Math.min(400, state.gunAmmo + 100);
+        if (state.interceptorsLeft >= 4 && state.decoysLeft >= 12 && state.gunAmmo >= 400 && !state.rearmLogged) {
+          state.rearmLogged = true;
+          logEvent("ok", "DEFENCE", "Rearmed at pier: magazine 4/4, decoys 12, gun drum 400 rounds.");
+          updateDom(true);
+        }
       }
     } else {
       state.reloadTimer = 0;
     }
     if (state.decoyCooldown > 0) state.decoyCooldown -= dt;
     autoDefencePass();
+    stepGun(dt);
     for (const m of [...state.threats]) {
-      m.speed = state.evadeTimer > 0 ? MISSILE_SPEED_EVADE : MISSILE_SPEED;
+      const isMissile = m.kind === "ascm" || m.kind === "cruise";
+      if (isMissile) m.speed = state.evadeTimer > 0 ? MISSILE_SPEED_EVADE : (m.kind === "cruise" ? 38 : MISSILE_SPEED);
       const tx = m.decoyed && m.decoy ? m.decoy.x : state.x;
       const ty = m.decoyed && m.decoy ? m.decoy.y : state.y;
-      const desired = Math.atan2(ty - m.y, tx - m.x);
-      m.hdg += wrapAngle(desired - m.hdg) * Math.min(1, 2.2 * dt);
+      let desired = Math.atan2(ty - m.y, tx - m.x);
+      if (m.kind === "cruise") desired += Math.sin(state.t * 0.8 + m.id * 1.7) * 0.35; // weaving terminal approach
+      const turnLag = m.kind === "fac" ? 1.2 : 2.2;
+      m.hdg += wrapAngle(desired - m.hdg) * Math.min(1, turnLag * dt);
       m.x += Math.cos(m.hdg) * m.speed * dt;
       m.y += Math.sin(m.hdg) * m.speed * dt;
       m.rangeToVessel = dist(state.x, state.y, m.x, m.y);
       m.range = m.rangeToVessel;
       m.tti = m.rangeToVessel / m.speed;
+      if (!isMissile) {
+        if (m.rangeToVessel < 22) {
+          state.threats = state.threats.filter((t) => t !== m);
+          applyDamage(m, false);
+          logEvent("bad", "THREAT", `Collision with ${TRACK_KINDS[m.kind].label}${m.id}: hull damage sustained.`);
+          updateDom(true);
+        }
+        continue;
+      }
       if (m.decoyed && m.decoy) {
         if (dist(m.x, m.y, m.decoy.x, m.decoy.y) < 30) {
           state.threats = state.threats.filter((t) => t !== m);
@@ -1086,6 +1197,7 @@
       return;
     }
     state.interceptorsLeft -= 1;
+    state.rearmLogged = false;
     const tof = dist(state.x, state.y, m.x, m.y) / (INTERCEPTOR_SPEED + m.speed);
     const aimX = m.x + Math.cos(m.hdg) * m.speed * tof;
     const aimY = m.y + Math.sin(m.hdg) * m.speed * tof;
@@ -1101,13 +1213,13 @@
 
   function launchInterceptor(auto) {
     const sorted = [...state.threats].sort((a, b) => a.rangeToVessel - b.rangeToVessel);
-    const target = sorted.find((m) => !state.interceptors.some((i) => i.target === m));
+    const target = sorted.find((m) => (m.kind === "ascm" || m.kind === "cruise") && !state.interceptors.some((i) => i.target === m));
     if (!state.threats.length) {
       logEvent("info", "DEFENCE", "No inbound threat to intercept.");
       return;
     }
     if (!target) {
-      logEvent("info", "DEFENCE", "All tracks already engaged.");
+      logEvent("info", "DEFENCE", "All missile tracks already engaged (gun covers drones/small craft).");
       return;
     }
     launchInterceptorAt(target, auto);
@@ -1258,7 +1370,7 @@
     state.history.push({
       spd: state.sog,
       depth: depthAt(state.x, state.y),
-      threat: state.threats.length ? nearestThreat().rangeToVessel : 0,
+      threat: (nearestThreat() || nearestTrack())?.rangeToVessel ?? 0,
       batt: state.batteryWh / BATTERY_WH * 100
     });
     if (state.history.length > 120) state.history.shift();
@@ -1282,7 +1394,7 @@
     $("#ch-batt").innerHTML = batt.length ? `<polyline points="${polyline(batt, 0, 100)}" fill="none" stroke="#4fc26b" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
     $("#ch-spd-now").textContent = `${fmt(state.sog, 1)} m/s`;
     $("#ch-depth-now").textContent = `${fmt(depthAt(state.x, state.y), 1)} m`;
-    $("#ch-threat-now").textContent = state.threats.length ? `${fmt(nearestThreat().rangeToVessel, 0)} m` : "-- m";
+    $("#ch-threat-now").textContent = state.threats.length ? `${fmt((nearestThreat() || nearestTrack()).rangeToVessel, 0)} m` : "-- m";
     $("#ch-batt-now").textContent = `${Math.round(state.batteryWh / BATTERY_WH * 100)}%`;
     $("#chart-count").textContent = `${h.length} samples`;
   }
@@ -1360,13 +1472,15 @@
       </div>`).join("");
     $("#thr-summary").textContent = `${Math.round(state.thrust.reduce((a, c) => a + Math.abs(c), 0) / 2 * 100)} % avg`;
     // threat panel
-    const m = nearestThreat();
+    const m = nearestTrack();
     $("#th-range").innerHTML = m ? `${fmt(m.rangeToVessel, 0)} <small>m</small>` : "-- <small>m</small>";
     $("#th-tti").innerHTML = m ? `${fmt(m.tti, 1)} <small>s</small>` : "-- <small>s</small>";
     $("#th-vel").innerHTML = m ? `${fmt(m.speed, 0)} <small>m/s</small>` : "-- <small>m/s</small>";
-    $("#th-int").innerHTML = `${state.interceptorsLeft} <small>/ 8</small>`;
+    $("#th-int").innerHTML = `${state.interceptorsLeft} <small>/ 4</small>`;
     $("#th-dec").textContent = String(state.decoysLeft);
     $("#th-status").textContent = !m ? "CLEAR" : m.decoyed ? "DECOYED" : state.interceptors.length ? "ENGAGING" : "TRACKING";
+    const gunEl = $("#gun-state");
+    if (gunEl) gunEl.textContent = `25 mm gun: ${state.gunAmmo} rds · heat ${fmt(state.gunHeat, 0)}%${state.gunAmmo <= 0 ? " · EMPTY — reload at pier" : ""}`;
     const threatChipEl = $("#threat-chip");
     threatChipEl.textContent = !m ? "CLEAR" : state.interceptors.length ? "ENGAGING" : "TRACKING";
     threatChipEl.className = `chip ${m ? "chip-danger" : "chip-success"}`;
@@ -1737,7 +1851,7 @@
       ctx.fillText("TRAFFIC", tx - 18, ty - 20);
     }
 
-    // inbound missile tracks + interceptors + decoys (layered defence picture)
+    // layered defence picture: decoys, tracks by kind, interceptors
     state.decoys.forEach((d) => {
       const dxp = X(d.x);
       const dyp = Y(d.y);
@@ -1757,6 +1871,35 @@
     state.threats.forEach((m) => {
       const tx = X(m.x);
       const ty = Y(m.y);
+      const label = `${TRACK_KINDS[m.kind].label}${m.id}`;
+      if (m.kind === "drone") {
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = "rgba(90,169,230,.85)";
+        ctx.fillRect(-4, -4, 8, 8);
+        ctx.restore();
+        ctx.fillStyle = "#5aa9e6";
+        ctx.font = "8px ui-monospace, Menlo, monospace";
+        ctx.fillText(label, tx - 6, ty - 9);
+        return;
+      }
+      if (m.kind === "fac") {
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(-m.hdg);
+        ctx.fillStyle = "rgba(219,233,242,.28)";
+        ctx.strokeStyle = "rgba(219,233,242,.85)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(16, 0); ctx.lineTo(4, -5); ctx.lineTo(-12, -5); ctx.lineTo(-12, 5); ctx.lineTo(4, 5); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = "rgba(219,233,242,.85)";
+        ctx.font = "8px ui-monospace, Menlo, monospace";
+        ctx.fillText(`${label} ♥${m.hp}`, tx - 14, ty - 12);
+        return;
+      }
       const aimX = m.decoyed && m.decoy ? X(m.decoy.x) : X(state.x);
       const aimY = m.decoyed && m.decoy ? Y(m.decoy.y) : Y(state.y);
       ctx.save();
@@ -1774,7 +1917,7 @@
       ctx.restore();
       ctx.fillStyle = "#e2574c";
       ctx.font = "bold 9px ui-monospace, Menlo, monospace";
-      ctx.fillText(`M${m.id}`, tx - 8, ty - 12);
+      ctx.fillText(label, tx - 8, ty - 12);
     });
     state.interceptors.forEach((it) => {
       const ix = X(it.x);
@@ -2001,6 +2144,7 @@
     });
     $("#btn-missile").addEventListener("click", spawnMissile);
     $("#btn-salvo").addEventListener("click", () => { spawnMissile(); spawnMissile(); spawnMissile(); });
+    $("#btn-raid").addEventListener("click", spawnRaid);
     $("#btn-intercept").addEventListener("click", launchInterceptor);
     $("#btn-evade").addEventListener("click", () => {
       if (!state.threats.length) {
@@ -2013,7 +2157,7 @@
     });
     $("#btn-autodef").addEventListener("click", () => {
       state.autoDefence = !state.autoDefence;
-      logEvent(state.autoDefence ? "ok" : "warn", "DEFENCE", state.autoDefence ? "Auto-defence on: interceptor inside 900 m, hard turn inside 350 m." : "Auto-defence off: manual interceptor/evade only.");
+      logEvent(state.autoDefence ? "ok" : "warn", "DEFENCE", state.autoDefence ? "Auto-defence on: decoy inside 650 m, interceptor inside 1100 m, hard turn inside 350 m." : "Auto-defence off: manual interceptor/evade only.");
       updateDom(true);
     });
     $("#btn-leak").addEventListener("click", () => {
