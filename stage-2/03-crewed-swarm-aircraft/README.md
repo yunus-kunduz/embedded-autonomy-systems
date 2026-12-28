@@ -1,5 +1,7 @@
 # Project 03 — Crewed Swarm Aircraft
 
+[![Stage 2 Project 03 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml)
+
 Stage 2 / Project 03 is a single industrial product baseline for an **unarmed, civil/industrial crewed aircraft** that coordinates a swarm of uncrewed aircraft and carries **visible, recoverable, non-hazardous civil payloads** for release at surveyed, geofenced, crew-approved sites.
 
 The product targets infrastructure and boundary inspection, mapping, environmental survey, search-and-rescue support, communication relay, and disaster-relief logistics. It is **not a weapon system**, and it carries **no explosive, incendiary, or pyrotechnic payload** and no hidden injury-causing debris.
