@@ -1,5 +1,7 @@
 # Project 04 — Autonomous Underwater Vehicle (AUV)
 
+[![Stage 2 Project 04 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-04-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-04-ci.yml)
+
 Stage 2 / Project 04 is the industrial autonomous underwater vehicle baseline: a battery-powered, untethered AUV for seabed mapping, research and underwater inspection, designed for **100 m depth**, a **4-hour mission**, **60 kg total mass** (5 kg payload), a 48 V DC bus, 1.5 m/s cruise / 2.5 m/s maximum speed, ±10 cm depth control and a 0.5 %-of-distance navigation target. It is a civil/industrial vehicle and joins the Stage 2 swarm as an underwater member.
 
 The preliminary design source is the imported 34-page document *Endüstriyel AUV – Ön tasarım, hesaplamalar ve doğrulama* (23 December 2026). This project turns that document into a V-model engineering baseline with requirements, architecture, analyses, reference firmware, verification and a swarm interface.
