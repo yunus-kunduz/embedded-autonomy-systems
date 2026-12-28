@@ -1,5 +1,7 @@
 # Project 02 — Autonomous Biomimetic Marker Robot
 
+[![Stage 2 Project 02 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml)
+
 Stage 2 / Project 02 is a single industrial product baseline for an **unarmed, civil/industrial biomimetic hexapod robot** that carries and places **visible, recoverable, non-hazardous marker stakes and/or sensor nodes** at surveyed, geofenced, operator-approved sites.
 
 The product targets boundary/perimeter marking, critical-infrastructure and industrial-site monitoring, mapping, environmental monitoring, and disaster-response support. It is **not** a mine, mine-laying system, booby trap, or weapon system, and it carries **no explosive, incendiary, pyrotechnic, or hidden injury-causing metal debris**.
