@@ -1,5 +1,7 @@
 # Stage 2 / Swarm core
 
+[![Stage 2 Swarm Core CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-swarm-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-swarm-ci.yml)
+
 Shared interoperability package for the Stage 2 projects:
 
 - **Project 03** (`03-crewed-swarm-aircraft`) is the crewed coordination brain.

@@ -1,5 +1,12 @@
 # Stage 2 — Industrial Autonomous Systems
 
+[![Stage 2 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-ci.yml)
+[![Stage 2 Project 02 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-02-ci.yml)
+[![Stage 2 Project 03 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-03-ci.yml)
+[![Stage 2 Project 04 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-04-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-04-ci.yml)
+[![Stage 2 Project 05 CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-05-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-05-ci.yml)
+[![Stage 2 Swarm Core CI](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-swarm-ci.yml/badge.svg)](https://github.com/yunus-kunduz/embedded-autonomy-systems/actions/workflows/stage-2-swarm-ci.yml)
+
 Stage 2 holds new, standalone industrial product baselines. Numbering restarts at `01` and does not alter the Stage 1 `01`–`10` projects under [`stage-1/`](../stage-1/README.md).
 
 ## Projects
