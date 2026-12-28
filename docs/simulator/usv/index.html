@@ -100,6 +100,18 @@
     display: flex; gap: 12px; flex-wrap: wrap;
   }
   .hud-box b { color: var(--text); }
+  .start-overlay {
+    position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%);
+    padding: 16px 42px; font-size: 17px; font-weight: 700; letter-spacing: .18em;
+    border-radius: 999px; border: 2px solid var(--accent); background: var(--accent-dim);
+    color: var(--accent); cursor: pointer; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  }
+  .start-overlay:hover { background: rgba(55,208,196,.35); }
+  .start-overlay.moored-label {
+    position: absolute; left: 50%; top: calc(58% + 34px); transform: translateX(-50%);
+    font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; letter-spacing: .06em;
+  }
+  section[id] { scroll-margin-top: 76px; }
   .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
   .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
@@ -242,11 +254,12 @@
     <a class="chip" href="../../">← Project site</a>
   </div>
   <div class="topbar-actions">
-    <span class="chip" title="Simulation speed">SIM ×<b id="ts-label">2</b></span>
+    <span class="chip" title="Simulation speed">SIM ×<b id="ts-label">10</b></span>
     <button class="btn btn-sm" data-ts="1" aria-pressed="false">×1</button>
-    <button class="btn btn-sm" data-ts="2" aria-pressed="true">×2</button>
+    <button class="btn btn-sm" data-ts="2" aria-pressed="false">×2</button>
     <button class="btn btn-sm" data-ts="5" aria-pressed="false">×5</button>
-    <button class="btn btn-sm" data-ts="10" aria-pressed="false">×10</button>
+    <button class="btn btn-sm" data-ts="10" aria-pressed="true">×10</button>
+    <a class="btn btn-sm" href="#planform-panel">Components</a>
     <button class="btn" id="btn-help" aria-pressed="false" title="Help">?</button>
     <button class="btn btn-primary" id="btn-run" aria-pressed="true">Pause</button>
     <button class="btn" id="btn-reset">Reset</button>
@@ -276,6 +289,7 @@
     <button class="btn btn-sm btn-danger" id="btn-missile">Inbound missile</button>
     <button class="btn btn-sm btn-primary" id="btn-intercept">Interceptor</button>
     <button class="btn btn-sm btn-amber" id="btn-evade">Hard turn</button>
+    <button class="btn btn-sm" id="btn-autodef" aria-pressed="true" title="Autonomous defence: fire the interceptor inside 900 m, hard-turn inside 350 m">Auto-defence</button>
   </div>
   <div class="cmd-group">
     <span class="cmd-label">Faults</span>
@@ -299,6 +313,7 @@
 </div>
 
 <main class="layout">
+  <div class="stack">
   <section class="panel" aria-labelledby="scene-title">
     <div class="panel-head">
       <h2 id="scene-title">Harbor chart · top view</h2><span class="spacer"></span>
@@ -324,6 +339,8 @@
           <span>SWARM <b id="hud-swarm">USV-01</b></span>
         </div>
       </div>
+      <button class="start-overlay" id="btn-start-overlay">▶ START</button>
+      <span class="start-overlay moored-label" id="moored-label">MOORED AT HOME PIER</span>
     </div>
     <div class="scenario-bar" role="group" aria-label="Scenarios">
       <button class="btn btn-sm" data-scenario="survey" aria-pressed="true">Survey run</button>
@@ -374,22 +391,7 @@
     </div>
   </section>
 
-  <div class="stack">
-    <section class="panel" aria-labelledby="nav-title">
-      <div class="panel-head"><h2 id="nav-title">Navigation &amp; dynamics</h2><span class="spacer"></span><span class="chip" id="nav-mode">MOORED</span></div>
-      <div class="panel-body">
-        <div class="tel-grid">
-          <div class="tile"><div class="label">Heading</div><div class="value" id="t-hdg">0 <small>°</small></div></div>
-          <div class="tile"><div class="label">Heading cmd</div><div class="value" id="t-hdgcmd">0 <small>°</small></div></div>
-          <div class="tile"><div class="label">Surge</div><div class="value" id="t-surge">0.00 <small>m/s</small></div></div>
-          <div class="tile"><div class="label">Sway</div><div class="value" id="t-sway">0.00 <small>m/s</small></div></div>
-          <div class="tile"><div class="label">Yaw rate</div><div class="value" id="t-yaw">0.0 <small>°/s</small></div></div>
-          <div class="tile" id="tile-depth"><div class="label">Water depth</div><div class="value" id="t-depth">1.3 <small>m</small></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" aria-labelledby="planform-title">
+    <section class="panel" id="planform-panel" aria-labelledby="planform-title">
       <div class="panel-head"><h2 id="planform-title">Vessel planform · components</h2><span class="spacer"></span><span class="chip">LOA 3.50 m</span></div>
       <div class="panel-body">
         <svg class="planform" id="planform" viewBox="0 0 340 330" role="img" aria-label="USV catamaran planform and side profile with labelled components: twin hulls, sensor mast, payload bay, wheelhouse and azimuth thrusters">
@@ -407,8 +409,8 @@
           <text x="310" y="125" fill="#9db4c2" font-size="9" font-family="ui-monospace, Menlo, monospace">1.55 m</text>
           <!-- top view: twin hulls (clickable component group) -->
           <g data-comp="hull">
-            <path d="M284 98 L250 82 L112 82 L92 98 L92 106 L112 118 L250 118 L284 106 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.4"/>
-            <path d="M284 124 L250 118 L112 118 L92 124 L92 132 L112 144 L250 144 L284 132 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.4"/>
+            <path id="plan-hull-port" d="M284 98 L250 82 L112 82 L92 98 L92 106 L112 118 L250 118 L284 106 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.4"/>
+            <path id="plan-hull-stbd" d="M284 124 L250 118 L112 118 L92 124 L92 132 L112 144 L250 144 L284 132 Z" fill="rgba(55,208,196,.16)" stroke="#37d0c4" stroke-width="1.4"/>
           </g>
           <!-- wet deck + main deck -->
           <rect x="118" y="104" width="132" height="18" fill="rgba(15,30,43,.85)" stroke="#22475c" stroke-width="1.2"/>
@@ -419,19 +421,19 @@
           </g>
           <!-- wheelhouse aft -->
           <g data-comp="wheelhouse">
-            <rect x="122" y="105" width="38" height="16" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
+            <rect id="plan-wheel" x="122" y="105" width="38" height="16" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
             <rect x="126" y="108" width="30" height="4" fill="rgba(90,169,230,.45)"/>
             <rect x="126" y="114" width="30" height="4" fill="rgba(90,169,230,.45)"/>
           </g>
           <!-- sensor mast forward -->
           <g data-comp="mast">
-            <circle cx="252" cy="112" r="7" fill="#0f1e2b" stroke="#f5b350" stroke-width="1.3"/>
+            <circle id="plan-mast" cx="252" cy="112" r="7" fill="#0f1e2b" stroke="#f5b350" stroke-width="1.3"/>
             <circle cx="252" cy="112" r="2.4" fill="#f5b350"/>
           </g>
           <!-- azimuth pods at transom -->
           <g data-comp="thrusters">
-            <rect x="76" y="92" width="14" height="12" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
-            <rect x="76" y="120" width="14" height="12" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
+            <rect id="plan-pod-port" x="76" y="92" width="14" height="12" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
+            <rect id="plan-pod-stbd" x="76" y="120" width="14" height="12" fill="#112636" stroke="#5aa9e6" stroke-width="1.2"/>
           </g>
           <!-- centreline -->
           <line x1="80" y1="113" x2="290" y2="113" stroke="rgba(219,233,242,.35)" stroke-width="0.8" stroke-dasharray="5 4"/>
@@ -462,7 +464,7 @@
             <circle cx="196" cy="210" r="3" fill="#f5b350"/>
           </g>
           <g data-comp="appendage">
-            <rect x="150" y="274" width="26" height="10" fill="rgba(245,179,80,.25)" stroke="#f5b350" stroke-width="1.2"/>
+            <rect id="plan-appendage" x="150" y="274" width="26" height="10" fill="rgba(245,179,80,.25)" stroke="#f5b350" stroke-width="1.2"/>
           </g>
           <!-- draft dimension -->
           <line x1="300" y1="262" x2="300" y2="284" stroke="#f5b350" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
@@ -471,6 +473,22 @@
           <text x="170" y="320" fill="#7d98a8" font-size="9" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">Click a component to identify it below.</text>
         </svg>
         <div class="comp-detail" id="component-detail">Select a component in the drawing — hulls, mast, payload bay, wheelhouse, thrusters or appendage pod.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="nav-title">
+      <div class="panel-head"><h2 id="nav-title">Navigation &amp; dynamics</h2><span class="spacer"></span><span class="chip" id="nav-mode">MOORED</span></div>
+      <div class="panel-body">
+        <div class="tel-grid">
+          <div class="tile"><div class="label">Heading</div><div class="value" id="t-hdg">0 <small>°</small></div></div>
+          <div class="tile"><div class="label">Heading cmd</div><div class="value" id="t-hdgcmd">0 <small>°</small></div></div>
+          <div class="tile"><div class="label">Surge</div><div class="value" id="t-surge">0.00 <small>m/s</small></div></div>
+          <div class="tile"><div class="label">Sway</div><div class="value" id="t-sway">0.00 <small>m/s</small></div></div>
+          <div class="tile"><div class="label">Yaw rate</div><div class="value" id="t-yaw">0.0 <small>°/s</small></div></div>
+          <div class="tile" id="tile-depth"><div class="label">Water depth</div><div class="value" id="t-depth">1.3 <small>m</small></div></div>
+        </div>
       </div>
     </section>
 
@@ -557,7 +575,7 @@
     <ul>
       <li><b>Route:</b> HOME pier → WP-1 → WP-2 → surveyed SITE. Use <b>Add stop</b> then click the chart to insert a stop before the final site approach; <b>Clear stops</b> restores the default route (HOME → SITE).</li>
       <li><b>Payload:</b> at the surveyed site, press <b>Arm / bay</b>, check all 10 interlocks green, then <b>Drop package</b> (2 s countdown; Inhibit cancels). One cell per crew cycle; 2 cells total.</li>
-      <li><b>Threat:</b> <b>Inbound missile</b> launches a reference inbound track from outside the chart. Press <b>Interceptor</b> to fire a defensive interceptor (2 carried) or <b>Hard turn</b> to evade — terminal miss distance is modelled from evasion and speed. An impact floods the hull (leak safety path).</li>
+      <li><b>Threat:</b> <b>Inbound missile</b> launches a reference inbound track from outside the chart. With <b>Auto-defence</b> on (default) the vessel fires an interceptor automatically inside 900 m and hard-turns inside 350 m; you can also fire manually with <b>Interceptor</b> (2 carried) or <b>Hard turn</b>. Terminal miss distance is modelled from evasion and speed. A direct hit marks the struck part red (near miss: yellow) on the vessel and planform — hull hits flood, stern hits kill that thruster, midship hits shred the payload bay, mast hits degrade navigation. Reset the scenario to repair.</li>
       <li><b>Faults:</b> Leak disables the motors and commands return-home; Grounding enters the 0.4 m shoal (draft limit 0.55 m + 0.20 m margin); DVL loss grows navigation error until site verification fails; Thruster fail cuts one azimuth unit.</li>
       <li><b>Scenarios:</b> survey (moored at start — Start to depart), inspection/payload (already at work), flooding, grounding, COLREGs traffic encounter, DVL loss, low battery.</li>
       <li><b>Planform:</b> click any component in the vessel drawing to identify it (hulls, mast, payload bay, wheelhouse, thrusters, appendage pod).</li>
@@ -634,7 +652,7 @@
   let lastTime = 0;
   let acc = 0;
   let raf = 0;
-  let timeScale = 2;
+  let timeScale = 10;
   const keys = { up: false, down: false, left: false, right: false };
 
   function depthAt(x, y) {
@@ -671,7 +689,8 @@
       history: [], trail: [], events: [], splashes: [],
       thrust: [0, 0], failed: [false, false],
       traffic: null,
-      threat: null, interceptor: null, interceptorsLeft: 2, evadeTimer: 0,
+      threat: null, interceptor: null, interceptorsLeft: 2, evadeTimer: 0, autoDefence: true,
+      damage: { bow: 0, mid: 0, stern: 0, port: 0, stbd: 0, mast: 0, payload: 0 },
       lastResult: "", lastResultKind: ""
     };
     const sc = state.scenario;
@@ -928,6 +947,15 @@
     m.y += Math.sin(m.hdg) * m.speed * dt;
     m.range = dist(state.x, state.y, m.x, m.y);
     m.tti = m.range / m.speed;
+    // autonomous defence: interceptor inside 900 m, hard turn inside 350 m
+    if (state.autoDefence) {
+      if (m.range < 900 && !state.interceptor && state.interceptorsLeft > 0) {
+        launchInterceptor(true);
+      } else if (m.range < 350 && state.evadeTimer <= 0 && !state.interceptor) {
+        state.evadeTimer = 3;
+        logEvent("warn", "DEFENCE", `Auto-defence: hard turn engaged at range ${fmt(m.range, 0)} m.`);
+      }
+    }
     if (m.range < 600 && !m.warned) {
       m.warned = true;
       logEvent("warn", "THREAT", "Missile inbound: interceptor available, hard turn available.");
@@ -946,21 +974,23 @@
       }
     }
     if (m.range < 22 || m.closeTime > 1.5) {
+      const wasMissed = m.missed;
       state.threat = null;
-      if (m.missed) {
-        logEvent("ok", "THREAT", "Missile passed clear after terminal evasion. USV-01 survived.");
+      if (wasMissed) {
+        applyDamage(m, true);
+        logEvent("ok", "THREAT", "Missile passed clear after terminal evasion. USV-01 survived (near-miss damage possible).");
       } else {
         state.evadeTimer = 0;
         state.inhibited = true;
-        state.leak = true;
-        logEvent("bad", "THREAT", "Simulated impact on USV-01: hull flooded, payload gate latched out.");
-        setResult("Impact: hull flooded, gate latched out. Reset the scenario to recover.", "bad");
+        applyDamage(m, false);
+        logEvent("bad", "THREAT", "Simulated impact on USV-01. Reset the scenario to repair battle damage.");
+        setResult("Impact: see DAMAGE log — hit part is marked red/yellow. Reset the scenario to repair.", "bad");
       }
       updateDom(true);
     }
   }
 
-  function launchInterceptor() {
+  function launchInterceptor(auto) {
     if (!state.threat) {
       logEvent("info", "DEFENCE", "No inbound threat to intercept.");
       return;
@@ -984,8 +1014,58 @@
       hdg: Math.atan2(aimY - state.y, aimX - state.x),
       speed: INTERCEPTOR_SPEED
     };
-    logEvent("warn", "DEFENCE", "Defensive interceptor launched from USV-01.");
+    if (auto) logEvent("warn", "DEFENCE", `Auto-defence: interceptor launched at range ${fmt(m.range, 0)} m.`);
+    else logEvent("warn", "DEFENCE", "Defensive interceptor launched from USV-01.");
     updateDom(true);
+  }
+
+  // Battle damage by hit part: longitudinal section (bow/mid/stern) x side (port/starboard).
+  // Direct hit -> red (level 2) on the struck part plus yellow splash on neighbours;
+  // near miss -> yellow (level 1) only. Effects: hull red floods (leak), stern red kills
+  // that thruster, payload red latches the gate out, mast damage degrades DVL/GNSS.
+  function applyDamage(m, missed) {
+    const dx = m.x - state.x;
+    const dy = m.y - state.y;
+    const lon = dx * Math.cos(state.heading) + dy * Math.sin(state.heading);
+    const lat = dx * Math.sin(state.heading) - dy * Math.cos(state.heading);
+    const section = lon > 15 ? "bow" : lon < -15 ? "stern" : "mid";
+    const side = lat >= 0 ? "stbd" : "port";
+    const level = missed ? 1 : 2;
+    const d = state.damage;
+    d[section] = Math.max(d[section], level);
+    d[side] = Math.max(d[side], level);
+    if (!missed) {
+      const neighbour = section === "bow" ? "mid" : section === "stern" ? "mid" : (lon >= 0 ? "bow" : "stern");
+      d[neighbour] = Math.max(d[neighbour], 1);
+      if (section === "mid") d.mast = Math.max(d.mast, 1);
+    }
+    if (section === "mid") d.payload = Math.max(d.payload, level);
+    const sideIdx = side === "port" ? 0 : 1;
+    if (!missed && d[side] >= 2) {
+      state.leak = true;
+      logEvent("bad", "DAMAGE", `Hull breach (${side} hull): flooding — leak safety path will cut the motors.`);
+    }
+    if (!missed && section === "stern") {
+      state.failed[sideIdx] = true;
+      logEvent("bad", "DAMAGE", `${side === "port" ? "Port" : "Starboard"} thruster destroyed.`);
+    }
+    if (!missed && section === "mid" && d.payload >= 2) {
+      state.inhibited = true;
+      state.dropCountdown = null;
+      const cell = state.cells[state.activeCell];
+      if (cell && cell.loaded && !cell.used) {
+        cell.used = true;
+        state.payloadLeft = Math.max(0, state.payloadLeft - 1);
+      }
+      setResult("Payload bay shredded by impact: gate latched out. Reset the scenario to repair.", "bad");
+      logEvent("bad", "DAMAGE", "Payload bay shredded: gate latched out, active cell lost.");
+    }
+    if (d.mast >= 1 && state.dvlOk) {
+      state.dvlOk = false;
+      logEvent("bad", "DAMAGE", "Sensor mast damaged: DVL/GNSS degraded (navigation error growing).");
+    }
+    const levelWord = missed ? "YELLOW (near miss)" : "RED (direct hit)";
+    logEvent(missed ? "warn" : "bad", "DAMAGE", `Impact on ${section.toUpperCase()} · ${side.toUpperCase()} side — ${levelWord}. Damage is marked on the vessel and planform; reset to repair.`);
   }
 
   function stepInterceptor(dt) {
@@ -1193,8 +1273,32 @@
     $("#cells").innerHTML = state.cells.map((c, i) => `<div class="cell ${c.loaded ? "loaded" : ""} ${c.used ? "used" : ""} ${i === state.activeCell ? "active" : ""}">${c.id}</div>`).join("");
     ["plan-c1", "plan-c2"].forEach((id, i) => {
       const el = document.getElementById(id);
-      if (el) el.setAttribute("fill", state.cells[i].used ? "rgba(226,87,76,.35)" : i === state.activeCell ? "rgba(55,208,196,.45)" : "rgba(55,208,196,.18)");
+      if (!el) return;
+      const payDmg = state.damage ? state.damage.payload : 0;
+      el.setAttribute("fill", state.cells[i].used ? "rgba(226,87,76,.35)" : payDmg >= 2 ? "rgba(226,87,76,.5)" : payDmg === 1 ? "rgba(245,179,80,.45)" : i === state.activeCell ? "rgba(55,208,196,.45)" : "rgba(55,208,196,.18)");
     });
+    // planform battle-damage coloring (yellow = near miss/degraded, red = direct hit)
+    const setPlan = (id, level, baseFill, baseStroke) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (level >= 2) { el.setAttribute("fill", "rgba(226,87,76,.5)"); el.setAttribute("stroke", "#e2574c"); }
+      else if (level === 1) { el.setAttribute("fill", "rgba(245,179,80,.45)"); el.setAttribute("stroke", "#f5b350"); }
+      else { el.setAttribute("fill", baseFill); el.setAttribute("stroke", baseStroke); }
+    };
+    if (state.damage) {
+      setPlan("plan-hull-port", state.damage.port, "rgba(55,208,196,.16)", "#37d0c4");
+      setPlan("plan-hull-stbd", state.damage.stbd, "rgba(55,208,196,.16)", "#37d0c4");
+      setPlan("plan-mast", state.damage.mast, "#0f1e2b", "#f5b350");
+      setPlan("plan-wheel", state.damage.mid, "#112636", "#5aa9e6");
+      setPlan("plan-pod-port", Math.max(state.damage.port, state.damage.stern >= 2 ? state.damage.port : 0), "#112636", "#5aa9e6");
+      setPlan("plan-pod-stbd", Math.max(state.damage.stbd, state.damage.stern >= 2 ? state.damage.stbd : 0), "#112636", "#5aa9e6");
+      setPlan("plan-appendage", Math.max(state.damage.bow, state.damage.mid), "rgba(245,179,80,.25)", "#f5b350");
+    }
+    const overlay = $("#btn-start-overlay");
+    if (overlay) overlay.style.display = state.launched ? "none" : "";
+    const mooredLabel = $("#moored-label");
+    if (mooredLabel) mooredLabel.style.display = state.launched ? "none" : "";
+    $("#btn-autodef").setAttribute("aria-pressed", String(state.autoDefence));
     $("#gate-chip").textContent = state.dropCountdown !== null ? "COUNTDOWN" : state.inhibited ? "INHIBITED" : state.armed ? "ARMED" : "SAFE";
     $("#btn-drop").disabled = !canDrop();
     $("#btn-arm").textContent = state.armed ? "Disarm / close" : "Arm / bay";
@@ -1456,6 +1560,7 @@
     ctx.fillStyle = shallow ? "rgba(245,179,80,.20)" : "rgba(0,0,0,.30)";
     ctx.beginPath(); ctx.ellipse(0, 0, 30, 19, 0, 0, Math.PI * 2); ctx.fill();
     ctx.rotate(-state.heading);
+    ctx.scale(1.3, 1.3);
     // wake from the twin hulls
     if (state.sog > 0.3) {
       ctx.save();
@@ -1469,17 +1574,19 @@
       });
       ctx.restore();
     }
-    // wet deck between the hulls
-    ctx.fillStyle = "rgba(15,30,43,.85)";
-    ctx.strokeStyle = "#22475c";
+    // wet deck between the hulls (tinted by midship damage)
+    const midDmg = state.damage ? state.damage.mid : 0;
+    ctx.fillStyle = midDmg >= 2 ? "rgba(226,87,76,.35)" : midDmg === 1 ? "rgba(245,179,80,.30)" : "rgba(15,30,43,.85)";
+    ctx.strokeStyle = midDmg >= 1 ? (midDmg >= 2 ? "#e2574c" : "#f5b350") : "#22475c";
     ctx.lineWidth = 1.2;
     ctx.fillRect(-16, -14, 30, 28);
     ctx.strokeRect(-16, -14, 30, 28);
-    // twin hulls
+    // twin hulls (fill/stroke by per-side battle damage: 1 = yellow, 2 = red)
     [-1, 1].forEach((sign) => {
       hullPath(sign);
-      ctx.fillStyle = "rgba(55,208,196,.20)";
-      ctx.strokeStyle = "#37d0c4";
+      const lvl = state.damage ? state.damage[sign < 0 ? "port" : "stbd"] : 0;
+      ctx.fillStyle = lvl >= 2 ? "rgba(226,87,76,.45)" : lvl === 1 ? "rgba(245,179,80,.40)" : "rgba(55,208,196,.20)";
+      ctx.strokeStyle = lvl >= 2 ? "#e2574c" : lvl === 1 ? "#f5b350" : "#37d0c4";
       ctx.lineWidth = 1.5;
       ctx.fill(); ctx.stroke();
       ctx.strokeStyle = "rgba(219,233,242,.5)";
@@ -1489,12 +1596,13 @@
       ctx.lineTo(-20, sign * 11);
       ctx.stroke();
     });
-    // payload bay amidships with two live cells
-    ctx.strokeStyle = "#f5b350";
+    // payload bay amidships with two live cells (tinted by payload-bay damage)
+    const payDmg = state.damage ? state.damage.payload : 0;
+    ctx.strokeStyle = payDmg >= 2 ? "#e2574c" : payDmg === 1 ? "#f5b350" : "#f5b350";
     ctx.lineWidth = 1.2;
     ctx.strokeRect(0, -8, 22, 16);
     state.cells.forEach((c, i) => {
-      ctx.fillStyle = c.used ? "rgba(226,87,76,.45)" : i === state.activeCell ? "rgba(55,208,196,.5)" : "rgba(55,208,196,.2)";
+      ctx.fillStyle = c.used ? "rgba(226,87,76,.45)" : payDmg >= 2 ? "rgba(226,87,76,.5)" : payDmg === 1 ? "rgba(245,179,80,.5)" : i === state.activeCell ? "rgba(55,208,196,.5)" : "rgba(55,208,196,.2)";
       ctx.fillRect(2 + i * 10, -6, 8, 12);
     });
     // wheelhouse aft with window band
@@ -1507,9 +1615,10 @@
     ctx.fillStyle = "rgba(90,169,230,.55)";
     ctx.fillRect(-18, -6, 11, 4);
     ctx.fillRect(-18, 2, 11, 4);
-    // sensor mast forward of midships: base + GPS dome + whip antenna
-    ctx.fillStyle = "#0f1e2b";
-    ctx.strokeStyle = "#f5b350";
+    // sensor mast forward of midships: base + GPS dome + whip antenna (tinted by mast damage)
+    const mastDmg = state.damage ? state.damage.mast : 0;
+    ctx.fillStyle = mastDmg >= 2 ? "rgba(226,87,76,.45)" : mastDmg === 1 ? "rgba(245,179,80,.4)" : "#0f1e2b";
+    ctx.strokeStyle = mastDmg >= 1 ? (mastDmg >= 2 ? "#e2574c" : "#f5b350") : "#f5b350";
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(16, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#f5b350";
@@ -1519,11 +1628,12 @@
     // azimuth pods at the transoms (visual angle from differential thrust; host allocation keeps azimuth fixed)
     [-1, 1].forEach((sign, i) => {
       const podAngle = clamp((state.thrust[0] - state.thrust[1]) * 30 * sign, -30, 30) * Math.PI / 180;
+      const sideDmg = state.damage ? state.damage[sign < 0 ? "port" : "stbd"] : 0;
       ctx.save();
       ctx.translate(-25, sign * 11);
       ctx.rotate(podAngle);
-      ctx.fillStyle = state.failed[i] ? "rgba(226,87,76,.35)" : "#112636";
-      ctx.strokeStyle = state.failed[i] ? "#e2574c" : "#5aa9e6";
+      ctx.fillStyle = state.failed[i] || sideDmg >= 2 ? "rgba(226,87,76,.35)" : sideDmg === 1 ? "rgba(245,179,80,.4)" : "#112636";
+      ctx.strokeStyle = state.failed[i] || sideDmg >= 2 ? "#e2574c" : sideDmg === 1 ? "#f5b350" : "#5aa9e6";
       ctx.lineWidth = 1.1;
       ctx.fillRect(-4, -2.5, 9, 5);
       ctx.strokeRect(-4, -2.5, 9, 5);
@@ -1534,6 +1644,21 @@
       }
       ctx.restore();
     });
+    // smoke over any part at damage level 2 (direct hit)
+    if (state.damage) {
+      const anchors = { bow: [18, 0], mid: [0, 0], stern: [-20, 0] };
+      Object.keys(anchors).forEach((part, pi) => {
+        if (state.damage[part] < 2) return;
+        const [ax, ay] = anchors[part];
+        for (let i = 0; i < 3; i += 1) {
+          const cyc = (state.t * 0.7 + i * 0.7 + pi) % 2;
+          ctx.fillStyle = `rgba(180,180,180,${0.34 - cyc * 0.13})`;
+          ctx.beginPath();
+          ctx.arc(ax - cyc * 7, ay - cyc * 9 - i * 2, 2.5 + cyc * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
     ctx.restore();
     // labels (unrotated)
     ctx.save();
@@ -1583,14 +1708,17 @@
       $$("[data-ts]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       logEvent("info", "SIM", `Simulation speed set to ×${timeScale}.`);
     }));
-    $("#btn-launch").addEventListener("click", () => {
+    const launchVessel = () => {
       if (state.launched) return;
       state.launched = true;
       state.homeDone = false;
+      state.throttle = 0.6;
       if (state.mode === "RETURN_HOME") state.mode = "AUTO";
       logEvent("ok", "MISSION", "Launch: undocking from the home pier, AUTO route engaged.");
       updateDom(true);
-    });
+    };
+    $("#btn-launch").addEventListener("click", launchVessel);
+    $("#btn-start-overlay").addEventListener("click", launchVessel);
     $("#btn-recover").addEventListener("click", () => {
       if (!state.launched) return;
       state.homeDone = false;
@@ -1607,6 +1735,11 @@
       }
       state.evadeTimer = 3;
       logEvent("warn", "DEFENCE", "Hard turn: evasive maneuver engaged.");
+      updateDom(true);
+    });
+    $("#btn-autodef").addEventListener("click", () => {
+      state.autoDefence = !state.autoDefence;
+      logEvent(state.autoDefence ? "ok" : "warn", "DEFENCE", state.autoDefence ? "Auto-defence on: interceptor inside 900 m, hard turn inside 350 m." : "Auto-defence off: manual interceptor/evade only.");
       updateDom(true);
     });
     $("#btn-leak").addEventListener("click", () => {
