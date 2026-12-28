@@ -282,6 +282,7 @@
   <div class="cmd-group">
     <span class="cmd-label">Threat</span>
     <button class="btn btn-sm btn-danger" id="btn-missile">Inbound missile</button>
+    <button class="btn btn-sm btn-danger" id="btn-salvo">Salvo ×3</button>
     <button class="btn btn-sm btn-primary" id="btn-intercept">Interceptor</button>
     <button class="btn btn-sm btn-amber" id="btn-evade">Hard turn</button>
     <button class="btn btn-sm" id="btn-autodef" aria-pressed="true" title="Autonomous defence: fire the interceptor inside 900 m, hard-turn inside 350 m">Auto-defence</button>
@@ -519,8 +520,8 @@
           <div class="tile"><div class="label">Missile range</div><div class="value" id="th-range">-- <small>m</small></div></div>
           <div class="tile"><div class="label">Time to impact</div><div class="value" id="th-tti">-- <small>s</small></div></div>
           <div class="tile"><div class="label">Closing speed</div><div class="value" id="th-vel">-- <small>m/s</small></div></div>
-          <div class="tile"><div class="label">Interceptors</div><div class="value" id="th-int">2</div></div>
-          <div class="tile"><div class="label">Evade timer</div><div class="value" id="th-evade">-- <small>s</small></div></div>
+          <div class="tile"><div class="label">Interceptors</div><div class="value" id="th-int">8 <small>/ 8</small></div></div>
+          <div class="tile"><div class="label">Decoys</div><div class="value" id="th-dec">6</div></div>
           <div class="tile"><div class="label">Status</div><div class="value" id="th-status">CLEAR</div></div>
         </div>
       </div>
@@ -576,7 +577,7 @@
     <ul>
       <li><b>Route:</b> HOME pier → WP-1 → WP-2 → surveyed SITE. Use <b>Add stop</b> then click the chart to insert a stop before the final site approach; <b>Clear stops</b> restores the default route (HOME → SITE).</li>
       <li><b>Payload:</b> at the surveyed site, press <b>Arm / bay</b>, check all 10 interlocks green, then <b>Drop package</b> (2 s countdown; Inhibit cancels). One cell per crew cycle; 2 cells total.</li>
-      <li><b>Threat:</b> <b>Inbound missile</b> launches a reference inbound track from outside the chart. With <b>Auto-defence</b> on (default) the vessel fires an interceptor automatically inside 900 m and hard-turns inside 350 m; you can also fire manually with <b>Interceptor</b> (2 carried) or <b>Hard turn</b>. Terminal miss distance is modelled from evasion and speed. A direct hit marks the struck part red (near miss: yellow) on the vessel and planform — hull hits flood, stern hits kill that thruster, midship hits shred the payload bay, mast hits degrade navigation. Reset the scenario to repair.</li>
+      <li><b>Threat (layered defence):</b> <b>Inbound missile</b> launches one reference track from outside the chart; <b>Salvo ×3</b> launches three from different bearings. With <b>Auto-defence</b> on (default) the vessel engages autonomously in layers: a soft-kill decoy seduces the nearest track inside 650 m, interceptors (magazine of 8, auto-reloaded) fire inside 1100 m with shoot-look-shoot re-engagement, and a hard turn triggers inside 350 m. You can also fire manually with <b>Interceptor</b> / <b>Hard turn</b>. Terminal miss distance is modelled from evasion and speed. A direct hit marks the struck part red (near miss: yellow) on the vessel and planform — hull hits flood, stern hits kill that thruster, midship hits shred the payload bay, mast hits degrade navigation. Reset the scenario to repair.</li>
       <li><b>Faults:</b> Leak disables the motors and commands return-home; Grounding enters the 0.4 m shoal (draft limit 0.55 m + 0.20 m margin); DVL loss grows navigation error until site verification fails; Thruster fail cuts one azimuth unit.</li>
       <li><b>Scenarios:</b> survey (moored at start — Start to depart), inspection/payload (already at work), flooding, grounding, COLREGs traffic encounter, DVL loss, low battery.</li>
       <li><b>Planform:</b> click any component in the vessel drawing to identify it (hulls, mast, payload bay, wheelhouse, thrusters, appendage pod).</li>
@@ -704,7 +705,7 @@
       history: [], trail: [], events: [], splashes: [],
       thrust: [0, 0], failed: [false, false],
       traffic: null,
-      threat: null, interceptor: null, interceptorsLeft: 2, evadeTimer: 0, autoDefence: true,
+      threats: [], interceptors: [], interceptorsLeft: 8, decoysLeft: 6, decoys: [], decoyCooldown: 0, reloadTimer: 0, spawnCount: 0, evadeTimer: 0, autoDefence: true,
       damage: { bow: 0, mid: 0, stern: 0, port: 0, stbd: 0, mast: 0, payload: 0 },
       lastResult: "", lastResultKind: ""
     };
@@ -821,9 +822,10 @@
     }
 
     // evasive hard turn overrides the heading command while active
-    if (state.evadeTimer > 0 && state.threat) {
+    const nearestForEvade = nearestThreat();
+    if (state.evadeTimer > 0 && nearestForEvade) {
       state.evadeTimer -= dt;
-      const rel = wrapAngle(Math.atan2(state.threat.y - state.y, state.threat.x - state.x) - state.heading);
+      const rel = wrapAngle(Math.atan2(nearestForEvade.y - state.y, nearestForEvade.x - state.x) - state.heading);
       const turnDir = rel > 0 ? -1 : 1;
       state.headingCmdDeg = normDeg(state.heading + turnDir * 2.1);
       if (state.mode === "AUTO") state.throttle = Math.max(state.throttle, 0.9);
@@ -859,8 +861,8 @@
     });
 
     // inbound threat (reference track from outside the chart; defensive screening only)
-    stepThreat(dt);
-    stepInterceptor(dt);
+    stepThreats(dt);
+    stepInterceptors(dt);
 
     // energy
     const thrustAbsSum = state.thrust.reduce((a, c) => a + Math.abs(c), 0);
@@ -932,106 +934,208 @@
     }
   }
 
-  // -- inbound threat + defensive interceptor (reference tracks, Project 03 pattern) --
+  // -- layered autonomous defence (reference model, Project 03 pattern) -----
+  // Layers, inside-out in range: soft-kill decoy (<650 m, seduces the track),
+  // hard-kill interceptor (magazine of 8, auto-reloaded 1 per 8 s, shoot-look-
+  // shoot re-engagement), hard-turn evasion (<350 m terminal miss model).
+  // Auto-defence prioritises the nearest unassigned track (salvo handling).
+
+  function nearestThreat() {
+    if (!state.threats.length) return null;
+    return state.threats.reduce((a, b) => (a.rangeToVessel < b.rangeToVessel ? a : b));
+  }
+
   function spawnMissile() {
     if (!state.launched) {
       logEvent("warn", "THREAT", "Threat simulation requires an underway vessel. Start first.");
       return;
     }
-    if (state.threat) return;
-    const sx = 1950;
-    const sy = clamp(state.y + 500, 300, 2400);
-    state.threat = {
-      x: sx, y: sy,
-      hdg: Math.atan2(state.y - sy, state.x - sx),
+    const entries = [
+      { x: 1950, y: 1300 }, { x: 1850, y: 2400 }, { x: 1000, y: 2520 },
+      { x: 1950, y: 300 }, { x: 600, y: 2520 }, { x: 1950, y: 2100 }
+    ];
+    let spot = entries[state.spawnCount % entries.length];
+    for (let k = 0; k < entries.length; k += 1) {
+      const cand = entries[(state.spawnCount + k) % entries.length];
+      if (dist(state.x, state.y, cand.x, cand.y) >= 900) { spot = cand; break; }
+    }
+    state.spawnCount += 1;
+    const m = {
+      id: state.spawnCount,
+      x: spot.x, y: spot.y,
+      hdg: Math.atan2(state.y - spot.y, state.x - spot.x),
       speed: MISSILE_SPEED,
-      range: dist(state.x, state.y, sx, sy), tti: 0,
-      terminalEvaluated: false, missed: false, closeTime: 0, warned: false
+      rangeToVessel: dist(state.x, state.y, spot.x, spot.y),
+      range: 0, tti: 0,
+      terminalEvaluated: false, missed: false, closeTime: 0, warned: false,
+      decoyed: false, decoy: null
     };
-    logEvent("bad", "THREAT", `Inbound missile track from outside the chart (${fmt(state.threat.range, 0)} m). Defensive screening only.`);
+    m.range = m.rangeToVessel;
+    state.threats.push(m);
+    logEvent("bad", "THREAT", `Inbound missile M${m.id} from outside the chart (${fmt(m.rangeToVessel, 0)} m). Defensive screening only.`);
     updateDom(true);
   }
 
-  function stepThreat(dt) {
-    const m = state.threat;
-    if (!m) return;
-    m.speed = state.evadeTimer > 0 ? MISSILE_SPEED_EVADE : MISSILE_SPEED;
-    const desired = Math.atan2(state.y - m.y, state.x - m.x);
-    m.hdg += wrapAngle(desired - m.hdg) * Math.min(1, 2.2 * dt);
-    m.x += Math.cos(m.hdg) * m.speed * dt;
-    m.y += Math.sin(m.hdg) * m.speed * dt;
-    m.range = dist(state.x, state.y, m.x, m.y);
-    m.tti = m.range / m.speed;
-    // autonomous defence: interceptor inside 900 m, hard turn inside 350 m
-    if (state.autoDefence) {
-      if (m.range < 900 && !state.interceptor && state.interceptorsLeft > 0) {
-        launchInterceptor(true);
-      } else if (m.range < 350 && state.evadeTimer <= 0 && !state.interceptor) {
+  function deployDecoy(m) {
+    state.decoysLeft -= 1;
+    state.decoyCooldown = 8;
+    const rightX = Math.sin(state.heading);
+    const rightY = -Math.cos(state.heading);
+    const sideSign = (m.x - state.x) * rightX + (m.y - state.y) * rightY >= 0 ? 1 : -1;
+    const dx = state.x - Math.cos(state.heading) * 130 + rightX * 60 * sideSign;
+    const dy = state.y - Math.sin(state.heading) * 130 + rightY * 60 * sideSign;
+    const decoy = { x: clamp(dx, 60, WORLD.x1 - 60), y: clamp(dy, 60, WORLD.y1 - 60), t: state.t };
+    state.decoys.push(decoy);
+    m.decoyed = true;
+    m.decoy = decoy;
+    logEvent("warn", "DEFENCE", `Soft-kill: decoy deployed astern — missile M${m.id} seduced (modelled).`);
+  }
+
+  function autoDefencePass() {
+    if (!state.autoDefence) return;
+    const sorted = [...state.threats].sort((a, b) => a.rangeToVessel - b.rangeToVessel);
+    for (const m of sorted) {
+      if (m.decoyed) continue;
+      const assigned = state.interceptors.some((i) => i.target === m);
+      if (m.rangeToVessel < 650 && state.decoysLeft > 0 && state.decoyCooldown <= 0) {
+        deployDecoy(m);
+        continue;
+      }
+      if (m.rangeToVessel < 1100 && !assigned && state.interceptorsLeft > 0) {
+        launchInterceptorAt(m, true);
+      } else if (m.rangeToVessel < 350 && state.evadeTimer <= 0 && !assigned) {
         state.evadeTimer = 3;
-        logEvent("warn", "DEFENCE", `Auto-defence: hard turn engaged at range ${fmt(m.range, 0)} m.`);
+        logEvent("warn", "DEFENCE", `Auto-defence: hard turn engaged at range ${fmt(m.rangeToVessel, 0)} m.`);
+        break;
       }
-    }
-    if (m.range < 600 && !m.warned) {
-      m.warned = true;
-      logEvent("warn", "THREAT", "Missile inbound: interceptor available, hard turn available.");
-    }
-    if (m.range < 130) m.closeTime += dt; else m.closeTime = 0;
-    // terminal evaluation at < 150 m: modelled miss distance from evasion and speed
-    if (m.range < 150 && !m.terminalEvaluated) {
-      m.terminalEvaluated = true;
-      const evading = state.evadeTimer > 0;
-      const missDistance = (evading ? 45 : 0) + (state.sog > 1.0 ? 10 : 0);
-      if (missDistance >= 55) {
-        m.missed = true;
-        logEvent("ok", "THREAT", `Terminal threat defeated (modelled): miss distance ${fmt(missDistance, 0)} m from evasion and speed.`);
-      } else {
-        logEvent("warn", "THREAT", `Terminal threat: modelled miss distance ${fmt(missDistance, 0)} m is insufficient.`);
-      }
-    }
-    if (m.range < 22 || m.closeTime > 1.5) {
-      const wasMissed = m.missed;
-      state.threat = null;
-      if (wasMissed) {
-        applyDamage(m, true);
-        logEvent("ok", "THREAT", "Missile passed clear after terminal evasion. USV-01 survived (near-miss damage possible).");
-      } else {
-        state.evadeTimer = 0;
-        state.inhibited = true;
-        applyDamage(m, false);
-        logEvent("bad", "THREAT", "Simulated impact on USV-01. Reset the scenario to repair battle damage.");
-        setResult("Impact: see DAMAGE log — hit part is marked red/yellow. Reset the scenario to repair.", "bad");
-      }
-      updateDom(true);
     }
   }
 
-  function launchInterceptor(auto) {
-    if (!state.threat) {
-      logEvent("info", "DEFENCE", "No inbound threat to intercept.");
-      return;
+  function stepThreats(dt) {
+    // magazine reload: 1 round per 8 s up to 8
+    if (state.interceptorsLeft < 8) {
+      state.reloadTimer += dt;
+      if (state.reloadTimer >= 8) {
+        state.reloadTimer = 0;
+        state.interceptorsLeft += 1;
+        if (state.interceptorsLeft >= 8) logEvent("ok", "DEFENCE", "Interceptor magazine topped up (8/8).");
+      }
+    } else {
+      state.reloadTimer = 0;
     }
-    if (state.interceptor) {
-      logEvent("info", "DEFENCE", "Interceptor already away.");
-      return;
+    if (state.decoyCooldown > 0) state.decoyCooldown -= dt;
+    autoDefencePass();
+    for (const m of [...state.threats]) {
+      m.speed = state.evadeTimer > 0 ? MISSILE_SPEED_EVADE : MISSILE_SPEED;
+      const tx = m.decoyed && m.decoy ? m.decoy.x : state.x;
+      const ty = m.decoyed && m.decoy ? m.decoy.y : state.y;
+      const desired = Math.atan2(ty - m.y, tx - m.x);
+      m.hdg += wrapAngle(desired - m.hdg) * Math.min(1, 2.2 * dt);
+      m.x += Math.cos(m.hdg) * m.speed * dt;
+      m.y += Math.sin(m.hdg) * m.speed * dt;
+      m.rangeToVessel = dist(state.x, state.y, m.x, m.y);
+      m.range = m.rangeToVessel;
+      m.tti = m.rangeToVessel / m.speed;
+      if (m.decoyed && m.decoy) {
+        if (dist(m.x, m.y, m.decoy.x, m.decoy.y) < 30) {
+          state.threats = state.threats.filter((t) => t !== m);
+          state.decoys = state.decoys.filter((d) => d !== m.decoy);
+          logEvent("ok", "DEFENCE", `Soft-kill: missile M${m.id} detonated at the decoy.`);
+          updateDom(true);
+        }
+        continue;
+      }
+      if (m.rangeToVessel < 600 && !m.warned) {
+        m.warned = true;
+        logEvent("warn", "THREAT", `Missile M${m.id} inbound: interceptor available, hard turn available.`);
+      }
+      if (m.rangeToVessel < 130) m.closeTime += dt; else m.closeTime = 0;
+      // terminal evaluation at < 150 m: modelled miss distance from evasion and speed
+      if (m.rangeToVessel < 150 && !m.terminalEvaluated) {
+        m.terminalEvaluated = true;
+        const evading = state.evadeTimer > 0;
+        const missDistance = (evading ? 45 : 0) + (state.sog > 1.0 ? 10 : 0);
+        if (missDistance >= 55) {
+          m.missed = true;
+          logEvent("ok", "THREAT", `Terminal threat M${m.id} defeated (modelled): miss distance ${fmt(missDistance, 0)} m from evasion and speed.`);
+        } else {
+          logEvent("warn", "THREAT", `Terminal threat M${m.id}: modelled miss distance ${fmt(missDistance, 0)} m is insufficient.`);
+        }
+      }
+      if (m.rangeToVessel < 22 || m.closeTime > 1.5) {
+        const wasMissed = m.missed;
+        state.threats = state.threats.filter((t) => t !== m);
+        if (wasMissed) {
+          applyDamage(m, true);
+          logEvent("ok", "THREAT", `Missile M${m.id} passed clear after terminal evasion. USV-01 survived (near-miss damage possible).`);
+        } else {
+          state.evadeTimer = 0;
+          state.inhibited = true;
+          applyDamage(m, false);
+          logEvent("bad", "THREAT", `Simulated impact of missile M${m.id} on USV-01. Reset the scenario to repair battle damage.`);
+          setResult("Impact: see DAMAGE log — hit part is marked red/yellow. Reset the scenario to repair.", "bad");
+        }
+        updateDom(true);
+      }
     }
+  }
+
+  function launchInterceptorAt(m, auto) {
     if (state.interceptorsLeft <= 0) {
       logEvent("bad", "DEFENCE", "No interceptors remaining.");
       return;
     }
     state.interceptorsLeft -= 1;
-    const m = state.threat;
-    // lead the target by estimated time of flight
     const tof = dist(state.x, state.y, m.x, m.y) / (INTERCEPTOR_SPEED + m.speed);
     const aimX = m.x + Math.cos(m.hdg) * m.speed * tof;
     const aimY = m.y + Math.sin(m.hdg) * m.speed * tof;
-    state.interceptor = {
+    state.interceptors.push({
       x: state.x, y: state.y,
       hdg: Math.atan2(aimY - state.y, aimX - state.x),
-      speed: INTERCEPTOR_SPEED
-    };
-    if (auto) logEvent("warn", "DEFENCE", `Auto-defence: interceptor launched at range ${fmt(m.range, 0)} m.`);
-    else logEvent("warn", "DEFENCE", "Defensive interceptor launched from USV-01.");
+      speed: INTERCEPTOR_SPEED, target: m, age: 0
+    });
+    if (auto) logEvent("warn", "DEFENCE", `Auto-defence: interceptor launched at M${m.id} (range ${fmt(m.rangeToVessel, 0)} m).`);
+    else logEvent("warn", "DEFENCE", `Defensive interceptor launched at M${m.id}.`);
     updateDom(true);
+  }
+
+  function launchInterceptor(auto) {
+    const sorted = [...state.threats].sort((a, b) => a.rangeToVessel - b.rangeToVessel);
+    const target = sorted.find((m) => !state.interceptors.some((i) => i.target === m));
+    if (!state.threats.length) {
+      logEvent("info", "DEFENCE", "No inbound threat to intercept.");
+      return;
+    }
+    if (!target) {
+      logEvent("info", "DEFENCE", "All tracks already engaged.");
+      return;
+    }
+    launchInterceptorAt(target, auto);
+  }
+
+  function stepInterceptors(dt) {
+    for (const it of [...state.interceptors]) {
+      it.age += dt;
+      const m = it.target;
+      if (!m || !state.threats.includes(m)) {
+        state.interceptors = state.interceptors.filter((i) => i !== it);
+        continue;
+      }
+      const desired = Math.atan2(m.y - it.y, m.x - it.x);
+      it.hdg += wrapAngle(desired - it.hdg) * Math.min(1, 3.0 * dt);
+      it.x += Math.cos(it.hdg) * it.speed * dt;
+      it.y += Math.sin(it.hdg) * it.speed * dt;
+      if (dist(it.x, it.y, m.x, m.y) < 45) {
+        state.interceptors = state.interceptors.filter((i) => i !== it);
+        state.threats = state.threats.filter((t) => t !== m);
+        logEvent("ok", "DEFENCE", `Defensive interceptor defeated missile M${m.id}. USV-01 survived.`);
+        updateDom(true);
+      } else if (it.age > 25) {
+        state.interceptors = state.interceptors.filter((i) => i !== it);
+        logEvent("warn", "DEFENCE", `Interceptor missed M${m.id} — shoot-look-shoot re-engagement.`);
+        updateDom(true);
+      }
+    }
   }
 
   // Battle damage by hit part: longitudinal section (bow/mid/stern) x side (port/starboard).
@@ -1081,23 +1185,6 @@
     }
     const levelWord = missed ? "YELLOW (near miss)" : "RED (direct hit)";
     logEvent(missed ? "warn" : "bad", "DAMAGE", `Impact on ${section.toUpperCase()} · ${side.toUpperCase()} side — ${levelWord}. Damage is marked on the vessel and planform; reset to repair.`);
-  }
-
-  function stepInterceptor(dt) {
-    const it = state.interceptor;
-    if (!it) return;
-    const m = state.threat;
-    if (!m) { state.interceptor = null; return; }
-    const desired = Math.atan2(m.y - it.y, m.x - it.x);
-    it.hdg += wrapAngle(desired - it.hdg) * Math.min(1, 3.0 * dt);
-    it.x += Math.cos(it.hdg) * it.speed * dt;
-    it.y += Math.sin(it.hdg) * it.speed * dt;
-    if (dist(it.x, it.y, m.x, m.y) < 45) {
-      state.interceptor = null;
-      state.threat = null;
-      logEvent("ok", "DEFENCE", "Defensive interceptor defeated the inbound threat. USV-01 survived.");
-      updateDom(true);
-    }
   }
 
   // -- payload gate ---------------------------------------------------------
@@ -1171,7 +1258,7 @@
     state.history.push({
       spd: state.sog,
       depth: depthAt(state.x, state.y),
-      threat: state.threat ? state.threat.range : 0,
+      threat: state.threats.length ? nearestThreat().rangeToVessel : 0,
       batt: state.batteryWh / BATTERY_WH * 100
     });
     if (state.history.length > 120) state.history.shift();
@@ -1195,7 +1282,7 @@
     $("#ch-batt").innerHTML = batt.length ? `<polyline points="${polyline(batt, 0, 100)}" fill="none" stroke="#4fc26b" stroke-width="1.1" vector-effect="non-scaling-stroke"/>` : "";
     $("#ch-spd-now").textContent = `${fmt(state.sog, 1)} m/s`;
     $("#ch-depth-now").textContent = `${fmt(depthAt(state.x, state.y), 1)} m`;
-    $("#ch-threat-now").textContent = state.threat ? `${fmt(state.threat.range, 0)} m` : "-- m";
+    $("#ch-threat-now").textContent = state.threats.length ? `${fmt(nearestThreat().rangeToVessel, 0)} m` : "-- m";
     $("#ch-batt-now").textContent = `${Math.round(state.batteryWh / BATTERY_WH * 100)}%`;
     $("#chart-count").textContent = `${h.length} samples`;
   }
@@ -1217,8 +1304,8 @@
     $("#chip-batt").innerHTML = `BATTERY <b>${Math.round(battPct)}%</b>`;
     $("#chip-batt").className = `chip ${battPct < 20 ? "chip-danger" : battPct < 40 ? "chip-amber" : "chip-success"}`;
     const threatChip = $("#chip-threat");
-    if (state.threat) {
-      threatChip.innerHTML = `THREAT <b>TRACKING</b>`;
+    if (state.threats.length) {
+      threatChip.innerHTML = `THREAT <b>TRACKING ×${state.threats.length}</b>`;
       threatChip.className = "chip chip-danger";
     } else {
       threatChip.innerHTML = `THREAT <b>CLEAR</b>`;
@@ -1237,8 +1324,8 @@
     $("#btn-launch").textContent = state.launched ? "Underway" : "Start";
     $("#btn-recover").disabled = !state.launched;
     $("#btn-recover").textContent = state.returnHomeCmd ? "Returning…" : "Return to pier";
-    $("#btn-intercept").disabled = !state.threat || !!state.interceptor || state.interceptorsLeft <= 0;
-    $("#btn-evade").disabled = !state.threat;
+    $("#btn-intercept").disabled = !state.threats.length || state.interceptorsLeft <= 0 || state.threats.every((m) => state.interceptors.some((i) => i.target === m));
+    $("#btn-evade").disabled = !state.threats.length;
     $("#throttle-bar").style.width = `${Math.abs(state.throttle) * 100}%`;
     $("#throttle-text").textContent = `${Math.round(state.throttle * 100)}%`;
     gaugeNeedle("#g-spd-needle", state.sog / MAX_SPEED);
@@ -1273,15 +1360,15 @@
       </div>`).join("");
     $("#thr-summary").textContent = `${Math.round(state.thrust.reduce((a, c) => a + Math.abs(c), 0) / 2 * 100)} % avg`;
     // threat panel
-    const m = state.threat;
-    $("#th-range").innerHTML = m ? `${fmt(m.range, 0)} <small>m</small>` : "-- <small>m</small>";
+    const m = nearestThreat();
+    $("#th-range").innerHTML = m ? `${fmt(m.rangeToVessel, 0)} <small>m</small>` : "-- <small>m</small>";
     $("#th-tti").innerHTML = m ? `${fmt(m.tti, 1)} <small>s</small>` : "-- <small>s</small>";
     $("#th-vel").innerHTML = m ? `${fmt(m.speed, 0)} <small>m/s</small>` : "-- <small>m/s</small>";
-    $("#th-int").textContent = String(state.interceptorsLeft);
-    $("#th-evade").innerHTML = state.evadeTimer > 0 ? `${fmt(state.evadeTimer, 1)} <small>s</small>` : "-- <small>s</small>";
-    $("#th-status").textContent = m ? (state.interceptor ? "INTERCEPTING" : "TRACKING") : "CLEAR";
+    $("#th-int").innerHTML = `${state.interceptorsLeft} <small>/ 8</small>`;
+    $("#th-dec").textContent = String(state.decoysLeft);
+    $("#th-status").textContent = !m ? "CLEAR" : m.decoyed ? "DECOYED" : state.interceptors.length ? "ENGAGING" : "TRACKING";
     const threatChipEl = $("#threat-chip");
-    threatChipEl.textContent = m ? (state.interceptor ? "INTERCEPTING" : "TRACKING") : "CLEAR";
+    threatChipEl.textContent = !m ? "CLEAR" : state.interceptors.length ? "ENGAGING" : "TRACKING";
     threatChipEl.className = `chip ${m ? "chip-danger" : "chip-success"}`;
     const p = evaluateInterlocks();
     $("#interlocks").innerHTML = INTERLOCKS.map(([k, label]) => `<div class="ilock ${p.values[k] ? "pass" : "fail"}" aria-label="${label} ${p.values[k] ? "pass" : "fail"}"><span class="dot"></span>${label}</div>`).join("");
@@ -1451,8 +1538,9 @@
       }
     }
     // inbound missile streak toward the vessel
-    if (state.threat) {
-      const m = state.threat;
+    const helmThreat = nearestThreat();
+    if (helmThreat) {
+      const m = helmThreat;
       const rel = wrapAngle(Math.atan2(m.y - state.y, m.x - state.x) - state.heading);
       const mx = w / 2 + clamp(Math.tan(rel), -1.4, 1.4) * w * 0.3;
       const my = horizonY - 30 - clamp(m.range / 2000, 0, 1) * 90;
@@ -1473,8 +1561,8 @@
         ctx.restore();
       }
     }
-    if (state.interceptor) {
-      const it = state.interceptor;
+    if (state.interceptors.length) {
+      const it = state.interceptors[0];
       const rel = wrapAngle(Math.atan2(it.y - state.y, it.x - state.x) - state.heading);
       const ix = w / 2 + clamp(Math.tan(rel), -1.4, 1.4) * w * 0.3;
       ctx.fillStyle = "#37d0c4";
@@ -1649,18 +1737,36 @@
       ctx.fillText("TRAFFIC", tx - 18, ty - 20);
     }
 
-    // inbound missile + interceptor tracks
-    if (state.threat) {
-      const tx = X(state.threat.x);
-      const ty = Y(state.threat.y);
+    // inbound missile tracks + interceptors + decoys (layered defence picture)
+    state.decoys.forEach((d) => {
+      const dxp = X(d.x);
+      const dyp = Y(d.y);
       ctx.save();
-      ctx.strokeStyle = "rgba(226,87,76,.75)";
+      ctx.translate(dxp, dyp);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = "rgba(245,179,80,.5)";
+      ctx.strokeStyle = "#f5b350";
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(-7, -7, 14, 14);
+      ctx.strokeRect(-7, -7, 14, 14);
+      ctx.restore();
+      ctx.fillStyle = "#f5b350";
+      ctx.font = "8px ui-monospace, Menlo, monospace";
+      ctx.fillText("DECOY", dxp - 14, dyp - 12);
+    });
+    state.threats.forEach((m) => {
+      const tx = X(m.x);
+      const ty = Y(m.y);
+      const aimX = m.decoyed && m.decoy ? X(m.decoy.x) : X(state.x);
+      const aimY = m.decoyed && m.decoy ? Y(m.decoy.y) : Y(state.y);
+      ctx.save();
+      ctx.strokeStyle = m.decoyed ? "rgba(245,179,80,.7)" : "rgba(226,87,76,.75)";
       ctx.lineWidth = 1.4;
       ctx.setLineDash([6, 5]);
-      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(X(state.x), Y(state.y)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(aimX, aimY); ctx.stroke();
       ctx.setLineDash([]);
       ctx.translate(tx, ty);
-      ctx.rotate(-state.threat.hdg);
+      ctx.rotate(-m.hdg);
       ctx.fillStyle = "#e2574c";
       ctx.beginPath();
       ctx.moveTo(14, 0); ctx.lineTo(-8, -4); ctx.lineTo(-5, 0); ctx.lineTo(-8, 4); ctx.closePath();
@@ -1668,27 +1774,27 @@
       ctx.restore();
       ctx.fillStyle = "#e2574c";
       ctx.font = "bold 9px ui-monospace, Menlo, monospace";
-      ctx.fillText("MISSILE", tx - 18, ty - 12);
-    }
-    if (state.interceptor) {
-      const ix = X(state.interceptor.x);
-      const iy = Y(state.interceptor.y);
+      ctx.fillText(`M${m.id}`, tx - 8, ty - 12);
+    });
+    state.interceptors.forEach((it) => {
+      const ix = X(it.x);
+      const iy = Y(it.y);
       ctx.save();
       ctx.translate(ix, iy);
-      ctx.rotate(-state.interceptor.hdg);
+      ctx.rotate(-it.hdg);
       ctx.fillStyle = "#37d0c4";
       ctx.beginPath();
       ctx.moveTo(11, 0); ctx.lineTo(-6, -3); ctx.lineTo(-6, 3); ctx.closePath();
       ctx.fill();
       ctx.restore();
-      if (state.threat) {
+      if (it.target && state.threats.includes(it.target)) {
         ctx.save();
         ctx.strokeStyle = "rgba(55,208,196,.6)";
         ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(X(state.threat.x), Y(state.threat.y)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(X(it.target.x), Y(it.target.y)); ctx.stroke();
         ctx.restore();
       }
-    }
+    });
 
     // release splashes
     state.splashes.forEach((s) => {
@@ -1894,9 +2000,10 @@
       updateDom(true);
     });
     $("#btn-missile").addEventListener("click", spawnMissile);
+    $("#btn-salvo").addEventListener("click", () => { spawnMissile(); spawnMissile(); spawnMissile(); });
     $("#btn-intercept").addEventListener("click", launchInterceptor);
     $("#btn-evade").addEventListener("click", () => {
-      if (!state.threat) {
+      if (!state.threats.length) {
         logEvent("info", "DEFENCE", "No inbound threat to evade.");
         return;
       }
